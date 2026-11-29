@@ -1464,7 +1464,7 @@
 
   // One membership row. Expired plans keep their end date, so "not active" never hides what
   // happened; inactive rows point to the plans page instead of an alarming state.
-  function planRow(kind, label, scope, active, expiresAt, extra, offerPlans = true) {
+  function planRow(kind, label, active, expiresAt, extra, offerPlans = true) {
     const state = active ? "is-on" : expiresAt ? "is-expired" : "is-off";
     const mark = active ? t("account.active") : t("account.notActive");
     const date = expiresAt
@@ -1479,7 +1479,7 @@
       `<div class="ppanel__planbody">` +
       `<div class="ppanel__planhead"><h3 class="ppanel__planname">${esc(label)}</h3>` +
       `<b class="ppanel__mark ${state}">${mark}</b></div>` +
-      `<p class="ppanel__planscope">${scope}</p>${date}${extra || ""}${action}` +
+      `${date}${extra || ""}${action}` +
       `</div></article>`
     );
   }
@@ -1509,7 +1509,11 @@
     }
     if (servers.length) {
       html += `<ul class="ppanel__chips" aria-label="${esc(t("panel.servers"))}">${serverChips(servers, "ppanel__chip")}</ul>`;
-      if (free > 0) html += `<p class="ppanel__hint">${withCommands(esc(t("account.seatsFree").replace("{n}", free)))}</p>`;
+      if (free > 0) {
+        html +=
+          `<p class="ppanel__hint">${esc(t("account.seatsFree").replace("{n}", free))}` +
+          `<span class="ppanel__sep" aria-hidden="true">·</span>${withCommands("/premium activate")}</p>`;
+      }
     } else {
       html += `<p class="ppanel__hint">${withCommands(t("panel.noServers"))}</p>`;
     }
@@ -1552,7 +1556,6 @@
       `<div class="ppanel__account">` +
       `<div class="ppanel__user">${av}</div>` +
       `<div class="ppanel__identity"><span class="ppanel__name">${esc(u.username || t("account.defaultUser"))}</span>` +
-      `<span class="ppanel__via">${DISCORD_MARK}${t("account.signedIn")}</span>` +
       `<button type="button" class="ppanel__id" data-id="${esc(u.id || "")}" aria-label="${esc(t("account.copyDiscordId"))}">${t("account.discordId")}: <span class="ppanel__idnum">${esc(u.id || "-")}</span>` +
       `<svg class="ppanel__copyic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 7a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-1v-2h1a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1H8V7Z"/><path d="M3 10a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7Zm3-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H6Z"/></svg>` +
       `<svg class="ppanel__okic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4-9.9 9.9Z"/></svg>` +
@@ -1561,9 +1564,9 @@
       `<section class="ppanel__membership" aria-labelledby="ppPlansTitle">` +
       `<h2 class="ppanel__sectiontitle" id="ppPlansTitle">${t("account.activeTitle")}</h2>` +
       `<div class="ppanel__planlist">` +
-      planRow("premium", "Vozen Premium", t("account.premiumScope"), premiumActive, pass && pass.expiresAt, premiumExtra) +
+      planRow("premium", "Vozen Premium", premiumActive, pass && pass.expiresAt, premiumExtra) +
       // One way to the plans page is enough: Plus only offers it when Premium did not.
-      planRow("plus", "Vozen Plus", t("account.plusScope"), plusActive, plus.expiresAt, "", premiumActive) +
+      planRow("plus", "Vozen Plus", plusActive, plus.expiresAt, "", premiumActive) +
       `</div></section>`
     );
   }
@@ -1655,10 +1658,12 @@
       const authMessage = panelState.message || oauthReturnMessage;
       const authHint = authMessage ? `<p class="ppanel__meta ppanel__authhint" role="alert">${esc(authMessage)}</p>` : "";
       body =
+        // Signed out, the page is just this card: the static hero is hidden, so the card owns the h1.
         `<div class="ppanel__anon">` +
-        `<h2 class="ppanel__anontitle">${t("account.signInTitle")}</h2>${authHint}` +
+        `<img class="ppanel__anonmark" src="/favicon.svg" width="72" height="72" alt="" aria-hidden="true">` +
+        `<h1 class="ppanel__anontitle">${t("account.yourAccount")}</h1>${authHint}` +
         `<button type="button" class="btn--discord" id="ppLogin">${DISCORD_MARK}<span>${t("panel.login")}</span></button>` +
-        `<p class="ppanel__trust">${ACCOUNT_ICONS.shield}<span><b>${t("account.signInTrustLead")}</b> ${t("account.signInTrustBody")}</span></p>` +
+        `<p class="ppanel__trust">${ACCOUNT_ICONS.shield}<span>${t("account.signInTrustBody")}</span></p>` +
         `</div>`;
     } else if (panelState.mode === "loading") {
       body =
