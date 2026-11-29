@@ -1821,6 +1821,132 @@
   Object.keys(pickerTitles).forEach(function (locale) {
     extra[locale] = Object.assign({}, extra[locale], {'dashboard.yourServers':pickerTitles[locale]});
   });
+  // Account page redesign (2026-11-29): section titles, plan scopes and billing messages.
+  var accountPage = {
+    "en": {
+      "account.signInTitle": "Log in to see your plans and bots",
+      "account.botsTitle": "Your bots",
+      "account.billingTitle": "Billing",
+      "account.premiumScope": "Used on the servers you choose",
+      "account.plusScope": "Follows your Discord account",
+      "account.seePlans": "See plans",
+      "account.seatsFree": "Unused licenses: {n}. Run /premium activate in a server to use them.",
+      "account.changePlan": "Change plan",
+      "account.billingUnavailable": "Billing management is temporarily unavailable. Try again in a few minutes.",
+      "account.savedLinks": "Saved links (no active license)"
+    },
+    "pt": {
+      "account.signInTitle": "Entra para veres os teus planos e bots",
+      "account.botsTitle": "Os teus bots",
+      "account.billingTitle": "Faturação",
+      "account.premiumScope": "Usado nos servidores que escolheres",
+      "account.plusScope": "Acompanha a tua conta Discord",
+      "account.seePlans": "Ver planos",
+      "account.seatsFree": "Licenças por usar: {n}. Usa /premium activate num servidor para as aproveitares.",
+      "account.changePlan": "Trocar de plano",
+      "account.billingUnavailable": "A gestão da faturação está temporariamente indisponível. Tenta outra vez daqui a alguns minutos.",
+      "account.savedLinks": "Ligações guardadas (sem licença ativa)"
+    },
+    "fr": {
+      "account.signInTitle": "Connectez-vous pour voir vos offres et vos bots",
+      "account.botsTitle": "Vos bots",
+      "account.billingTitle": "Facturation",
+      "account.premiumScope": "Utilisé sur les serveurs de votre choix",
+      "account.plusScope": "Suit votre compte Discord",
+      "account.seePlans": "Voir les offres",
+      "account.seatsFree": "Licences inutilisées : {n}. Lancez /premium activate dans un serveur pour les utiliser.",
+      "account.changePlan": "Changer d’offre",
+      "account.billingUnavailable": "La gestion de la facturation est temporairement indisponible. Réessayez dans quelques minutes.",
+      "account.savedLinks": "Liens enregistrés (sans licence active)"
+    },
+    "es": {
+      "account.signInTitle": "Inicia sesión para ver tus planes y bots",
+      "account.botsTitle": "Tus bots",
+      "account.billingTitle": "Facturación",
+      "account.premiumScope": "Se usa en los servidores que elijas",
+      "account.plusScope": "Va con tu cuenta de Discord",
+      "account.seePlans": "Ver planes",
+      "account.seatsFree": "Licencias sin usar: {n}. Ejecuta /premium activate en un servidor para usarlas.",
+      "account.changePlan": "Cambiar de plan",
+      "account.billingUnavailable": "La gestión de la facturación no está disponible temporalmente. Inténtalo de nuevo en unos minutos.",
+      "account.savedLinks": "Enlaces guardados (sin licencia activa)"
+    },
+    "de": {
+      "account.signInTitle": "Melde dich an, um deine Pläne und Bots zu sehen",
+      "account.botsTitle": "Deine Bots",
+      "account.billingTitle": "Abrechnung",
+      "account.premiumScope": "Gilt für die Server, die du auswählst",
+      "account.plusScope": "Gehört zu deinem Discord-Konto",
+      "account.seePlans": "Pläne ansehen",
+      "account.seatsFree": "Ungenutzte Lizenzen: {n}. Führe /premium activate auf einem Server aus, um sie zu nutzen.",
+      "account.changePlan": "Plan ändern",
+      "account.billingUnavailable": "Die Abrechnungsverwaltung ist vorübergehend nicht verfügbar. Versuche es in ein paar Minuten erneut.",
+      "account.savedLinks": "Gespeicherte Verknüpfungen (ohne aktive Lizenz)"
+    },
+    "tr": {
+      "account.signInTitle": "Planlarını ve botlarını görmek için giriş yap",
+      "account.botsTitle": "Botların",
+      "account.billingTitle": "Faturalandırma",
+      "account.premiumScope": "Seçtiğin sunucularda kullanılır",
+      "account.plusScope": "Discord hesabına bağlıdır",
+      "account.seePlans": "Planları gör",
+      "account.seatsFree": "Kullanılmayan lisanslar: {n}. Kullanmak için bir sunucuda /premium activate komutunu çalıştır.",
+      "account.changePlan": "Planı değiştir",
+      "account.billingUnavailable": "Fatura yönetimi geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar dene.",
+      "account.savedLinks": "Kayıtlı bağlantılar (aktif lisans yok)"
+    },
+    "ar": {
+      "account.signInTitle": "سجّل الدخول لعرض خططك وبوتاتك",
+      "account.botsTitle": "بوتاتك",
+      "account.billingTitle": "الفوترة",
+      "account.premiumScope": "يُستخدم في الخوادم التي تختارها",
+      "account.plusScope": "مرتبط بحساب Discord الخاص بك",
+      "account.seePlans": "عرض الخطط",
+      "account.seatsFree": "تراخيص غير مستخدمة: {n}. نفّذ الأمر /premium activate في أحد الخوادم لاستخدامها.",
+      "account.changePlan": "تغيير الخطة",
+      "account.billingUnavailable": "إدارة الفوترة غير متاحة مؤقتًا. حاول مرة أخرى بعد بضع دقائق.",
+      "account.savedLinks": "روابط محفوظة (بدون ترخيص نشط)"
+    },
+    "zh": {
+      "account.signInTitle": "登入以查看你的方案與機器人",
+      "account.botsTitle": "你的機器人",
+      "account.billingTitle": "帳單",
+      "account.premiumScope": "用於你選擇的伺服器",
+      "account.plusScope": "跟隨你的 Discord 帳號",
+      "account.seePlans": "查看方案",
+      "account.seatsFree": "未使用的授權：{n}。在伺服器中執行 /premium activate 即可使用。",
+      "account.changePlan": "變更方案",
+      "account.billingUnavailable": "帳單管理暫時無法使用，請幾分鐘後再試。",
+      "account.savedLinks": "已儲存的連結（無有效授權）"
+    },
+    "ru": {
+      "account.signInTitle": "Войдите, чтобы увидеть свои тарифы и ботов",
+      "account.botsTitle": "Ваши боты",
+      "account.billingTitle": "Оплата",
+      "account.premiumScope": "Действует на выбранных вами серверах",
+      "account.plusScope": "Привязан к вашему аккаунту Discord",
+      "account.seePlans": "Посмотреть тарифы",
+      "account.seatsFree": "Неиспользованные лицензии: {n}. Выполните /premium activate на сервере, чтобы их использовать.",
+      "account.changePlan": "Сменить тариф",
+      "account.billingUnavailable": "Управление оплатой временно недоступно. Попробуйте снова через несколько минут.",
+      "account.savedLinks": "Сохранённые привязки (без активной лицензии)"
+    },
+    "ko": {
+      "account.signInTitle": "로그인하고 요금제와 봇을 확인하세요",
+      "account.botsTitle": "내 봇",
+      "account.billingTitle": "결제",
+      "account.premiumScope": "선택한 서버에서 사용됩니다",
+      "account.plusScope": "Discord 계정에 적용됩니다",
+      "account.seePlans": "요금제 보기",
+      "account.seatsFree": "사용하지 않은 라이선스: {n}개. 서버에서 /premium activate를 실행해 사용하세요.",
+      "account.changePlan": "요금제 변경",
+      "account.billingUnavailable": "결제 관리를 일시적으로 사용할 수 없습니다. 몇 분 후 다시 시도하세요.",
+      "account.savedLinks": "저장된 연결 (활성 라이선스 없음)"
+    }
+  };
+  Object.keys(accountPage).forEach(function (locale) {
+    extra[locale] = Object.assign({}, accountPage[locale], extra[locale]);
+  });
   Object.keys(extra).forEach(function (locale) {
     dictionary[locale] = Object.assign({}, dictionary[locale] || {}, extra[locale]);
   });

@@ -1290,23 +1290,36 @@
   });
 
   let panelLoadRevision = 0;
+  // Loopback-only visual fixtures: /account/?preview=account&state=<name>. Never reads a token
+  // or calls the API, so every account state can be reviewed without a Discord session.
+  function accountPreviewState() {
+    const user = { id: "483291760145882112", username: "Rexy", avatar: null };
+    const renews = "2027-03-19T00:00:00.000Z";
+    const ended = "2026-10-19T00:00:00.000Z";
+    const lab = { id: "123456789012345678", name: "Vozen Lab" };
+    const ok = (plus, pass) => ({ mode: "ok", data: { user, plus, pass } });
+    const fixtures = {
+      premium: ok({ active: true, expiresAt: renews }, { active: true, used: 1, seats: 2, expiresAt: renews, servers: [lab] }),
+      full: ok({ active: true, expiresAt: renews }, {
+        active: true, used: 3, seats: 3, expiresAt: renews,
+        servers: [lab, { id: "223456789012345678", name: "Late Night Lounge" }, { id: "323456789012345678", name: "Gaming PT" }],
+      }),
+      unassigned: ok({ active: false }, { active: true, used: 0, seats: 2, expiresAt: renews, servers: [] }),
+      plus: ok({ active: true, expiresAt: renews }, { active: false, servers: [] }),
+      free: ok({ active: false }, { active: false, servers: [] }),
+      expired: ok({ active: false, expiresAt: ended }, { active: false, used: 0, seats: 2, expiresAt: ended, servers: [], inactiveServers: [lab] }),
+      anon: { mode: "anon" },
+      loading: { mode: "loading" },
+      error: { mode: "error" },
+    };
+    const state = new URLSearchParams(location.search).get("state");
+    return fixtures[state] || fixtures.premium;
+  }
+
   async function loadPanel() {
     const loadRevision = ++panelLoadRevision;
     if (IS_ACCOUNT_PREVIEW) {
-      setPanel({
-        mode: "ok",
-        data: {
-          user: { id: "483291760145882112", username: "Rexy", avatar: null },
-          plus: { active: true, expiresAt: "2026-10-19T00:00:00.000Z" },
-          pass: {
-            active: true,
-            used: 1,
-            seats: 2,
-            expiresAt: "2026-10-19T00:00:00.000Z",
-            servers: [{ id: "123456789012345678", name: "Vozen Lab" }],
-          },
-        },
-      });
+      setPanel(accountPreviewState());
       return;
     }
     // Always consume and clean an OAuth response before checking the API flag. Otherwise a
@@ -1441,20 +1454,66 @@
     }
   }, true);
 
-  function statusRow(label, active, detail) {
-    const state = active ? "is-on" : "is-off";
-    const text = active ? t("account.active") : t("account.notActive");
-    const action = active
+  const ACCOUNT_ICONS = {
+    premium: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6.5" rx="1.8"/><rect x="4" y="13" width="16" height="6.5" rx="1.8"/><path d="M8 7.75h.01M8 16.25h.01M12 7.75h4M12 16.25h4"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.3-3.4 3.9-5.1 7-5.1s5.7 1.7 7 5.1"/></svg>',
+    arrow: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.5-2.7 7.7-7 9.2-4.3-1.5-7-4.7-7-9.2V6l7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3L12 4.2Z" stroke-linejoin="round"/><path d="M12 10v4.2M12 17h.01"/></svg>',
+  };
+
+  // One membership row. Expired plans keep their end date, so "not active" never hides what
+  // happened; inactive rows point to the plans page instead of an alarming state.
+  function planRow(kind, label, scope, active, expiresAt, extra, offerPlans = true) {
+    const state = active ? "is-on" : expiresAt ? "is-expired" : "is-off";
+    const mark = active ? t("account.active") : t("account.notActive");
+    const date = expiresAt
+      ? `<p class="ppanel__plandate">${active ? t("panel.activeUntil") : t("panel.expiredOn")} ${esc(fmtDate(expiresAt))}</p>`
+      : "";
+    const action = active || !offerPlans
       ? ""
-      : `<a class="ppanel__get" href="/premium#plans">${t("nav.premium")} <span aria-hidden="true">→</span></a>`;
+      : `<a class="ppanel__get" href="/premium#plans">${t("account.seePlans")}${ACCOUNT_ICONS.arrow}</a>`;
     return (
-      `<article class="ppanel__status ${state}">` +
-      `<div class="ppanel__status-top"><span class="ppanel__status-label">${esc(label)}</span>` +
-      `<b class="ppanel__mark ${state}">${text}</b></div>` +
-      (detail ? `<small class="ppanel__status-detail">${detail}</small>` : "") +
-      action +
-      `</article>`
+      `<article class="ppanel__plan ppanel__plan--${kind} ${state}">` +
+      `<span class="ppanel__planicon" aria-hidden="true">${ACCOUNT_ICONS[kind]}</span>` +
+      `<div class="ppanel__planbody">` +
+      `<div class="ppanel__planhead"><h3 class="ppanel__planname">${esc(label)}</h3>` +
+      `<b class="ppanel__mark ${state}">${mark}</b></div>` +
+      `<p class="ppanel__planscope">${scope}</p>${date}${extra || ""}${action}` +
+      `</div></article>`
     );
+  }
+
+  function serverChips(servers, cls) {
+    return servers
+      .map((s) => `<li class="${cls}">${s.name ? esc(s.name) : "<code>" + esc(s.id) + "</code>"}</li>`)
+      .join("");
+  }
+
+  // Discord commands stay left-to-right inside Arabic copy and read as something to type.
+  const withCommands = (html) =>
+    html.replace(/\/premium activate/g, '<code class="ppanel__cmd" dir="ltr">/premium activate</code>');
+
+  // Licence usage is content, not decoration: one segment per seat, filled when a server uses it.
+  function premiumUsage(pass) {
+    const seats = Math.max(0, Math.floor(Number(pass.seats) || 0));
+    const used = Math.min(seats, Math.max(0, Math.floor(Number(pass.used) || 0)));
+    const servers = Array.isArray(pass.servers) ? pass.servers : [];
+    const free = seats - used;
+    let html = "";
+    if (seats) {
+      const cells = seats <= 12
+        ? `<span class="ppanel__seats" aria-hidden="true">${Array.from({ length: seats }, (_, i) => `<i${i < used ? ' class="is-used"' : ""}></i>`).join("")}</span>`
+        : "";
+      html += `<div class="ppanel__usage">${cells}<span class="ppanel__usagelabel"><bdi dir="ltr">${esc(used)} / ${esc(seats)}</bdi> ${t("panel.seatsUsed")}</span></div>`;
+    }
+    if (servers.length) {
+      html += `<ul class="ppanel__chips" aria-label="${esc(t("panel.servers"))}">${serverChips(servers, "ppanel__chip")}</ul>`;
+      if (free > 0) html += `<p class="ppanel__hint">${withCommands(esc(t("account.seatsFree").replace("{n}", free)))}</p>`;
+    } else {
+      html += `<p class="ppanel__hint">${withCommands(t("panel.noServers"))}</p>`;
+    }
+    return html;
   }
 
   function renderNavLogin(data) {
@@ -1483,49 +1542,29 @@
     const pass = d.pass;
     const plusActive = !!plus.active;
     const premiumActive = !!(pass && pass.active);
-    const plusDetail = plus.expiresAt
-      ? `${plusActive ? t("panel.activeUntil") : t("panel.expiredOn")} ${esc(fmtDate(plus.expiresAt))}`
-      : "";
-    const premiumParts = [];
-    if (pass) {
-      premiumParts.push(`${esc(pass.used ?? 0)} / ${esc(pass.seats ?? 0)} ${t("panel.seatsUsed")}`);
-      if (pass.expiresAt) {
-        premiumParts.push(`${premiumActive ? t("panel.activeUntil") : t("panel.expiredOn")} ${esc(fmtDate(pass.expiresAt))}`);
-      }
-    }
-    let servers = "";
-    if (premiumActive) {
-      if (pass.servers && pass.servers.length) {
-        const items = pass.servers
-          .map((s) => `<li>${s.name ? esc(s.name) : "<code>" + esc(s.id) + "</code>"}</li>`)
-          .join("");
-        servers = `<div class="ppanel__servers"><span class="ppanel__meta">${t("panel.servers")}</span><ul>${items}</ul></div>`;
-      } else {
-        servers = `<p class="ppanel__meta">${t("panel.noServers")}</p>`;
-      }
-    }
+    let premiumExtra = premiumActive ? premiumUsage(pass) : "";
     if (pass && pass.inactiveServers && pass.inactiveServers.length) {
-      const label = lang === "pt" ? "Ligações guardadas (sem licença ativa)" : "Saved links (no active license)";
-      const items = pass.inactiveServers
-        .map((s) => `<li>${s.name ? esc(s.name) : "<code>" + esc(s.id) + "</code>"}</li>`)
-        .join("");
-      servers += `<div class="ppanel__servers"><span class="ppanel__meta">${label}</span><ul>${items}</ul></div>`;
+      premiumExtra +=
+        `<div class="ppanel__saved"><p class="ppanel__hint">${t("account.savedLinks")}</p>` +
+        `<ul class="ppanel__chips">${serverChips(pass.inactiveServers, "ppanel__chip ppanel__chip--saved")}</ul></div>`;
     }
     return (
       `<div class="ppanel__account">` +
       `<div class="ppanel__user">${av}</div>` +
       `<div class="ppanel__identity"><span class="ppanel__name">${esc(u.username || t("account.defaultUser"))}</span>` +
+      `<span class="ppanel__via">${DISCORD_MARK}${t("account.signedIn")}</span>` +
       `<button type="button" class="ppanel__id" data-id="${esc(u.id || "")}" aria-label="${esc(t("account.copyDiscordId"))}">${t("account.discordId")}: <span class="ppanel__idnum">${esc(u.id || "-")}</span>` +
       `<svg class="ppanel__copyic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 7a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-1v-2h1a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1H8V7Z"/><path d="M3 10a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7Zm3-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H6Z"/></svg>` +
       `<svg class="ppanel__okic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4-9.9 9.9Z"/></svg>` +
       `<span class="ppanel__tip" aria-hidden="true">${t("account.copyHint")}</span></button>` +
       `<button type="button" class="ppanel__logout" id="ppLogout"><svg class="ppanel__logout-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v9A2.5 2.5 0 0 0 6.5 19H10M14 8l4 4-4 4M8 12h10"/></svg><span>${t("panel.logout")}</span></button></div></div>` +
-      `<div class="ppanel__benefitshead"><div><span class="account-kicker">${t("account.benefits")}</span><h3>${t("account.activeTitle")}</h3></div>` +
-      `<p>${t("account.benefitsDescription")}</p></div>` +
-      `<div class="ppanel__statusgrid">` +
-      statusRow("Vozen Premium", premiumActive, premiumParts.join(" &middot; ")) +
-      statusRow("Vozen Plus", plusActive, plusDetail) +
-      `</div>${servers}`
+      `<section class="ppanel__membership" aria-labelledby="ppPlansTitle">` +
+      `<h2 class="ppanel__sectiontitle" id="ppPlansTitle">${t("account.activeTitle")}</h2>` +
+      `<div class="ppanel__planlist">` +
+      planRow("premium", "Vozen Premium", t("account.premiumScope"), premiumActive, pass && pass.expiresAt, premiumExtra) +
+      // One way to the plans page is enough: Plus only offers it when Premium did not.
+      planRow("plus", "Vozen Plus", t("account.plusScope"), plusActive, plus.expiresAt, "", premiumActive) +
+      `</div></section>`
     );
   }
 
@@ -1603,24 +1642,37 @@
       return;
     }
     el.hidden = false;
-    if (IS_ACCOUNT) unlockAccountPage();
-    const head = `<div class="ppanel__head"><span class="ppanel__title">💎 ${t("account.membershipStatus")}</span></div>`;
+    if (IS_ACCOUNT) {
+      unlockAccountPage();
+      // The static rail (bots, billing) is only meaningful once a Discord session exists.
+      document.body.dataset.accountState = panelState.mode;
+    }
     let body = "";
     if (panelState.mode === "soon") {
       // Estado dormente da página da conta: backend ainda não configurado.
       body = `<p class="ppanel__meta">${t("panel.soon")}</p>`;
     } else if (panelState.mode === "anon") {
       const authMessage = panelState.message || oauthReturnMessage;
-      const authHint = authMessage ? `<p class="ppanel__meta ppanel__authhint">${esc(authMessage)}</p>` : "";
-      body = `<div class="ppanel__anon"><button type="button" class="btn--discord" id="ppLogin">${DISCORD_MARK}<span>${t("panel.login")}</span></button><p class="ppanel__meta">${t("panel.noneSub")}</p>${authHint}</div>`;
+      const authHint = authMessage ? `<p class="ppanel__meta ppanel__authhint" role="alert">${esc(authMessage)}</p>` : "";
+      body =
+        `<div class="ppanel__anon">` +
+        `<h2 class="ppanel__anontitle">${t("account.signInTitle")}</h2>${authHint}` +
+        `<button type="button" class="btn--discord" id="ppLogin">${DISCORD_MARK}<span>${t("panel.login")}</span></button>` +
+        `<p class="ppanel__trust">${ACCOUNT_ICONS.shield}<span><b>${t("account.signInTrustLead")}</b> ${t("account.signInTrustBody")}</span></p>` +
+        `</div>`;
     } else if (panelState.mode === "loading") {
-      body = `<div class="ppanel__loading" aria-label="${esc(t("panel.loading"))}"><span class="ppanel__skel ppanel__skel--lg"></span><span class="ppanel__skel"></span><span class="ppanel__skel ppanel__skel--sm"></span></div>`;
+      body =
+        `<div class="ppanel__loading" role="status" aria-label="${esc(t("panel.loading"))}">` +
+        `<div class="ppanel__skelrow"><span class="ppanel__skel ppanel__skel--av"></span><span class="ppanel__skelstack"><span class="ppanel__skel ppanel__skel--lg"></span><span class="ppanel__skel ppanel__skel--sm"></span></span></div>` +
+        `<span class="ppanel__skel ppanel__skel--plan"></span><span class="ppanel__skel ppanel__skel--plan"></span></div>`;
     } else if (panelState.mode === "error") {
-      body = `<div class="ppanel__error"><span class="ppanel__error-ic" aria-hidden="true">!</span><p class="ppanel__meta">${t("panel.error")}</p><button type="button" class="btn--ghost" id="ppRetry">${t("panel.retry")}</button></div>`;
+      body =
+        `<div class="ppanel__error" role="alert"><span class="ppanel__error-ic" aria-hidden="true">${ACCOUNT_ICONS.alert}</span>` +
+        `<p class="ppanel__meta">${t("panel.error")}</p><button type="button" class="ppanel__retry" id="ppRetry">${t("panel.retry")}</button></div>`;
     } else if (panelState.mode === "ok") {
       body = renderOk(panelState.data || {});
     }
-    el.innerHTML = head + body;
+    el.innerHTML = body;
     renderNavLogin(navDataForState());
     const byId = (id) => el.querySelector("#" + id);
     byId("ppLogin")?.addEventListener("click", login);
@@ -1648,8 +1700,15 @@
   if (!PAYMENTS_ENABLED) {
     const trigger = document.getElementById("accountPlanChange");
     if (trigger) {
+      // Say why the action is unavailable in the row itself; a tooltip alone is invisible on touch.
+      const pausedCopy = () => {
+        trigger.title = t("price.paused");
+        trigger.querySelector("b").textContent = t("account.changePlan");
+        trigger.querySelector("small").textContent = t("price.paused");
+      };
       trigger.disabled = true;
-      trigger.title = t("price.paused");
+      pausedCopy();
+      window.addEventListener("vozen:languagechange", pausedCopy);
     }
   }
   if (planDialog && PAYMENTS_ENABLED) {
@@ -1832,7 +1891,8 @@
       window.location.href = payload.url;
     } catch {
       button.disabled = false;
-      alert("Billing management is temporarily unavailable. Please try again shortly.");
+      const message = document.getElementById("accountBillingMessage");
+      if (message) message.textContent = t("account.billingUnavailable");
     }
   });
 

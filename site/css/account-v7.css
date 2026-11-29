@@ -1,0 +1,1136 @@
+/* Vozen account page.
+   A control centre in the ecosystem's own world: navy surfaces, Unbounded for the page title,
+   Outfit for everything a person reads or clicks. Colour carries meaning only:
+   blurple = action, aqua = active, amber = ended or unavailable, pink = sign out. */
+
+body.page-account {
+  --acc-surface: #0c0f1e;
+  --acc-surface-raised: rgba(255, 255, 255, 0.045);
+  --acc-line: rgba(255, 255, 255, 0.08);
+  --acc-line-strong: rgba(255, 255, 255, 0.15);
+  --acc-text: var(--text-0);
+  --acc-text-soft: #aab0ca;
+  --acc-text-muted: #8a91b0;
+  --acc-action: #9aa4ff;
+  --acc-action-strong: #c4c9ff;
+  --acc-active: #7cf5e2;
+  --acc-ended: #ffd27d;
+  --acc-signout: #ffb4c8;
+  --acc-radius: 16px;
+  --acc-radius-inner: 11px;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg-0);
+}
+
+body.page-account ::selection {
+  color: #fff;
+  background: rgba(46, 230, 200, 0.32);
+}
+
+body.page-account .account-section :focus-visible,
+body.page-account .ppanel__logoutconfirm :focus-visible {
+  outline: 2px solid var(--acc-action);
+  outline-offset: 3px;
+}
+
+body.page-account .ppanel__logoutconfirmbox:focus-visible {
+  outline: none;
+}
+
+/* ── Page frame ─────────────────────────────────────────────────────────── */
+
+body.page-account .account-section {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: calc(100dvh - var(--nav-h));
+  padding: 24px 0 88px;
+}
+
+/* main-v43 caps .account-shell at 980px for the older layout; this page sets its own measure.
+   1080px keeps plan rows scannable (name and status pill stay close) beside a 360px rail. */
+body.page-account .account-shell {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  margin-inline: auto;
+}
+
+body.page-account .account-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-inline-start: -6px;
+  padding: 0 8px 0 4px;
+  color: var(--acc-text-soft);
+  font: 500 14px/1 var(--f-body);
+  text-decoration: none;
+  border-radius: 10px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+body.page-account .account-back:hover {
+  color: var(--acc-text);
+  background: var(--acc-surface-raised);
+}
+
+body.page-account .account-hero {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 18px 0 32px;
+  text-align: start;
+}
+
+body.page-account .account-hero h1 {
+  margin: 0;
+  color: var(--acc-text);
+  font: 700 2.5rem/1.05 var(--f-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+body.page-account .account-hero p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--acc-text-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+body.page-account .account-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  align-items: start;
+  gap: 24px;
+}
+
+/* Signed out: one task on the page — log in. Billing and bot shortcuts need a session. */
+body.page-account[data-account-state="anon"] .account-rail,
+body.page-account[data-account-state="soon"] .account-rail {
+  display: none;
+}
+
+body.page-account[data-account-state="anon"] .account-workspace,
+body.page-account[data-account-state="soon"] .account-workspace {
+  grid-template-columns: minmax(0, 560px);
+}
+
+body.page-account[data-account-state="anon"] .account-hero p {
+  display: none;
+}
+
+/* ── Membership panel (rendered by main-v51.js) ─────────────────────────── */
+
+body.page-account .premium-panel {
+  min-height: 0;
+  padding: 28px;
+  overflow: visible;
+  color: var(--acc-text-soft);
+  background: var(--acc-surface);
+  border: 1px solid var(--acc-line);
+  border-radius: var(--acc-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+body.page-account .premium-panel::before {
+  content: none;
+}
+
+body.page-account .ppanel__meta {
+  margin: 0;
+  color: var(--acc-text-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Profile */
+
+body.page-account .ppanel__account {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--acc-line);
+}
+
+body.page-account .ppanel__user {
+  display: grid;
+  place-items: center;
+}
+
+body.page-account .ppanel__av {
+  width: 72px;
+  height: 72px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  box-shadow: 0 10px 28px -14px rgba(46, 230, 200, 0.55);
+}
+
+body.page-account .ppanel__av--none {
+  color: #fff;
+  font: 700 26px/1 var(--f-display);
+  background: linear-gradient(135deg, #5f6cf0, #2bbfae);
+}
+
+body.page-account .ppanel__identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+
+body.page-account .ppanel__name,
+body.page-account .ppanel__via,
+body.page-account .ppanel__id {
+  grid-column: 1;
+}
+
+body.page-account .ppanel__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--acc-text);
+  font: 700 24px/1.15 var(--f-body);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.page-account .ppanel__via {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--acc-text-muted);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+body.page-account .ppanel__via svg {
+  width: 15px;
+  height: 12px;
+  flex: none;
+  color: #8f99ff;
+}
+
+body.page-account .ppanel__id {
+  min-height: 36px;
+  margin-inline-start: -8px;
+  padding: 4px 8px;
+  color: var(--acc-text-muted);
+}
+
+body.page-account .ppanel__logout {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 16px;
+  color: var(--acc-signout);
+  font: 600 14px/1 var(--f-body);
+  background: rgba(255, 110, 169, 0.06);
+  border: 1px solid rgba(255, 110, 169, 0.28);
+  border-radius: var(--acc-radius-inner);
+  transition: background 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+
+body.page-account .ppanel__logout:hover {
+  color: #ffd3df;
+  background: rgba(255, 110, 169, 0.13);
+  border-color: rgba(255, 140, 180, 0.5);
+}
+
+body.page-account .ppanel__logout:active {
+  transform: scale(0.98);
+}
+
+/* Plans */
+
+body.page-account .ppanel__membership {
+  padding-top: 24px;
+}
+
+body.page-account .ppanel__sectiontitle {
+  margin: 0 0 6px;
+  color: var(--acc-text);
+  font: 650 18px/1.3 var(--f-body);
+  letter-spacing: -0.005em;
+}
+
+body.page-account .ppanel__planlist {
+  display: grid;
+}
+
+body.page-account .ppanel__plan {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+body.page-account .ppanel__plan + .ppanel__plan {
+  border-top: 1px solid var(--acc-line);
+}
+
+body.page-account .ppanel__plan:last-child {
+  padding-bottom: 0;
+}
+
+body.page-account .ppanel__planicon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--acc-text-muted);
+  background: var(--acc-surface-raised);
+  border-radius: var(--acc-radius-inner);
+}
+
+body.page-account .ppanel__plan.is-on .ppanel__planicon {
+  color: var(--acc-active);
+  background: rgba(46, 230, 200, 0.1);
+}
+
+body.page-account .ppanel__plan.is-expired .ppanel__planicon {
+  color: var(--acc-ended);
+  background: rgba(255, 194, 75, 0.09);
+}
+
+body.page-account .ppanel__planbody {
+  min-width: 0;
+}
+
+body.page-account .ppanel__planhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 28px;
+}
+
+body.page-account .ppanel__planname {
+  margin: 0;
+  color: var(--acc-text);
+  font: 650 17px/1.3 var(--f-body);
+}
+
+body.page-account .ppanel__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  height: auto;
+  padding: 5px 11px;
+  color: var(--acc-text-soft);
+  font: 600 12.5px/1 var(--f-body);
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--acc-surface-raised);
+  border: 1px solid var(--acc-line);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+body.page-account .ppanel__mark.is-on {
+  color: var(--acc-active);
+  background: rgba(46, 230, 200, 0.1);
+  border-color: rgba(46, 230, 200, 0.26);
+}
+
+body.page-account .ppanel__mark.is-on::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+body.page-account .ppanel__mark.is-expired {
+  color: var(--acc-ended);
+  background: rgba(255, 194, 75, 0.08);
+  border-color: rgba(255, 194, 75, 0.26);
+}
+
+body.page-account .ppanel__planscope {
+  margin: 4px 0 0;
+  color: var(--acc-text-soft);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+body.page-account .ppanel__plandate {
+  margin: 4px 0 0;
+  color: var(--acc-text-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-account .ppanel__usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+}
+
+body.page-account .ppanel__seats {
+  display: flex;
+  gap: 4px;
+}
+
+body.page-account .ppanel__seats i {
+  width: 30px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-account .ppanel__seats i.is-used {
+  background: linear-gradient(90deg, #2ee6c8, #5ff0d9);
+  box-shadow: 0 2px 8px -2px rgba(46, 230, 200, 0.6);
+}
+
+body.page-account .ppanel__usagelabel {
+  color: var(--acc-text-soft);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-account .ppanel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.page-account .ppanel__chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: auto;
+  max-width: 100%;
+  padding: 7px 12px;
+  overflow: hidden;
+  color: var(--acc-text);
+  font: 500 13.5px/1.2 var(--f-body);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--acc-surface-raised);
+  border: 1px solid var(--acc-line);
+  border-radius: 9px;
+}
+
+body.page-account .ppanel__chip--saved {
+  color: var(--acc-text-muted);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--acc-line-strong);
+}
+
+body.page-account .ppanel__chip code {
+  font: 12px/1.2 var(--f-mono);
+}
+
+body.page-account .ppanel__hint {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: var(--acc-text-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+body.page-account .ppanel__cmd {
+  padding: 1px 6px;
+  color: var(--acc-text-soft);
+  font: 12.5px/1.4 var(--f-mono);
+  white-space: nowrap;
+  background: var(--acc-surface-raised);
+  border: 1px solid var(--acc-line);
+  border-radius: 6px;
+}
+
+body.page-account .ppanel__saved {
+  margin-top: 14px;
+}
+
+body.page-account .ppanel__saved .ppanel__hint {
+  margin-top: 0;
+}
+
+body.page-account .ppanel__get {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 8px;
+  color: var(--acc-action);
+  font: 600 14px/1 var(--f-body);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+body.page-account .ppanel__get svg {
+  transition: transform 220ms var(--acc-ease);
+}
+
+body.page-account .ppanel__get:hover {
+  color: var(--acc-action-strong);
+}
+
+body.page-account .ppanel__get:hover svg {
+  transform: translateX(3px);
+}
+
+/* Signed out */
+
+body.page-account .ppanel__anon {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+body.page-account .ppanel__anontitle {
+  margin: 0;
+  color: var(--acc-text);
+  font: 700 22px/1.25 var(--f-body);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+body.page-account .ppanel__anon .btn--discord {
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 22px;
+  border-radius: 12px;
+}
+
+body.page-account .ppanel__authhint {
+  color: var(--acc-ended);
+  font-size: 14px;
+}
+
+body.page-account .ppanel__trust {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding-top: 18px;
+  color: var(--acc-text-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  border-top: 1px solid var(--acc-line);
+}
+
+body.page-account .ppanel__trust svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--acc-active);
+}
+
+body.page-account .ppanel__trust b {
+  color: var(--acc-text-soft);
+  font-weight: 600;
+}
+
+/* Loading: the skeleton has the shape of the page it is waiting for. */
+
+body.page-account .ppanel__loading {
+  display: grid;
+  gap: 16px;
+}
+
+body.page-account .ppanel__skelrow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--acc-line);
+}
+
+body.page-account .ppanel__skelstack {
+  display: grid;
+  gap: 10px;
+}
+
+body.page-account .ppanel__skel {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 100%) 0 0 / 200% 100%;
+  animation: accountSkeleton 1.4s ease-in-out infinite;
+}
+
+body.page-account .ppanel__skel--av {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+}
+
+body.page-account .ppanel__skel--lg {
+  width: 180px;
+  height: 22px;
+}
+
+body.page-account .ppanel__skel--sm {
+  width: 120px;
+}
+
+body.page-account .ppanel__skel--plan {
+  height: 84px;
+  border-radius: 12px;
+}
+
+@keyframes accountSkeleton {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* Error */
+
+body.page-account .ppanel__error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+body.page-account .ppanel__error-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--acc-ended);
+  background: rgba(255, 194, 75, 0.09);
+  border-radius: var(--acc-radius-inner);
+}
+
+body.page-account .ppanel__retry {
+  min-height: 42px;
+  padding: 0 18px;
+  color: var(--acc-text);
+  font: 600 14px/1 var(--f-body);
+  cursor: pointer;
+  background: var(--acc-surface-raised);
+  border: 1px solid var(--acc-line-strong);
+  border-radius: var(--acc-radius-inner);
+  transition: background 180ms ease, transform 120ms ease;
+}
+
+body.page-account .ppanel__retry:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.page-account .ppanel__retry:active {
+  transform: scale(0.98);
+}
+
+/* ── Rail: bots and billing ─────────────────────────────────────────────── */
+
+body.page-account .account-rail {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  display: grid;
+  gap: 16px;
+}
+
+body.page-account .account-group {
+  padding: 18px 10px 10px;
+  background: var(--acc-surface);
+  border: 1px solid var(--acc-line);
+  border-radius: var(--acc-radius);
+}
+
+body.page-account .account-group__title {
+  margin: 0 10px 8px;
+  color: var(--acc-text);
+  font: 650 16px/1.3 var(--f-body);
+}
+
+body.page-account .account-tasklist {
+  display: grid;
+  gap: 2px;
+}
+
+body.page-account .account-task {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px;
+  color: var(--acc-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  transition: background 180ms ease, transform 120ms ease;
+}
+
+body.page-account .account-task:hover {
+  background: var(--acc-surface-raised);
+}
+
+body.page-account .account-task:active {
+  transform: scale(0.99);
+}
+
+body.page-account .account-task:focus-visible {
+  outline-offset: 0;
+}
+
+body.page-account .account-task__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--acc-radius-inner);
+  color: var(--acc-action);
+  background: rgba(102, 114, 255, 0.12);
+}
+
+body.page-account .account-task--music .account-task__icon {
+  color: #ff9cc6;
+  background: rgba(255, 110, 169, 0.1);
+}
+
+body.page-account .account-task--helper .account-task__icon {
+  color: var(--acc-active);
+  background: rgba(46, 230, 200, 0.1);
+}
+
+body.page-account .account-task--billing .account-task__icon,
+body.page-account .account-task--plan .account-task__icon {
+  color: var(--acc-text-soft);
+  background: var(--acc-surface-raised);
+}
+
+body.page-account .account-task__copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+body.page-account .account-task__copy b {
+  color: var(--acc-text);
+  font: 600 15px/1.3 var(--f-body);
+}
+
+body.page-account .account-task__copy small {
+  color: var(--acc-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.page-account .account-task__arrow {
+  color: var(--acc-text-muted);
+  transition: transform 220ms var(--acc-ease), color 180ms ease;
+}
+
+body.page-account .account-task:hover .account-task__arrow {
+  color: var(--acc-text);
+  transform: translateX(3px);
+}
+
+body.page-account .account-task:disabled {
+  cursor: not-allowed;
+  background: transparent;
+  transform: none;
+}
+
+body.page-account .account-task:disabled .account-task__copy b {
+  color: var(--acc-text-soft);
+}
+
+body.page-account .account-task:disabled .account-task__copy small {
+  color: var(--acc-ended);
+}
+
+body.page-account .account-task:disabled .account-task__icon {
+  opacity: 0.6;
+}
+
+body.page-account .account-task:disabled .account-task__arrow {
+  visibility: hidden;
+}
+
+body.page-account .account-task-message {
+  margin: 8px 10px 0;
+  color: var(--acc-ended);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+body.page-account .account-task-message:empty {
+  display: none;
+}
+
+body.page-account .account-plans-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin: 6px 10px 0;
+  color: var(--acc-action);
+  font: 500 14px/1.3 var(--f-body);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+body.page-account .account-plans-link svg {
+  flex: none;
+  transition: transform 220ms var(--acc-ease);
+}
+
+body.page-account .account-plans-link:hover {
+  color: var(--acc-action-strong);
+}
+
+body.page-account .account-plans-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Right-to-left: arrows point the way the reader moves. */
+[dir="rtl"] body.page-account .account-back svg,
+[dir="rtl"] body.page-account .account-task__arrow,
+[dir="rtl"] body.page-account .ppanel__get svg,
+[dir="rtl"] body.page-account .account-plans-link svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] body.page-account .account-task:hover .account-task__arrow,
+[dir="rtl"] body.page-account .ppanel__get:hover svg,
+[dir="rtl"] body.page-account .account-plans-link:hover svg {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  body.page-account .account-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.page-account .account-rail {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 680px) {
+  body.page-account .account-section {
+    padding: 12px 0 64px;
+  }
+
+  body.page-account .account-shell {
+    width: calc(100% - 32px);
+  }
+
+  body.page-account .account-hero {
+    margin: 10px 0 22px;
+  }
+
+  body.page-account .account-hero h1 {
+    font-size: 1.875rem;
+  }
+
+  body.page-account .account-hero p {
+    font-size: 15px;
+  }
+
+  body.page-account .premium-panel {
+    padding: 20px;
+  }
+
+  body.page-account .account-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.page-account .ppanel__account {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  body.page-account .ppanel__av,
+  body.page-account .ppanel__skel--av {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Avatar beside the name; the Discord ID and sign-out get the full row below.
+     main-v43 centres this block on phones for other pages; the account keeps reading order. */
+  body.page-account .ppanel__account {
+    justify-items: start;
+    row-gap: 2px;
+    text-align: start;
+  }
+
+  body.page-account .ppanel__user {
+    grid-row: 1 / span 2;
+  }
+
+  body.page-account .ppanel__identity {
+    display: contents;
+  }
+
+  body.page-account .ppanel__name {
+    grid-column: 2;
+    align-self: end;
+    font-size: 21px;
+  }
+
+  body.page-account .ppanel__via {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  body.page-account .ppanel__id {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 10px;
+    margin-inline-start: -8px;
+    white-space: nowrap;
+  }
+
+  body.page-account .ppanel__logout {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+    width: auto;
+    margin-top: 4px;
+  }
+
+  body.page-account .ppanel__plan {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  body.page-account .ppanel__planicon {
+    width: 36px;
+    height: 36px;
+  }
+
+  body.page-account .ppanel__seats i {
+    width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-account .ppanel__skel {
+    animation: none;
+  }
+
+  body.page-account .account-task,
+  body.page-account .account-task__arrow,
+  body.page-account .ppanel__get svg,
+  body.page-account .account-plans-link svg {
+    transition: none;
+  }
+}
+
+/* ── Logout confirmation ────────────────────────────────────────────────────
+   The destructive action stays visually distinct and Cancel receives focus first, so an
+   accidental click or Enter cannot immediately end the Discord session. */
+
+body.page-account .ppanel__logoutconfirm {
+  z-index: 130;
+}
+
+body.page-account .ppmodal__backdrop {
+  background: rgba(2, 5, 10, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+body.page-account .ppanel__logoutconfirmbox {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  padding: 28px;
+  color: var(--acc-text-soft);
+  background: #0e1120;
+  border: 1px solid rgba(255, 113, 148, 0.26);
+  border-radius: var(--acc-radius);
+  box-shadow: 0 32px 80px -36px rgba(0, 0, 0, 0.95);
+}
+
+body.page-account .ppanel__logoutconfirmicon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  color: var(--acc-signout);
+  background: rgba(255, 91, 132, 0.1);
+  border-radius: 14px;
+}
+
+body.page-account .ppanel__logoutconfirmbox h2 {
+  margin: 0;
+  color: var(--acc-text);
+  font: 700 22px/1.2 var(--f-body);
+}
+
+body.page-account .ppanel__logoutconfirmbox p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+body.page-account .ppanel__logoutconfirmactions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+body.page-account .ppanel__logoutcancel,
+body.page-account .ppanel__logoutaction {
+  min-height: 46px;
+  padding: 10px 14px;
+  color: var(--acc-text);
+  font: 650 14px/1 var(--f-body);
+  cursor: pointer;
+  border: 1px solid var(--acc-line-strong);
+  border-radius: 12px;
+  transition: transform 160ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+body.page-account .ppanel__logoutcancel {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+body.page-account .ppanel__logoutaction {
+  color: #ffdbe4;
+  background: rgba(255, 91, 132, 0.16);
+  border-color: rgba(255, 113, 148, 0.48);
+}
+
+body.page-account .ppanel__logoutcancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(204, 222, 255, 0.34);
+}
+
+body.page-account .ppanel__logoutaction:hover {
+  background: rgba(255, 91, 132, 0.24);
+  border-color: rgba(255, 145, 171, 0.72);
+}
+
+body.page-account .ppanel__logoutcancel:active,
+body.page-account .ppanel__logoutaction:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 520px) {
+  body.page-account .ppanel__logoutconfirmbox {
+    padding: 22px;
+  }
+
+  body.page-account .ppanel__logoutconfirmactions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Account uses the same physical ecosystem navigation profile as every public
+   product page. */
+@media (min-width: 1001px) {
+  body.page-account {
+    --nav-h: 92px;
+  }
+
+  body.page-account .nav__inner {
+    width: min(1280px, calc(100% - 56px));
+    max-width: none;
+    min-height: 92px;
+    height: 92px;
+    padding: 0;
+  }
+
+  body.page-account .brand__mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+
+  body.page-account .brand__word {
+    font-size: 29px;
+  }
+
+  body.page-account .nav__product {
+    font-size: 16px;
+  }
+
+  body.page-account .nav__links a {
+    font-size: 17px;
+  }
+
+  body.page-account .nav__actions {
+    gap: 16px;
+  }
+
+  body.page-account .nav__gh {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+  }
+
+  body.page-account .nav__gh svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  body.page-account .lang__btn {
+    gap: 9px;
+    padding: 8px 15px;
+    font-size: 15px;
+  }
+
+  body.page-account .nav__login {
+    min-height: 52px;
+    padding: 0 22px;
+    font-size: 17px;
+  }
+}
+
+/* Native dialog supplies focus containment and Escape handling. */
+.plan-change {
+  position: fixed !important; /* Override the site's body-child stacking rule. */
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  color: #f1f1f8;
+  background: #0e1120;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+}
+.plan-change::backdrop { background: rgb(0 0 0 / 75%); }
+.plan-change form { display: grid; gap: 0.8rem; }
+.plan-change h2, .plan-change p { margin: 0; }
+.plan-change p { line-height: 1.6; color: #c0c4d8; white-space: pre-line; }
+.plan-change select { width: 100%; min-height: 2.75rem; padding: 0.6rem; background: #161a2c; color: inherit; border: 1px solid #4a4f68; border-radius: 0.5rem; font: inherit; }
+.plan-change__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 0.5rem; }
+.plan-change button[hidden] { display: none; }
+.plan-change :focus-visible { outline: 2px solid #aaa0ff; outline-offset: 3px; }
