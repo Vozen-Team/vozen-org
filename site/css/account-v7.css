@@ -48,9 +48,9 @@ body.page-account .account-section {
 }
 
 /* main-v43 caps .account-shell at 980px for the older layout; this page sets its own measure.
-   1080px keeps plan rows scannable (name and status pill stay close) beside a 360px rail. */
+   1180px gives the larger plan rows room beside a 400px rail. */
 body.page-account .account-shell {
-  width: min(1080px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   max-width: none;
   margin-inline: auto;
 }
@@ -78,32 +78,23 @@ body.page-account .account-hero {
   display: grid;
   justify-items: start;
   gap: 10px;
-  margin: 18px 0 32px;
+  margin: 14px 0 34px;
   text-align: start;
 }
 
 body.page-account .account-hero h1 {
   margin: 0;
   color: var(--acc-text);
-  font: 700 2.5rem/1.05 var(--f-display);
+  font: 700 3.25rem/1.05 var(--f-display);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-body.page-account .account-hero p {
-  max-width: 60ch;
-  margin: 0;
-  color: var(--acc-text-soft);
-  font-size: 16px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
 body.page-account .account-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
   align-items: start;
-  gap: 24px;
+  gap: 28px;
 }
 
 /* Signed out: one task on the page — log in. Billing and bot shortcuts need a session. */
@@ -112,20 +103,29 @@ body.page-account[data-account-state="soon"] .account-rail {
   display: none;
 }
 
-body.page-account[data-account-state="anon"] .account-workspace,
 body.page-account[data-account-state="soon"] .account-workspace {
   grid-template-columns: minmax(0, 560px);
 }
 
-body.page-account[data-account-state="anon"] .account-hero p {
+/* Signed out, the login card is the whole page: no back link or page header around it. */
+body.page-account[data-account-state="anon"] .account-back,
+body.page-account[data-account-state="anon"] .account-hero {
   display: none;
+}
+
+body.page-account[data-account-state="anon"] .account-section {
+  padding-top: 28px;
+}
+
+body.page-account[data-account-state="anon"] .account-workspace {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ── Membership panel (rendered by main-v51.js) ─────────────────────────── */
 
 body.page-account .premium-panel {
   min-height: 0;
-  padding: 28px;
+  padding: 36px;
   overflow: visible;
   color: var(--acc-text-soft);
   background: var(--acc-surface);
@@ -154,8 +154,8 @@ body.page-account .ppanel__account {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
-  padding: 0 0 24px;
+  gap: 24px;
+  padding: 0 0 30px;
   border-bottom: 1px solid var(--acc-line);
 }
 
@@ -165,9 +165,9 @@ body.page-account .ppanel__user {
 }
 
 body.page-account .ppanel__av {
-  width: 72px;
-  height: 72px;
-  padding: 2px;
+  width: 92px;
+  height: 92px;
+  padding: 3px;
   border-radius: 50%;
   background: var(--grad-brand);
   box-shadow: 0 10px 28px -14px rgba(46, 230, 200, 0.55);
@@ -175,7 +175,7 @@ body.page-account .ppanel__av {
 
 body.page-account .ppanel__av--none {
   color: #fff;
-  font: 700 26px/1 var(--f-display);
+  font: 700 34px/1 var(--f-display);
   background: linear-gradient(135deg, #5f6cf0, #2bbfae);
 }
 
@@ -189,7 +189,6 @@ body.page-account .ppanel__identity {
 }
 
 body.page-account .ppanel__name,
-body.page-account .ppanel__via,
 body.page-account .ppanel__id {
   grid-column: 1;
 }
@@ -198,46 +197,31 @@ body.page-account .ppanel__name {
   max-width: 100%;
   overflow: hidden;
   color: var(--acc-text);
-  font: 700 24px/1.15 var(--f-body);
+  font: 700 32px/1.15 var(--f-body);
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-body.page-account .ppanel__via {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--acc-text-muted);
-  font-size: 13.5px;
-  line-height: 1.3;
-}
-
-body.page-account .ppanel__via svg {
-  width: 15px;
-  height: 12px;
-  flex: none;
-  color: #8f99ff;
-}
-
 body.page-account .ppanel__id {
-  min-height: 36px;
+  min-height: 38px;
   margin-inline-start: -8px;
   padding: 4px 8px;
   color: var(--acc-text-muted);
+  font-size: 13.5px;
 }
 
 body.page-account .ppanel__logout {
   grid-column: 2;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 2;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 48px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 20px;
   color: var(--acc-signout);
-  font: 600 14px/1 var(--f-body);
+  font: 600 15.5px/1 var(--f-body);
   background: rgba(255, 110, 169, 0.06);
   border: 1px solid rgba(255, 110, 169, 0.28);
   border-radius: var(--acc-radius-inner);
@@ -257,13 +241,13 @@ body.page-account .ppanel__logout:active {
 /* Plans */
 
 body.page-account .ppanel__membership {
-  padding-top: 24px;
+  padding-top: 30px;
 }
 
 body.page-account .ppanel__sectiontitle {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   color: var(--acc-text);
-  font: 650 18px/1.3 var(--f-body);
+  font: 650 23px/1.3 var(--f-body);
   letter-spacing: -0.005em;
 }
 
@@ -273,10 +257,10 @@ body.page-account .ppanel__planlist {
 
 body.page-account .ppanel__plan {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 54px minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 20px;
+  padding: 26px 0;
 }
 
 body.page-account .ppanel__plan + .ppanel__plan {
@@ -290,11 +274,16 @@ body.page-account .ppanel__plan:last-child {
 body.page-account .ppanel__planicon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 54px;
+  height: 54px;
   color: var(--acc-text-muted);
   background: var(--acc-surface-raised);
-  border-radius: var(--acc-radius-inner);
+  border-radius: 14px;
+}
+
+body.page-account .ppanel__planicon svg {
+  width: 25px;
+  height: 25px;
 }
 
 body.page-account .ppanel__plan.is-on .ppanel__planicon {
@@ -317,13 +306,13 @@ body.page-account .ppanel__planhead {
   align-items: center;
   justify-content: space-between;
   gap: 6px 12px;
-  min-height: 28px;
+  min-height: 34px;
 }
 
 body.page-account .ppanel__planname {
   margin: 0;
   color: var(--acc-text);
-  font: 650 17px/1.3 var(--f-body);
+  font: 650 22px/1.25 var(--f-body);
 }
 
 body.page-account .ppanel__mark {
@@ -332,9 +321,9 @@ body.page-account .ppanel__mark {
   gap: 7px;
   width: auto;
   height: auto;
-  padding: 5px 11px;
+  padding: 7px 14px;
   color: var(--acc-text-soft);
-  font: 600 12.5px/1 var(--f-body);
+  font: 600 14px/1 var(--f-body);
   letter-spacing: 0;
   text-transform: none;
   background: var(--acc-surface-raised);
@@ -363,17 +352,10 @@ body.page-account .ppanel__mark.is-expired {
   border-color: rgba(255, 194, 75, 0.26);
 }
 
-body.page-account .ppanel__planscope {
-  margin: 4px 0 0;
-  color: var(--acc-text-soft);
-  font-size: 14.5px;
-  line-height: 1.45;
-}
-
 body.page-account .ppanel__plandate {
-  margin: 4px 0 0;
-  color: var(--acc-text-muted);
-  font-size: 13.5px;
+  margin: 6px 0 0;
+  color: var(--acc-text-soft);
+  font-size: 15.5px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
@@ -382,19 +364,19 @@ body.page-account .ppanel__usage {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin-top: 16px;
+  gap: 8px 16px;
+  margin-top: 20px;
 }
 
 body.page-account .ppanel__seats {
   display: flex;
-  gap: 4px;
+  gap: 5px;
 }
 
 body.page-account .ppanel__seats i {
-  width: 30px;
-  height: 8px;
-  border-radius: 4px;
+  width: 42px;
+  height: 10px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -405,15 +387,15 @@ body.page-account .ppanel__seats i.is-used {
 
 body.page-account .ppanel__usagelabel {
   color: var(--acc-text-soft);
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-variant-numeric: tabular-nums;
 }
 
 body.page-account .ppanel__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 0;
+  gap: 10px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -423,16 +405,16 @@ body.page-account .ppanel__chip {
   align-items: center;
   align-self: auto;
   max-width: 100%;
-  padding: 7px 12px;
+  padding: 10px 15px;
   overflow: hidden;
   color: var(--acc-text);
-  font: 500 13.5px/1.2 var(--f-body);
+  font: 550 15.5px/1.2 var(--f-body);
   letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
   background: var(--acc-surface-raised);
   border: 1px solid var(--acc-line);
-  border-radius: 9px;
+  border-radius: 11px;
 }
 
 body.page-account .ppanel__chip--saved {
@@ -448,20 +430,25 @@ body.page-account .ppanel__chip code {
 
 body.page-account .ppanel__hint {
   max-width: 62ch;
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   color: var(--acc-text-muted);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 body.page-account .ppanel__cmd {
   padding: 1px 6px;
   color: var(--acc-text-soft);
-  font: 12.5px/1.4 var(--f-mono);
+  font: 13.5px/1.4 var(--f-mono);
   white-space: nowrap;
   background: var(--acc-surface-raised);
   border: 1px solid var(--acc-line);
   border-radius: 6px;
+}
+
+body.page-account .ppanel__sep {
+  margin-inline: 8px;
+  color: var(--acc-text-muted);
 }
 
 body.page-account .ppanel__saved {
@@ -476,10 +463,10 @@ body.page-account .ppanel__get {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  margin-top: 8px;
+  min-height: 40px;
+  margin-top: 10px;
   color: var(--acc-action);
-  font: 600 14px/1 var(--f-body);
+  font: 600 16px/1 var(--f-body);
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -496,56 +483,73 @@ body.page-account .ppanel__get:hover svg {
   transform: translateX(3px);
 }
 
-/* Signed out */
+/* Signed out: one card that fills the first screen, lit by the same blurple and aqua as the
+   site's background, with the Vozen mark, the page title and the Discord login. */
+
+body.page-account[data-account-state="anon"] .premium-panel {
+  display: grid;
+  place-items: center;
+  min-height: clamp(440px, calc(100dvh - var(--nav-h) - 140px), 660px);
+  padding: 64px 32px;
+  background:
+    radial-gradient(70% 80% at 12% 0%, rgba(102, 114, 255, 0.18), transparent 70%),
+    radial-gradient(60% 70% at 100% 100%, rgba(46, 230, 200, 0.11), transparent 70%),
+    var(--acc-surface);
+}
 
 body.page-account .ppanel__anon {
   display: grid;
-  justify-items: start;
-  gap: 12px;
+  justify-items: center;
+  max-width: 460px;
+  text-align: center;
+}
+
+body.page-account .ppanel__anonmark {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 28px;
+  border-radius: 22px;
+  box-shadow: 0 20px 44px -20px rgba(102, 114, 255, 0.9);
 }
 
 body.page-account .ppanel__anontitle {
   margin: 0;
   color: var(--acc-text);
-  font: 700 22px/1.25 var(--f-body);
-  letter-spacing: -0.01em;
+  font: 700 clamp(2.125rem, 4vw, 3rem)/1.05 var(--f-display);
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 body.page-account .ppanel__anon .btn--discord {
-  min-height: 48px;
-  margin-top: 8px;
-  padding: 0 22px;
-  border-radius: 12px;
+  min-height: 56px;
+  margin-top: 34px;
+  padding: 0 30px;
+  font: 650 17px/1 var(--f-body);
+  white-space: nowrap;
+  border-radius: 14px;
 }
 
 body.page-account .ppanel__authhint {
+  margin-top: 16px;
   color: var(--acc-ended);
   font-size: 14px;
 }
 
 body.page-account .ppanel__trust {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  width: 100%;
-  margin: 12px 0 0;
-  padding-top: 18px;
+  margin: 20px 0 0;
   color: var(--acc-text-muted);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
-  border-top: 1px solid var(--acc-line);
+  text-wrap: balance;
 }
 
+/* Inline, so the shield stays with the first word when the sentence wraps on phones. */
 body.page-account .ppanel__trust svg {
-  flex: none;
-  margin-top: 1px;
+  display: inline-block;
+  margin-inline-end: 6px;
   color: var(--acc-active);
-}
-
-body.page-account .ppanel__trust b {
-  color: var(--acc-text-soft);
-  font-weight: 600;
+  vertical-align: -4px;
 }
 
 /* Loading: the skeleton has the shape of the page it is waiting for. */
@@ -577,8 +581,8 @@ body.page-account .ppanel__skel {
 }
 
 body.page-account .ppanel__skel--av {
-  width: 72px;
-  height: 72px;
+  width: 92px;
+  height: 92px;
   flex: none;
   border-radius: 50%;
 }
@@ -593,7 +597,7 @@ body.page-account .ppanel__skel--sm {
 }
 
 body.page-account .ppanel__skel--plan {
-  height: 84px;
+  height: 104px;
   border-radius: 12px;
 }
 
@@ -650,16 +654,16 @@ body.page-account .account-rail {
 }
 
 body.page-account .account-group {
-  padding: 18px 10px 10px;
+  padding: 24px 12px 12px;
   background: var(--acc-surface);
   border: 1px solid var(--acc-line);
   border-radius: var(--acc-radius);
 }
 
 body.page-account .account-group__title {
-  margin: 0 10px 8px;
+  margin: 0 12px 10px;
   color: var(--acc-text);
-  font: 650 16px/1.3 var(--f-body);
+  font: 650 20px/1.3 var(--f-body);
 }
 
 body.page-account .account-tasklist {
@@ -669,12 +673,12 @@ body.page-account .account-tasklist {
 
 body.page-account .account-task {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 16px;
+  grid-template-columns: 50px minmax(0, 1fr) 18px;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  min-height: 64px;
-  padding: 10px;
+  min-height: 74px;
+  padding: 12px;
   color: var(--acc-text);
   font: inherit;
   text-align: start;
@@ -701,9 +705,9 @@ body.page-account .account-task:focus-visible {
 body.page-account .account-task__icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--acc-radius-inner);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   color: var(--acc-action);
   background: rgba(102, 114, 255, 0.12);
 }
@@ -730,9 +734,14 @@ body.page-account .account-task__copy {
   min-width: 0;
 }
 
+body.page-account .account-task__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
 body.page-account .account-task__copy b {
   color: var(--acc-text);
-  font: 600 15px/1.3 var(--f-body);
+  font: 600 18px/1.3 var(--f-body);
 }
 
 body.page-account .account-task__copy small {
@@ -751,32 +760,15 @@ body.page-account .account-task:hover .account-task__arrow {
   transform: translateX(3px);
 }
 
-body.page-account .account-task:disabled {
-  cursor: not-allowed;
-  background: transparent;
-  transform: none;
-}
-
-body.page-account .account-task:disabled .account-task__copy b {
-  color: var(--acc-text-soft);
-}
-
-body.page-account .account-task:disabled .account-task__copy small {
-  color: var(--acc-ended);
-}
-
-body.page-account .account-task:disabled .account-task__icon {
-  opacity: 0.6;
-}
-
-body.page-account .account-task:disabled .account-task__arrow {
-  visibility: hidden;
+/* While payments are paused the plan change cannot run; leave it out rather than explain it. */
+body.page-account .account-task--plan:disabled {
+  display: none;
 }
 
 body.page-account .account-task-message {
   margin: 8px 10px 0;
   color: var(--acc-ended);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -788,10 +780,10 @@ body.page-account .account-plans-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  margin: 6px 10px 0;
+  min-height: 44px;
+  margin: 6px 12px 0;
   color: var(--acc-action);
-  font: 500 14px/1.3 var(--f-body);
+  font: 600 16px/1.3 var(--f-body);
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -825,7 +817,8 @@ body.page-account .account-plans-link:hover svg {
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 
-@media (max-width: 960px) {
+/* The larger profile row needs the full width below 1100px; the rail moves underneath. */
+@media (max-width: 1100px) {
   body.page-account .account-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -851,15 +844,34 @@ body.page-account .account-plans-link:hover svg {
   }
 
   body.page-account .account-hero h1 {
-    font-size: 1.875rem;
-  }
-
-  body.page-account .account-hero p {
-    font-size: 15px;
+    font-size: 2.375rem;
   }
 
   body.page-account .premium-panel {
-    padding: 20px;
+    padding: 24px 20px;
+  }
+
+  body.page-account[data-account-state="anon"] .account-section {
+    padding-top: 16px;
+  }
+
+  body.page-account[data-account-state="anon"] .premium-panel {
+    min-height: clamp(420px, calc(100dvh - var(--nav-h) - 96px), 600px);
+    padding: 48px 20px;
+  }
+
+  body.page-account .ppanel__anonmark {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+  }
+
+  body.page-account .ppanel__anon .btn--discord {
+    width: 100%;
+    margin-top: 28px;
+    padding: 0 16px;
+    font-size: 16px;
   }
 
   body.page-account .account-rail {
@@ -873,8 +885,8 @@ body.page-account .account-plans-link:hover svg {
 
   body.page-account .ppanel__av,
   body.page-account .ppanel__skel--av {
-    width: 60px;
-    height: 60px;
+    width: 72px;
+    height: 72px;
   }
 
   /* Avatar beside the name; the Discord ID and sign-out get the full row below.
@@ -886,7 +898,7 @@ body.page-account .account-plans-link:hover svg {
   }
 
   body.page-account .ppanel__user {
-    grid-row: 1 / span 2;
+    grid-row: 1;
   }
 
   body.page-account .ppanel__identity {
@@ -895,13 +907,8 @@ body.page-account .account-plans-link:hover svg {
 
   body.page-account .ppanel__name {
     grid-column: 2;
-    align-self: end;
-    font-size: 21px;
-  }
-
-  body.page-account .ppanel__via {
-    grid-column: 2;
-    align-self: start;
+    align-self: center;
+    font-size: 27px;
   }
 
   body.page-account .ppanel__id {
@@ -921,17 +928,28 @@ body.page-account .account-plans-link:hover svg {
   }
 
   body.page-account .ppanel__plan {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 0;
   }
 
   body.page-account .ppanel__planicon {
-    width: 36px;
-    height: 36px;
+    width: 46px;
+    height: 46px;
+  }
+
+  body.page-account .ppanel__planname {
+    font-size: 20px;
   }
 
   body.page-account .ppanel__seats i {
-    width: 24px;
+    width: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  body.page-account .account-hero h1 {
+    font-size: 2rem;
   }
 }
 
