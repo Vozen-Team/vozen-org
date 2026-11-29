@@ -19,6 +19,6 @@ test('paid plan changes still require confirmation and existing billing manageme
   const portal = script.slice(script.indexOf('document.getElementById("accountBilling")?.addEventListener'));
   assert.doesNotMatch(portal.split('// Botão de login')[0], /if \(!PAYMENTS_ENABLED\)/);
   assert.match(script, /pass\.inactiveServers/);
-  assert.match(read('site/css/account-v6.css'), /\.plan-change::backdrop/);
-  assert.match(read('site/css/account-v6.css'), /position: fixed !important; \/\* Override the site's body-child stacking rule/);
+  assert.match(read('site/css/account-v7.css'), /\.plan-change::backdrop/);
+  assert.match(read('site/css/account-v7.css'), /position: fixed !important; \/\* Override the site's body-child stacking rule/);
 });
