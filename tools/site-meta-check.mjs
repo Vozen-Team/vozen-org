@@ -142,8 +142,6 @@ walkAll(root);
 if (sourceMaps.length) errors.push(`public source maps found: ${sourceMaps.map(file => path.relative(root, file)).join(', ')}`);
 
 const ttsInitialScripts = [
-  'js/analytics-config.js',
-  'js/web-analytics-v1.js',
   'js/install-config-v1.js',
   'js/tts-install-v1.js',
   'js/oauth-config.js',

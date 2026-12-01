@@ -37,11 +37,11 @@
       if (key) node.setAttribute("title", text(key, node.getAttribute("title")));
     });
     const page = document.body.dataset.vozenStaticPage || "";
-    const titleKey = page === "not-found" ? "notFound.documentTitle" : page === "privacy" ? "legal.privacyTitle" : page === "terms" ? "legal.termsTitle" : "status.documentTitle";
+    const titleKey = page === "not-found" ? "notFound.documentTitle" : page === "privacy" ? "legal.privacyTitle" : page === "terms" ? "legal.termsTitle" : page === "report" ? "legal.reportTitle" : "status.documentTitle";
     document.title = text(titleKey, document.title);
     const description = document.querySelector('meta[name="description"]');
     if (description) {
-      const descriptionKey = page === "not-found" ? "notFound.copy" : page === "privacy" ? "legal.privacyDescription" : page === "terms" ? "legal.termsDescription" : "status.metaDescription";
+      const descriptionKey = page === "not-found" ? "notFound.copy" : page === "privacy" ? "legal.privacyDescription" : page === "terms" ? "legal.termsDescription" : page === "report" ? "legal.reportDescription" : "status.metaDescription";
       description.setAttribute("content", text(descriptionKey, description.getAttribute("content")));
     }
   };

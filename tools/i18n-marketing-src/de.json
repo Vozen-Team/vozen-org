@@ -133,6 +133,9 @@
     "foot.vote": "Auf top.gg abstimmen",
     "foot.privacy": "Datenschutz",
     "foot.terms": "AGB",
+    "foot.report": "Inhalt melden",
+    "legal.reportTitle": "Inhalt melden — Vozen",
+    "legal.reportDescription": "So meldest du illegale Inhalte, Urheberrechtsverletzungen oder Missbrauch im Zusammenhang mit den Discord-Bots von Vozen.",
     "foot.legal": "Nicht mit Discord verbunden",
     "price.plus.perYear": "/ Jahr · pro Nutzer",
     "price.pro.perYear": "/ Jahr · 2 Server",
@@ -571,7 +574,7 @@
       ],
       [
         "/vote",
-        "Für Vozen auf top.gg abstimmen"
+        "Für Vozen auf top.gg abstimmen (jede Stimme gibt 24 Std. Plus, bis zu 4-mal in 30 Tagen)"
       ],
       [
         "/uptime",
@@ -739,6 +742,10 @@
     [
       "Wie stoppe ich die Sprachausgabe?",
       "Leere die Warteschlange mit /shut-up oder trenne Vozen mit /leave. Deaktiviere das automatische Vorlesen in /config, damit neue Nachrichten nicht vorgelesen werden."
+    ],
+    [
+      "Sind die Stimmen von Vozen echte Menschen?",
+      "Nein. Alle Vozen-Stimmen sind synthetische Sprache aus KI-Sprachsynthesemodellen. Vozen klont keine Stimmen, und keine Stimme imitiert eine bekannte Person."
     ]
   ]
 }

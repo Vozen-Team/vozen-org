@@ -23,6 +23,7 @@ export function withSharedFooter(html, route) {
       ${link('https://discord.gg/4kYw2WUbNN', 'foot.support', 'Support server')}
       ${link('/privacy', 'foot.privacy', 'Privacy')}
       ${link('/terms', 'foot.terms', 'Terms')}
+      ${link('/report', 'foot.report', 'Report content')}
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">${label('foot.legal', 'Not affiliated with Discord')}</span>
   </div>

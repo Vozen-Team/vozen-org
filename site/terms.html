@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" data-vozen-prerendered="true"><head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://api.vozen.org; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -39,7 +39,7 @@
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Terms of Service — Vozen","description":"The terms for using the Vozen Discord TTS bot.","url":"https://vozen.org/terms","isPartOf":{"@type":"WebSite","name":"Vozen","url":"https://vozen.org/"},"publisher":{"@type":"Organization","name":"Vozen","url":"https://vozen.org/"}}</script>
   <link rel="stylesheet" href="/css/global-nav-v1.css?v=f4ec7a88458b"><link rel="stylesheet" href="/css/vozen-footer-v1.css?v=88f5acb301b7">
 </head>
-  <body data-vozen-static-page="terms" data-vozen-public-analytics="true">
+  <body data-vozen-static-page="terms">
     <header class="nav vozen-global-nav docs-ecosystem-nav" data-vozen-standalone-nav="" data-vozen-nav="" data-nav-root="/" data-nav-product="Ecosystem" data-nav-surface="docs" data-nav-prerendered="true" data-prerender-fragment="navigation">
         <div class="docs-ecosystem-nav__inner nav__inner">
           <a class="docs-ecosystem-nav__brand brand" href="/" aria-label="Vozen ecosystem home" data-i18n-aria-label="ecosystem.homeAria">
@@ -73,35 +73,55 @@
     <main class="legal">
       <a class="back" href="/" data-i18n="legal.back">← Back to Vozen</a>
       <h1 data-i18n="legal.termsTitle">Terms of Service — Vozen</h1>
-      <p class="updated"><span data-i18n="legal.lastUpdated">Last updated:</span> 4 September 2026</p>
+      <p class="updated"><span data-i18n="legal.lastUpdated">Last updated:</span> 1 December 2026</p>
 
       <p>
-        By adding Vozen to a Discord server or using its commands, you agree to these terms.
-        If you do not agree, please remove the bot. Vozen is an open-source project and is
-        not affiliated with Discord Inc.
+        These terms apply to the Vozen bots for Discord — <b>Vozen TTS</b>, <b>Vozen Helper</b> and
+        <b>Vozen Music</b> (together, "Vozen") — and to <b>vozen.org</b>. By adding a Vozen bot to a
+        server, using its commands or signing in on vozen.org, you agree to them. If you do not agree,
+        please stop using Vozen and remove the bot. Vozen is an independent project and is not
+        affiliated with Discord Inc.
       </p>
 
       <h2>What Vozen does</h2>
       <p>
-        Vozen reads chat messages aloud in voice channels, offers minigames, voice effects,
-        and related features. Its core features are free. Premium entitlements may unlock
-        optional extras when available.
+        Vozen TTS reads chat messages aloud in voice channels and offers voices, translation,
+        voice effects and minigames. Vozen Helper helps run a server with tickets, moderation,
+        levels, welcome messages, events and giveaways. Vozen Music plays music in voice channels.
+        Core features are free. Premium entitlements may unlock optional extras when available.
+      </p>
+
+      <h2>AI-generated voices</h2>
+      <p>
+        Vozen TTS turns text into speech with AI text-to-speech models. <b>Every Vozen voice is
+        synthetic</b>: none is a recording of a person speaking your text, Vozen does not clone voices,
+        and no voice imitates a public figure. Do not use Vozen to make people believe that a real
+        person said something, or to impersonate anyone.
       </p>
 
       <h2>Minimum age</h2>
       <p>
         You must be at least <b>13 years old</b>, or the higher minimum age required by the
         laws of your country, to use Discord and therefore Vozen. Vozen is not directed at
-        children under that age.
+        children under that age. If we learn that a user is under that age, we delete their data
+        across the Vozen bots.
       </p>
 
       <h2>Acceptable use</h2>
       <ul>
         <li>Do not use Vozen to harass, threaten, spam, or abuse others, or to broadcast illegal, hateful, or infringing content.</li>
-        <li>Do not attempt to disrupt, overload, reverse-abuse, or gain unauthorized access to the bot or its infrastructure.</li>
+        <li>Do not attempt to disrupt, overload, reverse-abuse, or gain unauthorized access to the bots or their infrastructure.</li>
         <li>Server admins are responsible for how Vozen is configured and used within their server.</li>
         <li>You must comply with the <a href="https://discord.com/terms" target="_blank" rel="noopener">Discord Terms of Service</a> and Community Guidelines at all times.</li>
-        <li>To report a problem, abuse, or a policy violation involving Vozen, contact us on the <a href="https://discord.gg/4kYw2WUbNN" target="_blank" rel="noopener">support server</a>. We review reports and take appropriate action.</li>
+        <li>To report illegal content, copyright infringement or abuse, see <a href="/report">Report content</a>.</li>
+      </ul>
+
+      <h2>How we moderate</h2>
+      <ul>
+        <li><b>What we act on:</b> content that Vozen stores or posts, and use of Vozen that breaks these terms or the law. Messages that people post in a server are moderated by that server's team and by Discord.</li>
+        <li><b>How we decide:</b> a person reviews every report and every decision to restrict an account or server. Vozen also uses automated tools: word filters and blocklists that stop certain text from being read aloud (some set by server admins), rate limits, and anti-spam checks.</li>
+        <li><b>What we can do:</b> remove content or stop repeating it, turn off a feature for a user or a server, or suspend a user or a server from Vozen, temporarily or permanently.</li>
+        <li><b>Your rights:</b> if we restrict you, we tell you what we did and why, unless the law prevents it. You can ask for a second review on the <a href="https://discord.gg/4kYw2WUbNN" target="_blank" rel="noopener">support server</a>, and you can always go to court.</li>
       </ul>
 
       <h2>Premium &amp; payments</h2>
@@ -110,7 +130,7 @@
         <li><b>New paid purchases and checkout are temporarily unavailable.</b> Any tier or price shown elsewhere on the site is informational only and is not an offer to purchase while checkout is disabled.</li>
         <li>Existing recorded entitlements, if any, are managed separately; disabling new checkout does not itself change their recorded status.</li>
         <li>If paid checkout is reintroduced, the purchase flow and the then-current terms will state the payment processor, price, renewal, cancellation and refund conditions before any purchase is completed. Nothing in these terms limits mandatory consumer rights.</li>
-        <li><b>Top.gg vote promotion:</b> each eligible, verified top.gg vote grants <b>24 hours of Vozen Plus</b>. Rewards are limited to four grants in any rolling 30-day period and their combined expiry can never be more than 48 hours ahead. Provider delivery retries and duplicate events never grant a second reward. The reward has no cash value, is not transferable, and may not be obtained through vote automation, alternate accounts used to evade the limit, or other abuse. We may change or end the promotion prospectively, but will not shorten an already-active reward merely because the promotion ends.</li>
+        <li><b>Top.gg vote promotion:</b> each eligible, verified top.gg vote grants <b>24 hours of Vozen Plus</b>. Rewards are limited to four grants in any rolling 30-day period and their combined expiry can never be more than 48 hours ahead. Provider delivery retries and duplicate events never grant a second reward. The reward has no cash value, is not transferable, and may not be obtained through vote automation, alternate accounts used to evade the limit, or other abuse. Votes are rewarded whatever you think of Vozen: reviews and star ratings are never rewarded. We may change or end the promotion prospectively, but will not shorten an already-active reward merely because the promotion ends.</li>
       </ul>
 
       <h2>Availability &amp; changes</h2>
@@ -124,25 +144,54 @@
       <p>
         Vozen is provided <b>"as is"</b>, without warranty of any kind. To the maximum extent
         permitted by law, the developer is not liable for any indirect or consequential
-        damages arising from your use of the bot. Nothing in these terms excludes mandatory
-        consumer warranties, remedies, or liability that cannot lawfully be excluded. The source code is released under the
+        damages arising from your use of the bots, and the developer's total liability for any
+        claim is limited to the amount you paid for Vozen in the 12 months before the claim, or
+        €50 if you paid nothing. These limits do not apply to liability for intent or gross
+        negligence, for death or personal injury, or to any other liability or mandatory consumer
+        right that the law does not allow to be limited. The source code is released under the
         <a href="https://github.com/Rexy40407/vozen/blob/main/LICENSE" target="_blank" rel="noopener">GNU AGPL-3.0 License</a>.
       </p>
 
+      <h2>Governing law &amp; disputes</h2>
+      <p>
+        These terms are governed by Portuguese law. If you are a consumer, you also keep the
+        protection of the mandatory laws of the country where you live, and you may bring a claim
+        before the courts there. Before going to court, please talk to us on the
+        <a href="https://discord.gg/4kYw2WUbNN" target="_blank" rel="noopener">support server</a>.
+      </p>
+      <p>
+        Consumers can also use alternative dispute resolution. Under Portuguese law, for disputes
+        up to €5,000 Vozen must accept arbitration at a consumer arbitration centre if the consumer
+        chooses it. The list of centres is on the
+        <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">Portal do Consumidor</a>;
+        the national centre is CNIACC (<a href="https://www.cniacc.pt" target="_blank" rel="noopener">cniacc.pt</a>).
+      </p>
+
       <h2>Changes to these terms</h2>
-      <p>We may update these terms as Vozen evolves. Continued use after an update means you accept the revised terms.</p>
+      <p>
+        We may update these terms as Vozen evolves. We announce important changes on the support
+        server before they apply, and the date at the top of this page shows the current version.
+        Continued use after an update means you accept the revised terms.
+      </p>
+
+      <h2>Credits</h2>
+      <p>
+        Flag emoji on vozen.org use <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji</a>
+        by Twitter, Inc. and other contributors, licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, through the
+        MIT-licensed <a href="https://github.com/talkjs/country-flag-emoji-polyfill" target="_blank" rel="noopener">country-flag-emoji-polyfill</a>.
+        The Unbounded, Outfit and JetBrains Mono fonts are used under the SIL Open Font License 1.1.
+      </p>
 
       <hr>
       <p class="foot-note">
         Questions? Join the
         <a href="https://discord.gg/4kYw2WUbNN" target="_blank" rel="noopener">support server</a>.
-        · <a href="/privacy">Privacy Policy</a>
+        · <a href="/privacy">Privacy Policy</a> · <a href="/report">Report content</a>
       </p>
     </main>
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
-    <script defer="" src="js/static-pages-i18n-v1.js?v=459ffbe2b374"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
+    <script defer="" src="js/static-pages-i18n-v1.js?v=6fe133892564"></script>
 
 
 <script src="/js/oauth-config.js?v=edcba1fe7971"></script><script src="/js/global-nav-v1.js?v=7359d7e636c6"></script>
@@ -153,6 +202,7 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">Support server</a>
       <a href="/privacy" data-i18n="foot.privacy">Privacy</a>
       <a href="/terms" data-i18n="foot.terms">Terms</a>
+      <a href="/report" data-i18n="foot.report">Report content</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">Not affiliated with Discord</span>
   </div>

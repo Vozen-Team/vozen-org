@@ -2,7 +2,7 @@
     <!-- This route is served from /tts/. Keep the established site assets rooted at / so it does not depend on a runtime fetch. -->
     <base href="../../">
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -49,9 +49,9 @@
     <!-- FAQ structured data (Google rich results). Mantém em sincronia com
          window.VOZEN_FAQ (js/i18n.js) — o JSON-LD tem de ser ESTÁTICO porque os
          crawlers não correm o JS que renderiza o FAQ. -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Vozen'i ücretsiz kullanabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Piper seslerini, otomatik okumayı ve ücretsiz oyunları abonelik olmadan kullanabilirsin."}},{"@type":"Question","name":"Vozen'i kullanmaya nasıl başlarım?","acceptedAnswer":{"@type":"Answer","text":"Vozen'i yönettiğin bir sunucuya ekle. /setup ile bir metin kanalı seç ve otomatik okumayı aç. Ardından bir ses kanalına katıl ve /join kullan."}},{"@type":"Question","name":"Her üye kendi sesini seçebilir mi?","acceptedAnswer":{"@type":"Answer","text":"/voice set ile sesini ve dilini seç. Her üye kendi ayarlarını kaydedebilir."}},{"@type":"Question","name":"Plus mı Premium mu seçmeliyim?","acceptedAnswer":{"@type":"Answer","text":"Plus, Discord hesabına Kokoro sesleri ve ek efektler ekler. Premium, seçili sunuculara canlı transkripsiyon ve TTS botuna özel avatar ve banner ekler. Ödemeler duraklatıldı."}},{"@type":"Question","name":"Neden ses duyamıyorum?","acceptedAnswer":{"@type":"Answer","text":"Bir ses kanalına katıl ve /join kullan. Vozen'in bağlanma ve konuşma izinlerini kontrol et. /setup ayarının kullandığın metin kanalını gösterdiğinden emin ol."}},{"@type":"Question","name":"Okumayı nasıl durdururum?","acceptedAnswer":{"@type":"Answer","text":"Kuyruğu temizlemek için /shut-up, Vozen'in bağlantısını kesmek için /leave kullan. Yeni mesajların okunmasını durdurmak için /config içinde otomatik okumayı kapat."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Vozen'i ücretsiz kullanabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Piper seslerini, otomatik okumayı ve ücretsiz oyunları abonelik olmadan kullanabilirsin."}},{"@type":"Question","name":"Vozen'i kullanmaya nasıl başlarım?","acceptedAnswer":{"@type":"Answer","text":"Vozen'i yönettiğin bir sunucuya ekle. /setup ile bir metin kanalı seç ve otomatik okumayı aç. Ardından bir ses kanalına katıl ve /join kullan."}},{"@type":"Question","name":"Her üye kendi sesini seçebilir mi?","acceptedAnswer":{"@type":"Answer","text":"/voice set ile sesini ve dilini seç. Her üye kendi ayarlarını kaydedebilir."}},{"@type":"Question","name":"Plus mı Premium mu seçmeliyim?","acceptedAnswer":{"@type":"Answer","text":"Plus, Discord hesabına Kokoro sesleri ve ek efektler ekler. Premium, seçili sunuculara canlı transkripsiyon ve TTS botuna özel avatar ve banner ekler. Ödemeler duraklatıldı."}},{"@type":"Question","name":"Neden ses duyamıyorum?","acceptedAnswer":{"@type":"Answer","text":"Bir ses kanalına katıl ve /join kullan. Vozen'in bağlanma ve konuşma izinlerini kontrol et. /setup ayarının kullandığın metin kanalını gösterdiğinden emin ol."}},{"@type":"Question","name":"Okumayı nasıl durdururum?","acceptedAnswer":{"@type":"Answer","text":"Kuyruğu temizlemek için /shut-up, Vozen'in bağlantısını kesmek için /leave kullan. Yeni mesajların okunmasını durdurmak için /config içinde otomatik okumayı kapat."}},{"@type":"Question","name":"Vozen'in sesleri gerçek insanlar mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Vozen'in tüm sesleri, yapay zekâ metinden konuşmaya modelleriyle üretilen sentetik konuşmadır. Vozen ses klonlamaz ve hiçbir ses tanınmış bir kişiyi taklit etmez."}}]}</script>
 </head>
-  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle" data-vozen-public-analytics="true">
+  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle">
     <!-- grain overlay -->
     <div class="grain" aria-hidden="true"></div>
     <!-- atmospheric glow orbs -->
@@ -654,6 +654,12 @@
           <span>Okumayı nasıl durdururum?</span>
         </button>
         <div class="qa__a" id="qa-5" role="region"><p>Kuyruğu temizlemek için /shut-up, Vozen'in bağlantısını kesmek için /leave kullan. Yeni mesajların okunmasını durdurmak için /config içinde otomatik okumayı kapat.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" aria-expanded="false" aria-controls="qa-6">
+          <span>Vozen'in sesleri gerçek insanlar mı?</span>
+        </button>
+        <div class="qa__a" id="qa-6" role="region"><p>Hayır. Vozen'in tüm sesleri, yapay zekâ metinden konuşmaya modelleriyle üretilen sentetik konuşmadır. Vozen ses klonlamaz ve hiçbir ses tanınmış bir kişiyi taklit etmez.</p></div>
       </div></div>
 </section>
 
@@ -675,18 +681,17 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">Destek sunucusu</a>
       <a href="/privacy" data-i18n="foot.privacy">Gizlilik</a>
       <a href="/terms" data-i18n="foot.terms">Koşullar</a>
+      <a href="/report" data-i18n="foot.report">İçerik bildir</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">Discord ile bağlantılı değildir</span>
   </div>
 </footer>
 
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
     <script defer="" src="js/install-config-v1.js?v=97c30a4aaef1"></script>
     <script defer="" src="js/tts-install-v1.js?v=06da33493db0"></script>
     <script defer="" src="js/oauth-config.js?v=edcba1fe7971"></script>
     <script defer="" src="js/global-nav-v1.js?v=7359d7e636c6"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
     <script defer="" src="js/main-v51.js?oauth=ecosystem-v5&amp;auth-tabs=1&amp;account-fast=1&amp;auth-race=4&amp;auth-persist=1&amp;v=ea28689f2786"></script>
     <script defer="" src="js/motion-v1.js?v=e61ca8f4a378"></script>
 <script defer="" src="js/product-preview-v1.js?v=dd06ef7904bf"></script>

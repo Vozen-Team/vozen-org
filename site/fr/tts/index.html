@@ -2,7 +2,7 @@
     <!-- This route is served from /tts/. Keep the established site assets rooted at / so it does not depend on a runtime fetch. -->
     <base href="../../">
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -49,9 +49,9 @@
     <!-- FAQ structured data (Google rich results). Mantém em sincronia com
          window.VOZEN_FAQ (js/i18n.js) — o JSON-LD tem de ser ESTÁTICO porque os
          crawlers não correm o JS que renderiza o FAQ. -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Puis-je utiliser Vozen gratuitement ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tu peux utiliser les voix Piper, la lecture automatique et les jeux gratuits sans abonnement."}},{"@type":"Question","name":"Comment commencer avec Vozen ?","acceptedAnswer":{"@type":"Answer","text":"Ajoute Vozen à un serveur que tu gères. Lance /setup pour choisir un salon textuel et activer la lecture automatique, puis rejoins un salon vocal et lance /join."}},{"@type":"Question","name":"Chaque membre peut-il choisir sa voix ?","acceptedAnswer":{"@type":"Answer","text":"Utilise /voice set pour choisir ta voix et ta langue. Chaque membre peut garder ses propres réglages."}},{"@type":"Question","name":"Dois-je choisir Plus ou Premium ?","acceptedAnswer":{"@type":"Answer","text":"Plus ajoute les voix Kokoro et des effets à votre compte Discord. Premium ajoute la transcription en direct et la personnalisation de l’avatar et de la bannière du bot TTS sur les serveurs sélectionnés. Les paiements sont suspendus."}},{"@type":"Question","name":"Pourquoi n'entends-je rien ?","acceptedAnswer":{"@type":"Answer","text":"Rejoins un salon vocal et lance /join. Vérifie que Vozen peut se connecter et parler, et que /setup désigne le salon textuel que tu utilises."}},{"@type":"Question","name":"Comment arrêter la lecture ?","acceptedAnswer":{"@type":"Answer","text":"Utilise /shut-up pour vider la file ou /leave pour déconnecter Vozen. Désactive la lecture automatique dans /config pour arrêter de lire les nouveaux messages."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Puis-je utiliser Vozen gratuitement ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tu peux utiliser les voix Piper, la lecture automatique et les jeux gratuits sans abonnement."}},{"@type":"Question","name":"Comment commencer avec Vozen ?","acceptedAnswer":{"@type":"Answer","text":"Ajoute Vozen à un serveur que tu gères. Lance /setup pour choisir un salon textuel et activer la lecture automatique, puis rejoins un salon vocal et lance /join."}},{"@type":"Question","name":"Chaque membre peut-il choisir sa voix ?","acceptedAnswer":{"@type":"Answer","text":"Utilise /voice set pour choisir ta voix et ta langue. Chaque membre peut garder ses propres réglages."}},{"@type":"Question","name":"Dois-je choisir Plus ou Premium ?","acceptedAnswer":{"@type":"Answer","text":"Plus ajoute les voix Kokoro et des effets à votre compte Discord. Premium ajoute la transcription en direct et la personnalisation de l’avatar et de la bannière du bot TTS sur les serveurs sélectionnés. Les paiements sont suspendus."}},{"@type":"Question","name":"Pourquoi n'entends-je rien ?","acceptedAnswer":{"@type":"Answer","text":"Rejoins un salon vocal et lance /join. Vérifie que Vozen peut se connecter et parler, et que /setup désigne le salon textuel que tu utilises."}},{"@type":"Question","name":"Comment arrêter la lecture ?","acceptedAnswer":{"@type":"Answer","text":"Utilise /shut-up pour vider la file ou /leave pour déconnecter Vozen. Désactive la lecture automatique dans /config pour arrêter de lire les nouveaux messages."}},{"@type":"Question","name":"Les voix de Vozen sont-elles de vraies personnes ?","acceptedAnswer":{"@type":"Answer","text":"Non. Toutes les voix de Vozen sont des voix de synthèse créées par des modèles d'IA de synthèse vocale. Vozen ne clone aucune voix et aucune voix n'imite une personnalité publique."}}]}</script>
 </head>
-  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle" data-vozen-public-analytics="true">
+  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle">
     <!-- grain overlay -->
     <div class="grain" aria-hidden="true"></div>
     <!-- atmospheric glow orbs -->
@@ -654,6 +654,12 @@
           <span>Comment arrêter la lecture ?</span>
         </button>
         <div class="qa__a" id="qa-5" role="region"><p>Utilise /shut-up pour vider la file ou /leave pour déconnecter Vozen. Désactive la lecture automatique dans /config pour arrêter de lire les nouveaux messages.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" aria-expanded="false" aria-controls="qa-6">
+          <span>Les voix de Vozen sont-elles de vraies personnes ?</span>
+        </button>
+        <div class="qa__a" id="qa-6" role="region"><p>Non. Toutes les voix de Vozen sont des voix de synthèse créées par des modèles d'IA de synthèse vocale. Vozen ne clone aucune voix et aucune voix n'imite une personnalité publique.</p></div>
       </div></div>
 </section>
 
@@ -675,18 +681,17 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">Serveur d'assistance</a>
       <a href="/privacy" data-i18n="foot.privacy">Confidentialité</a>
       <a href="/terms" data-i18n="foot.terms">Conditions</a>
+      <a href="/report" data-i18n="foot.report">Signaler un contenu</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">Non affilié à Discord</span>
   </div>
 </footer>
 
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
     <script defer="" src="js/install-config-v1.js?v=97c30a4aaef1"></script>
     <script defer="" src="js/tts-install-v1.js?v=06da33493db0"></script>
     <script defer="" src="js/oauth-config.js?v=edcba1fe7971"></script>
     <script defer="" src="js/global-nav-v1.js?v=7359d7e636c6"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
     <script defer="" src="js/main-v51.js?oauth=ecosystem-v5&amp;auth-tabs=1&amp;account-fast=1&amp;auth-race=4&amp;auth-persist=1&amp;v=ea28689f2786"></script>
     <script defer="" src="js/motion-v1.js?v=e61ca8f4a378"></script>
 <script defer="" src="js/product-preview-v1.js?v=dd06ef7904bf"></script>

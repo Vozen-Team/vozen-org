@@ -164,6 +164,9 @@
     "foot.vote": "Vote on top.gg",
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
+    "foot.report": "Report content",
+    "legal.reportTitle": "Report content — Vozen",
+    "legal.reportDescription": "How to report illegal content, copyright infringement or abuse involving the Vozen Discord bots.",
     "foot.legal": "Not affiliated with Discord",
     "price.plus.perYear": "/ year · per user",
     "price.pro.perYear": "/ year · 2 servers",
@@ -603,7 +606,7 @@
       ],
       [
         "/vote",
-        "Vote for Vozen on top.gg"
+        "Vote for Vozen on top.gg (each vote gives 24h of Plus, up to 4 times in 30 days)"
       ],
       [
         "/uptime",
@@ -771,6 +774,10 @@
     [
       "How do I stop the reading?",
       "Use /shut-up to clear the queue or /leave to disconnect. Turn off auto-read in /config to stop reading new messages."
+    ],
+    [
+      "Are Vozen voices real people?",
+      "No. Every Vozen voice is synthetic speech made by AI text-to-speech models. Vozen does not clone voices, and no voice imitates a public figure."
     ]
   ]
 }

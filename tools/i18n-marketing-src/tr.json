@@ -133,6 +133,9 @@
     "foot.vote": "top.gg'de oy ver",
     "foot.privacy": "Gizlilik",
     "foot.terms": "Koşullar",
+    "foot.report": "İçerik bildir",
+    "legal.reportTitle": "İçerik bildir — Vozen",
+    "legal.reportDescription": "Vozen Discord botlarıyla ilgili yasa dışı içerik, telif hakkı ihlali veya kötüye kullanım nasıl bildirilir.",
     "foot.legal": "Discord ile bağlantılı değildir",
     "price.plus.perYear": "/ yıl · kullanıcı başına",
     "price.pro.perYear": "/ yıl · 2 sunucu",
@@ -571,7 +574,7 @@
       ],
       [
         "/vote",
-        "top.gg'de Vozen'e oy ver"
+        "top.gg'de Vozen'e oy ver (her oy 24 saat Plus verir, 30 günde en fazla 4 kez)"
       ],
       [
         "/uptime",
@@ -739,6 +742,10 @@
     [
       "Okumayı nasıl durdururum?",
       "Kuyruğu temizlemek için /shut-up, Vozen'in bağlantısını kesmek için /leave kullan. Yeni mesajların okunmasını durdurmak için /config içinde otomatik okumayı kapat."
+    ],
+    [
+      "Vozen'in sesleri gerçek insanlar mı?",
+      "Hayır. Vozen'in tüm sesleri, yapay zekâ metinden konuşmaya modelleriyle üretilen sentetik konuşmadır. Vozen ses klonlamaz ve hiçbir ses tanınmış bir kişiyi taklit etmez."
     ]
   ]
 }

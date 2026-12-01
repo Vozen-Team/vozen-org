@@ -38,6 +38,7 @@ function addDescription(html, title, relative) {
   const descriptions = {
     'privacy.html': 'Read how Vozen handles account, server and diagnostic data, and how to request deletion.',
     'terms.html': 'Terms governing use of the Vozen tools for Discord communities.',
+    'report.html': 'How to report illegal content, copyright infringement or abuse involving the Vozen Discord bots.',
     'status.html': 'Current availability and service health for Vozen services.',
     '404.html': 'The requested Vozen page could not be found. Return to the ecosystem or products.',
     'account.html': 'Continue to your Vozen account to review your Discord identity and personal Plus and Premium access.',

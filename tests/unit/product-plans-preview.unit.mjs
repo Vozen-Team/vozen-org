@@ -42,8 +42,8 @@ test('the TTS FAQ is concise, consistent across locales and uses registered comm
   const registered = new Set(JSON.parse(readFileSync('tests/fixtures/command-registration.json','utf8')).tts.commands.map(command=>command.name));
   for (const locale of ['en','pt','fr','es','de','tr','ar','zh','ru','ko']) {
     const {faq} = JSON.parse(readFileSync(`tools/i18n-marketing-src/${locale}.json`,'utf8'));
-    assert.equal(faq.length,6,locale);
-    assert.equal(new Set(faq.map(([question])=>question)).size,6,locale);
+    assert.equal(faq.length,7,locale);
+    assert.equal(new Set(faq.map(([question])=>question)).size,7,locale);
     assert.doesNotMatch(JSON.stringify(faq),/Google HD|€\d/,locale);
     for (const [question,answer] of faq) {
       assert.ok(question.trim() && answer.trim(),locale);
@@ -59,7 +59,7 @@ test('the TTS FAQ is concise, consistent across locales and uses registered comm
 test('a refreshed FAQ bundle removes obsolete cached questions',()=>{
   const context={window:{VOZEN_FAQ:Array.from({length:8},()=>[{en:'Old question'},{en:'Old answer'}])}};
   vm.runInNewContext(readFileSync('site/js/i18n-public/en.js','utf8'),context);
-  assert.equal(context.window.VOZEN_FAQ.length,6);
+  assert.equal(context.window.VOZEN_FAQ.length,7);
   assert.equal(context.window.VOZEN_FAQ[1][0].en,'How do I get Vozen to read my messages?');
 });
 

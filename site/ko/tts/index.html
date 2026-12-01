@@ -2,7 +2,7 @@
     <!-- This route is served from /tts/. Keep the established site assets rooted at / so it does not depend on a runtime fetch. -->
     <base href="../../">
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -49,9 +49,9 @@
     <!-- FAQ structured data (Google rich results). Mantém em sincronia com
          window.VOZEN_FAQ (js/i18n.js) — o JSON-LD tem de ser ESTÁTICO porque os
          crawlers não correm o JS que renderiza o FAQ. -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"Vozen을 무료로 사용할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 구독 없이 Piper 음성, 자동 읽기와 무료 게임을 사용할 수 있어요."}},{"@type":"Question","name":"Vozen을 어떻게 시작하나요?","acceptedAnswer":{"@type":"Answer","text":"관리하는 서버에 Vozen을 추가하세요. /setup으로 텍스트 채널을 선택하고 자동 읽기를 켠 다음, 음성 채널에 들어가 /join을 사용하세요."}},{"@type":"Question","name":"멤버마다 다른 음성을 선택할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"/voice set으로 음성과 언어를 선택하세요. 멤버마다 자신의 설정을 저장할 수 있어요."}},{"@type":"Question","name":"Plus와 Premium 중 무엇을 선택하나요?","acceptedAnswer":{"@type":"Answer","text":"Plus는 Discord 계정에 Kokoro 음성과 추가 효과를 제공합니다. Premium은 선택한 서버에 실시간 음성 텍스트 변환과 TTS 봇 아바타 및 배너 맞춤 설정을 추가합니다. 결제는 일시 중단되었습니다."}},{"@type":"Question","name":"왜 소리가 들리지 않나요?","acceptedAnswer":{"@type":"Answer","text":"음성 채널에 들어가 /join을 사용하세요. Vozen의 연결 및 말하기 권한을 확인하고, /setup이 사용 중인 텍스트 채널을 가리키는지 확인하세요."}},{"@type":"Question","name":"읽기를 어떻게 멈추나요?","acceptedAnswer":{"@type":"Answer","text":"/shut-up으로 대기열을 비우거나 /leave로 Vozen의 연결을 끊으세요. 새 메시지 읽기를 멈추려면 /config에서 자동 읽기를 끄세요."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"Vozen을 무료로 사용할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 구독 없이 Piper 음성, 자동 읽기와 무료 게임을 사용할 수 있어요."}},{"@type":"Question","name":"Vozen을 어떻게 시작하나요?","acceptedAnswer":{"@type":"Answer","text":"관리하는 서버에 Vozen을 추가하세요. /setup으로 텍스트 채널을 선택하고 자동 읽기를 켠 다음, 음성 채널에 들어가 /join을 사용하세요."}},{"@type":"Question","name":"멤버마다 다른 음성을 선택할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"/voice set으로 음성과 언어를 선택하세요. 멤버마다 자신의 설정을 저장할 수 있어요."}},{"@type":"Question","name":"Plus와 Premium 중 무엇을 선택하나요?","acceptedAnswer":{"@type":"Answer","text":"Plus는 Discord 계정에 Kokoro 음성과 추가 효과를 제공합니다. Premium은 선택한 서버에 실시간 음성 텍스트 변환과 TTS 봇 아바타 및 배너 맞춤 설정을 추가합니다. 결제는 일시 중단되었습니다."}},{"@type":"Question","name":"왜 소리가 들리지 않나요?","acceptedAnswer":{"@type":"Answer","text":"음성 채널에 들어가 /join을 사용하세요. Vozen의 연결 및 말하기 권한을 확인하고, /setup이 사용 중인 텍스트 채널을 가리키는지 확인하세요."}},{"@type":"Question","name":"읽기를 어떻게 멈추나요?","acceptedAnswer":{"@type":"Answer","text":"/shut-up으로 대기열을 비우거나 /leave로 Vozen의 연결을 끊으세요. 새 메시지 읽기를 멈추려면 /config에서 자동 읽기를 끄세요."}},{"@type":"Question","name":"Vozen의 목소리는 실제 사람인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Vozen의 모든 목소리는 AI 음성 합성 모델이 만든 합성 음성입니다. Vozen은 목소리를 복제하지 않으며, 유명인을 흉내 내는 목소리도 없습니다."}}]}</script>
 </head>
-  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle" data-vozen-public-analytics="true">
+  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle">
     <!-- grain overlay -->
     <div class="grain" aria-hidden="true"></div>
     <!-- atmospheric glow orbs -->
@@ -654,6 +654,12 @@
           <span>읽기를 어떻게 멈추나요?</span>
         </button>
         <div class="qa__a" id="qa-5" role="region"><p>/shut-up으로 대기열을 비우거나 /leave로 Vozen의 연결을 끊으세요. 새 메시지 읽기를 멈추려면 /config에서 자동 읽기를 끄세요.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" aria-expanded="false" aria-controls="qa-6">
+          <span>Vozen의 목소리는 실제 사람인가요?</span>
+        </button>
+        <div class="qa__a" id="qa-6" role="region"><p>아니요. Vozen의 모든 목소리는 AI 음성 합성 모델이 만든 합성 음성입니다. Vozen은 목소리를 복제하지 않으며, 유명인을 흉내 내는 목소리도 없습니다.</p></div>
       </div></div>
 </section>
 
@@ -675,18 +681,17 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">지원 서버</a>
       <a href="/privacy" data-i18n="foot.privacy">개인정보 처리방침</a>
       <a href="/terms" data-i18n="foot.terms">이용약관</a>
+      <a href="/report" data-i18n="foot.report">콘텐츠 신고</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">Discord와 제휴 관계가 아닙니다</span>
   </div>
 </footer>
 
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
     <script defer="" src="js/install-config-v1.js?v=97c30a4aaef1"></script>
     <script defer="" src="js/tts-install-v1.js?v=06da33493db0"></script>
     <script defer="" src="js/oauth-config.js?v=edcba1fe7971"></script>
     <script defer="" src="js/global-nav-v1.js?v=7359d7e636c6"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
     <script defer="" src="js/main-v51.js?oauth=ecosystem-v5&amp;auth-tabs=1&amp;account-fast=1&amp;auth-race=4&amp;auth-persist=1&amp;v=ea28689f2786"></script>
     <script defer="" src="js/motion-v1.js?v=e61ca8f4a378"></script>
 <script defer="" src="js/product-preview-v1.js?v=dd06ef7904bf"></script>

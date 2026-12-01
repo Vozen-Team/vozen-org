@@ -1,57 +1,49 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The site runs without a browser analytics beacon: under the ePrivacy rules
+// (EDPB Guidelines 2/2023) a script that makes the visitor's browser send data
+// needs consent. Traffic numbers come from Cloudflare's server-side analytics.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = relative => readFile(path.join(root, relative), 'utf8');
-const marker = 'data-vozen-public-analytics="true"';
-const configScript = /analytics-config\.js\?v=[a-f0-9]{12}/;
-const loaderScript = /web-analytics-v1\.js\?v=[a-f0-9]{12}/;
-const publicPropertyId = '81b57bca105c44d8bc2a07e74b1d7801';
+const site = path.join(root, 'site');
 
-const directPublicPages = [
-  'site/index.html',
-  'site/tts.html',
-  'site/tts/index.html',
-  'site/helper/index.html',
-  'site/commands/index.html',
-  'site/premium.html',
-  'site/privacy.html',
-  'site/terms.html',
-  'site/guides/discord-without-a-mic/index.html',
-  'site/guides/vozen-vs-generic-discord-tts/index.html',
-  'site/guides/helper-moderation-tickets-roles/index.html',
-  'site/pt/guides/discord-without-a-mic/index.html',
-  'site/pt/guides/vozen-vs-generic-discord-tts/index.html',
-  'site/pt/guides/helper-moderation-tickets-roles/index.html',
-  'site/pt/tts/index.html',
+const banned = [
+  ['the Cloudflare beacon host', /cloudflareinsights\.com/],
+  ['the analytics opt-in marker', /data-vozen-public-analytics/],
+  ['the analytics config script', /analytics-config\.js/],
+  ['the analytics loader script', /web-analytics-v1\.js/],
+  ['a Cloudflare beacon attribute', /data-cf-beacon/],
 ];
 
-for (const relative of directPublicPages) {
-  const page = await read(relative);
-  assert.equal(page.includes(marker), true, `${relative} must opt into public analytics`);
-  assert.equal(configScript.test(page), true, `${relative} must load the versioned beacon config`);
-  assert.equal(loaderScript.test(page), true, `${relative} must load the versioned beacon`);
-}
+const offenders = [];
+const walk = dir => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (/\.(html|js)$/.test(entry.name)) {
+      const text = readFileSync(full, 'utf8');
+      for (const [label, pattern] of banned) {
+        if (pattern.test(text)) offenders.push(`${path.relative(root, full)}: ${label}`);
+      }
+    }
+  }
+};
+walk(site);
 
-for (const relative of [
-  'site/dashboard.html',
-  'site/account/index.html',
-  'site/404.html',
-  'site/status.html',
+assert.deepEqual(offenders, [], `browser analytics must stay off the site:\n${offenders.join('\n')}`);
+assert.equal(existsSync(path.join(site, 'js', 'analytics-config.js')), false);
+assert.equal(existsSync(path.join(site, 'js', 'web-analytics-v1.js')), false);
+for (const [relative, label] of [
+  ['tools/serve-site.mjs', 'the local preview CSP'],
+  ['deploy/cloudflare/_headers', 'the production CSP'],
 ]) {
-  const page = await read(relative);
-  assert.equal(page.includes(marker), false, `${relative} must stay outside analytics`);
-  assert.equal(configScript.test(page), false, `${relative} must not load analytics config`);
-  assert.equal(loaderScript.test(page), false, `${relative} must not load analytics`);
+  assert.equal(
+    /cloudflareinsights\.com/.test(readFileSync(path.join(root, relative), 'utf8')),
+    false,
+    `${label} must not allow the beacon host`,
+  );
 }
 
-const config = await read('site/js/analytics-config.js');
-const loader = await read('site/js/web-analytics-v1.js');
-assert.match(config, /cloudflareBeaconToken:\s*"[a-zA-Z0-9-]{20,80}"/);
-assert.equal(config.includes(publicPropertyId), false, 'the GraphQL property ID must stay server-side');
-assert.match(loader, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
-assert.match(loader, /page\.dataset\.vozenPublicAnalytics !== "true"/);
-
-console.log('Cloudflare Web Analytics scope and beacon contract are valid.');
+console.log('No browser analytics beacon on the public site.');

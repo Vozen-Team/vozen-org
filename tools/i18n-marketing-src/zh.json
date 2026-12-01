@@ -133,6 +133,9 @@
     "foot.vote": "在 top.gg 上投票",
     "foot.privacy": "隱私權",
     "foot.terms": "服務條款",
+    "foot.report": "檢舉內容",
+    "legal.reportTitle": "檢舉內容 — Vozen",
+    "legal.reportDescription": "如何檢舉與 Vozen Discord 機器人相關的違法內容、侵權或濫用行為。",
     "foot.legal": "與 Discord 並無隸屬關係。",
     "price.plus.perYear": "/ 每年 · 每位使用者",
     "price.pro.perYear": "/ 每年 · 2 個伺服器",
@@ -571,7 +574,7 @@
       ],
       [
         "/vote",
-        "在 top.gg 上為 Vozen 投票"
+        "在 top.gg 上為 Vozen 投票（每次投票可獲得 24 小時 Plus，30 天內最多 4 次）"
       ],
       [
         "/uptime",
@@ -739,6 +742,10 @@
     [
       "如何停止朗讀？",
       "使用 /shut-up 清空佇列，或使用 /leave 讓 Vozen 離開語音頻道。在 /config 關閉自動朗讀，即可停止朗讀新訊息。"
+    ],
+    [
+      "Vozen 的聲音是真人嗎？",
+      "不是。Vozen 的所有聲音都是由 AI 文字轉語音模型產生的合成語音。Vozen 不會複製任何人的聲音，也沒有任何聲音模仿公眾人物。"
     ]
   ]
 }

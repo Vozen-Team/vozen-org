@@ -2,7 +2,7 @@
     <!-- This route is served from /tts/. Keep the established site assets rooted at / so it does not depend on a runtime fetch. -->
     <base href="../../">
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.discordapp.com https://*.stripe.com https://*.link.com; connect-src 'self' https://api.vozen.org https://api.stripe.com https://checkout.stripe.com https://r.stripe.com https://*.stripe.com https://link.com https://*.link.com; frame-src https://checkout.stripe.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -49,9 +49,9 @@
     <!-- FAQ structured data (Google rich results). Mantém em sincronia com
          window.VOZEN_FAQ (js/i18n.js) — o JSON-LD tem de ser ESTÁTICO porque os
          crawlers não correm o JS que renderiza o FAQ. -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل يمكنني استخدام Vozen مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم. يمكنك استخدام أصوات Piper والقراءة التلقائية والألعاب المجانية دون اشتراك."}},{"@type":"Question","name":"كيف أبدأ باستخدام Vozen؟","acceptedAnswer":{"@type":"Answer","text":"أضف Vozen إلى خادم تديره. استخدم /setup لاختيار قناة نصية وتفعيل القراءة التلقائية، ثم انضم إلى قناة صوتية واستخدم /join."}},{"@type":"Question","name":"هل يستطيع كل عضو اختيار صوته؟","acceptedAnswer":{"@type":"Answer","text":"استخدم /voice set لاختيار صوتك ولغتك. يمكن لكل عضو حفظ إعداداته الخاصة."}},{"@type":"Question","name":"هل أختار Plus أم Premium؟","acceptedAnswer":{"@type":"Answer","text":"يضيف Plus أصوات Kokoro ومؤثرات إلى حسابك على ديسكورد. ويضيف Premium إلى الخوادم المختارة التفريغ المباشر وصورة رمزية ولافتة مخصصتين لبوت TTS. المدفوعات معلّقة."}},{"@type":"Question","name":"لماذا لا أسمع شيئًا؟","acceptedAnswer":{"@type":"Answer","text":"انضم إلى قناة صوتية واستخدم /join. تحقق من صلاحيات اتصال Vozen وتحدثه، ومن أن /setup يشير إلى القناة النصية التي تستخدمها."}},{"@type":"Question","name":"كيف أوقف القراءة؟","acceptedAnswer":{"@type":"Answer","text":"استخدم /shut-up لمسح قائمة الانتظار أو /leave لفصل Vozen. عطّل القراءة التلقائية في /config لإيقاف قراءة الرسائل الجديدة."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل يمكنني استخدام Vozen مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم. يمكنك استخدام أصوات Piper والقراءة التلقائية والألعاب المجانية دون اشتراك."}},{"@type":"Question","name":"كيف أبدأ باستخدام Vozen؟","acceptedAnswer":{"@type":"Answer","text":"أضف Vozen إلى خادم تديره. استخدم /setup لاختيار قناة نصية وتفعيل القراءة التلقائية، ثم انضم إلى قناة صوتية واستخدم /join."}},{"@type":"Question","name":"هل يستطيع كل عضو اختيار صوته؟","acceptedAnswer":{"@type":"Answer","text":"استخدم /voice set لاختيار صوتك ولغتك. يمكن لكل عضو حفظ إعداداته الخاصة."}},{"@type":"Question","name":"هل أختار Plus أم Premium؟","acceptedAnswer":{"@type":"Answer","text":"يضيف Plus أصوات Kokoro ومؤثرات إلى حسابك على ديسكورد. ويضيف Premium إلى الخوادم المختارة التفريغ المباشر وصورة رمزية ولافتة مخصصتين لبوت TTS. المدفوعات معلّقة."}},{"@type":"Question","name":"لماذا لا أسمع شيئًا؟","acceptedAnswer":{"@type":"Answer","text":"انضم إلى قناة صوتية واستخدم /join. تحقق من صلاحيات اتصال Vozen وتحدثه، ومن أن /setup يشير إلى القناة النصية التي تستخدمها."}},{"@type":"Question","name":"كيف أوقف القراءة؟","acceptedAnswer":{"@type":"Answer","text":"استخدم /shut-up لمسح قائمة الانتظار أو /leave لفصل Vozen. عطّل القراءة التلقائية في /config لإيقاف قراءة الرسائل الجديدة."}},{"@type":"Question","name":"هل أصوات Vozen أشخاص حقيقيون؟","acceptedAnswer":{"@type":"Answer","text":"لا. جميع أصوات Vozen كلام اصطناعي تولّده نماذج ذكاء اصطناعي لتحويل النص إلى كلام. لا يستنسخ Vozen الأصوات، ولا يقلّد أي صوت شخصية عامة."}}]}</script>
 </head>
-  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle" data-vozen-public-analytics="true">
+  <body class="tts-page product-preview product-preview--expressive" data-i18n-document-title="tts.documentTitle">
     <!-- grain overlay -->
     <div class="grain" aria-hidden="true"></div>
     <!-- atmospheric glow orbs -->
@@ -654,6 +654,12 @@
           <span>كيف أوقف القراءة؟</span>
         </button>
         <div class="qa__a" id="qa-5" role="region"><p>استخدم /shut-up لمسح قائمة الانتظار أو /leave لفصل Vozen. عطّل القراءة التلقائية في /config لإيقاف قراءة الرسائل الجديدة.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" aria-expanded="false" aria-controls="qa-6">
+          <span>هل أصوات Vozen أشخاص حقيقيون؟</span>
+        </button>
+        <div class="qa__a" id="qa-6" role="region"><p>لا. جميع أصوات Vozen كلام اصطناعي تولّده نماذج ذكاء اصطناعي لتحويل النص إلى كلام. لا يستنسخ Vozen الأصوات، ولا يقلّد أي صوت شخصية عامة.</p></div>
       </div></div>
 </section>
 
@@ -675,18 +681,17 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">خادم الدعم</a>
       <a href="/privacy" data-i18n="foot.privacy">الخصوصية</a>
       <a href="/terms" data-i18n="foot.terms">الشروط</a>
+      <a href="/report" data-i18n="foot.report">الإبلاغ عن محتوى</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">غير تابع لـ Discord</span>
   </div>
 </footer>
 
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
     <script defer="" src="js/install-config-v1.js?v=97c30a4aaef1"></script>
     <script defer="" src="js/tts-install-v1.js?v=06da33493db0"></script>
     <script defer="" src="js/oauth-config.js?v=edcba1fe7971"></script>
     <script defer="" src="js/global-nav-v1.js?v=7359d7e636c6"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
     <script defer="" src="js/main-v51.js?oauth=ecosystem-v5&amp;auth-tabs=1&amp;account-fast=1&amp;auth-race=4&amp;auth-persist=1&amp;v=ea28689f2786"></script>
     <script defer="" src="js/motion-v1.js?v=e61ca8f4a378"></script>
 <script defer="" src="js/product-preview-v1.js?v=dd06ef7904bf"></script>
