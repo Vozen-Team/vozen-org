@@ -53,7 +53,7 @@ test('published and minified policy keeps the quota erasure exception consistent
 test('privacy policy and auth copy avoid obsolete blanket claims', () => {
   const document = parse(policy);
   const copy = text(find(document, (node) => node.tagName === 'main'));
-  assert.match(copy, /28 October 2026/);
+  assert.match(copy, /1 December 2026/);
   assert.doesNotMatch(copy, /sets no cookies|no consent banner is required|GitHub Pages|token lives only in your browser session/);
   assert.match(section(document, 7), /browser-held OAuth credentials/);
   assert.match(section(document, 7), /server-side OAuth authorization-code flow/);

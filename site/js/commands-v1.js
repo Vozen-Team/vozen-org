@@ -5,7 +5,7 @@
 
   const ttsCommands = [
     ["/invite","Get the link to add Vozen to another server.","start","Free",""],
-    ["/vote","Get the link to vote for Vozen on top.gg.","help","Free",""],
+    ["/vote","Get the link to vote for Vozen on top.gg. Each vote gives 24 hours of Plus, up to 4 times in 30 days.","help","Free",""],
     ["/help","Show Vozen's command list in Discord.","help","Free",""],
     ["/join","Join your current voice channel.","start","Free",""],
     ["/leave","Leave the voice channel.","start","Free",""],

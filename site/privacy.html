@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" data-vozen-prerendered="true"><head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://api.vozen.org https://cloudflareinsights.com; media-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://api.vozen.org; media-src 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070d">
@@ -41,7 +41,7 @@
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Vozen","description":"What data the Vozen Discord TTS bot stores, why, and how to delete it.","url":"https://vozen.org/privacy","isPartOf":{"@type":"WebSite","name":"Vozen","url":"https://vozen.org/"},"publisher":{"@type":"Organization","name":"Vozen","url":"https://vozen.org/"}}</script>
   <link rel="stylesheet" href="/css/global-nav-v1.css?v=f4ec7a88458b"><link rel="stylesheet" href="/css/vozen-footer-v1.css?v=88f5acb301b7">
 </head>
-  <body data-vozen-static-page="privacy" data-vozen-public-analytics="true">
+  <body data-vozen-static-page="privacy">
     <header class="nav vozen-global-nav docs-ecosystem-nav" data-vozen-standalone-nav="" data-vozen-nav="" data-nav-root="/" data-nav-product="Ecosystem" data-nav-surface="docs" data-nav-prerendered="true" data-prerender-fragment="navigation">
         <div class="docs-ecosystem-nav__inner nav__inner">
           <a class="docs-ecosystem-nav__brand brand" href="/" aria-label="Vozen ecosystem home" data-i18n-aria-label="ecosystem.homeAria">
@@ -75,7 +75,7 @@
     <main class="legal">
       <a class="back" href="/" data-i18n="legal.back">← Back to Vozen</a>
       <h1 data-i18n="legal.privacyTitle">Privacy Policy — Vozen</h1>
-      <p class="updated"><span data-i18n="legal.lastUpdated">Last updated:</span> 28 October 2026</p>
+      <p class="updated"><span data-i18n="legal.lastUpdated">Last updated:</span> 1 December 2026</p>
 
       <p>
         Vozen is a text-to-speech (TTS) bot for Discord. This page explains exactly what
@@ -84,9 +84,8 @@
         Regulation (GDPR) and similar laws. In plain language: Vozen keeps the settings and limited
         service records described below. It does <b>not</b> keep a log of your messages, uses essential sign-in sessions
         rather than advertising trackers, and never asks you to type your Discord
-        email, phone number, or password. Eligible public pages use cookie-free Cloudflare Web
-        Analytics for aggregate traffic and Core Web Vitals, as explained in §8. Its Discord sign-in
-        does not request your email.
+        email, phone number, or password. No analytics or advertising script runs in your
+        browser on vozen.org (see §8). Its Discord sign-in does not request your email.
       </p>
 
       <h2>1. Who we are &amp; how to contact us</h2>
@@ -204,11 +203,11 @@
         <code>localStorage</code>.
       </p>
       <p>
-        When the optional Cloudflare Web Analytics beacon is enabled, it runs only on public
-        marketing, documentation and legal pages to produce cookie-free, aggregate page,
-        referrer, device and web-vitals measurements; account, dashboard, OAuth callback and
-        private operator pages are excluded. It does not provide custom product events or
-        advertising profiles. Fonts are served from our own server.
+        vozen.org runs no analytics, tracking or advertising script in your browser. Traffic
+        totals come only from the request statistics Cloudflare keeps as the site's host (see §9).
+        Fonts are served from our own server. Because we do not track you across sites, we have
+        nothing to switch off when your browser sends a "Do Not Track" or Global Privacy Control
+        signal.
       </p>
 
       <h2>9. Who we share data with</h2>
@@ -217,7 +216,6 @@
         <li><b>Speech providers</b> — local Piper voices do not send text to a third party. If a Google voice is selected or enabled by the operator, the <b>text to be spoken</b> is sent to Google to generate audio (never your user ID or message history), subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
         <li><b>Discord</b> — the platform the bot runs on and the OAuth provider; all Discord processing is subject to <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's Privacy Policy</a>.</li>
         <li><b>top.gg</b> — we publish the bot's <b>server count</b>. If you vote, top.gg sends your Discord user ID to our signed webhook so Vozen can apply the advertised 24-hour Plus reward; no message content is sent.</li>
-        <li><b>Cloudflare Web Analytics</b> — when enabled on an eligible public page, Cloudflare receives the information required for its cookie-free aggregate traffic and Core Web Vitals reporting. Its access credentials stay on the server and are never exposed in this website or the operator panel.</li>
         <li><b>Operator admin console</b> — the operator has a private console (gated by the operator's own Discord login — only the owner's account may enter) to manage Premium and to see <b>aggregate usage per server</b>: the server's name and icon, how many messages Vozen read there, top talkers, and each global top talker's dominant language and TTS engine from <code>talk_usage</code>. These are counters, never message content. User-scoped <code>talk_stats</code> and <code>talk_usage</code> are removed by <code>/privacy erase</code>; server-scoped rows are removed by the server-data purge.</li>
         <li><b>Cloudflare</b> — delivers this website and processes request metadata, including IP addresses, for hosting and security.</li>
         <li><b>OVHcloud</b> — hosts the bot's server and database in Gravelines, France.</li>
@@ -290,10 +288,8 @@
         · <a href="/terms">Terms of Service</a>
       </p>
     </main>
-    <script defer="" src="js/analytics-config.js?v=f6b49da441d8"></script>
-    <script defer="" src="js/web-analytics-v1.js?v=e934b4dd1f34"></script>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=19fd9f8bf783"></script>
-    <script defer="" src="js/static-pages-i18n-v1.js?v=459ffbe2b374"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=b69c0d796f81"></script>
+    <script defer="" src="js/static-pages-i18n-v1.js?v=6fe133892564"></script>
 
 
 <script src="/js/oauth-config.js?v=edcba1fe7971"></script><script src="/js/global-nav-v1.js?v=7359d7e636c6"></script>
@@ -304,6 +300,7 @@
       <a href="https://discord.gg/4kYw2WUbNN" data-i18n="foot.support">Support server</a>
       <a href="/privacy" data-i18n="foot.privacy">Privacy</a>
       <a href="/terms" data-i18n="foot.terms">Terms</a>
+      <a href="/report" data-i18n="foot.report">Report content</a>
     </nav>
     <span class="vozen-footer__disclaimer" data-i18n="foot.legal">Not affiliated with Discord</span>
   </div>

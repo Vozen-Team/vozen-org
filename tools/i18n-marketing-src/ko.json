@@ -133,6 +133,9 @@
     "foot.vote": "top.gg에서 투표",
     "foot.privacy": "개인정보 처리방침",
     "foot.terms": "이용약관",
+    "foot.report": "콘텐츠 신고",
+    "legal.reportTitle": "콘텐츠 신고 — Vozen",
+    "legal.reportDescription": "Vozen Discord 봇과 관련된 불법 콘텐츠, 저작권 침해 또는 악용을 신고하는 방법.",
     "foot.legal": "Discord와 제휴 관계가 아닙니다",
     "price.plus.perYear": "/ 년 · 사용자당",
     "price.pro.perYear": "/ 년 · 2개 서버",
@@ -571,7 +574,7 @@
       ],
       [
         "/vote",
-        "top.gg에서 Vozen에 투표"
+        "top.gg에서 Vozen에 투표 (투표할 때마다 Plus 24시간, 30일 동안 최대 4회)"
       ],
       [
         "/uptime",
@@ -739,6 +742,10 @@
     [
       "읽기를 어떻게 멈추나요?",
       "/shut-up으로 대기열을 비우거나 /leave로 Vozen의 연결을 끊으세요. 새 메시지 읽기를 멈추려면 /config에서 자동 읽기를 끄세요."
+    ],
+    [
+      "Vozen의 목소리는 실제 사람인가요?",
+      "아니요. Vozen의 모든 목소리는 AI 음성 합성 모델이 만든 합성 음성입니다. Vozen은 목소리를 복제하지 않으며, 유명인을 흉내 내는 목소리도 없습니다."
     ]
   ]
 }

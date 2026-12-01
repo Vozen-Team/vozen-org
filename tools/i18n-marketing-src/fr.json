@@ -133,6 +133,9 @@
     "foot.vote": "Voter sur top.gg",
     "foot.privacy": "Confidentialité",
     "foot.terms": "Conditions",
+    "foot.report": "Signaler un contenu",
+    "legal.reportTitle": "Signaler un contenu — Vozen",
+    "legal.reportDescription": "Comment signaler un contenu illégal, une atteinte au droit d'auteur ou un abus impliquant les bots Discord de Vozen.",
     "foot.legal": "Non affilié à Discord",
     "price.plus.perYear": "/ an · par utilisateur",
     "price.pro.perYear": "/ an · 2 serveurs",
@@ -571,7 +574,7 @@
       ],
       [
         "/vote",
-        "Voter pour Vozen sur top.gg"
+        "Voter pour Vozen sur top.gg (chaque vote donne 24 h de Plus, jusqu'à 4 fois en 30 jours)"
       ],
       [
         "/uptime",
@@ -739,6 +742,10 @@
     [
       "Comment arrêter la lecture ?",
       "Utilise /shut-up pour vider la file ou /leave pour déconnecter Vozen. Désactive la lecture automatique dans /config pour arrêter de lire les nouveaux messages."
+    ],
+    [
+      "Les voix de Vozen sont-elles de vraies personnes ?",
+      "Non. Toutes les voix de Vozen sont des voix de synthèse créées par des modèles d'IA de synthèse vocale. Vozen ne clone aucune voix et aucune voix n'imite une personnalité publique."
     ]
   ]
 }

@@ -444,13 +444,13 @@ test('Helper FAQ and return link keep 44px mobile touch targets', async ({ page 
   }
 });
 
-test('the refreshed TTS FAQ has six useful questions and working mobile answers', async ({ page }) => {
+test('the refreshed TTS FAQ has seven useful questions and working mobile answers', async ({ page }) => {
   const localeRequests=[];
   page.on('request', request=>{if(request.url().includes('/i18n-public/'))localeRequests.push(request.url());});
   await page.setViewportSize({width:375,height:812});
   await page.goto('/tts/', {waitUntil:'networkidle'});
   const questions=page.locator('#faq-list .qa__q');
-  await expect(questions).toHaveCount(6);
+  await expect(questions).toHaveCount(7);
   for (const question of await questions.all()) {
     await question.click();
     await expect(question).toHaveAttribute('aria-expanded','true');
@@ -459,12 +459,13 @@ test('the refreshed TTS FAQ has six useful questions and working mobile answers'
   }
   await expect(page.locator('#faq-list')).toContainText('/setup');
   await expect(page.locator('#faq-list')).toContainText('/join');
+  await expect(page.locator('#faq-list')).toContainText('synthetic speech');
   await expect(page.locator('#faq-list')).not.toContainText('Payments are currently paused.');
   await questions.first().click();
   await expect(questions.first()).toHaveAttribute('aria-expanded','false');
   for (const locale of ['fr','es','de','tr','ar','zh','ru','ko']) {
     await page.goto(`/${locale}/tts/`);
-    await expect(page.locator('#faq-list .qa__q')).toHaveCount(6);
+    await expect(page.locator('#faq-list .qa__q')).toHaveCount(7);
     await expect(page.locator('#faq-list')).not.toContainText('Google HD');
   }
   expect(localeRequests.length).toBeGreaterThan(0);
