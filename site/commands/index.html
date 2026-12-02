@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../css/main-v43.css?v=8d37ec790906">
     <link rel="stylesheet" href="../css/commands-v1.css?v=fa085318d4a0">
     <link rel="stylesheet" href="../css/global-nav-v1.css?v=8ad92584b583">
-    <link rel="stylesheet" href="../css/commands-preview-v1.css?v=03cb8fa6dba3">
+    <link rel="stylesheet" href="../css/commands-preview-v1.css?v=9b371b8dda5d">
     <script>
       if (window.location.protocol !== 'file:' && /\/commands\/index\.html$/i.test(window.location.pathname)) {
         window.location.replace('/commands/' + window.location.search + window.location.hash);
@@ -157,7 +157,7 @@
     </article><article class="command-row" data-category="start">
       <div class="command-row__copy"><code>/queue</code>
       <p>View or manage the privacy-safe playback queue.</p>
-      <span class="command-row__usage">show · remove · clear · skip · pause · resume</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/queue show</samp></li><li><samp dir="ltr">/queue remove &lt;id&gt;</samp></li><li><samp dir="ltr">/queue clear</samp></li><li><samp dir="ltr">/queue skip</samp></li><li><samp dir="ltr">/queue pause</samp></li><li><samp dir="ltr">/queue resume</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="start">
       <div class="command-row__copy"><code>/shut-up</code>
@@ -170,9 +170,9 @@
       </div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="start">
-      <div class="command-row__copy"><code>/sound &lt;clip&gt;</code>
+      <div class="command-row__copy"><code>/sound</code>
       <p>Play a sound clip in the voice channel.</p>
-      </div>
+      <span class="command-row__usage">Optional name · lists sounds when omitted</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/sound [name]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="start">
       <div class="command-row__copy"><code>/setup</code>
@@ -183,24 +183,24 @@
       </section><section class="command-group" aria-labelledby="group-fun">
         <div class="command-group__head"><div><div class="command-group__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10c3 0 4 3 5 10 0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1 1-7 2-10 5-10Z"></path><path d="M6 10v4m-2-2h4m8-1h.01m3 2h.01"></path></svg><h3 id="group-fun">Fun &amp; games</h3><span class="command-group__count">10</span></div><p>Make the voice channel playful.</p></div></div>
         <div class="command-list"><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/joke &lt;language&gt;</code>
+      <div class="command-row__copy"><code>/joke &lt;language&gt; &lt;laughter&gt;</code>
       <p>Tell a short joke in the language you choose.</p>
-      <span class="command-row__usage">Optional engine · optional laughter</span></div>
+      <span class="command-row__usage">Laughter required (true or false) · optional engine</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/joke &lt;language&gt; &lt;laughter&gt; [engine]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/rizz &lt;language&gt;</code>
+      <div class="command-row__copy"><code>/rizz &lt;language&gt; &lt;engine&gt;</code>
       <p>Drop a pickup line in the language you choose.</p>
-      <span class="command-row__usage">Engine required · optional sound</span></div>
+      <span class="command-row__usage">Optional sound</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/rizz &lt;language&gt; &lt;engine&gt; [sound]</samp></li></ul></details></div>
       <span class="command-tag command-tag--premium" title="Premium" aria-label="Premium: Premium">Premium</span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/8-ball &lt;question&gt;</code>
+      <div class="command-row__copy"><code>/8-ball &lt;question&gt; &lt;language&gt; &lt;engine&gt;</code>
       <p>Ask the magic 8-ball a yes/no question.</p>
-      <span class="command-row__usage">Language · engine</span></div>
+      </div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/fortune</code>
+      <div class="command-row__copy"><code>/fortune &lt;language&gt; &lt;engine&gt;</code>
       <p>Read a fortune out loud.</p>
-      <span class="command-row__usage">Language · engine</span></div>
+      </div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
       <div class="command-row__copy"><code>/cast</code>
@@ -208,29 +208,29 @@
       <span class="command-row__usage">Voice channel required</span></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/fact</code>
+      <div class="command-row__copy"><code>/fact &lt;language&gt; &lt;engine&gt;</code>
       <p>Tell a random fun fact.</p>
-      <span class="command-row__usage">Language · engine</span></div>
+      </div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/wyr</code>
+      <div class="command-row__copy"><code>/wyr &lt;language&gt; &lt;engine&gt;</code>
       <p>Ask a would-you-rather question.</p>
-      <span class="command-row__usage">Language · engine</span></div>
+      </div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
       <div class="command-row__copy"><code>/birthday</code>
       <p>Set, show or clear your birthday greeting.</p>
-      <span class="command-row__usage">set · clear · show</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/birthday set &lt;day&gt; &lt;month&gt;</samp></li><li><samp dir="ltr">/birthday clear</samp></li><li><samp dir="ltr">/birthday show</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="fun">
       <div class="command-row__copy"><code>/game</code>
       <p>Start a voice or text minigame with the server.</p>
-      <span class="command-row__usage">play · stop · list · leaderboard · stats</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/game play</samp></li><li><samp dir="ltr">/game stop</samp></li><li><samp dir="ltr">/game list</samp></li><li><samp dir="ltr">/game leaderboard</samp></li><li><samp dir="ltr">/game stats</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span><span class="command-tag command-tag--premium" title="Optional Premium features; base access remains available without Premium." aria-label="Optional Premium features; base access remains available without Premium.">Premium extras</span></span>
     </article><article class="command-row" data-category="fun">
-      <div class="command-row__copy"><code>/randomizer</code>
+      <div class="command-row__copy"><code>/randomizer &lt;language&gt; &lt;engine&gt;</code>
       <p>Pick one option at random and say it out loud.</p>
-      <span class="command-row__usage">Options · language</span></div>
+      <span class="command-row__usage">options uses the first 50 non-empty comma-separated choices (1000 characters total) and takes precedence over amount · without options, amount (2–5) opens a form (120 characters per choice) · leave both blank to choose a count</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/randomizer &lt;language&gt; &lt;engine&gt; [amount] [options]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article></div>
       </section><section class="command-group" aria-labelledby="group-stats">
@@ -266,32 +266,32 @@
         <div class="command-list"><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/privacy</code>
       <p>Manage your personal data and opt-out preferences.</p>
-      <span class="command-row__usage">erase</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/privacy erase</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/translate</code>
       <p>Configure opt-in text translation.</p>
-      <span class="command-row__usage">text · language · speak-language · status · enable · disable · clear · map-add · map-remove · map-list · preview · opt-out</span></div>
+      <span class="command-row__usage">text (required text, optional locale) · preview (required text and locale, Manage Server) · Both require a translation provider · speak-language saves a preference that is not used during playback · language · status · enable · disable · clear · map-add · map-remove · map-list · opt-out</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/translate text &lt;text&gt; [locale]</samp></li><li><samp dir="ltr">/translate language &lt;locale&gt;</samp></li><li><samp dir="ltr">/translate speak-language &lt;locale&gt;</samp></li><li><samp dir="ltr">/translate status</samp></li><li><samp dir="ltr">/translate enable</samp></li><li><samp dir="ltr">/translate disable</samp></li><li><samp dir="ltr">/translate clear</samp></li><li><samp dir="ltr">/translate map-add &lt;source&gt; &lt;destination&gt; &lt;locale&gt;</samp></li><li><samp dir="ltr">/translate map-remove &lt;source&gt;</samp></li><li><samp dir="ltr">/translate map-list</samp></li><li><samp dir="ltr">/translate preview &lt;text&gt; &lt;locale&gt;</samp></li><li><samp dir="ltr">/translate opt-out &lt;active&gt;</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/voice</code>
       <p>Manage your personal voice, language, engine and effects.</p>
-      <span class="command-row__usage">set · config · list · favorite · unfavorite · favorites · recent · browse · reset · detection · opt-out · opt-in · preview · nickname · effect</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/voice set &lt;model&gt; [speed] [engine]</samp></li><li><samp dir="ltr">/voice config</samp></li><li><samp dir="ltr">/voice list</samp></li><li><samp dir="ltr">/voice favorite &lt;model&gt;</samp></li><li><samp dir="ltr">/voice unfavorite &lt;model&gt;</samp></li><li><samp dir="ltr">/voice favorites</samp></li><li><samp dir="ltr">/voice recent</samp></li><li><samp dir="ltr">/voice browse [query] [locale] [engine]</samp></li><li><samp dir="ltr">/voice reset</samp></li><li><samp dir="ltr">/voice detection &lt;active&gt;</samp></li><li><samp dir="ltr">/voice opt-out</samp></li><li><samp dir="ltr">/voice opt-in</samp></li><li><samp dir="ltr">/voice preview [model] [engine]</samp></li><li><samp dir="ltr">/voice nickname [name]</samp></li><li><samp dir="ltr">/voice effect &lt;effect&gt;</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span><span class="command-tag command-tag--premium" title="Optional Premium features; base access remains available without Premium." aria-label="Optional Premium features; base access remains available without Premium.">Premium extras</span></span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/config</code>
       <p>Manage server-wide Vozen settings.</p>
-      <span class="command-row__usage">tts-channel · auto-read · max-chars · rate-limit · role · priority-role · blocked-role · enabled · x-said · auto-join · read-bots · voice-channel-reading · anti-spam · streaks · soundboard · vote-reminders · greet · greet-language · default-voice · language · show · reset · block-word add · block-word remove</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/config tts-channel &lt;channel&gt;</samp></li><li><samp dir="ltr">/config auto-read &lt;active&gt;</samp></li><li><samp dir="ltr">/config max-chars &lt;value&gt;</samp></li><li><samp dir="ltr">/config rate-limit &lt;value&gt;</samp></li><li><samp dir="ltr">/config role [role]</samp></li><li><samp dir="ltr">/config priority-role [role]</samp></li><li><samp dir="ltr">/config blocked-role [role]</samp></li><li><samp dir="ltr">/config enabled &lt;active&gt;</samp></li><li><samp dir="ltr">/config x-said &lt;active&gt;</samp></li><li><samp dir="ltr">/config auto-join &lt;active&gt;</samp></li><li><samp dir="ltr">/config read-bots &lt;active&gt;</samp></li><li><samp dir="ltr">/config voice-channel-reading &lt;active&gt;</samp></li><li><samp dir="ltr">/config anti-spam &lt;active&gt;</samp></li><li><samp dir="ltr">/config streaks &lt;active&gt;</samp></li><li><samp dir="ltr">/config soundboard &lt;active&gt;</samp></li><li><samp dir="ltr">/config vote-reminders &lt;active&gt;</samp></li><li><samp dir="ltr">/config greet &lt;active&gt;</samp></li><li><samp dir="ltr">/config greet-language &lt;language&gt;</samp></li><li><samp dir="ltr">/config default-voice &lt;model&gt;</samp></li><li><samp dir="ltr">/config language &lt;locale&gt;</samp></li><li><samp dir="ltr">/config show</samp></li><li><samp dir="ltr">/config reset</samp></li><li><samp dir="ltr">/config block-word add &lt;word&gt;</samp></li><li><samp dir="ltr">/config block-word remove &lt;word&gt;</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Admin" aria-label="Admin: Admin">Admin</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/pronunciation</code>
       <p>Teach Vozen how to say a word in your messages.</p>
-      <span class="command-row__usage">add · remove · list</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/pronunciation add [term] [say]</samp></li><li><samp dir="ltr">/pronunciation remove &lt;term&gt;</samp></li><li><samp dir="ltr">/pronunciation list</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/server-pronunciation</code>
       <p>Manage pronunciations for everyone in the server.</p>
-      <span class="command-row__usage">add · remove · list</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/server-pronunciation add [term] [say]</samp></li><li><samp dir="ltr">/server-pronunciation remove &lt;term&gt;</samp></li><li><samp dir="ltr">/server-pronunciation list</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--admin" title="Admin" aria-label="Admin: Admin">Admin</span><span class="command-tag command-tag--premium" title="Optional Premium features; base access remains available without Premium." aria-label="Optional Premium features; base access remains available without Premium.">Premium extras</span></span>
     </article></div>
       </section><section class="command-group" aria-labelledby="group-premium">
@@ -299,12 +299,12 @@
         <div class="command-list"><article class="command-row" data-category="premium">
       <div class="command-row__copy"><code>/premium</code>
       <p>Check Premium status or activate a server licence.</p>
-      <span class="command-row__usage">info · activate · deactivate</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/premium info</samp></li><li><samp dir="ltr">/premium activate</samp></li><li><samp dir="ltr">/premium deactivate</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free" aria-label="Free: Free">Free</span>
     </article><article class="command-row" data-category="premium">
       <div class="command-row__copy"><code>/transcribe</code>
       <p>Start or stop live voice transcription for consenting speakers.</p>
-      <span class="command-row__usage">start · stop · revoke</span></div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/transcribe start [language]</samp></li><li><samp dir="ltr">/transcribe stop</samp></li><li><samp dir="ltr">/transcribe revoke</samp></li></ul></details></div>
       <span class="command-tag command-tag--premium" title="Premium" aria-label="Premium: Premium">Premium</span>
     </article><article class="command-row" data-category="premium">
       <div class="command-row__copy"><code>/redeem &lt;code&gt;</code>
@@ -345,10 +345,10 @@
         <div class="command-list"><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/play</code>
       <p>Start a Vozen station</p>
-      <span class="command-row__usage">station</span></div>
+      <span class="command-row__usage">station</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/play [station]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span><span class="command-tag command-tag--premium" title="My Station requires Premium; Plus or Premium increases station-change allowances." aria-label="My Station requires Premium; Plus or Premium increases station-change allowances.">Premium extras</span></span>
     </article><article class="command-row" data-category="playback">
-      <div class="command-row__copy"><code>/station</code>
+      <div class="command-row__copy"><code>/station &lt;station&gt;</code>
       <p>Switch stations</p>
       <span class="command-row__usage">station (required)</span></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span><span class="command-tag command-tag--premium" title="My Station requires Premium; Plus or Premium increases station-change allowances." aria-label="My Station requires Premium; Plus or Premium increases station-change allowances.">Premium extras</span></span>
@@ -370,8 +370,8 @@
     </article><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/skip</code>
       <p>Skip or vote to skip the current track</p>
-      </div>
-      <span class="command-tag command-tag--premium" title="Requires Vozen Plus or Premium on this server; the server's skip policy still applies." aria-label="Premium: Requires Vozen Plus or Premium on this server; the server's skip policy still applies.">Premium</span>
+      <span class="command-row__usage">Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote.</span></div>
+      <span class="command-tag command-tag--premium" title="Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote." aria-label="Premium: Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote.">Premium</span>
     </article><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/stop</code>
       <p>Stop the station and leave the voice channel</p>
@@ -380,12 +380,12 @@
     </article><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/volume</code>
       <p>View or set the playback volume</p>
-      <span class="command-row__usage">level (0–100)</span></div>
+      <span class="command-row__usage">level (0–100)</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/volume [level]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span><span class="command-tag command-tag--premium" title="Viewing the volume is free; changing the call volume requires Premium on this server." aria-label="Viewing the volume is free; changing the call volume requires Premium on this server.">Premium extras</span></span>
     </article><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/sleep</code>
       <p>View, set or cancel the sleep timer</p>
-      <span class="command-row__usage">minutes (1–720) · cancel</span></div>
+      <span class="command-row__usage">minutes (1–720) · cancel</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/sleep [minutes] [cancel]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="playback">
       <div class="command-row__copy"><code>/panel</code>
@@ -408,7 +408,7 @@
     </article><article class="command-row" data-category="library">
       <div class="command-row__copy"><code>/library</code>
       <p>View or remove your ratings in this server</p>
-      <span class="command-row__usage">page · remove · clear</span></div>
+      <span class="command-row__usage">page · remove · clear</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/library [page] [remove] [clear]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article></div>
       </section><section class="command-group" aria-labelledby="group-stats">
@@ -429,17 +429,17 @@
         <div class="command-list"><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/privacy</code>
       <p>Control your server listening statistics</p>
-      <span class="command-row__usage">enabled · visible · erase</span></div>
+      <span class="command-row__usage">enabled · visible · erase</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/privacy [enabled] [visible] [erase]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/radio-mode</code>
       <p>Choose how Music behaves in empty calls</p>
-      <span class="command-row__usage">mode (session / always / auto_join) · channel</span></div>
+      <span class="command-row__usage">mode (session / always / auto_join) · channel</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/radio-mode [mode] [channel]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span><span class="command-tag command-tag--premium" title="A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote." aria-label="A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote.">Premium extras</span></span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/skip-settings</code>
       <p>View or change this server's skip settings</p>
-      <span class="command-row__usage">access · mode · majority-scope · add-role · remove-role · clear-roles</span></div>
+      <span class="command-row__usage">access · mode · majority-scope · add-role · remove-role · clear-roles</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/skip-settings [access] [mode] [majority-scope] [add-role] [remove-role] [clear-roles]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="settings">
       <div class="command-row__copy"><code>/settings</code>
@@ -473,19 +473,19 @@
       </section></section><section id="catalogue-helper" aria-label="Vozen Helper commands"><h2>Vozen Helper commands</h2><section class="command-group" aria-labelledby="group-protection">
         <div class="command-group__head"><div><div class="command-group__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Z"></path><path d="m8 12 3 3 5-6"></path></svg><h3 id="group-protection">Protection</h3><span class="command-group__count">9</span></div><p>Review safety settings before they act in Discord.</p></div></div>
         <div class="command-list"><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/quarantine</code>
+      <div class="command-row__copy"><code>/quarantine &lt;user&gt;</code>
       <p>Remove a member's roles and quarantine them</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/quarantine &lt;user&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/unquarantine</code>
+      <div class="command-row__copy"><code>/unquarantine &lt;user&gt;</code>
       <p>Restore a quarantined member's roles</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/join-gate</code>
+      <div class="command-row__copy"><code>/join-gate &lt;enabled&gt;</code>
       <p>Configure the bounded new-member join gate</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/join-gate &lt;enabled&gt; [role] [min_age_days]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage roles or Administrator." aria-label="Admin: Free plan. Requires manage roles or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
       <div class="command-row__copy"><code>/verify-panel</code>
@@ -495,7 +495,7 @@
     </article><article class="command-row" data-category="protection">
       <div class="command-row__copy"><code>/lockdown</code>
       <p>Lock text channels for @everyone</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/lockdown [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
       <div class="command-row__copy"><code>/unlock</code>
@@ -503,19 +503,19 @@
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/anti-raid</code>
+      <div class="command-row__copy"><code>/anti-raid &lt;enabled&gt;</code>
       <p>Configure the bounded join-burst anti-raid response</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/anti-raid &lt;enabled&gt; [joins] [window_seconds] [incident_minutes]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/security-mode</code>
+      <div class="command-row__copy"><code>/security-mode &lt;shadow&gt;</code>
       <p>Enable or disable shadow mode for high-risk security responses</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="protection">
-      <div class="command-row__copy"><code>/anti-nuke</code>
+      <div class="command-row__copy"><code>/anti-nuke &lt;enabled&gt;</code>
       <p>Configure the audit-log destructive-action guard</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/anti-nuke &lt;enabled&gt; [actions] [window_seconds]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article></div>
       </section><section class="command-group" aria-labelledby="group-community">
@@ -523,10 +523,10 @@
         <div class="command-list"><article class="command-row" data-category="community">
       <div class="command-row__copy"><code>/afk</code>
       <p>Set or clear your AFK status</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/afk [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/birthday-set</code>
+      <div class="command-row__copy"><code>/birthday-set &lt;month&gt; &lt;day&gt;</code>
       <p>Save your birthday day and month</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -538,7 +538,7 @@
     </article><article class="command-row" data-category="community">
       <div class="command-row__copy"><code>/rank</code>
       <p>Show a member's XP rank</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/rank [user]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span><span class="command-tag command-tag--premium" title="Premium unlocks custom rank-card styling; the default rank card is free." aria-label="Premium unlocks custom rank-card styling; the default rank card is free.">Premium extras</span></span>
     </article><article class="command-row" data-category="community">
       <div class="command-row__copy"><code>/leaderboard</code>
@@ -546,7 +546,7 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/leaderboard-privacy</code>
+      <div class="command-row__copy"><code>/leaderboard-privacy &lt;opt_out&gt;</code>
       <p>Choose whether your XP appears on the leaderboard</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -581,37 +581,37 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/starboard-set</code>
+      <div class="command-row__copy"><code>/starboard-set &lt;channel&gt;</code>
       <p>Configure the starboard channel (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/suggest</code>
+      <div class="command-row__copy"><code>/suggest &lt;text&gt;</code>
       <p>Submit a community suggestion</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/suggestion</code>
+      <div class="command-row__copy"><code>/suggestion &lt;id&gt; &lt;status&gt;</code>
       <p>Review a community suggestion (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage messages or Administrator." aria-label="Admin: Free plan. Requires manage messages or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/giveaway-start</code>
+      <div class="command-row__copy"><code>/giveaway-start &lt;prize&gt; &lt;duration&gt;</code>
       <p>Start a durable giveaway (staff)</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/giveaway-start &lt;prize&gt; &lt;duration&gt; [winners] [required_role]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/gstart</code>
+      <div class="command-row__copy"><code>/gstart &lt;prize&gt; &lt;duration&gt;</code>
       <p>Legacy alias for giveaway-start</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/gstart &lt;prize&gt; &lt;duration&gt; [winners] [required_role]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/giveaway-end</code>
+      <div class="command-row__copy"><code>/giveaway-end &lt;id&gt;</code>
       <p>End a giveaway now (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/gend</code>
+      <div class="command-row__copy"><code>/gend &lt;id&gt;</code>
       <p>Legacy alias for giveaway-end</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
@@ -626,24 +626,24 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/greroll</code>
+      <div class="command-row__copy"><code>/greroll &lt;id&gt;</code>
       <p>Reroll a finished giveaway</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/poll</code>
+      <div class="command-row__copy"><code>/poll &lt;question&gt; &lt;option1&gt; &lt;option2&gt;</code>
       <p>Create a multi-choice poll</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/poll &lt;question&gt; &lt;option1&gt; &lt;option2&gt; [option3] [option4] [option5] [duration]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/rolepanel</code>
+      <div class="command-row__copy"><code>/rolepanel &lt;title&gt; &lt;role1&gt;</code>
       <p>Create a self-role panel</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/rolepanel &lt;title&gt; &lt;role1&gt; [role2] [role3] [role4] [role5]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--admin" title="Free plan. Requires manage roles or Administrator." aria-label="Admin: Free plan. Requires manage roles or Administrator.">Admin</span><span class="command-tag command-tag--premium" title="Free: 3 role panels per server. Premium: 25." aria-label="Free: 3 role panels per server. Premium: 25.">Premium extras</span></span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-create</code>
+      <div class="command-row__copy"><code>/event-create &lt;name&gt; &lt;start&gt; &lt;location&gt;</code>
       <p>Create a native Discord scheduled event</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/event-create &lt;name&gt; &lt;start&gt; &lt;location&gt; [end] [description] [capacity]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires create events or Administrator." aria-label="Admin: Free plan. Requires create events or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
       <div class="command-row__copy"><code>/event-list</code>
@@ -651,35 +651,35 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-edit</code>
+      <div class="command-row__copy"><code>/event-edit &lt;event_id&gt;</code>
       <p>Edit a native Discord scheduled event</p>
-      </div>
-      <span class="command-tag command-tag--admin" title="Free plan. Requires create events or Administrator." aria-label="Admin: Free plan. Requires create events or Administrator.">Admin</span>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/event-edit &lt;event_id&gt; [name] [start] [end] [location] [description]</samp></li></ul></details></div>
+      <span class="command-tag command-tag--admin" title="Free plan. Requires manage events or Administrator." aria-label="Admin: Free plan. Requires manage events or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-register</code>
+      <div class="command-row__copy"><code>/event-register &lt;event_id&gt;</code>
       <p>Register yourself for a native Discord scheduled event</p>
-      </div>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-unregister</code>
+      <div class="command-row__copy"><code>/event-unregister &lt;event_id&gt;</code>
       <p>Remove yourself from a scheduled event</p>
-      </div>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-checkin</code>
+      <div class="command-row__copy"><code>/event-checkin &lt;event_id&gt;</code>
       <p>Check yourself in to a registered scheduled event</p>
-      </div>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-attendees</code>
+      <div class="command-row__copy"><code>/event-attendees &lt;event_id&gt;</code>
       <p>List registrations for a scheduled event</p>
-      </div>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires create events or Administrator." aria-label="Admin: Free plan. Requires create events or Administrator.">Admin</span>
     </article><article class="command-row" data-category="community">
-      <div class="command-row__copy"><code>/event-cancel</code>
+      <div class="command-row__copy"><code>/event-cancel &lt;event_id&gt;</code>
       <p>Cancel a native Discord scheduled event</p>
-      </div>
-      <span class="command-tag command-tag--admin" title="Free plan. Requires create events or Administrator." aria-label="Admin: Free plan. Requires create events or Administrator.">Admin</span>
+      <span class="command-row__usage">Copy the full event_id from /event-list</span></div>
+      <span class="command-tag command-tag--admin" title="Free plan. Requires manage events or Administrator." aria-label="Admin: Free plan. Requires manage events or Administrator.">Admin</span>
     </article></div>
       </section><section class="command-group" aria-labelledby="group-support">
         <div class="command-group__head"><div><div class="command-group__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="4"></rect><path d="m7 17-1 5 7-5m-6-9h10m-10 4h6"></path></svg><h3 id="group-support">Support</h3><span class="command-group__count">4</span></div><p>Set up private, auditable support conversations.</p></div></div>
@@ -691,15 +691,15 @@
     </article><article class="command-row" data-category="support">
       <div class="command-row__copy"><code>/ticket-config</code>
       <p>Configure ticket routing, transcripts and SLA (staff)</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/ticket-config [staff_role] [transcript_channel] [sla_minutes]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
     </article><article class="command-row" data-category="support">
       <div class="command-row__copy"><code>/ticket-update</code>
       <p>Update ticket category, priority or internal note</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/ticket-update [priority] [category] [note]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
     </article><article class="command-row" data-category="support">
-      <div class="command-row__copy"><code>/ticket-rate</code>
+      <div class="command-row__copy"><code>/ticket-rate &lt;score&gt;</code>
       <p>Rate a closed support ticket</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -712,72 +712,72 @@
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/modlogs</code>
+      <div class="command-row__copy"><code>/modlogs &lt;user&gt;</code>
       <p>Show a member's moderation history</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/warn</code>
+      <div class="command-row__copy"><code>/warn &lt;user&gt;</code>
       <p>Create a moderation warning</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/warn &lt;user&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/violation</code>
+      <div class="command-row__copy"><code>/violation &lt;user&gt; &lt;rule&gt;</code>
       <p>Record a policy violation</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/violation &lt;user&gt; &lt;rule&gt; [details]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/note</code>
+      <div class="command-row__copy"><code>/note &lt;user&gt; &lt;content&gt;</code>
       <p>Add a moderation note</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/reason</code>
+      <div class="command-row__copy"><code>/reason &lt;case&gt; &lt;reason&gt;</code>
       <p>Update a case reason</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/kick</code>
+      <div class="command-row__copy"><code>/kick &lt;user&gt;</code>
       <p>Kick a member</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/kick &lt;user&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires kick members or Administrator." aria-label="Admin: Free plan. Requires kick members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/ban</code>
+      <div class="command-row__copy"><code>/ban &lt;user&gt;</code>
       <p>Ban a member</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/ban &lt;user&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires ban members or Administrator." aria-label="Admin: Free plan. Requires ban members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/timeout</code>
+      <div class="command-row__copy"><code>/timeout &lt;user&gt;</code>
       <p>Timeout a member</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/timeout &lt;user&gt; [seconds] [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/tempban</code>
+      <div class="command-row__copy"><code>/tempban &lt;user&gt; &lt;duration&gt;</code>
       <p>Temporarily ban a member; automatically unban after the duration</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/tempban &lt;user&gt; &lt;duration&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires ban members or Administrator." aria-label="Admin: Free plan. Requires ban members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/softban</code>
-      <p>Ban and immediately unban a member to clear recent messages</p>
-      </div>
+      <div class="command-row__copy"><code>/softban &lt;user&gt;</code>
+      <p>Ban a member, then attempt to lift that ban</p>
+      <span class="command-row__usage">No message deletion</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/softban &lt;user&gt; [reason]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires ban members or Administrator." aria-label="Admin: Free plan. Requires ban members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/untimeout</code>
+      <div class="command-row__copy"><code>/untimeout &lt;user&gt;</code>
       <p>Remove a member timeout</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires moderate members or Administrator." aria-label="Admin: Free plan. Requires moderate members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/unban</code>
+      <div class="command-row__copy"><code>/unban &lt;user_id&gt;</code>
       <p>Unban a user</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires ban members or Administrator." aria-label="Admin: Free plan. Requires ban members or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/purge</code>
+      <div class="command-row__copy"><code>/purge &lt;count&gt;</code>
       <p>Delete recent messages</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage messages or Administrator." aria-label="Admin: Free plan. Requires manage messages or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/tag</code>
+      <div class="command-row__copy"><code>/tag &lt;name&gt;</code>
       <p>Show a saved tag</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -787,12 +787,12 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/tag-set</code>
+      <div class="command-row__copy"><code>/tag-set &lt;name&gt; &lt;content&gt;</code>
       <p>Create or update a tag</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/tag-delete</code>
+      <div class="command-row__copy"><code>/tag-delete &lt;name&gt;</code>
       <p>Delete a tag</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
@@ -802,9 +802,9 @@
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/workflow-create</code>
+      <div class="command-row__copy"><code>/workflow-create &lt;name&gt;</code>
       <p>Create a bounded message automation (staff)</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/workflow-create &lt;name&gt; [reply] [emoji] [contains]</samp></li></ul></details></div>
       <span class="command-row__tags"><span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span><span class="command-tag command-tag--premium" title="Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower." aria-label="Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower.">Premium extras</span></span>
     </article><article class="command-row" data-category="management">
       <div class="command-row__copy"><code>/workflow-list</code>
@@ -812,22 +812,22 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/workflow-dry-run</code>
+      <div class="command-row__copy"><code>/workflow-dry-run &lt;id&gt; &lt;message&gt;</code>
       <p>Preview a workflow without executing it (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/workflow-toggle</code>
+      <div class="command-row__copy"><code>/workflow-toggle &lt;id&gt; &lt;enabled&gt;</code>
       <p>Enable or disable a workflow immediately (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/workflow-delete</code>
+      <div class="command-row__copy"><code>/workflow-delete &lt;id&gt;</code>
       <p>Delete a message automation (staff)</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="management">
-      <div class="command-row__copy"><code>/slowmode</code>
+      <div class="command-row__copy"><code>/slowmode &lt;seconds&gt;</code>
       <p>Set channel slowmode</p>
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
@@ -842,7 +842,7 @@
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/language</code>
       <p>View or set the Helper language</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/language [locale]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/help</code>
@@ -852,7 +852,7 @@
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/setup</code>
       <p>Run the guided Helper setup for this server</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/setup [security] [support] [events] [community] [automate] [insights]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage server or Administrator." aria-label="Admin: Free plan. Requires manage server or Administrator.">Admin</span>
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/modules</code>
@@ -877,7 +877,7 @@
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/privacy</code>
       <p>Request your Helper data or erase voluntary data</p>
-      </div>
+      <span class="command-row__usage">data · erase</span><details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/privacy data</samp></li><li><samp dir="ltr">/privacy erase</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/permissions</code>
@@ -885,22 +885,22 @@
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="utilities">
-      <div class="command-row__copy"><code>/remind</code>
+      <div class="command-row__copy"><code>/remind &lt;time&gt; &lt;text&gt;</code>
       <p>Create a durable reminder</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/remind &lt;time&gt; &lt;text&gt; [repeat]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="utilities">
-      <div class="command-row__copy"><code>/crypto</code>
+      <div class="command-row__copy"><code>/crypto &lt;coins&gt;</code>
       <p>Show read-only CoinGecko prices</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/crypto &lt;coins&gt; [currency]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="utilities">
       <div class="command-row__copy"><code>/gas</code>
       <p>Show a read-only gas price from an approved RPC</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/gas [network]</samp></li></ul></details></div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
     </article><article class="command-row" data-category="utilities">
-      <div class="command-row__copy"><code>/search</code>
+      <div class="command-row__copy"><code>/search &lt;provider&gt; &lt;query&gt;</code>
       <p>Search an approved knowledge provider</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -915,12 +915,12 @@
       </div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage channels or Administrator." aria-label="Admin: Free plan. Requires manage channels or Administrator.">Admin</span>
     </article><article class="command-row" data-category="utilities">
-      <div class="command-row__copy"><code>/embed</code>
+      <div class="command-row__copy"><code>/embed &lt;title&gt; &lt;description&gt;</code>
       <p>Publish a safe embed in this channel (staff)</p>
-      </div>
+      <details class="command-row__syntax"><summary>Command syntax</summary><span>&lt;required&gt; · [optional]</span><ul><li><samp dir="ltr">/embed &lt;title&gt; &lt;description&gt; [color] [footer]</samp></li></ul></details></div>
       <span class="command-tag command-tag--admin" title="Free plan. Requires manage messages or Administrator." aria-label="Admin: Free plan. Requires manage messages or Administrator.">Admin</span>
     </article><article class="command-row" data-category="utilities">
-      <div class="command-row__copy"><code>/userinfo</code>
+      <div class="command-row__copy"><code>/userinfo &lt;user&gt;</code>
       <p>Show basic user information</p>
       </div>
       <span class="command-tag command-tag--free" title="Free plan. No command-specific staff permission required." aria-label="Free: Free plan. No command-specific staff permission required.">Free</span>
@@ -950,7 +950,7 @@
                 <ul class="commands-legend">
                   <li><span class="command-tag command-tag--free">Free</span><span>Available in the free core</span></li>
                   <li><span class="command-tag command-tag--premium">Premium</span><span>Needs Vozen Plus or server Premium</span></li>
-                  <li><span class="command-tag command-tag--admin">Admin</span><span>Requires Manage Server</span></li>
+                  <li><span class="command-tag command-tag--admin">Admin</span><span>Requires the Discord permissions for that action</span></li>
                 </ul>
               </div>
               <div class="commands-aside__note"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="commandAsideNote">Every command is registered from the Rust contract used by the live bot</p></div>
@@ -977,11 +977,11 @@
     <script defer="" src="../js/install-config-v1.js?v=8331c77a4ed5"></script>
     <script defer="" src="../js/tts-install-v1.js?v=40da3de42ed5"></script>
     <script defer="" src="../js/global-nav-v1.js?v=ee5e271d6879"></script>
-    <script defer="" src="../js/i18n-public-loader-v1.js?v=c0725d807322"></script>
+    <script defer="" src="../js/i18n-public-loader-v1.js?v=efc0093d0911"></script>
     <script defer="" src="../js/oauth-config.js?v=c602d9835d1d"></script>
     <script defer="" src="../js/main-v51.js?oauth=ecosystem-v3&amp;auth-tabs=1&amp;account-fast=1&amp;auth-race=1&amp;v=50d50822d58a"></script>
     <script defer="" src="../js/motion-v1.js?v=fb1f4a036091"></script>
-    <script defer="" src="../js/commands-v1.js?v=a68de3c69b45"></script>
+    <script defer="" src="../js/commands-v1.js?v=ec89cfaf2c2f"></script>
 
 
 

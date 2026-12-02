@@ -2,13 +2,21 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const registration=JSON.parse(readFileSync(new URL('./fixtures/command-registration.json',import.meta.url),'utf8'));
 
+function expectedSyntax(command) {
+  const root = `/${command.name}`;
+  return Object.entries(command.optionSyntax || {})
+    .filter(([path, options]) => path !== root || options.some(([, required]) => !required))
+    .map(([path, options]) => path + options.map(([name, required]) =>
+      required ? ` <${name}>` : ` [${name}]`).join(''));
+}
+
 test('TTS separates base access from optional Premium extras',async({page})=>{
   await page.goto('/commands/');
   for(const [name,access] of [['/voice','Free'],['/game','Free'],['/server-stats','Free'],['/server-pronunciation','Admin']]){
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
     await expect(row.locator('.command-tag')).toHaveText([access,'Premium extras']);
   }
-  for(const name of ['/rizz <language>','/transcribe','Transcribe voice message']){
+  for(const name of ['/rizz <language> <engine>','/transcribe','Transcribe voice message']){
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
     await expect(row.locator('.command-tag')).toHaveText(['Premium']);
   }
@@ -86,6 +94,17 @@ test('commands retain complete readable catalogues without JavaScript',async({br
     await expect(page.locator('.command-row')).toHaveCount(Object.values(registration).reduce((sum,bot)=>sum+bot.commands.length,0));
     await expect(page.locator('.command-row p').first()).toBeVisible();
     await expect(page.locator('#commandInspector')).toHaveCount(0);
+    for (const [product, { commands }] of Object.entries(registration)) {
+      const byName = new Map(await page.locator(`#catalogue-${product} .command-row`).evaluateAll(rows =>
+        rows.map(row => [
+          row.querySelector('code').textContent.split(' <')[0],
+          Array.from(row.querySelectorAll('.command-row__syntax samp'), item => item.textContent),
+        ])));
+      for (const command of commands) {
+        const name = command.type === 3 ? command.name : `/${command.name}`;
+        expect(byName.get(name), `${product} ${name} without JavaScript`).toEqual(expectedSyntax(command));
+      }
+    }
   } finally { await context.close(); }
 });
 
@@ -99,7 +118,11 @@ test('catalogues match the public registration snapshots, including subcommands 
     expect(names.map(name=>name.split(' <')[0]).sort()).toEqual(expected.sort());
     for(const command of registration[product].commands){
       const index=names.findIndex(name=>name==='/'+command.name||name.startsWith('/'+command.name+' <')||name===command.name);
-      for(const subcommand of command.subcommands||[])await expect(rows.nth(index).locator('.command-row__usage')).toContainText(subcommand);
+      const requiredArguments = (command.requiredOptions || []).map(option => ` <${option}>`).join('');
+      const commandTitle = command.type === 3 ? command.name : `/${command.name}${requiredArguments}`;
+      expect(names[index], `Required arguments for ${product} ${command.name}`).toBe(commandTitle);
+      const syntax = await rows.nth(index).locator('.command-row__syntax samp').allTextContents();
+      expect(syntax, `Argument syntax for ${product} ${command.name}`).toEqual(expectedSyntax(command));
       if(product==='helper'||product==='music'){
         const row=rows.nth(index);
         await expect(row.locator('p')).toHaveText(command.description);
@@ -143,7 +166,7 @@ test('official bot icons, Music access and three-way keyboard navigation',async(
   await page.locator('#commandSearch').fill('skip');
   const skip=page.locator('.command-row').filter({has:page.getByText('/skip',{exact:true})});
   await expect(skip.locator('.command-tag')).toHaveText(['Premium']);
-  await expect(skip.locator('.command-tag')).toHaveAttribute('title',/Plus or Premium/);
+  await expect(skip.locator('.command-tag')).toHaveAttribute('title',/Plus or server Premium/);
   await page.locator('#commandSearch').fill('');
   await expect(page.locator('.command-row')).toHaveCount(23);
 });

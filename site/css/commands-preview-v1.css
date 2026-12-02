@@ -164,3 +164,11 @@
   .commands-calm .command-product-picker__title { flex-direction: column; gap: 5px; }
   .commands-calm .command-product-picker button { min-height: 72px; font-size: 12px; }
 }
+
+.commands-calm .command-row__syntax { grid-column: 2 / -1; margin-top: 4px; color: #b9c6df; font: 400 12px/1.5 var(--f-body); }
+.command-row__syntax > summary { width: fit-content; color: #80edda; cursor: pointer; }
+.command-row__syntax > ul { margin-block: 4px 0; padding-inline-start: 1.3em; }
+.command-row__syntax samp { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .commands-calm .command-row__syntax { grid-column: 1 / -1; }
+}
