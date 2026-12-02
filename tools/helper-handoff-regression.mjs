@@ -23,6 +23,7 @@ async function scenario({ ready, repeated = 3, changeToken = false }) {
   const context = vm.createContext({
     Element,
     storedToken: () => token,
+    currentAuthRevision: () => 1,
     bootstrapHelperSession: () => promise,
     document: {
       addEventListener: (_event, callback) => { handler = callback; },
@@ -49,3 +50,74 @@ assert.equal(failed.navigations.length, 0, 'Failed session bridge must not navig
 assert.equal(failed.messages.length, 1, 'Failed bridge must display an accessible retry message');
 assert.equal((await scenario({ ready: true, changeToken: true })).navigations.length, 0, 'Changed/logged-out account must not navigate from a stale exchange');
 console.log('Helper handoff behavior passed: single navigation, visible failure, stale-account guard.');
+
+const bridgeStart = main.indexOf('  let helperSessionBridge = null;');
+assert.ok(bridgeStart >= 0 && start > bridgeStart, 'Helper bridge source boundary');
+let currentToken = 'fixture-alpha';
+let revision = 1;
+const requests = [];
+const runtime = vm.createContext({
+  AbortController,
+  PREMIUM_API_BASE: 'https://api.vozen.test',
+  window: { setTimeout, clearTimeout },
+  storedToken: () => currentToken,
+  currentAuthRevision: () => revision,
+  fetch: (_url, options) => new Promise((resolve, reject) => {
+    requests.push({ resolve, token: JSON.parse(options.body).token, signal: options.signal });
+    options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+  }),
+});
+vm.runInContext(main.slice(bridgeStart, start), runtime);
+const bridge = () => vm.runInContext('bootstrapHelperSession()', runtime);
+const existing = bridge();
+const duplicate = bridge();
+assert.equal(requests.length, 1, 'Only one call per current sign-in');
+requests[0].resolve({ ok: true });
+assert.deepEqual(await Promise.all([existing, duplicate]), [true, true]);
+currentToken = 'fixture-beta';
+revision++;
+const pending = bridge();
+assert.equal(requests[1].token, 'fixture-beta', 'A prior successful exchange must not cover the new sign-in');
+currentToken = 'fixture-gamma';
+revision++;
+const replacement = bridge();
+assert.equal(requests[1].signal.aborted, true, 'An obsolete pending exchange must be aborted');
+assert.equal(await pending, false);
+requests[2].resolve({ ok: false });
+assert.equal(await replacement, false);
+const retry = bridge();
+assert.equal(requests[3].token, 'fixture-gamma');
+requests[3].resolve({ ok: true });
+assert.equal(await retry, true);
+currentToken = 'fixture-delta';
+revision++;
+const loggingOut = bridge();
+vm.runInContext('clearHelperSessionBridge()', runtime);
+assert.equal(requests[4].signal.aborted, true, 'Logout cancels its pending exchange');
+assert.equal(await loggingOut, false);
+console.log('Helper session identity passed: duplicate requests, account replacement, retry, and logout.');
+
+const profileStart = main.indexOf('  function cacheNavData(');
+const profileEnd = main.indexOf('  function navDataForState(', profileStart);
+assert.ok(profileStart >= 0 && profileEnd > profileStart, 'Profile synchronisation source boundary');
+let nav = null;
+const updates = [];
+const profileContext = vm.createContext({
+  NAV_USER_KEY: 'nav',
+  AUTH_EXP_KEY: 'expiry',
+  readSessionValue: key => key === 'nav' ? nav : null,
+  writeSessionValue: (_key, value) => { nav = value; },
+  storedToken: () => 'fixture-profile-session',
+  currentAuthRevision: () => 1,
+  normalizedExpiry: () => 1,
+  persistAuth() {},
+  publishAuth: update => updates.push(JSON.parse(update.nav).user.username),
+});
+vm.runInContext(main.slice(profileStart, profileEnd), profileContext);
+vm.runInContext('cacheNavData({ user: { username: "Profile Alpha" } })', profileContext);
+vm.runInContext('cacheNavData({ user: { username: "Profile Alpha" } })', profileContext);
+nav = JSON.stringify({ user: { username: 'Profile received from another tab' } });
+vm.runInContext('cacheNavData({ user: { username: "Profile received from another tab" } })', profileContext);
+vm.runInContext('cacheNavData({ user: { username: "Profile Beta" } })', profileContext);
+assert.deepEqual(updates, ['Profile Alpha', 'Profile Beta'], 'Only a changed profile is broadcast');
+console.log('Repeated and cross-tab profile reads do not broadcast unchanged profiles.');

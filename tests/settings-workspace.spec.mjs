@@ -111,6 +111,57 @@ test('Settings keeps drafts across keyboard, history, profile writes, failed sav
  expect(writes.at(-1)).toEqual({deletedProfile:'123'});
 });
 
+for (const status of [401, 403, 503, 'network']) {
+  test(`TTS settings ignore a late ${status} save failure after changing servers`, async ({ page }) => {
+    const {writes} = await settingsFixture(page);
+    await page.route('https://api.vozen.org/api/dashboard/guilds', route => route.fulfill({
+      json: {guilds: [{id:'999',name:'Settings QA'}, {id:'998',name:'Second server QA'}]},
+    }));
+    await page.route('https://api.vozen.org/api/dashboard/guild/998', route => route.fulfill({
+      json: {config: {maxChars:420,ratePerMin:12,locale:'en',ttsChannelId:null,
+        defaultVoice:'',priorityRoleId:null,blockedRoleId:null}, capabilities:{},
+        options:{channels:[],voices:[],roles:[]}},
+    }));
+    let finishSave;
+    const pendingSave = new Promise(resolve => { finishSave = resolve; });
+    const originalEndpoint = 'https://api.vozen.org/api/dashboard/guild/999';
+    await page.route(originalEndpoint, async route => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      await pendingSave;
+      if (status === 'network') return route.abort('failed');
+      return route.fulfill({status, json:{error:'fixture failure'}});
+    });
+
+    await page.goto('/dashboard.html#/settings/limits');
+    const limit = page.locator('[data-k=maxChars]');
+    const selector = page.locator('#ttsServerSelect');
+    await expect(limit).toHaveValue('600');
+    await limit.fill('610');
+    const originalWrite = page.waitForRequest(request => request.url() === originalEndpoint && request.method() === 'POST');
+    await page.locator('#dashSave').click();
+    expect((await originalWrite).postDataJSON()).toEqual({maxChars:610});
+    page.once('dialog', dialog => dialog.accept());
+    await selector.selectOption('998');
+    await expect(limit).toHaveValue('420');
+
+    const completed = status === 'network'
+      ? page.waitForEvent('requestfailed', {predicate:request => request.url() === originalEndpoint})
+      : page.waitForResponse(response => response.url() === originalEndpoint && response.request().method() === 'POST');
+    finishSave();
+    await completed;
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(selector).toHaveValue('998');
+    await expect(limit).toHaveValue('420');
+    await expect(page.locator('#dashSave')).toBeDisabled();
+    const unexpectedDialogs = [];
+    page.on('dialog', dialog => { unexpectedDialogs.push(dialog.type()); void dialog.accept(); });
+    await selector.selectOption('999');
+    await expect(limit).toHaveValue('600');
+    expect(unexpectedDialogs).toEqual([]);
+    expect(writes).toEqual([]);
+  });
+}
+
 for(const section of ['reading','community','profiles','limits'])test(`Legacy ${section} links restore the selected server and section`,async({page})=>{
  const {writes}=await settingsFixture(page);
  await page.goto('/dashboard.html#/'+section);

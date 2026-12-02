@@ -1824,6 +1824,11 @@
   // Account page redesign (2026-11-29): section titles, plan scopes and billing messages.
   var accountPage = {
     "en": {
+      "account.oauthCancelled": "Discord authorization was cancelled or rejected. Select Log in with Discord to try again.",
+      "account.oauthMissing": "Discord did not complete sign-in. Select Log in with Discord to try again.",
+      "account.oauthUnverified": "This sign-in attempt expired or was not started by Vozen. Select Log in with Discord to try again.",
+      "account.sessionExpired": "Your Discord session expired. Select Log in with Discord to reconnect.",
+      "account.sessionEnded": "Your Discord session ended in another tab.",
       "account.botsTitle": "Your bots",
       "account.billingTitle": "Billing",
       "account.seePlans": "See plans",
@@ -1833,6 +1838,11 @@
       "account.savedLinks": "Saved links (no active license)"
     },
     "pt": {
+      "account.oauthCancelled": "A autorização do Discord foi cancelada ou recusada. Seleciona Entrar com Discord para tentar novamente.",
+      "account.oauthMissing": "O Discord não devolveu a informação necessária para iniciar sessão. Seleciona Entrar com Discord para tentar novamente.",
+      "account.oauthUnverified": "Esta tentativa de início de sessão expirou ou não foi iniciada pelo Vozen. Seleciona Entrar com Discord para tentar novamente.",
+      "account.sessionExpired": "A tua sessão no Discord expirou. Seleciona Entrar com Discord para voltares a ligar-te.",
+      "account.sessionEnded": "A tua sessão no Discord terminou noutro separador.",
       "account.botsTitle": "Os teus bots",
       "account.billingTitle": "Faturação",
       "account.seePlans": "Ver planos",
@@ -1842,6 +1852,11 @@
       "account.savedLinks": "Ligações guardadas (sem licença ativa)"
     },
     "fr": {
+      "account.oauthCancelled": "L’autorisation Discord a été annulée ou refusée. Sélectionnez Se connecter avec Discord pour réessayer.",
+      "account.oauthMissing": "Discord n’a pas terminé la connexion. Sélectionnez Se connecter avec Discord pour réessayer.",
+      "account.oauthUnverified": "Cette tentative de connexion a expiré ou n’a pas été lancée par Vozen. Sélectionnez Se connecter avec Discord pour réessayer.",
+      "account.sessionExpired": "Votre session Discord a expiré. Sélectionnez Se connecter avec Discord pour vous reconnecter.",
+      "account.sessionEnded": "Votre session Discord s’est terminée dans un autre onglet.",
       "account.botsTitle": "Vos bots",
       "account.billingTitle": "Facturation",
       "account.seePlans": "Voir les offres",
@@ -1851,6 +1866,11 @@
       "account.savedLinks": "Liens enregistrés (sans licence active)"
     },
     "es": {
+      "account.oauthCancelled": "La autorización de Discord se canceló o se rechazó. Selecciona Iniciar sesión con Discord para volver a intentarlo.",
+      "account.oauthMissing": "Discord no completó el inicio de sesión. Selecciona Iniciar sesión con Discord para volver a intentarlo.",
+      "account.oauthUnverified": "Este intento de inicio de sesión caducó o no se inició desde Vozen. Selecciona Iniciar sesión con Discord para volver a intentarlo.",
+      "account.sessionExpired": "Tu sesión de Discord ha caducado. Selecciona Iniciar sesión con Discord para volver a conectarte.",
+      "account.sessionEnded": "Tu sesión de Discord terminó en otra pestaña.",
       "account.botsTitle": "Tus bots",
       "account.billingTitle": "Facturación",
       "account.seePlans": "Ver planes",
@@ -1860,6 +1880,11 @@
       "account.savedLinks": "Enlaces guardados (sin licencia activa)"
     },
     "de": {
+      "account.oauthCancelled": "Die Discord-Autorisierung wurde abgebrochen oder abgelehnt. Wähle Mit Discord anmelden, um es erneut zu versuchen.",
+      "account.oauthMissing": "Discord hat die Anmeldung nicht abgeschlossen. Wähle Mit Discord anmelden, um es erneut zu versuchen.",
+      "account.oauthUnverified": "Dieser Anmeldeversuch ist abgelaufen oder wurde nicht von Vozen gestartet. Wähle Mit Discord anmelden, um es erneut zu versuchen.",
+      "account.sessionExpired": "Deine Discord-Sitzung ist abgelaufen. Wähle Mit Discord anmelden, um dich erneut anzumelden.",
+      "account.sessionEnded": "Deine Discord-Sitzung wurde in einem anderen Tab beendet.",
       "account.botsTitle": "Deine Bots",
       "account.billingTitle": "Abrechnung",
       "account.seePlans": "Pläne ansehen",
@@ -1869,6 +1894,11 @@
       "account.savedLinks": "Gespeicherte Verknüpfungen (ohne aktive Lizenz)"
     },
     "tr": {
+      "account.oauthCancelled": "Discord yetkilendirmesi iptal edildi veya reddedildi. Tekrar denemek için Discord ile giriş yap seçeneğini kullan.",
+      "account.oauthMissing": "Discord oturum açma işlemini tamamlamadı. Tekrar denemek için Discord ile giriş yap seçeneğini kullan.",
+      "account.oauthUnverified": "Bu giriş denemesinin süresi doldu veya deneme Vozen tarafından başlatılmadı. Discord ile giriş yap seçeneğini kullanarak tekrar dene.",
+      "account.sessionExpired": "Discord oturumunun süresi doldu. Yeniden bağlanmak için Discord ile giriş yap seçeneğini kullan.",
+      "account.sessionEnded": "Discord oturumun başka bir sekmede sona erdi.",
       "account.botsTitle": "Botların",
       "account.billingTitle": "Faturalandırma",
       "account.seePlans": "Planları gör",
@@ -1878,6 +1908,11 @@
       "account.savedLinks": "Kayıtlı bağlantılar (aktif lisans yok)"
     },
     "ar": {
+      "account.oauthCancelled": "أُلغي تفويض Discord أو رُفض. اختر تسجيل الدخول باستخدام Discord للمحاولة مجددًا.",
+      "account.oauthMissing": "لم يكمل Discord تسجيل الدخول. اختر تسجيل الدخول باستخدام Discord للمحاولة مجددًا.",
+      "account.oauthUnverified": "انتهت صلاحية محاولة تسجيل الدخول هذه أو لم يبدأها Vozen. اختر تسجيل الدخول باستخدام Discord للمحاولة مجددًا.",
+      "account.sessionExpired": "انتهت صلاحية جلسة Discord. اختر تسجيل الدخول باستخدام Discord لإعادة الاتصال.",
+      "account.sessionEnded": "انتهت جلسة Discord في علامة تبويب أخرى.",
       "account.botsTitle": "بوتاتك",
       "account.billingTitle": "الفوترة",
       "account.seePlans": "عرض الخطط",
@@ -1887,6 +1922,11 @@
       "account.savedLinks": "روابط محفوظة (بدون ترخيص نشط)"
     },
     "zh": {
+      "account.oauthCancelled": "Discord 授權已取消或遭拒絕。請選擇使用 Discord 登入以重試。",
+      "account.oauthMissing": "Discord 未完成登入。請選擇使用 Discord 登入以重試。",
+      "account.oauthUnverified": "這次登入嘗試已逾期或並非由 Vozen 發起。請選擇使用 Discord 登入以重試。",
+      "account.sessionExpired": "你的 Discord 工作階段已逾期。請選擇使用 Discord 登入以重新連線。",
+      "account.sessionEnded": "你的 Discord 工作階段已在另一個分頁結束。",
       "account.botsTitle": "你的機器人",
       "account.billingTitle": "帳單",
       "account.seePlans": "查看方案",
@@ -1896,6 +1936,11 @@
       "account.savedLinks": "已儲存的連結（無有效授權）"
     },
     "ru": {
+      "account.oauthCancelled": "Авторизация Discord была отменена или отклонена. Выберите Войти через Discord, чтобы повторить попытку.",
+      "account.oauthMissing": "Discord не завершил вход. Выберите Войти через Discord, чтобы повторить попытку.",
+      "account.oauthUnverified": "Попытка входа истекла или была начата не в Vozen. Выберите Войти через Discord, чтобы повторить попытку.",
+      "account.sessionExpired": "Срок действия сеанса Discord истёк. Выберите Войти через Discord, чтобы подключиться снова.",
+      "account.sessionEnded": "Ваш сеанс Discord завершился в другой вкладке.",
       "account.botsTitle": "Ваши боты",
       "account.billingTitle": "Оплата",
       "account.seePlans": "Посмотреть тарифы",
@@ -1905,6 +1950,11 @@
       "account.savedLinks": "Сохранённые привязки (без активной лицензии)"
     },
     "ko": {
+      "account.oauthCancelled": "Discord 인증이 취소되거나 거부되었습니다. 다시 시도하려면 Discord로 로그인을 선택하세요.",
+      "account.oauthMissing": "Discord에서 로그인이 완료되지 않았습니다. 다시 시도하려면 Discord로 로그인을 선택하세요.",
+      "account.oauthUnverified": "이 로그인 시도가 만료되었거나 Vozen에서 시작되지 않았습니다. 다시 시도하려면 Discord로 로그인을 선택하세요.",
+      "account.sessionExpired": "Discord 세션이 만료되었습니다. 다시 연결하려면 Discord로 로그인을 선택하세요.",
+      "account.sessionEnded": "다른 탭에서 Discord 세션이 종료되었습니다.",
       "account.botsTitle": "내 봇",
       "account.billingTitle": "결제",
       "account.seePlans": "요금제 보기",

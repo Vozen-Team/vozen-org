@@ -1,5 +1,58 @@
 import {test,expect} from '@playwright/test';
 
+for (const sameAccount of [true, false]) {
+  test(`Helper reads the account and server after losing a switch response (same account: ${sameAccount})`, async ({page}) => {
+    const guilds = [
+      {id:'999',name:'Alpha QA',permissions:'32',canManage:true},
+      {id:'998',name:'Beta QA',permissions:'32',canManage:true},
+    ];
+    let activeGuild = '999';
+    let activeUser = 'owner';
+    let switchAttempts = 0;
+    await page.route('https://api.vozen.org/**', route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path.endsWith('/api/session/switch')) {
+        const target = route.request().postDataJSON().guild_id;
+        activeGuild = target;
+        if (target === '998') {
+          switchAttempts++;
+          if (!sameAccount) activeUser = 'different-owner';
+          return route.abort('failed');
+        }
+        return route.fulfill({json:{ok:true,guildId:activeGuild}});
+      }
+      if (path.endsWith('/api/me')) return route.fulfill({
+        json:{id:activeUser,guildId:activeGuild,expiresAt:'2099-01-01T00:00:00Z',dbOk:true},
+      });
+      if (path.endsWith('/api/guilds')) return route.fulfill({json:{guilds}});
+      if (path.endsWith('/api/config/features')) return route.fulfill({json:{guildId:activeGuild,features:[]}});
+      if (path.endsWith('/api/guild-context')) return route.fulfill({json:{
+        guildId:activeGuild,name:guilds.find(guild=>guild.id===activeGuild).name,
+        channels:[],roles:[],hierarchy:{known:true},capabilities:{},
+      }});
+      if (path.endsWith('/api/quotas')) return route.fulfill({json:{plan:'Free',limits:{},usage:{}}});
+      if (path.endsWith('/api/cases')) return route.fulfill({json:{cases:[]}});
+      if (path.endsWith('/api/audit')) return route.fulfill({json:{events:[]}});
+      if (path.endsWith('/api/activity')) return route.fulfill({json:{activity:[]}});
+      return route.fulfill({json:{guildId:activeGuild,totalCases:0}});
+    });
+    await page.route('https://static.cloudflareinsights.com/**', route => route.fulfill({body:''}));
+    await page.goto('/panel/helper-tracker/#/servers');
+    await page.locator('.vozen-server-picker .vp-server').filter({hasText:'Alpha QA'}).click();
+    const currentServer = page.locator('.workspace-server-picker select');
+    await expect(currentServer).toHaveValue('999');
+    await currentServer.selectOption('998');
+    if (sameAccount) {
+      await expect(currentServer).toHaveValue('998');
+      await expect(currentServer).toHaveAttribute('title','Beta QA');
+    } else {
+      await page.waitForURL('**/account/');
+      await expect(currentServer).toHaveCount(0);
+    }
+    expect(switchAttempts).toBe(1);
+  });
+}
+
 for(const product of ['tts','helper']) for(const width of [320,768,1440,1910]) test(`${product} real server picker preserves scale and selection at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:1000});
   let activeGuild = '999';
