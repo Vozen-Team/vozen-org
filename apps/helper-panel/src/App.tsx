@@ -2558,18 +2558,22 @@ function App() {
       switchingGuild.current = true;
       setStatus('loading');
       await api.switchGuild(guildId);
-      if (me) rememberGuild(guildStorage(), me.id, guildId);
-      if (nextPath) navigatePanel(nextPath);
-      window.location.reload();
     } catch (cause) {
-      switchingGuild.current = false;
-      // A lost response may still have rotated the shared cookie. Never expose
-      // the old form until its server identity has been confirmed again.
+      // The session may have moved even when the response did not arrive.
+      // Resume only from a server confirmed for the same account.
       const actual = await api.me().catch(() => null);
-      if (actual?.guildId === me?.guildId && actual?.id === me?.id) setStatus('ready');
-      else { setMe(null); setStatus('error'); }
-      setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not switch server.')));
+      const confirmedGuild = me && actual?.id === me.id ? actual.guildId : undefined;
+      if (confirmedGuild !== guildId) {
+        switchingGuild.current = false;
+        if (confirmedGuild && confirmedGuild === me?.guildId) setStatus('ready');
+        else { setMe(null); setStatus('error'); }
+        setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not switch server.')));
+        return;
+      }
     }
+    if (me) rememberGuild(guildStorage(), me.id, guildId);
+    if (nextPath) navigatePanel(nextPath);
+    window.location.reload();
   }
   function editSettings(next: Partial<SettingsDraft>, delay = 0) {
     if (!route.key || detailLoading || detailError || repairingDetail.current) return;

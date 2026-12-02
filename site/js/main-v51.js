@@ -676,6 +676,7 @@
   const TOK_KEY = "vozen.ecosystem.dtoken";
   const LEGACY_TOK_KEY = "vozen.dtoken";
   const STATE_KEY = "vozen.oauthstate";
+  const MUSIC_RETURN_STATE_KEY = "vozen.oauthmusicstate";
   const NAV_USER_KEY = "vozen.navuser";
   const ECOSYSTEM_OAUTH = window.VOZEN_ECOSYSTEM_OAUTH || {};
   const ECOSYSTEM_CLIENT_ID = typeof ECOSYSTEM_OAUTH.clientId === "string" ? ECOSYSTEM_OAUTH.clientId.trim() : "";
@@ -876,7 +877,7 @@
   }
   resetStaleOAuthSession();
   let panelState = { mode: "hidden" };
-  let oauthReturnMessage = "";
+  let oauthReturnMessageKey = "";
 
   // Billing ships independently from the long-lived i18n bundle. Keep a small English fallback
   // here so a browser holding the previous four-hour i18n cache never renders raw billing keys.
@@ -947,6 +948,7 @@
     void bootstrapHelperSession(token);
   }
   function clearAuthCache() {
+    clearHelperSessionBridge();
     clearMusicSession();
     const revision = nextAuthRevision();
     writeSessionValue(TOK_KEY, null);
@@ -1007,37 +1009,50 @@
   // The account page is the single sign-in surface for the Vozen ecosystem.
   // Establish the same-site Helper cookie before sending someone into the
   // dashboard so the panel does not ask for a second Discord login.
-  let helperSessionBridgePromise = null;
-  let helperSessionReady = false;
+  let helperSessionBridge = null;
+  function clearHelperSessionBridge() {
+    const bridge = helperSessionBridge;
+    helperSessionBridge = null;
+    bridge?.controller?.abort();
+  }
+
   async function bootstrapHelperSession(token = storedToken()) {
-    if (!token || !PREMIUM_API_BASE) return false;
-    if (helperSessionReady) return true;
-    if (helperSessionBridgePromise) return helperSessionBridgePromise;
+    if (!token || token !== storedToken() || !PREMIUM_API_BASE) return false;
+    const revision = currentAuthRevision();
+    if (helperSessionBridge?.token === token && helperSessionBridge.revision === revision) {
+      return helperSessionBridge.promise;
+    }
+    clearHelperSessionBridge();
 
     const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const bridge = { token, revision, controller, promise: null };
+    helperSessionBridge = bridge;
     const timer = controller ? window.setTimeout(() => controller.abort(), 5000) : 0;
-    helperSessionBridgePromise = fetch(PREMIUM_API_BASE + "/rust/api/session/vozen", {
+    bridge.promise = fetch(PREMIUM_API_BASE + "/rust/api/session/vozen", {
       method: "POST",
       cache: "no-store",
       credentials: "include",
-      // Navigation is never blocked by this exchange. Keep this small request
-      // alive when the browser supports it so the Helper can reuse the cookie.
+      // Keep the exchange alive during regular navigation. A sign-in change
+      // aborts it so the new sign-in can establish its own session.
       keepalive: true,
       headers: { Accept: "application/json", "Content-Type": "application/json" },
       body: JSON.stringify({ token }),
       ...(controller ? { signal: controller.signal } : {}),
     })
-      .then((response) => {
-        helperSessionReady = response.ok;
-        return helperSessionReady;
-      })
+      .then((response) =>
+        response.ok && helperSessionBridge === bridge &&
+        storedToken() === token && currentAuthRevision() === revision,
+      )
       .catch(() => false)
+      .then((ready) => {
+        if (!ready && helperSessionBridge === bridge) helperSessionBridge = null;
+        return ready;
+      })
       .finally(() => {
         if (timer) window.clearTimeout(timer);
-        if (!helperSessionReady) helperSessionBridgePromise = null;
       });
 
-    return helperSessionBridgePromise;
+    return bridge.promise;
   }
 
   let helperSessionHandoffWired = false;
@@ -1082,6 +1097,8 @@
         const token = storedToken();
         if (!token) return;
 
+        const revision = currentAuthRevision();
+        const isCurrentSession = () => storedToken() === token && currentAuthRevision() === revision;
         const href = target.href;
         if (!href) return;
 
@@ -1096,12 +1113,12 @@
           .then((ready) => {
             // A failed exchange must leave the account intact, not enter a
             // panel/account redirect loop. Do not navigate after logout either.
-            if (storedToken() !== token) return;
+            if (!isCurrentSession()) return;
             if (ready) window.location.assign(href);
             else showHelperHandoffError(target);
           })
           .catch(() => {
-            if (storedToken() === token) showHelperHandoffError(target);
+            if (isCurrentSession()) showHelperHandoffError(target);
           })
           .finally(() => {
             helperNavigationPending = false;
@@ -1129,10 +1146,12 @@
     try {
       if (data && data.user) {
         const nav = JSON.stringify({ user: data.user });
+        const changed = nav !== readSessionValue(NAV_USER_KEY);
         writeSessionValue(NAV_USER_KEY, nav);
         const token = storedToken();
         if (token) persistAuth(token, currentAuthRevision(), normalizedExpiry(readSessionValue(AUTH_EXP_KEY)), nav);
-        publishAuth({ type: "profile", nav, revision: currentAuthRevision() });
+        // A tab that just received this profile must not broadcast it back.
+        if (changed) publishAuth({ type: "profile", nav, revision: currentAuthRevision() });
       } else {
         writeSessionValue(NAV_USER_KEY, null);
       }
@@ -1162,7 +1181,6 @@
   function login(options = {}) {
     if (!ECOSYSTEM_CLIENT_ID || ECOSYSTEM_CLIENT_ID === "YOUR_CLIENT_ID") {
       const message = "Vozen Ecosystem login is not configured yet. Please try again after the site administrator completes the Discord setup.";
-      oauthReturnMessage = message;
       if (IS_ACCOUNT) setPanel({ mode: "anon", message });
       else window.location.href = "/account/";
       return null;
@@ -1176,6 +1194,9 @@
     }
     try {
       sessionStorage.setItem(STATE_KEY, state);
+      const isMusicReturn = IS_ACCOUNT && options?.billing !== true &&
+        new URLSearchParams(location.search).get("music") === "1";
+      writeSessionValue(MUSIC_RETURN_STATE_KEY, isMusicReturn ? state : null);
       if (options && options.billing === true) {
         const request = billingRequest;
         if (request && ["plus", "premium"].includes(request.plan) && ["monthly", "yearly"].includes(request.interval)) {
@@ -1212,6 +1233,7 @@
     }
     clearAuthCache();
     writeSessionValue(STATE_KEY, null);
+    writeSessionValue(MUSIC_RETURN_STATE_KEY, null);
     publishAuth({ type: "logout" });
     if (IS_ACCOUNT) {
       window.location.href = "/";
@@ -1249,25 +1271,29 @@
       expected = sessionStorage.getItem(STATE_KEY);
       sessionStorage.removeItem(STATE_KEY);
     } catch {}
-    history.replaceState(null, "", location.pathname + location.search); // fragment fora do URL
+    const returnToMusic = IS_ACCOUNT && expected && st === expected && readSessionValue(MUSIC_RETURN_STATE_KEY) === expected;
+    writeSessionValue(MUSIC_RETURN_STATE_KEY, null);
+    const search = new URLSearchParams(location.search);
+    if (returnToMusic) search.set("music", "1");
+    history.replaceState(null, "", location.pathname + (search.size ? "?" + search : ""));
     if (p.has("error")) {
-      oauthReturnMessage = "Discord authorization was cancelled or rejected. Select Log in to try again.";
+      oauthReturnMessageKey = "account.oauthCancelled";
       return null;
     }
     if (!tok) {
-      oauthReturnMessage = "Discord did not return a login token. Select Log in to try again.";
+      oauthReturnMessageKey = "account.oauthMissing";
       return null;
     }
     // CSRF: exige um `state` guardado que bata certo. Sem ele (ou diferente) => descarta o
     // token — nunca aceitamos um fragment que não conseguimos verificar como nosso.
     if (!expected || st !== expected) {
-      oauthReturnMessage = "This login response expired or was not started by Vozen. Select Log in to try again.";
+      oauthReturnMessageKey = "account.oauthUnverified";
       return null;
     }
     const expiresAt = normalizedExpiry(
       Number.isFinite(expiresIn) && expiresIn > 0 ? Date.now() + expiresIn * 1000 : null,
     );
-    return { token: tok, state: st, expiresAt };
+    return { token: tok, state: st, expiresAt, returnToMusic };
   }
 
   function setPanel(s) {
@@ -1280,8 +1306,12 @@
 
   window.addEventListener("vozen:authsync", () => {
     const token = storedToken();
+    if (helperSessionBridge &&
+        (helperSessionBridge.token !== token || helperSessionBridge.revision !== currentAuthRevision())) {
+      clearHelperSessionBridge();
+    }
     if (!token) {
-      if (IS_ACCOUNT) setPanel({ mode: "anon", message: "Your Discord session ended in another tab." });
+      if (IS_ACCOUNT) setPanel({ mode: "anon", messageKey: "account.sessionEnded" });
       else renderNavLogin(null);
       return;
     }
@@ -1353,7 +1383,7 @@
       // always "/dashboard") and the charset already rejects dots, so no real host could
       // be named — but this is the check that stops it becoming an open redirect the day
       // returnTo ever comes from somewhere less trusted.
-      if (rt && /^\/[A-Za-z0-9_-][A-Za-z0-9/_-]*$/.test(rt)) {
+      if (!fromHash.returnToMusic && rt && /^\/[A-Za-z0-9_-][A-Za-z0-9/_-]*$/.test(rt)) {
         location.replace(rt);
         return;
       }
@@ -1361,7 +1391,7 @@
     const tok = storedToken();
     if (!tok) {
       if (IS_ACCOUNT) {
-        setPanel({ mode: "anon", message: oauthReturnMessage });
+        setPanel({ mode: "anon", messageKey: oauthReturnMessageKey });
         return;
       }
       setPanel({ mode: "hidden" });
@@ -1382,17 +1412,17 @@
       if (res.status === 401) {
         if (storedToken() === tok) clearAuthCache();
         else return;
-        if (IS_ACCOUNT) {
-          setPanel({ mode: "anon", message: "Your Discord session expired. Select Log in to reconnect." });
-          return;
-        }
-        setPanel({ mode: "anon", message: "Your Discord session expired. Select Log in to reconnect." });
+        setPanel({ mode: "anon", messageKey: "account.sessionExpired" });
         return;
       }
       if (!res.ok) throw new Error("http " + res.status);
       const data = await res.json();
       if (loadRevision !== panelLoadRevision || storedToken() !== tok) return;
       setPanel({ mode: "ok", data });
+      if (fromHash?.returnToMusic) {
+        document.querySelector("a.account-task--music")?.click();
+        return;
+      }
       if (await resumeBillingReturn()) return;
       const purchase = readBillingIntent();
       if (purchase) {
@@ -1655,7 +1685,8 @@
       // Estado dormente da página da conta: backend ainda não configurado.
       body = `<p class="ppanel__meta">${t("panel.soon")}</p>`;
     } else if (panelState.mode === "anon") {
-      const authMessage = panelState.message || oauthReturnMessage;
+      const authMessageKey = panelState.messageKey || oauthReturnMessageKey;
+      const authMessage = panelState.message || (authMessageKey ? t(authMessageKey) : "");
       const authHint = authMessage ? `<p class="ppanel__meta ppanel__authhint" role="alert">${esc(authMessage)}</p>` : "";
       body =
         // Signed out, the page is just this card: the static hero is hidden, so the card owns the h1.

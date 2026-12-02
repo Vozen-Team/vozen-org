@@ -1577,6 +1577,7 @@
         body: JSON.stringify(patch),
       })
         .then(function (res) {
+          if (!formEl.isConnected) return;
           if (res.status === 401) {
             clearToken();
             renderLogin("dashboard.expired");
@@ -1613,6 +1614,7 @@
           }
         })
         .catch(function () {
+          if (!formEl.isConnected) return;
           refresh();
           setStatus(t("dashboard.saveFail"), "err");
         });
