@@ -13,7 +13,15 @@
         "description": "Start a Vozen station",
         "access": "Free",
         "permission": "",
-        "premiumExtras": "My Station requires Premium; Plus or Premium increases station-change allowances."
+        "premiumExtras": "My Station requires Premium; Plus or Premium increases station-change allowances.",
+        "optionSyntax": {
+          "/play": [
+            [
+              "station",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "station",
@@ -25,7 +33,18 @@
         "description": "Switch stations",
         "access": "Free",
         "permission": "",
-        "premiumExtras": "My Station requires Premium; Plus or Premium increases station-change allowances."
+        "premiumExtras": "My Station requires Premium; Plus or Premium increases station-change allowances.",
+        "requiredOptions": [
+          "station"
+        ],
+        "optionSyntax": {
+          "/station": [
+            [
+              "station",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "nowplaying",
@@ -35,7 +54,10 @@
         "description": "Show the current track and credits",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/nowplaying": []
+        }
       },
       {
         "name": "pause",
@@ -45,7 +67,10 @@
         "description": "Pause the station",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/pause": []
+        }
       },
       {
         "name": "resume",
@@ -55,7 +80,10 @@
         "description": "Resume the station",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/resume": []
+        }
       },
       {
         "name": "skip",
@@ -65,7 +93,10 @@
         "description": "Skip or vote to skip the current track",
         "access": "Premium",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/skip": []
+        }
       },
       {
         "name": "stop",
@@ -75,7 +106,10 @@
         "description": "Stop the station and leave the voice channel",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/stop": []
+        }
       },
       {
         "name": "volume",
@@ -87,7 +121,15 @@
         "description": "View or set the playback volume",
         "access": "Free",
         "permission": "",
-        "premiumExtras": "Viewing the volume is free; changing the call volume requires Premium on this server."
+        "premiumExtras": "Viewing the volume is free; changing the call volume requires Premium on this server.",
+        "optionSyntax": {
+          "/volume": [
+            [
+              "level",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "sleep",
@@ -100,7 +142,19 @@
         "description": "View, set or cancel the sleep timer",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/sleep": [
+            [
+              "minutes",
+              false
+            ],
+            [
+              "cancel",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "panel",
@@ -110,7 +164,10 @@
         "description": "Show a fresh player panel",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/panel": []
+        }
       },
       {
         "name": "like",
@@ -120,7 +177,10 @@
         "description": "Like this recording",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/like": []
+        }
       },
       {
         "name": "dislike",
@@ -130,7 +190,10 @@
         "description": "Dislike this recording",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/dislike": []
+        }
       },
       {
         "name": "library",
@@ -144,7 +207,23 @@
         "description": "View or remove your ratings in this server",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/library": [
+            [
+              "page",
+              false
+            ],
+            [
+              "remove",
+              false
+            ],
+            [
+              "clear",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "profile",
@@ -154,7 +233,10 @@
         "description": "View your time-in-call profile",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/profile": []
+        }
       },
       {
         "name": "leaderboard",
@@ -164,7 +246,10 @@
         "description": "View this server's opted-in leaderboard",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/leaderboard": []
+        }
       },
       {
         "name": "privacy",
@@ -178,7 +263,23 @@
         "description": "Control your server listening statistics",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/privacy": [
+            [
+              "enabled",
+              false
+            ],
+            [
+              "visible",
+              false
+            ],
+            [
+              "erase",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "radio-mode",
@@ -191,7 +292,19 @@
         "description": "Choose how Music behaves in empty calls",
         "access": "Admin",
         "permission": "MANAGE_GUILD",
-        "premiumExtras": "A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote."
+        "premiumExtras": "A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote.",
+        "optionSyntax": {
+          "/radio-mode": [
+            [
+              "mode",
+              false
+            ],
+            [
+              "channel",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "skip-settings",
@@ -208,7 +321,35 @@
         "description": "View or change this server's skip settings",
         "access": "Admin",
         "permission": "MANAGE_GUILD",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/skip-settings": [
+            [
+              "access",
+              false
+            ],
+            [
+              "mode",
+              false
+            ],
+            [
+              "majority-scope",
+              false
+            ],
+            [
+              "add-role",
+              false
+            ],
+            [
+              "remove-role",
+              false
+            ],
+            [
+              "clear-roles",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "settings",
@@ -218,7 +359,10 @@
         "description": "Open this server's Music settings",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/settings": []
+        }
       },
       {
         "name": "help",
@@ -228,7 +372,10 @@
         "description": "Show Music commands",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/help": []
+        }
       },
       {
         "name": "support",
@@ -238,7 +385,10 @@
         "description": "Get Vozen support",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/support": []
+        }
       },
       {
         "name": "invite",
@@ -248,7 +398,10 @@
         "description": "Add Vozen Music to a server",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/invite": []
+        }
       },
       {
         "name": "feedback",
@@ -258,7 +411,10 @@
         "description": "Find where to send feedback",
         "access": "Free",
         "permission": "",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/feedback": []
+        }
       }
     ]
   },
@@ -269,42 +425,82 @@
       {
         "name": "invite",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/invite": []
+        }
       },
       {
         "name": "vote",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/vote": []
+        }
       },
       {
         "name": "help",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/help": []
+        }
       },
       {
         "name": "join",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/join": []
+        }
       },
       {
         "name": "leave",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/leave": []
+        }
       },
       {
         "name": "tts",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "text"
+        ],
+        "optionSyntax": {
+          "/tts": [
+            [
+              "text",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "tts-file",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "text"
+        ],
+        "optionSyntax": {
+          "/tts-file": [
+            [
+              "text",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "skip",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/skip": []
+        }
       },
       {
         "name": "queue",
@@ -316,57 +512,196 @@
           "skip",
           "pause",
           "resume"
-        ]
+        ],
+        "optionSyntax": {
+          "/queue show": [],
+          "/queue remove": [
+            [
+              "id",
+              true
+            ]
+          ],
+          "/queue clear": [],
+          "/queue skip": [],
+          "/queue pause": [],
+          "/queue resume": []
+        }
       },
       {
         "name": "shut-up",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/shut-up": []
+        }
       },
       {
         "name": "laugh",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/laugh": []
+        }
       },
       {
         "name": "joke",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "laughter"
+        ],
+        "optionSyntax": {
+          "/joke": [
+            [
+              "language",
+              true
+            ],
+            [
+              "laughter",
+              true
+            ],
+            [
+              "engine",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "rizz",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/rizz": [
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ],
+            [
+              "sound",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "sound",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/sound": [
+            [
+              "name",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "8-ball",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "question",
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/8-ball": [
+            [
+              "question",
+              true
+            ],
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "fortune",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/fortune": [
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "cast",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/cast": []
+        }
       },
       {
         "name": "fact",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/fact": [
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "wyr",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/wyr": [
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "birthday",
@@ -375,14 +710,31 @@
           "set",
           "clear",
           "show"
-        ]
+        ],
+        "optionSyntax": {
+          "/birthday set": [
+            [
+              "day",
+              true
+            ],
+            [
+              "month",
+              true
+            ]
+          ],
+          "/birthday clear": [],
+          "/birthday show": []
+        }
       },
       {
         "name": "privacy",
         "type": 1,
         "subcommands": [
           "erase"
-        ]
+        ],
+        "optionSyntax": {
+          "/privacy erase": []
+        }
       },
       {
         "name": "translate",
@@ -400,17 +752,88 @@
           "map-list",
           "preview",
           "opt-out"
-        ]
+        ],
+        "optionSyntax": {
+          "/translate text": [
+            [
+              "text",
+              true
+            ],
+            [
+              "locale",
+              false
+            ]
+          ],
+          "/translate language": [
+            [
+              "locale",
+              true
+            ]
+          ],
+          "/translate speak-language": [
+            [
+              "locale",
+              true
+            ]
+          ],
+          "/translate status": [],
+          "/translate enable": [],
+          "/translate disable": [],
+          "/translate clear": [],
+          "/translate map-add": [
+            [
+              "source",
+              true
+            ],
+            [
+              "destination",
+              true
+            ],
+            [
+              "locale",
+              true
+            ]
+          ],
+          "/translate map-remove": [
+            [
+              "source",
+              true
+            ]
+          ],
+          "/translate map-list": [],
+          "/translate preview": [
+            [
+              "text",
+              true
+            ],
+            [
+              "locale",
+              true
+            ]
+          ],
+          "/translate opt-out": [
+            [
+              "active",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "top-speakers",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/top-speakers": []
+        }
       },
       {
         "name": "server-stats",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/server-stats": []
+        }
       },
       {
         "name": "premium",
@@ -419,7 +842,12 @@
           "info",
           "activate",
           "deactivate"
-        ]
+        ],
+        "optionSyntax": {
+          "/premium info": [],
+          "/premium activate": [],
+          "/premium deactivate": []
+        }
       },
       {
         "name": "transcribe",
@@ -428,7 +856,17 @@
           "start",
           "stop",
           "revoke"
-        ]
+        ],
+        "optionSyntax": {
+          "/transcribe start": [
+            [
+              "language",
+              false
+            ]
+          ],
+          "/transcribe stop": [],
+          "/transcribe revoke": []
+        }
       },
       {
         "name": "voice",
@@ -449,7 +887,84 @@
           "preview",
           "nickname",
           "effect"
-        ]
+        ],
+        "optionSyntax": {
+          "/voice set": [
+            [
+              "model",
+              true
+            ],
+            [
+              "speed",
+              false
+            ],
+            [
+              "engine",
+              false
+            ]
+          ],
+          "/voice config": [],
+          "/voice list": [],
+          "/voice favorite": [
+            [
+              "model",
+              true
+            ]
+          ],
+          "/voice unfavorite": [
+            [
+              "model",
+              true
+            ]
+          ],
+          "/voice favorites": [],
+          "/voice recent": [],
+          "/voice browse": [
+            [
+              "query",
+              false
+            ],
+            [
+              "locale",
+              false
+            ],
+            [
+              "engine",
+              false
+            ]
+          ],
+          "/voice reset": [],
+          "/voice detection": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/voice opt-out": [],
+          "/voice opt-in": [],
+          "/voice preview": [
+            [
+              "model",
+              false
+            ],
+            [
+              "engine",
+              false
+            ]
+          ],
+          "/voice nickname": [
+            [
+              "name",
+              false
+            ]
+          ],
+          "/voice effect": [
+            [
+              "effect",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "config",
@@ -479,27 +994,175 @@
           "reset",
           "block-word add",
           "block-word remove"
-        ]
+        ],
+        "optionSyntax": {
+          "/config tts-channel": [
+            [
+              "channel",
+              true
+            ]
+          ],
+          "/config auto-read": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config max-chars": [
+            [
+              "value",
+              true
+            ]
+          ],
+          "/config rate-limit": [
+            [
+              "value",
+              true
+            ]
+          ],
+          "/config role": [
+            [
+              "role",
+              false
+            ]
+          ],
+          "/config priority-role": [
+            [
+              "role",
+              false
+            ]
+          ],
+          "/config blocked-role": [
+            [
+              "role",
+              false
+            ]
+          ],
+          "/config enabled": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config x-said": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config auto-join": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config read-bots": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config voice-channel-reading": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config anti-spam": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config streaks": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config soundboard": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config vote-reminders": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config greet": [
+            [
+              "active",
+              true
+            ]
+          ],
+          "/config greet-language": [
+            [
+              "language",
+              true
+            ]
+          ],
+          "/config default-voice": [
+            [
+              "model",
+              true
+            ]
+          ],
+          "/config language": [
+            [
+              "locale",
+              true
+            ]
+          ],
+          "/config show": [],
+          "/config reset": [],
+          "/config block-word add": [
+            [
+              "word",
+              true
+            ]
+          ],
+          "/config block-word remove": [
+            [
+              "word",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "setup",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/setup": []
+        }
       },
       {
         "name": "stats",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/stats": []
+        }
       },
       {
         "name": "uptime",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/uptime": []
+        }
       },
       {
         "name": "bot-stats",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "optionSyntax": {
+          "/bot-stats": []
+        }
       },
       {
         "name": "game",
@@ -510,7 +1173,14 @@
           "list",
           "leaderboard",
           "stats"
-        ]
+        ],
+        "optionSyntax": {
+          "/game play": [],
+          "/game stop": [],
+          "/game list": [],
+          "/game leaderboard": [],
+          "/game stats": []
+        }
       },
       {
         "name": "pronunciation",
@@ -519,7 +1189,26 @@
           "add",
           "remove",
           "list"
-        ]
+        ],
+        "optionSyntax": {
+          "/pronunciation add": [
+            [
+              "term",
+              false
+            ],
+            [
+              "say",
+              false
+            ]
+          ],
+          "/pronunciation remove": [
+            [
+              "term",
+              true
+            ]
+          ],
+          "/pronunciation list": []
+        }
       },
       {
         "name": "server-pronunciation",
@@ -528,12 +1217,55 @@
           "add",
           "remove",
           "list"
-        ]
+        ],
+        "optionSyntax": {
+          "/server-pronunciation add": [
+            [
+              "term",
+              false
+            ],
+            [
+              "say",
+              false
+            ]
+          ],
+          "/server-pronunciation remove": [
+            [
+              "term",
+              true
+            ]
+          ],
+          "/server-pronunciation list": []
+        }
       },
       {
         "name": "randomizer",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "language",
+          "engine"
+        ],
+        "optionSyntax": {
+          "/randomizer": [
+            [
+              "language",
+              true
+            ],
+            [
+              "engine",
+              true
+            ],
+            [
+              "amount",
+              false
+            ],
+            [
+              "options",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "Speak",
@@ -553,7 +1285,18 @@
       {
         "name": "redeem",
         "type": 1,
-        "subcommands": []
+        "subcommands": [],
+        "requiredOptions": [
+          "code"
+        ],
+        "optionSyntax": {
+          "/redeem": [
+            [
+              "code",
+              true
+            ]
+          ]
+        }
       }
     ]
   },
@@ -566,623 +1309,1672 @@
         "description": "Check Helper latency",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/ping": []
+        }
       },
       {
         "name": "language",
         "description": "View or set the Helper language",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/language": [
+            [
+              "locale",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "help",
         "description": "Show Helper modules",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/help": []
+        }
       },
       {
         "name": "setup",
         "description": "Run the guided Helper setup for this server",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/setup": [
+            [
+              "security",
+              false
+            ],
+            [
+              "support",
+              false
+            ],
+            [
+              "events",
+              false
+            ],
+            [
+              "community",
+              false
+            ],
+            [
+              "automate",
+              false
+            ],
+            [
+              "insights",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "modules",
         "description": "Show enabled Helper modules",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/modules": []
+        }
       },
       {
         "name": "status",
         "description": "Show Helper setup and health status",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/status": []
+        }
       },
       {
         "name": "dashboard",
         "description": "Open the Helper dashboard",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/dashboard": []
+        }
       },
       {
         "name": "plan",
         "description": "Show the active Vozen plan",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/plan": []
+        }
       },
       {
         "name": "privacy",
         "description": "Request your Helper data or erase voluntary data",
+        "subcommands": [
+          "data",
+          "erase"
+        ],
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/privacy data": [],
+          "/privacy erase": []
+        }
       },
       {
         "name": "permissions",
         "description": "Show the Helper Permission Passport",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/permissions": []
+        }
       },
       {
         "name": "cases",
         "description": "List recent moderation cases",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/cases": []
+        }
       },
       {
         "name": "modlogs",
         "description": "Show a member's moderation history",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/modlogs": [
+            [
+              "user",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "warn",
         "description": "Create a moderation warning",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/warn": [
+            [
+              "user",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "violation",
         "description": "Record a policy violation",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user",
+          "rule"
+        ],
+        "optionSyntax": {
+          "/violation": [
+            [
+              "user",
+              true
+            ],
+            [
+              "rule",
+              true
+            ],
+            [
+              "details",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "note",
         "description": "Add a moderation note",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user",
+          "content"
+        ],
+        "optionSyntax": {
+          "/note": [
+            [
+              "user",
+              true
+            ],
+            [
+              "content",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "reason",
         "description": "Update a case reason",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "case",
+          "reason"
+        ],
+        "optionSyntax": {
+          "/reason": [
+            [
+              "case",
+              true
+            ],
+            [
+              "reason",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "kick",
         "description": "Kick a member",
         "permission": "KICK_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/kick": [
+            [
+              "user",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "ban",
         "description": "Ban a member",
         "permission": "BAN_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/ban": [
+            [
+              "user",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "timeout",
         "description": "Timeout a member",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/timeout": [
+            [
+              "user",
+              true
+            ],
+            [
+              "seconds",
+              false
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "tempban",
         "description": "Temporarily ban a member; automatically unban after the duration",
         "permission": "BAN_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user",
+          "duration"
+        ],
+        "optionSyntax": {
+          "/tempban": [
+            [
+              "user",
+              true
+            ],
+            [
+              "duration",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "softban",
-        "description": "Ban and immediately unban a member to clear recent messages",
+        "description": "Ban a member, then attempt to lift that ban",
         "permission": "BAN_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/softban": [
+            [
+              "user",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "untimeout",
         "description": "Remove a member timeout",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/untimeout": [
+            [
+              "user",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "unban",
         "description": "Unban a user",
         "permission": "BAN_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user_id"
+        ],
+        "optionSyntax": {
+          "/unban": [
+            [
+              "user_id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "purge",
         "description": "Delete recent messages",
         "permission": "MANAGE_MESSAGES",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "count"
+        ],
+        "optionSyntax": {
+          "/purge": [
+            [
+              "count",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "afk",
         "description": "Set or clear your AFK status",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/afk": [
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "remind",
         "description": "Create a durable reminder",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "time",
+          "text"
+        ],
+        "optionSyntax": {
+          "/remind": [
+            [
+              "time",
+              true
+            ],
+            [
+              "text",
+              true
+            ],
+            [
+              "repeat",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "tag",
         "description": "Show a saved tag",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "name"
+        ],
+        "optionSyntax": {
+          "/tag": [
+            [
+              "name",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "tags",
         "description": "List saved tags",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/tags": []
+        }
       },
       {
         "name": "birthday-set",
         "description": "Save your birthday day and month",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "month",
+          "day"
+        ],
+        "optionSyntax": {
+          "/birthday-set": [
+            [
+              "month",
+              true
+            ],
+            [
+              "day",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "birthday-remove",
         "description": "Remove your saved birthday",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/birthday-remove": []
+        }
       },
       {
         "name": "tag-set",
         "description": "Create or update a tag",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "name",
+          "content"
+        ],
+        "optionSyntax": {
+          "/tag-set": [
+            [
+              "name",
+              true
+            ],
+            [
+              "content",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "tag-delete",
         "description": "Delete a tag",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "name"
+        ],
+        "optionSyntax": {
+          "/tag-delete": [
+            [
+              "name",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "rank",
         "description": "Show a member's XP rank",
         "permission": "",
         "access": "Free",
-        "premiumExtras": "Premium unlocks custom rank-card styling; the default rank card is free."
+        "premiumExtras": "Premium unlocks custom rank-card styling; the default rank card is free.",
+        "optionSyntax": {
+          "/rank": [
+            [
+              "user",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "leaderboard",
         "description": "Show the XP leaderboard",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/leaderboard": []
+        }
       },
       {
         "name": "leaderboard-privacy",
         "description": "Choose whether your XP appears on the leaderboard",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "opt_out"
+        ],
+        "optionSyntax": {
+          "/leaderboard-privacy": [
+            [
+              "opt_out",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "achievements",
         "description": "Show your community achievements",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/achievements": []
+        }
       },
       {
         "name": "serverstats",
         "description": "Show basic server statistics",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/serverstats": []
+        }
       },
       {
         "name": "crypto",
         "description": "Show read-only CoinGecko prices",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "coins"
+        ],
+        "optionSyntax": {
+          "/crypto": [
+            [
+              "coins",
+              true
+            ],
+            [
+              "currency",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "gas",
         "description": "Show a read-only gas price from an approved RPC",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/gas": [
+            [
+              "network",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "search",
         "description": "Search an approved knowledge provider",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "provider",
+          "query"
+        ],
+        "optionSyntax": {
+          "/search": [
+            [
+              "provider",
+              true
+            ],
+            [
+              "query",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "emojis",
         "description": "List this server's custom emojis",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/emojis": []
+        }
       },
       {
         "name": "invites",
         "description": "Show current server invite usage",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/invites": []
+        }
       },
       {
         "name": "shop",
         "description": "Browse and buy community rewards",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/shop": []
+        }
       },
       {
         "name": "balance",
         "description": "Show your community balance",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/balance": []
+        }
       },
       {
         "name": "daily",
         "description": "Claim your daily community reward",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/daily": []
+        }
       },
       {
         "name": "work",
         "description": "Claim a cooldown-based community work reward",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/work": []
+        }
       },
       {
         "name": "economy-top",
         "description": "Show the richest community members",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/economy-top": []
+        }
       },
       {
         "name": "temp-channel",
         "description": "Create a temporary voice channel for yourself",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/temp-channel": []
+        }
       },
       {
         "name": "embed",
         "description": "Publish a safe embed in this channel (staff)",
         "permission": "MANAGE_MESSAGES",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "title",
+          "description"
+        ],
+        "optionSyntax": {
+          "/embed": [
+            [
+              "title",
+              true
+            ],
+            [
+              "description",
+              true
+            ],
+            [
+              "color",
+              false
+            ],
+            [
+              "footer",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "starboard-set",
         "description": "Configure the starboard channel (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "channel"
+        ],
+        "optionSyntax": {
+          "/starboard-set": [
+            [
+              "channel",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "suggest",
         "description": "Submit a community suggestion",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "text"
+        ],
+        "optionSyntax": {
+          "/suggest": [
+            [
+              "text",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "suggestion",
         "description": "Review a community suggestion (staff)",
         "permission": "MANAGE_MESSAGES",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id",
+          "status"
+        ],
+        "optionSyntax": {
+          "/suggestion": [
+            [
+              "id",
+              true
+            ],
+            [
+              "status",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "giveaway-start",
         "description": "Start a durable giveaway (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "prize",
+          "duration"
+        ],
+        "optionSyntax": {
+          "/giveaway-start": [
+            [
+              "prize",
+              true
+            ],
+            [
+              "duration",
+              true
+            ],
+            [
+              "winners",
+              false
+            ],
+            [
+              "required_role",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "gstart",
         "description": "Legacy alias for giveaway-start",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "prize",
+          "duration"
+        ],
+        "optionSyntax": {
+          "/gstart": [
+            [
+              "prize",
+              true
+            ],
+            [
+              "duration",
+              true
+            ],
+            [
+              "winners",
+              false
+            ],
+            [
+              "required_role",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "giveaway-end",
         "description": "End a giveaway now (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id"
+        ],
+        "optionSyntax": {
+          "/giveaway-end": [
+            [
+              "id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "gend",
         "description": "Legacy alias for giveaway-end",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id"
+        ],
+        "optionSyntax": {
+          "/gend": [
+            [
+              "id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "giveaway-list",
         "description": "List active giveaways",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/giveaway-list": []
+        }
       },
       {
         "name": "glist",
         "description": "Legacy alias for giveaway-list",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/glist": []
+        }
       },
       {
         "name": "greroll",
         "description": "Reroll a finished giveaway",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id"
+        ],
+        "optionSyntax": {
+          "/greroll": [
+            [
+              "id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "poll",
         "description": "Create a multi-choice poll",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "question",
+          "option1",
+          "option2"
+        ],
+        "optionSyntax": {
+          "/poll": [
+            [
+              "question",
+              true
+            ],
+            [
+              "option1",
+              true
+            ],
+            [
+              "option2",
+              true
+            ],
+            [
+              "option3",
+              false
+            ],
+            [
+              "option4",
+              false
+            ],
+            [
+              "option5",
+              false
+            ],
+            [
+              "duration",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "workflow-create",
         "description": "Create a bounded message automation (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": "Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower."
+        "premiumExtras": "Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower.",
+        "requiredOptions": [
+          "name"
+        ],
+        "optionSyntax": {
+          "/workflow-create": [
+            [
+              "name",
+              true
+            ],
+            [
+              "reply",
+              false
+            ],
+            [
+              "emoji",
+              false
+            ],
+            [
+              "contains",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "workflow-list",
         "description": "List message automations",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/workflow-list": []
+        }
       },
       {
         "name": "workflow-dry-run",
         "description": "Preview a workflow without executing it (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id",
+          "message"
+        ],
+        "optionSyntax": {
+          "/workflow-dry-run": [
+            [
+              "id",
+              true
+            ],
+            [
+              "message",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "workflow-toggle",
         "description": "Enable or disable a workflow immediately (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id",
+          "enabled"
+        ],
+        "optionSyntax": {
+          "/workflow-toggle": [
+            [
+              "id",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "workflow-delete",
         "description": "Delete a message automation (staff)",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "id"
+        ],
+        "optionSyntax": {
+          "/workflow-delete": [
+            [
+              "id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "ticket-panel",
         "description": "Create a support ticket panel",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": "Free: 1 ticket panel per server. Premium: 10."
+        "premiumExtras": "Free: 1 ticket panel per server. Premium: 10.",
+        "optionSyntax": {
+          "/ticket-panel": []
+        }
       },
       {
         "name": "ticket-config",
         "description": "Configure ticket routing, transcripts and SLA (staff)",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/ticket-config": [
+            [
+              "staff_role",
+              false
+            ],
+            [
+              "transcript_channel",
+              false
+            ],
+            [
+              "sla_minutes",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "ticket-update",
         "description": "Update ticket category, priority or internal note",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/ticket-update": [
+            [
+              "priority",
+              false
+            ],
+            [
+              "category",
+              false
+            ],
+            [
+              "note",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "ticket-rate",
         "description": "Rate a closed support ticket",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "score"
+        ],
+        "optionSyntax": {
+          "/ticket-rate": [
+            [
+              "score",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "rolepanel",
         "description": "Create a self-role panel",
         "permission": "MANAGE_ROLES",
         "access": "Admin",
-        "premiumExtras": "Free: 3 role panels per server. Premium: 25."
+        "premiumExtras": "Free: 3 role panels per server. Premium: 25.",
+        "requiredOptions": [
+          "title",
+          "role1"
+        ],
+        "optionSyntax": {
+          "/rolepanel": [
+            [
+              "title",
+              true
+            ],
+            [
+              "role1",
+              true
+            ],
+            [
+              "role2",
+              false
+            ],
+            [
+              "role3",
+              false
+            ],
+            [
+              "role4",
+              false
+            ],
+            [
+              "role5",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "slowmode",
         "description": "Set channel slowmode",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "seconds"
+        ],
+        "optionSyntax": {
+          "/slowmode": [
+            [
+              "seconds",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "userinfo",
         "description": "Show basic user information",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/userinfo": [
+            [
+              "user",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "quarantine",
         "description": "Remove a member's roles and quarantine them",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/quarantine": [
+            [
+              "user",
+              true
+            ],
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "unquarantine",
         "description": "Restore a quarantined member's roles",
         "permission": "MODERATE_MEMBERS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "user"
+        ],
+        "optionSyntax": {
+          "/unquarantine": [
+            [
+              "user",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "join-gate",
         "description": "Configure the bounded new-member join gate",
         "permission": "MANAGE_ROLES",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "enabled"
+        ],
+        "optionSyntax": {
+          "/join-gate": [
+            [
+              "enabled",
+              true
+            ],
+            [
+              "role",
+              false
+            ],
+            [
+              "min_age_days",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "verify-panel",
         "description": "Post the verification panel using the configured join gate",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/verify-panel": []
+        }
       },
       {
         "name": "lockdown",
         "description": "Lock text channels for @everyone",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/lockdown": [
+            [
+              "reason",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "unlock",
         "description": "Remove the Helper lockdown from text channels",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/unlock": []
+        }
       },
       {
         "name": "anti-raid",
         "description": "Configure the bounded join-burst anti-raid response",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "enabled"
+        ],
+        "optionSyntax": {
+          "/anti-raid": [
+            [
+              "enabled",
+              true
+            ],
+            [
+              "joins",
+              false
+            ],
+            [
+              "window_seconds",
+              false
+            ],
+            [
+              "incident_minutes",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "security-mode",
         "description": "Enable or disable shadow mode for high-risk security responses",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "shadow"
+        ],
+        "optionSyntax": {
+          "/security-mode": [
+            [
+              "shadow",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "anti-nuke",
         "description": "Configure the audit-log destructive-action guard",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "enabled"
+        ],
+        "optionSyntax": {
+          "/anti-nuke": [
+            [
+              "enabled",
+              true
+            ],
+            [
+              "actions",
+              false
+            ],
+            [
+              "window_seconds",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "event-create",
         "description": "Create a native Discord scheduled event",
         "permission": "CREATE_EVENTS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "name",
+          "start",
+          "location"
+        ],
+        "optionSyntax": {
+          "/event-create": [
+            [
+              "name",
+              true
+            ],
+            [
+              "start",
+              true
+            ],
+            [
+              "location",
+              true
+            ],
+            [
+              "end",
+              false
+            ],
+            [
+              "description",
+              false
+            ],
+            [
+              "capacity",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "event-list",
         "description": "List native Discord scheduled events",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/event-list": []
+        }
       },
       {
         "name": "event-edit",
+        "options": [
+          "event_id"
+        ],
         "description": "Edit a native Discord scheduled event",
-        "permission": "CREATE_EVENTS",
+        "permission": "MANAGE_EVENTS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-edit": [
+            [
+              "event_id",
+              true
+            ],
+            [
+              "name",
+              false
+            ],
+            [
+              "start",
+              false
+            ],
+            [
+              "end",
+              false
+            ],
+            [
+              "location",
+              false
+            ],
+            [
+              "description",
+              false
+            ]
+          ]
+        }
       },
       {
         "name": "event-register",
+        "options": [
+          "event_id"
+        ],
         "description": "Register yourself for a native Discord scheduled event",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-register": [
+            [
+              "event_id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "event-unregister",
+        "options": [
+          "event_id"
+        ],
         "description": "Remove yourself from a scheduled event",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-unregister": [
+            [
+              "event_id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "event-checkin",
+        "options": [
+          "event_id"
+        ],
         "description": "Check yourself in to a registered scheduled event",
         "permission": "",
         "access": "Free",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-checkin": [
+            [
+              "event_id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "event-attendees",
+        "options": [
+          "event_id"
+        ],
         "description": "List registrations for a scheduled event",
         "permission": "CREATE_EVENTS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-attendees": [
+            [
+              "event_id",
+              true
+            ]
+          ]
+        }
       },
       {
         "name": "event-cancel",
+        "options": [
+          "event_id"
+        ],
         "description": "Cancel a native Discord scheduled event",
-        "permission": "CREATE_EVENTS",
+        "permission": "MANAGE_EVENTS",
         "access": "Admin",
-        "premiumExtras": ""
+        "premiumExtras": "",
+        "requiredOptions": [
+          "event_id"
+        ],
+        "optionSyntax": {
+          "/event-cancel": [
+            [
+              "event_id",
+              true
+            ]
+          ]
+        }
       }
     ],
     "accessSources": [

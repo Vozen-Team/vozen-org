@@ -3,6 +3,183 @@
 (function () {
   "use strict";
 
+  // Public Discord leaf paths and argument order from the 2 December 2026 registration.
+  const nestedCommandSyntax = {
+    helper: {
+      "/privacy": [
+        "/privacy data",
+        "/privacy erase",
+      ],
+    },
+    tts: {
+      "/birthday": [
+        "/birthday set <day> <month>",
+        "/birthday clear",
+        "/birthday show",
+      ],
+      "/premium": [
+        "/premium info",
+        "/premium activate",
+        "/premium deactivate",
+      ],
+      "/voice": [
+        "/voice set <model> [speed] [engine]",
+        "/voice config",
+        "/voice list",
+        "/voice favorite <model>",
+        "/voice unfavorite <model>",
+        "/voice favorites",
+        "/voice recent",
+        "/voice browse [query] [locale] [engine]",
+        "/voice reset",
+        "/voice detection <active>",
+        "/voice opt-out",
+        "/voice opt-in",
+        "/voice preview [model] [engine]",
+        "/voice nickname [name]",
+        "/voice effect <effect>",
+      ],
+      "/config": [
+        "/config tts-channel <channel>",
+        "/config auto-read <active>",
+        "/config max-chars <value>",
+        "/config rate-limit <value>",
+        "/config role [role]",
+        "/config priority-role [role]",
+        "/config blocked-role [role]",
+        "/config enabled <active>",
+        "/config x-said <active>",
+        "/config auto-join <active>",
+        "/config read-bots <active>",
+        "/config voice-channel-reading <active>",
+        "/config anti-spam <active>",
+        "/config streaks <active>",
+        "/config soundboard <active>",
+        "/config vote-reminders <active>",
+        "/config greet <active>",
+        "/config greet-language <language>",
+        "/config default-voice <model>",
+        "/config language <locale>",
+        "/config show",
+        "/config reset",
+        "/config block-word add <word>",
+        "/config block-word remove <word>",
+      ],
+      "/game": [
+        "/game play",
+        "/game stop",
+        "/game list",
+        "/game leaderboard",
+        "/game stats",
+      ],
+      "/pronunciation": [
+        "/pronunciation add [term] [say]",
+        "/pronunciation remove <term>",
+        "/pronunciation list",
+      ],
+      "/privacy": [
+        "/privacy erase",
+      ],
+      "/transcribe": [
+        "/transcribe start [language]",
+        "/transcribe stop",
+        "/transcribe revoke",
+      ],
+      "/server-pronunciation": [
+        "/server-pronunciation add [term] [say]",
+        "/server-pronunciation remove <term>",
+        "/server-pronunciation list",
+      ],
+      "/queue": [
+        "/queue show",
+        "/queue remove <id>",
+        "/queue clear",
+        "/queue skip",
+        "/queue pause",
+        "/queue resume",
+      ],
+      "/translate": [
+        "/translate text <text> [locale]",
+        "/translate language <locale>",
+        "/translate speak-language <locale>",
+        "/translate status",
+        "/translate enable",
+        "/translate disable",
+        "/translate clear",
+        "/translate map-add <source> <destination> <locale>",
+        "/translate map-remove <source>",
+        "/translate map-list",
+        "/translate preview <text> <locale>",
+        "/translate opt-out <active>",
+      ],
+    },
+  };
+
+  const nestedSyntax = command => nestedCommandSyntax[command.product]?.[command.name] ?? [];
+  const optionalRootSyntax = {
+    "helper": {
+      "/language": "/language [locale]",
+      "/setup": "/setup [security] [support] [events] [community] [automate] [insights]",
+      "/warn": "/warn <user> [reason]",
+      "/violation": "/violation <user> <rule> [details]",
+      "/kick": "/kick <user> [reason]",
+      "/ban": "/ban <user> [reason]",
+      "/timeout": "/timeout <user> [seconds] [reason]",
+      "/tempban": "/tempban <user> <duration> [reason]",
+      "/softban": "/softban <user> [reason]",
+      "/afk": "/afk [reason]",
+      "/remind": "/remind <time> <text> [repeat]",
+      "/rank": "/rank [user]",
+      "/crypto": "/crypto <coins> [currency]",
+      "/gas": "/gas [network]",
+      "/embed": "/embed <title> <description> [color] [footer]",
+      "/giveaway-start": "/giveaway-start <prize> <duration> [winners] [required_role]",
+      "/gstart": "/gstart <prize> <duration> [winners] [required_role]",
+      "/poll": "/poll <question> <option1> <option2> [option3] [option4] [option5] [duration]",
+      "/workflow-create": "/workflow-create <name> [reply] [emoji] [contains]",
+      "/ticket-config": "/ticket-config [staff_role] [transcript_channel] [sla_minutes]",
+      "/ticket-update": "/ticket-update [priority] [category] [note]",
+      "/rolepanel": "/rolepanel <title> <role1> [role2] [role3] [role4] [role5]",
+      "/quarantine": "/quarantine <user> [reason]",
+      "/join-gate": "/join-gate <enabled> [role] [min_age_days]",
+      "/lockdown": "/lockdown [reason]",
+      "/anti-raid": "/anti-raid <enabled> [joins] [window_seconds] [incident_minutes]",
+      "/anti-nuke": "/anti-nuke <enabled> [actions] [window_seconds]",
+      "/event-create": "/event-create <name> <start> <location> [end] [description] [capacity]",
+      "/event-edit": "/event-edit <event_id> [name] [start] [end] [location] [description]"
+    },
+    "tts": {
+      "/joke": "/joke <language> <laughter> [engine]",
+      "/rizz": "/rizz <language> <engine> [sound]",
+      "/sound": "/sound [name]",
+      "/randomizer": "/randomizer <language> <engine> [amount] [options]"
+    },
+    "music": {
+      "/play": "/play [station]",
+      "/volume": "/volume [level]",
+      "/sleep": "/sleep [minutes] [cancel]",
+      "/library": "/library [page] [remove] [clear]",
+      "/privacy": "/privacy [enabled] [visible] [erase]",
+      "/radio-mode": "/radio-mode [mode] [channel]",
+      "/skip-settings": "/skip-settings [access] [mode] [majority-scope] [add-role] [remove-role] [clear-roles]"
+    }
+  };
+
+  function syntaxVariants(command) {
+    const nested = nestedSyntax(command);
+    if (nested.length) return nested;
+    const variant = optionalRootSyntax[command.product]?.[command.name.split(" ")[0]];
+    return variant ? [variant] : [];
+  }
+
+  function matchesSyntax(variant, query) {
+    if (!query.includes(" ")) return false;
+    const lower = variant.toLowerCase();
+    if (lower.includes(query)) return true;
+    const words = lower.replace(/[<>\[\]]/g, "").split(/\s+/);
+    return query.split(/\s+/).every(term => words.includes(term.split(":")[0]));
+  }
+
   const ttsCommands = [
     ["/invite","Get the link to add Vozen to another server.","start","Free",""],
     ["/vote","Get the link to vote for Vozen on top.gg. Each vote gives 24 hours of Plus, up to 4 times in 30 days.","help","Free",""],
@@ -15,17 +192,29 @@
     ["/queue","View or manage the privacy-safe playback queue.","start","Free","show · remove · clear · skip · pause · resume"],
     ["/shut-up","Stop Vozen speaking now and clear the whole queue.","start","Free",""],
     ["/laugh","Make Vozen laugh out loud in your current voice.","start","Free",""],
-    ["/joke <language>","Tell a short joke in the language you choose.","fun","Free","Optional engine · optional laughter"],
-    ["/rizz <language>","Drop a pickup line in the language you choose.","fun","Premium","Engine required · optional sound"],
-    ["/sound <clip>","Play a sound clip in the voice channel.","start","Free",""],
-    ["/8-ball <question>","Ask the magic 8-ball a yes/no question.","fun","Free","Language · engine"],
-    ["/fortune","Read a fortune out loud.","fun","Free","Language · engine"],
+    ["/joke <language> <laughter>","Tell a short joke in the language you choose.","fun","Free",{
+      en:"Laughter required (true or false) · optional engine",
+      pt:"laughter obrigatório (true ou false) · engine opcional",
+    }],
+    ["/rizz <language> <engine>","Drop a pickup line in the language you choose.","fun","Premium",{
+      en:"Optional sound",
+      pt:"sound opcional",
+    }],
+    ["/sound","Play a sound clip in the voice channel.","start","Free",{
+      en:"Optional name · lists sounds when omitted",
+      pt:"name opcional · lista os sons se omitido",
+    }],
+    ["/8-ball <question> <language> <engine>","Ask the magic 8-ball a yes/no question.","fun","Free",""],
+    ["/fortune <language> <engine>","Read a fortune out loud.","fun","Free",""],
     ["/cast","Randomly cast everyone in your voice call and reveal the result.","fun","Free","Voice channel required"],
-    ["/fact","Tell a random fun fact.","fun","Free","Language · engine"],
-    ["/wyr","Ask a would-you-rather question.","fun","Free","Language · engine"],
+    ["/fact <language> <engine>","Tell a random fun fact.","fun","Free",""],
+    ["/wyr <language> <engine>","Ask a would-you-rather question.","fun","Free",""],
     ["/birthday","Set, show or clear your birthday greeting.","fun","Free","set · clear · show"],
     ["/privacy","Manage your personal data and opt-out preferences.","settings","Free","erase"],
-    ["/translate","Configure opt-in text translation.","settings","Free","text · language · speak-language · status · enable · disable · clear · map-add · map-remove · map-list · preview · opt-out"],
+    ["/translate","Configure opt-in text translation.","settings","Free",{
+      en:"text (required text, optional locale) · preview (required text and locale, Manage Server) · Both require a translation provider · speak-language saves a preference that is not used during playback · language · status · enable · disable · clear · map-add · map-remove · map-list · opt-out",
+      pt:"text (text obrigatório, locale opcional) · preview (text e locale obrigatórios, Gerir Servidor) · Ambos precisam de um fornecedor de tradução · speak-language guarda uma preferência que não é usada na reprodução · language · status · enable · disable · clear · map-add · map-remove · map-list · opt-out",
+    }],
     ["/top-speakers","See who Vozen has read the most, with daily streaks.","stats","Free",""],
     ["/server-stats","View server messages, top talkers and game stats.","stats","Free","Free preview","Optional Premium features; base access remains available without Premium."],
     ["/premium","Check Premium status or activate a server licence.","premium","Free","info · activate · deactivate"],
@@ -39,13 +228,20 @@
     ["/game","Start a voice or text minigame with the server.","fun","Free","play · stop · list · leaderboard · stats","Optional Premium features; base access remains available without Premium."],
     ["/pronunciation","Teach Vozen how to say a word in your messages.","settings","Free","add · remove · list"],
     ["/server-pronunciation","Manage pronunciations for everyone in the server.","settings","Admin","add · remove · list","Optional Premium features; base access remains available without Premium."],
-    ["/randomizer","Pick one option at random and say it out loud.","fun","Free","Options · language"],
+    ["/randomizer <language> <engine>","Pick one option at random and say it out loud.","fun","Free",{
+      en:"options uses the first 50 non-empty comma-separated choices (1000 characters total) and takes precedence over amount · without options, amount (2–5) opens a form (120 characters per choice) · leave both blank to choose a count",
+      pt:"options usa as primeiras 50 escolhas não vazias separadas por vírgulas (1000 caracteres no total) e tem prioridade sobre amount · sem options, amount (2–5) abre um formulário (120 caracteres por escolha) · deixa ambos vazios para escolher a quantidade",
+    }],
     ["Speak","Read a selected message out loud.","help","Free","Message context menu"],
     ["Translate","Translate a selected message.","help","Free","Message context menu"],
     ["Transcribe voice message","Transcribe a selected voice message.","help","Premium","Message context menu"],
     ["/redeem <code>","Redeem a Vozen gift code.","premium","Free",""],
   ].map(([name, description, category, access, usage, premiumExtras]) => ({ product: "tts", name, description, category, access, usage, premiumExtras }));
 
+  const eventIdUsage = {
+    en:"Copy the full event_id from /event-list",
+    pt:"Copia o event_id completo a partir de /event-list",
+  };
   const helperCommands = [
     ["/ping","Check Helper latency","utilities","Free","","",""],
     ["/language","View or set the Helper language","utilities","Admin","","MANAGE_GUILD",""],
@@ -55,38 +251,41 @@
     ["/status","Show Helper setup and health status","utilities","Free","","",""],
     ["/dashboard","Open the Helper dashboard","utilities","Free","","",""],
     ["/plan","Show the active Vozen plan","utilities","Free","","",""],
-    ["/privacy","Request your Helper data or erase voluntary data","utilities","Free","","",""],
+    ["/privacy","Request your Helper data or erase voluntary data","utilities","Free",{en:"data · erase",pt:"data · erase"},"",""],
     ["/permissions","Show the Helper Permission Passport","utilities","Free","","",""],
     ["/cases","List recent moderation cases","management","Admin","","MODERATE_MEMBERS",""],
-    ["/modlogs","Show a member's moderation history","management","Admin","","MODERATE_MEMBERS",""],
-    ["/warn","Create a moderation warning","management","Admin","","MODERATE_MEMBERS",""],
-    ["/violation","Record a policy violation","management","Admin","","MODERATE_MEMBERS",""],
-    ["/note","Add a moderation note","management","Admin","","MODERATE_MEMBERS",""],
-    ["/reason","Update a case reason","management","Admin","","MODERATE_MEMBERS",""],
-    ["/kick","Kick a member","management","Admin","","KICK_MEMBERS",""],
-    ["/ban","Ban a member","management","Admin","","BAN_MEMBERS",""],
-    ["/timeout","Timeout a member","management","Admin","","MODERATE_MEMBERS",""],
-    ["/tempban","Temporarily ban a member; automatically unban after the duration","management","Admin","","BAN_MEMBERS",""],
-    ["/softban","Ban and immediately unban a member to clear recent messages","management","Admin","","BAN_MEMBERS",""],
-    ["/untimeout","Remove a member timeout","management","Admin","","MODERATE_MEMBERS",""],
-    ["/unban","Unban a user","management","Admin","","BAN_MEMBERS",""],
-    ["/purge","Delete recent messages","management","Admin","","MANAGE_MESSAGES",""],
+    ["/modlogs <user>","Show a member's moderation history","management","Admin","","MODERATE_MEMBERS",""],
+    ["/warn <user>","Create a moderation warning","management","Admin","","MODERATE_MEMBERS",""],
+    ["/violation <user> <rule>","Record a policy violation","management","Admin","","MODERATE_MEMBERS",""],
+    ["/note <user> <content>","Add a moderation note","management","Admin","","MODERATE_MEMBERS",""],
+    ["/reason <case> <reason>","Update a case reason","management","Admin","","MODERATE_MEMBERS",""],
+    ["/kick <user>","Kick a member","management","Admin","","KICK_MEMBERS",""],
+    ["/ban <user>","Ban a member","management","Admin","","BAN_MEMBERS",""],
+    ["/timeout <user>","Timeout a member","management","Admin","","MODERATE_MEMBERS",""],
+    ["/tempban <user> <duration>","Temporarily ban a member; automatically unban after the duration","management","Admin","","BAN_MEMBERS",""],
+    ["/softban <user>","Ban a member, then attempt to lift that ban","management","Admin",{
+      en:"No message deletion",
+      pt:"Sem apagar mensagens",
+    },"BAN_MEMBERS",""],
+    ["/untimeout <user>","Remove a member timeout","management","Admin","","MODERATE_MEMBERS",""],
+    ["/unban <user_id>","Unban a user","management","Admin","","BAN_MEMBERS",""],
+    ["/purge <count>","Delete recent messages","management","Admin","","MANAGE_MESSAGES",""],
     ["/afk","Set or clear your AFK status","community","Free","","",""],
-    ["/remind","Create a durable reminder","utilities","Free","","",""],
-    ["/tag","Show a saved tag","management","Free","","",""],
+    ["/remind <time> <text>","Create a durable reminder","utilities","Free","","",""],
+    ["/tag <name>","Show a saved tag","management","Free","","",""],
     ["/tags","List saved tags","management","Free","","",""],
-    ["/birthday-set","Save your birthday day and month","community","Free","","",""],
+    ["/birthday-set <month> <day>","Save your birthday day and month","community","Free","","",""],
     ["/birthday-remove","Remove your saved birthday","community","Free","","",""],
-    ["/tag-set","Create or update a tag","management","Admin","","MANAGE_GUILD",""],
-    ["/tag-delete","Delete a tag","management","Admin","","MANAGE_GUILD",""],
+    ["/tag-set <name> <content>","Create or update a tag","management","Admin","","MANAGE_GUILD",""],
+    ["/tag-delete <name>","Delete a tag","management","Admin","","MANAGE_GUILD",""],
     ["/rank","Show a member's XP rank","community","Free","","","Premium unlocks custom rank-card styling; the default rank card is free."],
     ["/leaderboard","Show the XP leaderboard","community","Free","","",""],
-    ["/leaderboard-privacy","Choose whether your XP appears on the leaderboard","community","Free","","",""],
+    ["/leaderboard-privacy <opt_out>","Choose whether your XP appears on the leaderboard","community","Free","","",""],
     ["/achievements","Show your community achievements","community","Free","","",""],
     ["/serverstats","Show basic server statistics","insights","Free","","",""],
-    ["/crypto","Show read-only CoinGecko prices","utilities","Free","","",""],
+    ["/crypto <coins>","Show read-only CoinGecko prices","utilities","Free","","",""],
     ["/gas","Show a read-only gas price from an approved RPC","utilities","Free","","",""],
-    ["/search","Search an approved knowledge provider","utilities","Free","","",""],
+    ["/search <provider> <query>","Search an approved knowledge provider","utilities","Free","","",""],
     ["/emojis","List this server's custom emojis","utilities","Free","","",""],
     ["/invites","Show current server invite usage","management","Admin","","MANAGE_GUILD",""],
     ["/shop","Browse and buy community rewards","community","Free","","",""],
@@ -95,56 +294,61 @@
     ["/work","Claim a cooldown-based community work reward","community","Free","","",""],
     ["/economy-top","Show the richest community members","community","Free","","",""],
     ["/temp-channel","Create a temporary voice channel for yourself","utilities","Admin","","MANAGE_CHANNELS",""],
-    ["/embed","Publish a safe embed in this channel (staff)","utilities","Admin","","MANAGE_MESSAGES",""],
-    ["/starboard-set","Configure the starboard channel (staff)","community","Admin","","MANAGE_GUILD",""],
-    ["/suggest","Submit a community suggestion","community","Free","","",""],
-    ["/suggestion","Review a community suggestion (staff)","community","Admin","","MANAGE_MESSAGES",""],
-    ["/giveaway-start","Start a durable giveaway (staff)","community","Admin","","MANAGE_GUILD",""],
-    ["/gstart","Legacy alias for giveaway-start","community","Admin","","MANAGE_GUILD",""],
-    ["/giveaway-end","End a giveaway now (staff)","community","Admin","","MANAGE_GUILD",""],
-    ["/gend","Legacy alias for giveaway-end","community","Admin","","MANAGE_GUILD",""],
+    ["/embed <title> <description>","Publish a safe embed in this channel (staff)","utilities","Admin","","MANAGE_MESSAGES",""],
+    ["/starboard-set <channel>","Configure the starboard channel (staff)","community","Admin","","MANAGE_GUILD",""],
+    ["/suggest <text>","Submit a community suggestion","community","Free","","",""],
+    ["/suggestion <id> <status>","Review a community suggestion (staff)","community","Admin","","MANAGE_MESSAGES",""],
+    ["/giveaway-start <prize> <duration>","Start a durable giveaway (staff)","community","Admin","","MANAGE_GUILD",""],
+    ["/gstart <prize> <duration>","Legacy alias for giveaway-start","community","Admin","","MANAGE_GUILD",""],
+    ["/giveaway-end <id>","End a giveaway now (staff)","community","Admin","","MANAGE_GUILD",""],
+    ["/gend <id>","Legacy alias for giveaway-end","community","Admin","","MANAGE_GUILD",""],
     ["/giveaway-list","List active giveaways","community","Free","","",""],
     ["/glist","Legacy alias for giveaway-list","community","Free","","",""],
-    ["/greroll","Reroll a finished giveaway","community","Admin","","MANAGE_GUILD",""],
-    ["/poll","Create a multi-choice poll","community","Free","","",""],
-    ["/workflow-create","Create a bounded message automation (staff)","management","Admin","","MANAGE_GUILD","Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower."],
+    ["/greroll <id>","Reroll a finished giveaway","community","Admin","","MANAGE_GUILD",""],
+    ["/poll <question> <option1> <option2>","Create a multi-choice poll","community","Free","","",""],
+    ["/workflow-create <name>","Create a bounded message automation (staff)","management","Admin","","MANAGE_GUILD","Free: 3 workflows per server. Premium: 25. Server-configured limits may be lower."],
     ["/workflow-list","List message automations","management","Free","","",""],
-    ["/workflow-dry-run","Preview a workflow without executing it (staff)","management","Admin","","MANAGE_GUILD",""],
-    ["/workflow-toggle","Enable or disable a workflow immediately (staff)","management","Admin","","MANAGE_GUILD",""],
-    ["/workflow-delete","Delete a message automation (staff)","management","Admin","","MANAGE_GUILD",""],
+    ["/workflow-dry-run <id> <message>","Preview a workflow without executing it (staff)","management","Admin","","MANAGE_GUILD",""],
+    ["/workflow-toggle <id> <enabled>","Enable or disable a workflow immediately (staff)","management","Admin","","MANAGE_GUILD",""],
+    ["/workflow-delete <id>","Delete a message automation (staff)","management","Admin","","MANAGE_GUILD",""],
     ["/ticket-panel","Create a support ticket panel","support","Admin","","MANAGE_CHANNELS","Free: 1 ticket panel per server. Premium: 10."],
     ["/ticket-config","Configure ticket routing, transcripts and SLA (staff)","support","Admin","","MANAGE_CHANNELS",""],
     ["/ticket-update","Update ticket category, priority or internal note","support","Admin","","MANAGE_CHANNELS",""],
-    ["/ticket-rate","Rate a closed support ticket","support","Free","","",""],
-    ["/rolepanel","Create a self-role panel","community","Admin","","MANAGE_ROLES","Free: 3 role panels per server. Premium: 25."],
-    ["/slowmode","Set channel slowmode","management","Admin","","MANAGE_CHANNELS",""],
-    ["/userinfo","Show basic user information","utilities","Free","","",""],
-    ["/quarantine","Remove a member's roles and quarantine them","protection","Admin","","MODERATE_MEMBERS",""],
-    ["/unquarantine","Restore a quarantined member's roles","protection","Admin","","MODERATE_MEMBERS",""],
-    ["/join-gate","Configure the bounded new-member join gate","protection","Admin","","MANAGE_ROLES",""],
+    ["/ticket-rate <score>","Rate a closed support ticket","support","Free","","",""],
+    ["/rolepanel <title> <role1>","Create a self-role panel","community","Admin","","MANAGE_ROLES","Free: 3 role panels per server. Premium: 25."],
+    ["/slowmode <seconds>","Set channel slowmode","management","Admin","","MANAGE_CHANNELS",""],
+    ["/userinfo <user>","Show basic user information","utilities","Free","","",""],
+    ["/quarantine <user>","Remove a member's roles and quarantine them","protection","Admin","","MODERATE_MEMBERS",""],
+    ["/unquarantine <user>","Restore a quarantined member's roles","protection","Admin","","MODERATE_MEMBERS",""],
+    ["/join-gate <enabled>","Configure the bounded new-member join gate","protection","Admin","","MANAGE_ROLES",""],
     ["/verify-panel","Post the verification panel using the configured join gate","protection","Admin","","MANAGE_GUILD",""],
     ["/lockdown","Lock text channels for @everyone","protection","Admin","","MANAGE_CHANNELS",""],
     ["/unlock","Remove the Helper lockdown from text channels","protection","Admin","","MANAGE_CHANNELS",""],
-    ["/anti-raid","Configure the bounded join-burst anti-raid response","protection","Admin","","MANAGE_GUILD",""],
-    ["/security-mode","Enable or disable shadow mode for high-risk security responses","protection","Admin","","MANAGE_GUILD",""],
-    ["/anti-nuke","Configure the audit-log destructive-action guard","protection","Admin","","MANAGE_GUILD",""],
-    ["/event-create","Create a native Discord scheduled event","community","Admin","","CREATE_EVENTS",""],
+    ["/anti-raid <enabled>","Configure the bounded join-burst anti-raid response","protection","Admin","","MANAGE_GUILD",""],
+    ["/security-mode <shadow>","Enable or disable shadow mode for high-risk security responses","protection","Admin","","MANAGE_GUILD",""],
+    ["/anti-nuke <enabled>","Configure the audit-log destructive-action guard","protection","Admin","","MANAGE_GUILD",""],
+    ["/event-create <name> <start> <location>","Create a native Discord scheduled event","community","Admin","","CREATE_EVENTS",""],
     ["/event-list","List native Discord scheduled events","community","Free","","",""],
-    ["/event-edit","Edit a native Discord scheduled event","community","Admin","","CREATE_EVENTS",""],
-    ["/event-register","Register yourself for a native Discord scheduled event","community","Free","","",""],
-    ["/event-unregister","Remove yourself from a scheduled event","community","Free","","",""],
-    ["/event-checkin","Check yourself in to a registered scheduled event","community","Free","","",""],
-    ["/event-attendees","List registrations for a scheduled event","community","Admin","","CREATE_EVENTS",""],
-    ["/event-cancel","Cancel a native Discord scheduled event","community","Admin","","CREATE_EVENTS",""],
+    ["/event-edit <event_id>","Edit a native Discord scheduled event","community","Admin",eventIdUsage,"MANAGE_EVENTS",""],
+    ["/event-register <event_id>","Register yourself for a native Discord scheduled event","community","Free",eventIdUsage,"",""],
+    ["/event-unregister <event_id>","Remove yourself from a scheduled event","community","Free",eventIdUsage,"",""],
+    ["/event-checkin <event_id>","Check yourself in to a registered scheduled event","community","Free",eventIdUsage,"",""],
+    ["/event-attendees <event_id>","List registrations for a scheduled event","community","Admin",eventIdUsage,"CREATE_EVENTS",""],
+    ["/event-cancel <event_id>","Cancel a native Discord scheduled event","community","Admin",eventIdUsage,"MANAGE_EVENTS",""],
   ].map(([name, description, category, access, usage, permission, premiumExtras]) => ({ product: "helper", name, description, category, access, usage, permission, premiumExtras }));
+
+  const musicSkipPolicy = {
+    en: "Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote.",
+    pt: "O Plus ou o Premium do servidor permitem iniciar uma votação ou saltar de imediato se as regras do servidor o permitirem. Ouvintes Free elegíveis podem participar numa votação por maioria já iniciada.",
+  };
 
   const musicCommands = [
     ["/play","Start a Vozen station","playback","Free","station","","My Station requires Premium; Plus or Premium increases station-change allowances."],
-    ["/station","Switch stations","playback","Free","station (required)","","My Station requires Premium; Plus or Premium increases station-change allowances."],
+    ["/station <station>","Switch stations","playback","Free","station (required)","","My Station requires Premium; Plus or Premium increases station-change allowances."],
     ["/nowplaying","Show the current track and credits","playback","Free",""],
     ["/pause","Pause the station","playback","Free",""],
     ["/resume","Resume the station","playback","Free",""],
-    ["/skip","Skip or vote to skip the current track","playback","Premium","","",""],
+    ["/skip","Skip or vote to skip the current track","playback","Premium",musicSkipPolicy,"",""],
     ["/stop","Stop the station and leave the voice channel","playback","Free",""],
     ["/volume","View or set the playback volume","playback","Free","level (0–100)","","Viewing the volume is free; changing the call volume requires Premium on this server."],
     ["/sleep","View, set or cancel the sleep timer","playback","Free","minutes (1–720) · cancel"],
@@ -281,11 +485,15 @@
     return t(keys[access] || "commands.premiumTag", access);
   };
   const localizedCommand = (command) => {
-    if (locale() === "en") return { ...command, access: localizedAccess(command.access) };
+    const language = locale();
+    const translatedUsage = typeof command.usage === "object" ? command.usage[language] : undefined;
+    if (language === "en") {
+      return { ...command, usage: translatedUsage ?? command.usage, access: localizedAccess(command.access) };
+    }
     return {
       ...command,
       description: genericCategory(command.category).replace("{command}", command.name),
-      usage: command.usage ? t("commands.usageAvailable", "Options available in Discord.") : "",
+      usage: translatedUsage ?? (command.usage ? t("commands.usageAvailable", "Options available in Discord.") : ""),
       access: localizedAccess(command.access),
     };
   };
@@ -399,11 +607,28 @@
     asideNote.textContent = isTts ? t("commands.contractTts", item.contract) : t("commands.contractHelper", item.contract);
   }
 
-  function commandRow(command) {
+  function syntaxDisclosure(variants, query) {
+    if (!variants.length) return "";
+    const syntax = t("commands.syntax", "Command syntax");
+    const notation = t("commands.syntaxNotation", "<required> · [optional]");
+    const matchesVariant = variants.some(variant => matchesSyntax(variant, query));
+    return '<details class="command-row__syntax"' + (matchesVariant ? ' open' : '') + '>'
+      + '<summary>' + escapeHtml(syntax) + '</summary>'
+      + '<span>' + escapeHtml(notation) + '</span>'
+      + '<ul>' + variants.map(variant => '<li><samp dir="ltr">' + escapeHtml(variant) + '</samp></li>').join("") + '</ul>'
+      + '</details>';
+  }
+
+  function commandRow(command, query) {
     const localized = localizedCommand(command);
+    const variants = syntaxVariants(command);
+    const disclosure = syntaxDisclosure(variants, query);
+    const usage = localized.usage && (!nestedSyntax(command).length || typeof command.usage === "object")
+      ? '<span class="command-row__usage">' + escapeHtml(localized.usage) + '</span>'
+      : "";
     const permission = command.permission?.toLowerCase().replaceAll("_", " ").replace("manage guild", "manage server");
     const accessTitle = command.product === "music" && command.name === "/skip"
-      ? "Requires Vozen Plus or Premium on this server; the server's skip policy still applies."
+      ? (musicSkipPolicy[locale()] ?? musicSkipPolicy.en)
       : command.product === "helper" || command.product === "music"
       ? (permission ? `Free plan. Requires ${permission} or Administrator.` : "Free plan. No command-specific staff permission required.")
       : localized.access;
@@ -411,11 +636,11 @@
     const tags = command.premiumExtras
       ? `<span class="command-row__tags">${baseTag}<span class="command-tag command-tag--premium" title="${escapeHtml(command.premiumExtras)}" aria-label="${escapeHtml(command.premiumExtras)}">${escapeHtml(t("commands.premiumExtrasTag", "Premium extras"))}</span></span>`
       : baseTag;
-    if (!simple) return `<article class="command-row"><div class="command-row__top"><code>${escapeHtml(localized.name)}</code>${tags}</div><p>${escapeHtml(localized.description)}</p>${localized.usage ? `<span class="command-row__usage">${escapeHtml(localized.usage)}</span>` : ""}</article>`;
+    if (!simple) return `<article class="command-row"><div class="command-row__top"><code>${escapeHtml(localized.name)}</code>${tags}</div><p>${escapeHtml(localized.description)}</p>${usage}${disclosure}</article>`;
     return `<article class="command-row" data-category="${escapeHtml(command.category)}">
       <div class="command-row__copy"><code>${escapeHtml(localized.name)}</code>
       <p>${escapeHtml(localized.description)}</p>
-      ${localized.usage ? `<span class="command-row__usage">${escapeHtml(localized.usage)}</span>` : ""}</div>
+      ${usage}${disclosure}</div>
       ${tags}
     </article>`;
   }
@@ -425,17 +650,19 @@
     const query = (search?.value || "").trim().toLowerCase();
     const visible = item.commands.filter((command) => {
       const matchesFilter = activeFilter === "all" || command.category === activeFilter;
-      const searchable = `${command.name} ${command.description} ${command.access} ${command.usage} ${command.premiumExtras || ""}`.toLowerCase();
-      return matchesFilter && (!query || searchable.includes(query));
+      const usage = typeof command.usage === "object" ? Object.values(command.usage).join(" ") : command.usage;
+      const variants = syntaxVariants(command);
+      const searchable = `${command.name} ${command.description} ${command.access} ${usage} ${command.premiumExtras || ""} ${variants.join(" ")}`.toLowerCase();
+      return matchesFilter && (!query || searchable.includes(query) || variants.some(variant => matchesSyntax(variant, query)));
     });
-    groupsEl.innerHTML = (simple && query) ? `<div class="command-list">${visible.map(commandRow).join("")}</div>` : item.groups.map(([id, title, note]) => {
+    groupsEl.innerHTML = (simple && query) ? `<div class="command-list">${visible.map(command => commandRow(command, query)).join("")}</div>` : item.groups.map(([id, title, note]) => {
       const items = visible.filter((command) => command.category === id);
       if (!items.length) return "";
       const groupTitle = t(groupKeys[id]?.[0] || id, title);
       const groupNote = t(`commands.group.${id}.note`, note);
       return `<section class="command-group" aria-labelledby="group-${id}">
         <div class="command-group__head"><div><div class="command-group__title">${simple ? categoryIcon(id) : ""}<h3 id="group-${id}">${groupTitle}</h3><span class="command-group__count">${items.length}</span></div><p>${groupNote}</p></div></div>
-        <div class="command-list">${items.map(commandRow).join("")}</div>
+        <div class="command-list">${items.map(command => commandRow(command, query)).join("")}</div>
       </section>`;
     }).join("");
     result.textContent = query || activeFilter !== "all"
