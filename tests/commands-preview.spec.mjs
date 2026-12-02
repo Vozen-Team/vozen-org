@@ -12,14 +12,16 @@ function expectedSyntax(command) {
 
 test('TTS separates base access from optional Premium extras',async({page})=>{
   await page.goto('/commands/');
-  for(const [name,access] of [['/voice','Free'],['/game','Free'],['/server-stats','Free'],['/server-pronunciation','Admin']]){
+  for(const [name,access] of [['/voice','Free'],['/game','Free'],['/server-stats','Free'],['/server-pronunciation','Admin'],['Transcribe voice message','Free']]){
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
     await expect(row.locator('.command-tag')).toHaveText([access,'Premium extras']);
   }
-  for(const name of ['/rizz <language> <engine>','/transcribe','Transcribe voice message']){
+  for(const name of ['/rizz <language> <engine>','/transcribe']){
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
     await expect(row.locator('.command-tag')).toHaveText(['Premium']);
   }
+  const transcription=page.locator('.command-row').filter({has:page.getByText('Transcribe voice message',{exact:true})});
+  await expect(transcription.locator('.command-tag--premium')).toHaveAttribute('title',/8 MiB and 60 seconds.*20 MiB and 120 seconds/);
   await expect(page.locator('#commandGroups')).not.toContainText('Free + Premium');
   await expect(page.locator('#commandGroups')).not.toContainText('Admin + Premium');
 });

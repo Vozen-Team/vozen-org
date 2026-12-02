@@ -234,7 +234,7 @@
     }],
     ["Speak","Read a selected message out loud.","help","Free","Message context menu"],
     ["Translate","Translate a selected message.","help","Free","Message context menu"],
-    ["Transcribe voice message","Transcribe a selected voice message.","help","Premium","Message context menu"],
+    ["Transcribe voice message","Transcribe a selected voice message.","help","Free","Message context menu","Free: up to 8 MiB and 60 seconds. Eligible paid plans: up to 20 MiB and 120 seconds."],
     ["/redeem <code>","Redeem a Vozen gift code.","premium","Free",""],
   ].map(([name, description, category, access, usage, premiumExtras]) => ({ product: "tts", name, description, category, access, usage, premiumExtras }));
 
