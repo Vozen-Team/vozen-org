@@ -37,6 +37,14 @@
   var pathLocale = location.pathname.split('/')[1];
   var routeLocale = supported.indexOf(pathLocale) >= 0 ? pathLocale : null;
   var selected = routeLocale ? safeLocale(routeLocale) : "en";
+  // Every new visit starts in English; a language picked during the visit is kept for that tab
+  // only. global-nav-v1.js runs the same check when it loads first.
+  try {
+    if (!sessionStorage.getItem("vozen.langVisit")) {
+      sessionStorage.setItem("vozen.langVisit", "1");
+      if (!routeLocale) localStorage.setItem("vozen.lang", "en");
+    }
+  } catch (_) {}
   if (!routeLocale) {
     try { selected = safeLocale(localStorage.getItem("vozen.lang") || "en"); } catch (_) {}
   }
