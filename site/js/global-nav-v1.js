@@ -2,6 +2,18 @@
 (function () {
   "use strict";
 
+  // Public pages: every new visit starts in English. A language picked during the visit is
+  // kept for that tab only. Localized routes (/pt/, /fr/...) keep their own language. The
+  // same check runs in i18n-public-loader-v1.js, for pages where that script loads first.
+  try {
+    const routeLocale = location.pathname.split("/")[1];
+    const localized = ["pt", "fr", "es", "de", "tr", "ar", "zh", "ru", "ko"].includes(routeLocale);
+    if (document.querySelector('script[src*="i18n-public-loader-v1.js"]') && !sessionStorage.getItem("vozen.langVisit")) {
+      sessionStorage.setItem("vozen.langVisit", "1");
+      if (!localized) localStorage.setItem("vozen.lang", "en");
+    }
+  } catch (_) {}
+
   const tabTitle = document.createElement('script');
   tabTitle.src = new URL('tab-title-v1.js?v=2', document.currentScript.src).href;
   document.head.appendChild(tabTitle);
