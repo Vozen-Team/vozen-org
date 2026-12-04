@@ -1524,6 +1524,180 @@
   const withCommands = (html) =>
     html.replace(/\/premium activate/g, '<code class="ppanel__cmd" dir="ltr">/premium activate</code>');
 
+  const seatGuildParam = "premium-server";
+  const seatIntentKey = "vozen.premiumServer";
+  const isSeatGuildId = id => typeof id === "string" && /^[0-9]{17,20}$/.test(id);
+  if (IS_ACCOUNT && !IS_ACCOUNT_PREVIEW) {
+    const url = new URL(location.href);
+    const requestedGuild = url.searchParams.get(seatGuildParam);
+    if (isSeatGuildId(requestedGuild)) {
+      writeSessionValue(seatIntentKey, requestedGuild);
+      url.searchParams.delete(seatGuildParam);
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+  }
+
+  function seatButton(action, guild, disabled = false) {
+    const add = action === "add";
+    const name = guild?.name || guild?.id || "";
+    const label = add ? t("account.addPremiumServer") : t("account.removePremiumServer").replace("{name}", name);
+    return '<button type="button" class="ppanel__seat-action" data-seat-action="' + action + '"'
+      + (guild ? ' data-seat-guild="' + esc(guild.id) + '"' : '')
+      + ' aria-label="' + esc(label) + '" title="' + esc(add && disabled ? t("account.allSeatsUsed") : label) + '"'
+      + (disabled ? " disabled" : "") + '><span aria-hidden="true">' + (add ? "+" : "−") + '</span></button>';
+  }
+
+  function mountSeatActions(panel) {
+    if (!IS_ACCOUNT || panelState.mode !== "ok" || !panelState.data?.pass?.active) return;
+    const pass = panelState.data.pass;
+    const add = panel.querySelector('[data-seat-action="add"]');
+    add?.addEventListener("click", () => void openSeatDialog(add));
+    for (const button of panel.querySelectorAll('[data-seat-action="remove"]')) {
+      const guild = [...(pass.servers || []), ...(pass.inactiveServers || [])]
+        .find(server => server.id === button.dataset.seatGuild);
+      if (guild) button.addEventListener("click", () => void openSeatDialog(button, guild));
+    }
+    const requested = readSessionValue(seatIntentKey);
+    if (requested) {
+      writeSessionValue(seatIntentKey, null);
+      if (add && !add.disabled) void openSeatDialog(add, null, requested);
+      else if (add) add.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  async function openSeatDialog(trigger, guild, requestedGuild) {
+    if (document.getElementById("premiumSeatDialog")) return;
+    const token = storedToken();
+    if (!token && !IS_ACCOUNT_PREVIEW) return;
+    const removing = Boolean(guild);
+    const dialog = document.createElement("dialog");
+    dialog.id = "premiumSeatDialog";
+    dialog.className = "ppanel__seat-dialog";
+    dialog.setAttribute("aria-labelledby", "premiumSeatTitle");
+    dialog.innerHTML = '<form>'
+      + '<h2 id="premiumSeatTitle">' + esc(t(removing ? "account.removePremiumTitle" : "account.addPremiumServer")) + '</h2>'
+      + (removing ? '<p>' + esc(t("account.removePremiumPrompt").replace("{name}", guild.name || guild.id)) + '</p>'
+        : '<label for="premiumSeatGuild">' + esc(t("account.premiumServerLabel")) + '</label>'
+        + '<select id="premiumSeatGuild" required disabled><option value="">' + esc(t("panel.loading")) + '</option></select>')
+      + '<p data-seat-error role="status" hidden></p>'
+      + '<div class="ppanel__seat-dialog-actions"><button type="button" class="secondary" data-seat-cancel>' + esc(t("account.seatCancel")) + '</button>'
+      + '<button type="submit" class="primary"' + (removing ? '' : ' disabled') + '>'
+      + esc(t(removing ? "account.removePremiumTitle" : "account.activatePremiumServer")) + '</button></div></form>';
+    const form = dialog.querySelector("form");
+    const select = form.querySelector("select");
+    const confirmButton = form.querySelector('[type="submit"]');
+    const cancel = form.querySelector("[data-seat-cancel]");
+    const feedback = form.querySelector("[data-seat-error]");
+    function message(key) {
+      feedback.textContent = t(key);
+      feedback.hidden = false;
+    }
+    function canContinue() {
+      return (IS_ACCOUNT_PREVIEW || storedToken() === token) && dialog.open;
+    }
+    let busy = false;
+    cancel.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", event => { if (busy) event.preventDefault(); });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      if (trigger.isConnected) trigger.focus();
+    }, { once: true });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const id = removing ? guild.id : select.value;
+      if (busy || !isSeatGuildId(id) || !canContinue()) return;
+      busy = true;
+      confirmButton.disabled = true;
+      cancel.disabled = true;
+      if (select) select.disabled = true;
+      feedback.hidden = true;
+      try {
+        if (IS_ACCOUNT_PREVIEW) {
+          const pass = panelState.data.pass;
+          pass.servers = removing ? pass.servers.filter(server => server.id !== id)
+            : [...pass.servers, { id, name: select.selectedOptions[0].textContent }];
+          if (removing && pass.inactiveServers) {
+            pass.inactiveServers = pass.inactiveServers.filter(server => server.id !== id);
+          }
+          pass.used = pass.servers.length;
+        } else {
+          const result = await fetchWithTimeout(PREMIUM_API_BASE + "/api/me/premium/servers/" + id, {
+            method: removing ? "DELETE" : "PUT",
+            headers: { Authorization: "Bearer " + token },
+          });
+          if (!canContinue()) { dialog.close(); return; }
+          if (result.status === 401) {
+            dialog.close();
+            await loadPanel();
+            return;
+          }
+          if (!result.ok) {
+            const error = (await result.json().catch(() => null))?.error;
+            message(error === "no_seats" ? "account.allSeatsUsed"
+              : error === "guild_not_managed" ? "account.premiumGuildUnavailable" : "account.premiumSeatError");
+            return;
+          }
+        }
+        dialog.close();
+        if (IS_ACCOUNT_PREVIEW) renderPanel();
+        else await loadPanel();
+        document.querySelector('[data-seat-action="add"]:not(:disabled), [data-seat-action="remove"]')?.focus();
+      } catch {
+        if (canContinue()) message("account.premiumSeatError");
+      } finally {
+        busy = false;
+        confirmButton.disabled = false;
+        cancel.disabled = false;
+        if (select) select.disabled = false;
+      }
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+    if (!select) return;
+    try {
+      let guilds;
+      if (IS_ACCOUNT_PREVIEW) {
+        guilds = [{ id: "423456789012345678", name: "Vozen QA" }, { id: "523456789012345678", name: "Another server" }]
+          .filter(server => !panelState.data.pass.servers.some(active => active.id === server.id));
+      } else {
+        const response = await fetchWithTimeout(PREMIUM_API_BASE + "/api/me/premium/servers", {
+          cache: "no-store",
+          headers: { Authorization: "Bearer " + token },
+        });
+        if (!canContinue()) { if (dialog.open) dialog.close(); return; }
+        if (response.status === 401) {
+          dialog.close();
+          await loadPanel();
+          return;
+        }
+        if (!response.ok) throw new Error("could not load Premium servers");
+        guilds = (await response.json()).guilds;
+      }
+      if (!canContinue()) return;
+      select.replaceChildren(new Option(t("account.selectPremiumServer"), ""));
+      for (const server of (guilds || [])) {
+        if (isSeatGuildId(server.id)) select.add(new Option(server.name || server.id, server.id));
+      }
+      if (select.options.length === 1) message("account.noEligiblePremiumServers");
+      else if (requestedGuild) {
+        select.value = requestedGuild;
+        if (!select.value) {
+          select.selectedIndex = 0;
+          message("account.premiumGuildUnavailable");
+        }
+      }
+      select.disabled = select.options.length === 1;
+      confirmButton.disabled = !select.value;
+      select.addEventListener("change", () => { confirmButton.disabled = !select.value; feedback.hidden = true; });
+      if (!select.disabled) select.focus();
+    } catch {
+      if (canContinue()) {
+        select.replaceChildren(new Option(t("account.premiumSeatError"), ""));
+        message("account.premiumSeatError");
+      }
+    }
+  }
+
   // Licence usage is content, not decoration: one segment per seat, filled when a server uses it.
   function premiumUsage(pass) {
     const seats = Math.max(0, Math.floor(Number(pass.seats) || 0));
@@ -1536,6 +1710,15 @@
         ? `<span class="ppanel__seats" aria-hidden="true">${Array.from({ length: seats }, (_, i) => `<i${i < used ? ' class="is-used"' : ""}></i>`).join("")}</span>`
         : "";
       html += `<div class="ppanel__usage">${cells}<span class="ppanel__usagelabel"><bdi dir="ltr">${esc(used)} / ${esc(seats)}</bdi> ${t("panel.seatsUsed")}</span></div>`;
+    }
+    if (IS_ACCOUNT) {
+      const chips = servers.map(server =>
+        '<li class="ppanel__chip"><span class="ppanel__seat-name">' + esc(server.name || server.id) + '</span>' + seatButton("remove", server, !isSeatGuildId(server.id)) + '</li>'
+      ).join("");
+      html += '<ul class="ppanel__chips" aria-label="' + esc(t("panel.servers")) + '">'
+        + chips + '<li>' + seatButton("add", null, free <= 0) + '</li></ul>';
+      if (free > 0) html += '<p class="ppanel__hint">' + esc(t("account.seatsFree").replace("{n}", free)) + '</p>';
+      return html;
     }
     if (servers.length) {
       html += `<ul class="ppanel__chips" aria-label="${esc(t("panel.servers"))}">${serverChips(servers, "ppanel__chip")}</ul>`;
@@ -1578,9 +1761,13 @@
     const premiumActive = !!(pass && pass.active);
     let premiumExtra = premiumActive ? premiumUsage(pass) : "";
     if (pass && pass.inactiveServers && pass.inactiveServers.length) {
+      const saved = premiumActive && IS_ACCOUNT
+        ? pass.inactiveServers.map(server => '<li class="ppanel__chip ppanel__chip--saved"><span class="ppanel__seat-name">'
+          + esc(server.name || server.id) + '</span>' + seatButton("remove", server, !isSeatGuildId(server.id)) + '</li>').join("")
+        : serverChips(pass.inactiveServers, "ppanel__chip ppanel__chip--saved");
       premiumExtra +=
         `<div class="ppanel__saved"><p class="ppanel__hint">${t("account.savedLinks")}</p>` +
-        `<ul class="ppanel__chips">${serverChips(pass.inactiveServers, "ppanel__chip ppanel__chip--saved")}</ul></div>`;
+        `<ul class="ppanel__chips">${saved}</ul></div>`;
     }
     return (
       `<div class="ppanel__account">` +
@@ -1715,6 +1902,7 @@
     byId("ppLogout")?.addEventListener("click", openLogoutConfirm);
     byId("ppRetry")?.addEventListener("click", loadPanel);
     mountLogoutConfirm(el);
+    mountSeatActions(el);
     el.querySelector(".ppanel__id")?.addEventListener("click", async (ev) => {
       const btn = ev.currentTarget;
       const id = btn.dataset.id || "";

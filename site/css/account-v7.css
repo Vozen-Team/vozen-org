@@ -1152,3 +1152,74 @@ body.page-account .ppanel__logoutaction:active {
 .plan-change__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 0.5rem; }
 .plan-change button[hidden] { display: none; }
 .plan-change :focus-visible { outline: 2px solid #aaa0ff; outline-offset: 3px; }
+
+body.page-account .ppanel__seat-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.page-account .ppanel__seat-action {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: #80e6dc;
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+body.page-account .ppanel__chip .ppanel__seat-action {
+  margin-inline-start: .45rem;
+  color: #c9cde0;
+  border-color: transparent;
+}
+body.page-account .ppanel__seat-action:hover:not(:disabled) {
+  background: rgba(128, 230, 220, .12);
+}
+body.page-account .ppanel__seat-action:disabled {
+  opacity: .46;
+  cursor: default;
+}
+.ppanel__seat-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid #39455f;
+  border-radius: 16px;
+  background: #131b2b;
+  color: #eef4ff;
+}
+.ppanel__seat-dialog::backdrop { background: rgba(4, 8, 17, .72); }
+.ppanel__seat-dialog h2 { margin: 0 0 16px; }
+.ppanel__seat-dialog label { display: block; margin-block-end: 6px; }
+.ppanel__seat-dialog select {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #53617b;
+  border-radius: 8px;
+  background: #1a2539;
+  color: inherit;
+}
+.ppanel__seat-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 20px;
+}
+.ppanel__seat-dialog-actions button {
+  padding: .65rem 1rem;
+  border: 1px solid #53617b;
+  border-radius: 8px;
+  background: #202c41;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ppanel__seat-dialog-actions .primary { background: #7de4dc; color: #10232c; }
+.ppanel__seat-dialog-actions button:disabled { opacity: .5; cursor: default; }
