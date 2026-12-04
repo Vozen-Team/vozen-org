@@ -112,3 +112,18 @@ test('checkout retains the site font outside the locked page body', () => {
   const modalRule = read('site/css/billing-v3.css').match(/\.billing-modal \{([^}]+)\}/)[1];
   assert.ok(/font-family:/.test(modalRule), 'modal must not inherit the browser serif default');
 });
+
+test('legacy product URLs use the current TTS Premium benefits', () => {
+  for (const file of ['site/tts.html', 'site/helper.html']) {
+    const html = read(file);
+    assert.doesNotMatch(html, /Google HD/i, file);
+    assert.match(html, /Kokoro neural engine/, file);
+  }
+  const questions = documentNodes('site/tts.html')
+    .filter(node => node.tagName === 'script' && attrs(node).type === 'application/ld+json')
+    .map(node => JSON.parse(node.childNodes[0].value))
+    .find(data => data['@type'] === 'FAQPage').mainEntity;
+  const benefits = questions.find(question => question.name === 'What does Premium include?').acceptedAnswer.text;
+  assert.match(benefits, /Kokoro/);
+  assert.match(benefits, /live voice transcription/);
+});
