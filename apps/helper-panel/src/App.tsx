@@ -2543,10 +2543,10 @@ function App() {
   const premiumAction = premiumGuildId && seatStatus && (seatStatus.pass_active || seatStatus.guild_premium) ? (
     <PremiumBannerSwitch key={premiumGuildId} guildId={premiumGuildId} guildName={currentGuild?.name ?? ''}
       onActivated={refreshPremiumFeatures} featureAction />
+  ) : seatStatus || localPreviewMode ? (
+    <a className="secondary full feature-premium-link" href="/premium#plans">{helperText('View Premium')}</a>
   ) : (
-    <a className="secondary full feature-premium-link" href={seatStatus || localPreviewMode ? '/premium#plans' : '/account/'}>
-      {seatStatus || localPreviewMode ? helperText('View Premium') : helperT('helper.premiumManage', 'Manage Premium')}
-    </a>
+    <a className="secondary full feature-premium-link" href="/account/">{helperT('helper.premiumManage', 'Manage Premium')}</a>
   );
   const currentFeature = features.find((item) => item.key === route.key);
   const isProtectionDetail = route.page === 'detail' &&
