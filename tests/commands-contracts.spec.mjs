@@ -139,6 +139,36 @@ test('Music optional arguments are found by concrete syntax and the skip policy 
   await expect(skip.locator('.command-row__usage')).toContainText('votação por maioria já iniciada');
 });
 
+test.describe('Music radio mode requirements', () => {
+  for (const language of ['en', 'pt']) {
+    test(`limits the Top.gg vote to 24/7 (${language})`, async ({ page }) => {
+      await page.goto('/commands/');
+      if (language === 'pt') {
+        await page.locator('#langBtn').click();
+        await page.locator('#langPanel [data-lang="pt"]').click();
+        await expect(page.locator('html')).toHaveAttribute('lang', /^pt/);
+      }
+      await page.locator('[data-command-product="music"]').click();
+      await page.locator('#commandSearch').fill('/radio-mode');
+      const row = page.locator('.command-row');
+      await expect(row.locator('code')).toHaveText('/radio-mode');
+      await expect(row.locator('.command-row__syntax samp')).toHaveText('/radio-mode [mode] [channel]');
+      await expect(row.locator('.command-tag--premium')).toHaveAttribute('title',
+        'Auto-join and setting a fixed voice channel require server Premium when plan checks are enabled.');
+      const usage = row.locator('.command-row__usage');
+      await expect(usage).toContainText(language === 'pt'
+        ? 'para mudar para 24/7 se a verificação de votos estiver ativa'
+        : '24/7 as Free requires a current Top.gg vote when vote checks are enabled');
+      await expect(usage).toContainText(language === 'pt'
+        ? 'Auto-join exige Premium no servidor'
+        : 'Auto-join requires server Premium');
+      await expect(usage).toContainText(language === 'pt'
+        ? 'canal de texto para notificações'
+        : 'notification text channel');
+    });
+  }
+});
+
 test.describe('server Premium activation', () => {
   for (const language of ['en', 'pt']) {
     test(`only Helper and Music link to the account activation flow (${language})`, async ({ page }) => {

@@ -292,7 +292,7 @@
         "description": "Choose how Music behaves in empty calls",
         "access": "Admin",
         "permission": "MANAGE_GUILD",
-        "premiumExtras": "A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote.",
+        "premiumExtras": "Auto-join and setting a fixed voice channel require server Premium when plan checks are enabled.",
         "optionSyntax": {
           "/radio-mode": [
             [

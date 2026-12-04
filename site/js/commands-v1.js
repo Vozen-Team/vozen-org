@@ -351,6 +351,10 @@
     pt: "O Plus ou o Premium do servidor permitem iniciar uma votação ou saltar de imediato se as regras do servidor o permitirem. Ouvintes Free elegíveis podem participar numa votação por maioria já iniciada.",
   };
 
+  const radioModeUsage = {
+    en: "mode (session / always / auto_join) · channel. Switching to 24/7 as Free requires a current Top.gg vote when vote checks are enabled. Plus and server Premium bypass the 24/7 vote check. Auto-join requires server Premium when plan checks are enabled, plus a fixed voice channel and a notification text channel.",
+    pt: "mode (session / always / auto_join) · channel. O plano Free precisa de um voto válido no Top.gg para mudar para 24/7 se a verificação de votos estiver ativa. O Plus e o Premium do servidor dispensam o voto para o 24/7. O Auto-join exige Premium no servidor se a verificação de planos estiver ativa, além de um canal de voz fixo e de um canal de texto para notificações.",
+  };
   const musicCommands = [
     ["/play","Start a Vozen station","playback","Free","station","","My Station requires Premium; Plus or Premium increases station-change allowances."],
     ["/station <station>","Switch stations","playback","Free","station (required)","","My Station requires Premium; Plus or Premium increases station-change allowances."],
@@ -368,7 +372,7 @@
     ["/profile","View your time-in-call profile","stats","Free",""],
     ["/leaderboard","View this server's opted-in leaderboard","stats","Free",""],
     ["/privacy","Control your server listening statistics","settings","Free","enabled · visible · erase"],
-    ["/radio-mode","Choose how Music behaves in empty calls","settings","Admin","mode (session / always / auto_join) · channel","MANAGE_GUILD","A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote."],
+    ["/radio-mode","Choose how Music behaves in empty calls","settings","Admin",radioModeUsage,"MANAGE_GUILD","Auto-join and setting a fixed voice channel require server Premium when plan checks are enabled."],
     ["/skip-settings","View or change this server's skip settings","settings","Admin","access · mode · majority-scope · add-role · remove-role · clear-roles","MANAGE_GUILD",""],
     ["/settings","Open this server's Music settings","settings","Free",""],
     ["/premium","Open the Premium activation page for this server","settings","Admin",premiumActivationUsage,"MANAGE_GUILD",""],
