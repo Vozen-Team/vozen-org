@@ -51,7 +51,7 @@
     "feat.2.t": "Votre voix, votre langue",
     "feat.2.d": "Chaque membre choisit sa propre voix parmi 35 langues — Google ou un moteur neuronal local",
     "feat.3.t": "Parle comme un humain",
-    "feat.3.d": "Utilise votre voix choisie par défaut. La détection facultative par message s'active avec /voice detection on ; ! et les MAJUSCULES ajoutent de l'emphase",
+    "feat.3.d": "Utilise votre voix choisie par défaut. La détection facultative par message s'active avec /voice detection active:true ; ! et les MAJUSCULES ajoutent de l'emphase",
     "feat.4.t": "16 mini-jeux vocaux",
     "feat.4.d": "Devinez la langue, concours d'orthographe, Wordle, duels de réflexes — avec un classement de serveur",
     "feat.5.t": "Une vraie personnalité",

@@ -82,7 +82,7 @@
     "feat.2.t": "Your voice, your language",
     "feat.2.d": "Every member picks their own voice from 35 languages — Google or a local neural engine",
     "feat.3.t": "Speaks like a human",
-    "feat.3.d": "Uses your chosen voice by default. Optional per-message detection is enabled with /voice detection on; ! and CAPS add emphasis",
+    "feat.3.d": "Uses your chosen voice by default. Optional per-message detection is enabled with /voice detection active:true; ! and CAPS add emphasis",
     "feat.4.t": "16 voice minigames",
     "feat.4.d": "Guess the language, spelling bees, Wordle, reflex duels — with a server leaderboard",
     "feat.5.t": "Personality included",

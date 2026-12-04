@@ -51,7 +51,7 @@
     "feat.2.t": "Deine Stimme, deine Sprache",
     "feat.2.d": "Jedes Mitglied wählt seine eigene Stimme aus 35 Sprachen — Google oder eine lokale neuronale Engine",
     "feat.3.t": "Klingt wie ein Mensch",
-    "feat.3.d": "Nutzt standardmäßig deine gewählte Stimme. Die optionale Erkennung pro Nachricht wird mit /voice detection on aktiviert; ! und GROSSBUCHSTABEN sorgen für Betonung",
+    "feat.3.d": "Nutzt standardmäßig deine gewählte Stimme. Die optionale Erkennung pro Nachricht wird mit /voice detection active:true aktiviert; ! und GROSSBUCHSTABEN sorgen für Betonung",
     "feat.4.t": "16 Sprach-Minispiele",
     "feat.4.d": "Errate die Sprache, Buchstabierwettbewerbe, Wordle, Reflex-Duelle — mit Server-Bestenliste",
     "feat.5.t": "Persönlichkeit inklusive",

@@ -51,7 +51,7 @@
     "feat.2.t": "Tu voz, tu idioma",
     "feat.2.d": "Cada miembro elige su propia voz entre 35 idiomas — Google o un motor neuronal local",
     "feat.3.t": "Habla como una persona",
-    "feat.3.d": "Usa tu voz elegida de forma predeterminada. La detección opcional por mensaje se activa con /voice detection on; ! y MAYÚSCULAS añaden énfasis",
+    "feat.3.d": "Usa tu voz elegida de forma predeterminada. La detección opcional por mensaje se activa con /voice detection active:true; ! y MAYÚSCULAS añaden énfasis",
     "feat.4.t": "16 minijuegos de voz",
     "feat.4.d": "Adivina el idioma, concursos de deletreo, Wordle, duelos de reflejos — con una clasificación del servidor",
     "feat.5.t": "Personalidad incluida",

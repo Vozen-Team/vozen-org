@@ -51,7 +51,7 @@
     "feat.2.t": "Senin sesin, senin dilin",
     "feat.2.d": "Her üye 35 dil arasından kendi sesini seçer — Google ya da yerel bir nöral motor",
     "feat.3.t": "İnsan gibi konuşur",
-    "feat.3.d": "Varsayılan olarak seçtiğin sesi kullanır. Mesaj başına isteğe bağlı dil algılama /voice detection on ile açılır; ! ve BÜYÜK HARF vurgu ekler",
+    "feat.3.d": "Varsayılan olarak seçtiğin sesi kullanır. Mesaj başına isteğe bağlı dil algılama /voice detection active:true ile açılır; ! ve BÜYÜK HARF vurgu ekler",
     "feat.4.t": "16 sesli mini oyun",
     "feat.4.d": "Dil tahmin et, heceleme yarışları, Wordle, refleks düelloları — sunucu lider tablosuyla birlikte",
     "feat.5.t": "Kişilik dahil",
