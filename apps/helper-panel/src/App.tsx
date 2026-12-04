@@ -11,6 +11,7 @@ import { EcosystemTopbar, EcosystemAccountAvatar, useEcosystemAccount, discordAv
 import { createElement, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { canonicalWelcomeKey, visibleWelcomeFeatures } from './welcome';
 import { PremiumBannerSwitch } from './premium-banner-switch';
+import type { PremiumSeatStatus } from './premium-activation';
 import { FeatureSimulation, type SimulationDraft } from './feature-simulation';
 import { StarboardChannel } from './starboard-channel-setup';
 import { TicketPanelChannel } from './ticket-channel-setup';
@@ -2518,6 +2519,35 @@ function App() {
   const currentGuild = guilds.find((guild) => guild.id === me?.guildId);
   const premiumGuildRef = useRef(me?.guildId);
   premiumGuildRef.current = me?.guildId;
+  const premiumGuildId = me?.guildId;
+  const needsPremiumAction = (route.page === 'features' || route.page === 'detail')
+    && features.some(feature => feature.premium_required && !feature.premium_unlocked);
+  const [serverPremium, setServerPremium] = useState<{ guildId: string; status: PremiumSeatStatus | null } | null>(null);
+  useEffect(() => {
+    if (!needsPremiumAction || !premiumGuildId || localPreviewMode) return;
+    let cancelled = false;
+    api.premiumServer().then(
+      status => { if (!cancelled) setServerPremium({ guildId: premiumGuildId, status }); },
+      () => { if (!cancelled) setServerPremium({ guildId: premiumGuildId, status: null }); },
+    );
+    return () => { cancelled = true; };
+  }, [needsPremiumAction, premiumGuildId]);
+  async function refreshPremiumFeatures() {
+    const updated = await api.features();
+    if (updated.guildId !== premiumGuildId || premiumGuildRef.current !== premiumGuildId) {
+      throw new Error('guild_changed');
+    }
+    setFeatures(visibleWelcomeFeatures(updated.features).map(presentFeature));
+  }
+  const seatStatus = serverPremium?.guildId === premiumGuildId ? serverPremium?.status : null;
+  const premiumAction = premiumGuildId && seatStatus && (seatStatus.pass_active || seatStatus.guild_premium) ? (
+    <PremiumBannerSwitch key={premiumGuildId} guildId={premiumGuildId} guildName={currentGuild?.name ?? ''}
+      onActivated={refreshPremiumFeatures} featureAction />
+  ) : (
+    <a className="secondary full feature-premium-link" href={seatStatus || localPreviewMode ? '/premium#plans' : '/account/'}>
+      {seatStatus || localPreviewMode ? helperText('View Premium') : helperT('helper.premiumManage', 'Manage Premium')}
+    </a>
+  );
   const currentFeature = features.find((item) => item.key === route.key);
   const isProtectionDetail = route.page === 'detail' &&
     (route.key === 'protection.antispam' || route.key === 'protection.antiscam' ||
@@ -3261,6 +3291,7 @@ function App() {
           <FeatureCatalogue
             features={filteredFeatures}
             catalogue={features}
+            premiumAction={premiumAction}
             filter={filter}
             setFilter={value=>{const url=new URL(location.href);url.searchParams.set('category',value);history.replaceState(history.state,'',url);setFilter(value);}}
             search={search}
@@ -3311,14 +3342,11 @@ function App() {
               providerHealth={providerHealth}
               saving={status === 'saving'}
               onBack={() => navigate('#/features')}
+              premiumAction={premiumAction}
               bannerPremium={features.some(item => item.key === 'studio.rank_card' && item.premium_unlocked)}
               premiumGuildId={me?.guildId ?? ''}
               premiumGuildName={currentGuild?.name ?? ''}
-              onPremiumActivated={async () => {
-                const updated = await api.features();
-                if (updated.guildId !== me?.guildId || premiumGuildRef.current !== me?.guildId) throw new Error('guild_changed');
-                setFeatures(visibleWelcomeFeatures(updated.features));
-              }}
+              onPremiumActivated={refreshPremiumFeatures}
               bannerEditor={<RankCardEditor config={rankConfig} patch={next => editSettings({ rank: { ...detailDraftRef.current.rank, ...next } }, 400)} onReset={() => editSettings({ rank: defaultRankCard })} />}
             />
           ))}
@@ -4099,6 +4127,7 @@ function quotaPlanLabel(value: unknown): string {
 }
 
 function FeatureCatalogue({
+  premiumAction,
   features,
   catalogue,
   filter,
@@ -4109,6 +4138,7 @@ function FeatureCatalogue({
 }: {
   features: Feature[];
   catalogue: Feature[];
+  premiumAction: ReactNode;
   filter: Category;
   setFilter: (value: Category) => void;
   search: string;
@@ -4265,11 +4295,7 @@ function FeatureCatalogue({
                   </ul>
                 </details>
               )}
-              {premiumLocked ? (
-                <a className="secondary full feature-premium-link" href="/premium#plans">
-                  {helperText('View Premium')}
-                </a>
-              ) : (
+              {premiumLocked ? premiumAction : (
                 <button
                   type="button"
                   className="secondary full"
@@ -4297,6 +4323,7 @@ function FeatureCatalogue({
 }
 
 function FeatureDetail({
+  premiumAction,
   premiumGuildId,
   premiumGuildName,
   onPremiumActivated,
@@ -4321,6 +4348,7 @@ function FeatureDetail({
   onBack,
 }: {
   bannerPremium: boolean;
+  premiumAction: ReactNode;
   premiumGuildId: string;
   premiumGuildName: string;
   onPremiumActivated: () => Promise<void>;
@@ -4388,9 +4416,7 @@ function FeatureDetail({
               {helperText('Premium is required on this server. When a Premium seat is assigned to it, this feature unlocks automatically.')}
             </p>
           </div>
-          <a className="link-button" href="/premium#plans">
-            {helperText('View Premium')}
-          </a>
+          {premiumAction}
         </div>
       </section>
     );
