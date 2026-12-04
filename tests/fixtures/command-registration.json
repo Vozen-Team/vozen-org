@@ -365,6 +365,20 @@
         }
       },
       {
+        "name": "premium",
+        "type": 1,
+        "subcommands": [
+          "activate"
+        ],
+        "description": "Open the Premium activation page for this server",
+        "access": "Admin",
+        "permission": "MANAGE_GUILD",
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/premium activate": []
+        }
+      },
+      {
         "name": "help",
         "type": 1,
         "subcommands": [],
@@ -1412,6 +1426,20 @@
         "premiumExtras": "",
         "optionSyntax": {
           "/plan": []
+        }
+      },
+      {
+        "name": "premium",
+        "type": 1,
+        "subcommands": [
+          "activate"
+        ],
+        "description": "Open the Premium activation page for this server",
+        "access": "Admin",
+        "permission": "MANAGE_GUILD",
+        "premiumExtras": "",
+        "optionSyntax": {
+          "/premium activate": []
         }
       },
       {
