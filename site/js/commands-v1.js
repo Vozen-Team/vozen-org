@@ -3,13 +3,17 @@
 (function () {
   "use strict";
 
-  // Public Discord leaf paths and argument order from the 2 December 2026 registration.
+  // Public Discord leaf paths and argument order from the 4 December 2026 registration.
   const nestedCommandSyntax = {
     helper: {
+      "/premium": ["/premium activate"],
       "/privacy": [
         "/privacy data",
         "/privacy erase",
       ],
+    },
+    music: {
+      "/premium": ["/premium activate"],
     },
     tts: {
       "/birthday": [
@@ -238,6 +242,10 @@
     ["/redeem <code>","Redeem a Vozen gift code.","premium","Free",""],
   ].map(([name, description, category, access, usage, premiumExtras]) => ({ product: "tts", name, description, category, access, usage, premiumExtras }));
 
+  const premiumActivationUsage = {
+    en: "Follow the private link and select Activate Premium in Your account. Requires Manage Server and a free licence on an active Vozen Premium pass.",
+    pt: "Abre a ligação privada e escolhe Ativar Premium em A tua conta. Precisas de Gerir Servidor e de uma licença livre num passe Vozen Premium ativo.",
+  };
   const eventIdUsage = {
     en:"Copy the full event_id from /event-list",
     pt:"Copia o event_id completo a partir de /event-list",
@@ -251,6 +259,7 @@
     ["/status","Show Helper setup and health status","utilities","Free","","",""],
     ["/dashboard","Open the Helper dashboard","utilities","Free","","",""],
     ["/plan","Show the active Vozen plan","utilities","Free","","",""],
+    ["/premium","Open the Premium activation page for this server","utilities","Admin",premiumActivationUsage,"MANAGE_GUILD",""],
     ["/privacy","Request your Helper data or erase voluntary data","utilities","Free",{en:"data · erase",pt:"data · erase"},"",""],
     ["/permissions","Show the Helper Permission Passport","utilities","Free","","",""],
     ["/cases","List recent moderation cases","management","Admin","","MODERATE_MEMBERS",""],
@@ -362,6 +371,7 @@
     ["/radio-mode","Choose how Music behaves in empty calls","settings","Admin","mode (session / always / auto_join) · channel","MANAGE_GUILD","A fixed voice channel requires Premium. Free users need an active vote for 24/7 or auto-join; Plus and Premium bypass that vote."],
     ["/skip-settings","View or change this server's skip settings","settings","Admin","access · mode · majority-scope · add-role · remove-role · clear-roles","MANAGE_GUILD",""],
     ["/settings","Open this server's Music settings","settings","Free",""],
+    ["/premium","Open the Premium activation page for this server","settings","Admin",premiumActivationUsage,"MANAGE_GUILD",""],
     ["/help","Show Music commands","help","Free",""],
     ["/support","Get Vozen support","help","Free",""],
     ["/invite","Add Vozen Music to a server","help","Free",""],

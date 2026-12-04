@@ -170,5 +170,5 @@ test('official bot icons, Music access and three-way keyboard navigation',async(
   await expect(skip.locator('.command-tag')).toHaveText(['Premium']);
   await expect(skip.locator('.command-tag')).toHaveAttribute('title',/Plus or server Premium/);
   await page.locator('#commandSearch').fill('');
-  await expect(page.locator('.command-row')).toHaveCount(23);
+  await expect(page.locator('.command-row')).toHaveCount(registration.music.commands.length);
 });

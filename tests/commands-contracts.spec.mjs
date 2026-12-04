@@ -116,7 +116,7 @@ test('native syntax disclosure works without JavaScript', async ({ browser }) =>
     const helperPrivacy = page.locator('#catalogue-helper .command-row__syntax').filter({ hasText: '/privacy data' });
     await expect(helperPrivacy.locator('samp')).toHaveText(['/privacy data', '/privacy erase']);
     const music = page.locator('#catalogue-music .command-row__syntax');
-    await expect(music).toHaveCount(7);
+    await expect(music).toHaveCount(8);
     await expect(music.filter({hasText:'/privacy'}).locator('samp')).toHaveText('/privacy [enabled] [visible] [erase]');
   } finally { await context.close(); }
 });
@@ -137,4 +137,38 @@ test('Music optional arguments are found by concrete syntax and the skip policy 
   await page.locator('#langPanel [data-lang="pt"]').click();
   await expect(skip.locator('.command-tag').first()).toHaveAttribute('title', /Ouvintes Free elegíveis podem participar/);
   await expect(skip.locator('.command-row__usage')).toContainText('votação por maioria já iniciada');
+});
+
+test.describe('server Premium activation', () => {
+  for (const language of ['en', 'pt']) {
+    test(`only Helper and Music link to the account activation flow (${language})`, async ({ page }) => {
+      await page.goto('/commands/');
+      if (language === 'pt') {
+        await page.locator('#langBtn').click();
+        await page.locator('#langPanel [data-lang="pt"]').click();
+        await expect(page.locator('html')).toHaveAttribute('lang', /^pt/);
+      }
+      const search = page.locator('#commandSearch');
+      for (const product of ['helper', 'music']) {
+        await page.locator(`[data-command-product="${product}"]`).click();
+        await search.fill('/premium activate');
+        const row = page.locator('.command-row');
+        await expect(row).toHaveCount(1);
+        await expect(row.locator('code')).toHaveText('/premium');
+        await expect(row.locator('.command-row__syntax samp')).toHaveText(['/premium activate']);
+        await expect(row.locator('.command-tag')).toHaveAttribute('title', /manage server/);
+        await expect(row.locator('.command-row__usage')).toContainText(language === 'pt'
+          ? 'Ativar Premium em A tua conta'
+          : 'Activate Premium in Your account');
+        await expect(row.locator('.command-row__usage')).toContainText(language === 'pt'
+          ? 'uma licença livre'
+          : 'a free licence');
+      }
+      await page.locator('[data-command-product="tts"]').click();
+      await search.fill('/premium activate');
+      await expect(page.locator('.command-row__syntax samp')).toHaveText([
+        '/premium info', '/premium activate', '/premium deactivate',
+      ]);
+    });
+  }
 });
