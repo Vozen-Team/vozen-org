@@ -298,6 +298,7 @@
     "commands.generic.utilities": "Используйте {command} для этой утилиты сервера.",
     "commands.freeTag": "Бесплатно",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "Зависит от действия",
     "commands.adminTag": "Администратор",
     "commands.moderatorTag": "Модератор",
     "commands.freePremiumTag": "Бесплатно + Premium",
