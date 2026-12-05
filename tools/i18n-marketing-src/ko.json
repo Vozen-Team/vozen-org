@@ -298,6 +298,7 @@
     "commands.generic.utilities": "{command}로 이 서버 도구를 사용하세요.",
     "commands.freeTag": "무료",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "동작에 따라 다름",
     "commands.adminTag": "관리자",
     "commands.moderatorTag": "모더레이터",
     "commands.freePremiumTag": "무료 + Premium",

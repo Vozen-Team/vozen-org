@@ -298,6 +298,7 @@
     "commands.generic.utilities": "استخدم {command} لأداة الخادم هذه.",
     "commands.freeTag": "مجاني",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "حسب الإجراء",
     "commands.adminTag": "مسؤول",
     "commands.moderatorTag": "مشرف",
     "commands.freePremiumTag": "مجاني + Premium",

@@ -200,9 +200,17 @@
       en:"Laughter required (true or false) · optional engine",
       pt:"laughter obrigatório (true ou false) · engine opcional",
     }],
-    ["/rizz <language> <engine>","Drop a pickup line in the language you choose.","fun","Premium",{
-      en:"Optional sound",
-      pt:"sound opcional",
+    ["/rizz <language> <engine>","Drop a pickup line in the language you choose.","fun","Plus / Premium",{
+      en:"Needs personal Plus or server Premium. Optional sound.",
+      pt:"Requer Plus pessoal ou Premium no servidor. A opção sound é facultativa.",
+      es:"Requiere Plus personal o Premium en el servidor. El sonido es opcional.",
+      fr:"Nécessite Plus personnel ou Premium sur le serveur. Le son est facultatif.",
+      de:"Erfordert persönliches Plus oder Premium auf dem Server. Der Sound ist optional.",
+      tr:"Kişisel Plus veya sunucu Premium gerekir. Ses isteğe bağlıdır.",
+      ar:"يتطلب Plus شخصيًا أو Premium على الخادم. الصوت اختياري.",
+      zh:"需要個人 Plus 或伺服器 Premium。音效可省略。",
+      ru:"Требуется личный Plus или Premium на сервере. Звук необязателен.",
+      ko:"개인 Plus 또는 서버 Premium이 필요합니다. 소리는 선택 사항입니다.",
     }],
     ["/sound","Play a sound clip in the voice channel.","start","Free",{
       en:"Optional name · lists sounds when omitted",
@@ -222,9 +230,17 @@
     ["/top-speakers","See who Vozen has read the most, with daily streaks.","stats","Free",""],
     ["/server-stats","View server messages, top talkers and game stats.","stats","Free","Free preview","Optional Premium features; base access remains available without Premium."],
     ["/premium","Check Premium status or activate a server licence.","premium","Free","info · activate · deactivate"],
-    ["/transcribe","Start or stop live voice transcription for consenting speakers.","premium","Plus / Premium",{
+    ["/transcribe","Start or stop live voice transcription for consenting speakers.","premium","Varies by action",{
       en:"Start requires Manage Server and personal Plus or server Premium. Stop requires Manage Server. Anyone can revoke their own consent.",
       pt:"Iniciar exige Gerir Servidor e Plus pessoal ou Premium no servidor. Parar exige Gerir Servidor. Qualquer pessoa pode retirar o próprio consentimento.",
+      es:"Iniciar requiere Gestionar servidor y Plus personal o Premium en el servidor. Detener requiere Gestionar servidor. Cualquiera puede retirar su consentimiento.",
+      fr:"Le démarrage nécessite Gérer le serveur et Plus personnel ou Premium sur le serveur. L’arrêt nécessite Gérer le serveur. Chacun peut retirer son propre consentement.",
+      de:"Zum Starten sind Server verwalten und persönliches Plus oder Server-Premium nötig. Zum Stoppen ist Server verwalten nötig. Alle können ihre eigene Einwilligung widerrufen.",
+      tr:"Başlatmak için Sunucuyu Yönet yetkisi ve kişisel Plus veya sunucu Premium gerekir. Durdurmak için Sunucuyu Yönet yetkisi gerekir. Herkes kendi onayını geri çekebilir.",
+      ar:"يتطلب البدء إذن إدارة الخادم واشتراك Plus شخصيًا أو Premium على الخادم. يتطلب الإيقاف إذن إدارة الخادم. يمكن لأي شخص سحب موافقته.",
+      zh:"開始需要「管理伺服器」權限及個人 Plus 或伺服器 Premium。停止需要「管理伺服器」權限。任何人都可以撤回自己的同意。",
+      ru:"Для начала нужны право «Управлять сервером» и личный Plus или Premium на сервере. Для остановки нужно право «Управлять сервером». Каждый может отозвать своё согласие.",
+      ko:"시작하려면 서버 관리 권한과 개인 Plus 또는 서버 Premium이 필요합니다. 중지하려면 서버 관리 권한이 필요합니다. 누구나 자신의 동의를 철회할 수 있습니다.",
     }],
     ["/voice","Manage your personal voice, language, engine and effects.","settings","Free","set · config · list · favorite · unfavorite · favorites · recent · browse · reset · detection · opt-out · opt-in · preview · nickname · effect","Optional Premium features; base access remains available without Premium."],
     ["/config","Manage server-wide Vozen settings.","settings","Admin","tts-channel · auto-read · max-chars · rate-limit · role · priority-role · blocked-role · enabled · x-said · auto-join · read-bots · voice-channel-reading · anti-spam · streaks · soundboard · vote-reminders · greet · greet-language · default-voice · language · show · reset · block-word add · block-word remove"],
@@ -350,8 +366,16 @@
   ].map(([name, description, category, access, usage, permission, premiumExtras]) => ({ product: "helper", name, description, category, access, usage, permission, premiumExtras }));
 
   const musicSkipPolicy = {
-    en: "Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote.",
-    pt: "O Plus ou o Premium do servidor permitem iniciar uma votação ou saltar de imediato se as regras do servidor o permitirem. Ouvintes Free elegíveis podem participar numa votação por maioria já iniciada.",
+    en:"Plus or server Premium can start a skip vote or skip immediately when the server policy allows. Eligible Free listeners can join an existing majority vote.",
+    pt:"O Plus ou o Premium do servidor permitem iniciar uma votação ou saltar de imediato se as regras do servidor o permitirem. Ouvintes Free elegíveis podem participar numa votação por maioria já iniciada.",
+    es:"Plus personal o Premium en el servidor permiten iniciar una votación u omitir una pista inmediatamente si la configuración lo permite. Los oyentes elegibles del plan Free pueden participar en una votación por mayoría ya iniciada.",
+    fr:"Avec Plus personnel ou Premium sur le serveur, il est possible de lancer un vote ou de passer directement un titre selon les règles du serveur. Les auditeurs Free éligibles peuvent participer à un vote majoritaire en cours.",
+    de:"Persönliches Plus oder Server-Premium erlauben eine Abstimmung oder das sofortige Überspringen, wenn die Serverregeln es zulassen. Berechtigte Free-Hörer können an einer laufenden Mehrheitsabstimmung teilnehmen.",
+    tr:"Kişisel Plus veya sunucu Premium, sunucu kurallarına bağlı olarak atlama oylaması başlatmayı veya parçayı hemen atlamayı sağlar. Uygun Free dinleyiciler devam eden çoğunluk oylamasına katılabilir.",
+    ar:"يتيح Plus الشخصي أو Premium على الخادم بدء تصويت للتخطي أو التخطي فورًا إذا سمحت قواعد الخادم بذلك. يمكن لمستمعي Free المؤهلين الانضمام إلى تصويت أغلبية جارٍ.",
+    zh:"在伺服器規則允許時，個人 Plus 或伺服器 Premium 可以發起跳過投票或立即跳過曲目。符合資格的 Free 聽眾可以參加已開始的多數決投票。",
+    ru:"Личный Plus или Premium на сервере позволяют начать голосование или сразу пропустить трек, если это разрешено правилами сервера. Слушатели Free, имеющие право голоса, могут участвовать в уже начатом голосовании большинства.",
+    ko:"서버 규칙에서 허용하면 개인 Plus 또는 서버 Premium으로 건너뛰기 투표를 시작하거나 즉시 건너뛸 수 있습니다. 자격을 갖춘 Free 청취자도 진행 중인 다수결 투표에 참여할 수 있습니다.",
   };
 
   const radioModeUsage = {
@@ -364,7 +388,7 @@
     ["/nowplaying","Show the current track and credits","playback","Free",""],
     ["/pause","Pause the station","playback","Free",""],
     ["/resume","Resume the station","playback","Free",""],
-    ["/skip","Skip or vote to skip the current track","playback","Premium",musicSkipPolicy,"",""],
+    ["/skip","Skip or vote to skip the current track","playback","Varies by action",musicSkipPolicy,"",""],
     ["/stop","Stop the station and leave the voice channel","playback","Free",""],
     ["/volume","View or set the playback volume","playback","Free","level (0–100)","","Viewing the volume is free; changing the call volume requires Premium on this server."],
     ["/sleep","View, set or cancel the sleep timer","playback","Free","minutes (1–720) · cancel"],
@@ -494,12 +518,13 @@
     const keys = {
       Free: "commands.freeTag",
       Premium: "commands.premiumTag",
+      "Varies by action": "commands.actionAccessTag",
       Admin: "commands.adminTag",
       Moderator: "commands.moderatorTag",
       "Free + Premium": "commands.freePremiumTag",
       "Admin + Premium": "commands.adminPremiumTag",
     };
-    return t(keys[access] || "commands.premiumTag", access);
+    return keys[access] ? t(keys[access], access) : access;
   };
   const localizedCommand = (command) => {
     const language = locale();
@@ -548,7 +573,7 @@
   };
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-  const tagClass = (tag) => tag.toLowerCase().includes("premium") ? "command-tag--premium" : /admin|moderator/i.test(tag) ? "command-tag--admin" : "command-tag--free";
+  const tagClass = (tag) => tag === "Varies by action" ? "" : tag.toLowerCase().includes("premium") ? "command-tag--premium" : /admin|moderator/i.test(tag) ? "command-tag--admin" : "command-tag--free";
   const current = () => catalogue[product];
 
   const categoryPaths = {
@@ -644,8 +669,8 @@
       ? '<span class="command-row__usage">' + escapeHtml(localized.usage) + '</span>'
       : "";
     const permission = command.permission?.toLowerCase().replaceAll("_", " ").replace("manage guild", "manage server");
-    const accessTitle = command.product === "music" && command.name === "/skip"
-      ? (musicSkipPolicy[locale()] ?? musicSkipPolicy.en)
+    const accessTitle = command.access === "Varies by action" || command.access === "Plus / Premium"
+      ? localized.usage
       : command.product === "helper" || command.product === "music"
       ? (permission ? `Free plan. Requires ${permission} or Administrator.` : "Free plan. No command-specific staff permission required.")
       : localized.access;

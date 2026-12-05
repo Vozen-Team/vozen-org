@@ -339,6 +339,7 @@
     "commands.generic.utilities": "Usa {command} para este utilitário do servidor.",
     "commands.freeTag": "Gratuito",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "Depende da ação",
     "commands.adminTag": "Admin",
     "commands.moderatorTag": "Moderador",
     "commands.freePremiumTag": "Gratuito + Premium",

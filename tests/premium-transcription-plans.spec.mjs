@@ -77,3 +77,42 @@ for (const [route, localized] of [['/tts/', false], ['/tts.html', false], ['/pt/
     }
   });
 }
+
+test('command access tags distinguish paid features from mixed access', async ({ browser, baseURL }) => {
+  const statics = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await statics.newPage();
+    await page.goto(baseURL + '/commands/');
+    for (const [product, command, tag, access] of [
+      ['tts', '/rizz <language> <engine>', 'Plus / Premium', 'Needs personal Plus or server Premium'],
+      ['tts', '/transcribe', 'Varies by action', 'Anyone can revoke their own consent'],
+      ['music', '/skip', 'Varies by action', 'Eligible Free listeners'],
+    ]) {
+      const row = page.locator('#catalogue-' + product + ' .command-row').filter({
+        has: page.getByText(command, { exact: true }),
+      });
+      await expect(row.locator('.command-tag')).toHaveText(tag);
+      await expect(row.locator('.command-row__usage')).toContainText(access);
+      await expect(row.locator('.command-tag')).toHaveAttribute('title', new RegExp(access));
+    }
+  } finally {
+    await statics.close();
+  }
+});
+
+test('Portuguese command metadata gives access rules after switching products', async ({ page }) => {
+  await page.goto('/commands/');
+  await page.locator('#langBtn').click();
+  await page.locator('#langPanel [data-lang="pt"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-vozen-locale', 'pt');
+  const command = (name) => page.locator('#commandGroups .command-row').filter({
+    has: page.getByText(name, { exact: true }),
+  });
+  const transcribe = command('/transcribe');
+  await expect(transcribe.locator('.command-tag')).toHaveText('Depende da ação');
+  await expect(transcribe.locator('.command-row__usage')).toContainText('Qualquer pessoa pode retirar o próprio consentimento');
+  await page.locator('[data-command-product="music"]').click();
+  const skip = command('/skip');
+  await expect(skip.locator('.command-tag')).toHaveText('Depende da ação');
+  await expect(skip.locator('.command-row__usage')).toContainText('Ouvintes Free elegíveis');
+});
