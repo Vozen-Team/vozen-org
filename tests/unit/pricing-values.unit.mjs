@@ -41,6 +41,6 @@ test('current and previously listed prices match across product routes and local
     for (const [plan, yearly] of [['plus', '18.99'], ['pro', '37.99'], ['max', '70.99']]) {
       assert.ok(messages['price.' + plan + '.note'].replaceAll(',', '.').includes(yearly), locale + plan);
     }
-    assert.ok(messages['feat.8.d'].replaceAll(',', '.').includes('3.99'), locale + ' feature price');
+    assert.doesNotMatch(messages['feat.8.d'], /€|\b3[.,]99\b/, locale + ' feature copy refers readers to the plan comparison');
   }
 });

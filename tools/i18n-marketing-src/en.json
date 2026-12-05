@@ -90,9 +90,9 @@
     "feat.6.t": "Admin peace of mind",
     "feat.6.d": "Blocklists, rate limits, an anti-spam filter that mutes flooded messages, role gating, opt-out and a kill-switch. You stay in control",
     "feat.7.t": "Voice effects",
-    "feat.7.d": "Robot, echo, deep, chipmunk, radio, demon… your messages, transformed. Two effects free, all eight with Premium",
-    "feat.8.t": "Fair Premium",
-    "feat.8.d": "€3.99/month unlocks Kokoro and the server-wide extras. The essential Piper-powered core stays free",
+    "feat.7.d": "Robot and Echo are free. All eight effects are available with personal Plus or server Premium.",
+    "feat.8.t": "TTS plans",
+    "feat.8.d": "Piper voices are free. Plus unlocks Kokoro for your account. Premium unlocks Kokoro and server-wide extras for members of selected servers.",
     "feat.9.t": "Open source",
     "feat.9.d": "All of Vozen's code is public on GitHub. Audit it, learn from it, or open a PR — no secrets, no spyware",
     "lang.eyebrow": "Languages",
@@ -218,6 +218,12 @@
     "price.m.21": "Kokoro neural engine",
     "price.m.22": "Google HD voices",
     "price.m.23": "Live voice transcription",
+    "price.liveTranscriptionPlus": "Live voice transcription for your account",
+    "price.liveTranscriptionPlusOrPremium": "Live transcription with Plus or Premium",
+    "price.liveTranscriptionDaily": "Live voice transcription per person per UTC day",
+    "price.liveTranscription60": "60 min",
+    "price.liveTranscription30": "30 min",
+    "price.liveTranscriptionRequirements": "Starting requires Manage Server. Only eligible speakers who consent are transcribed. If both plans apply, the 60-minute personal limit takes precedence.",
     "price.m.25": "Custom TTS bot avatar and banner",
     "price.m.24": "Vozen Helper Premium for every selected server",
     "price.includesFree": "Everything in Free",
@@ -410,7 +416,7 @@
     "tts.chooseSample": "Choose a language sample",
     "tts.speaking": "Vozen is speaking…",
     "tts.reading": "reading it out loud…",
-    "tts.premiumEngine": "Kokoro · Premium",
+    "tts.premiumEngine": "Kokoro · Plus / Premium",
     "helper.landing.documentTitle": "Vozen Helper - Available now",
     "helper.landing.available": "Available now",
     "helper.landing.heroTitle1": "Your server.",
@@ -565,7 +571,9 @@
     "stat.helperCommands": "Commands",
     "finale.musicTitle": "Give your calls a soundtrack",
     "finale.helperTitle": "Give your server a helping hand",
-    "finale.freeNote": "Free core. No credit card."
+    "finale.freeNote": "Free core. No credit card.",
+    "price.pronunciationPersonal": "Personal pronunciations",
+    "price.pronunciationServer": "Server pronunciations"
   },
   "commands": {
     "general": [
@@ -770,7 +778,7 @@
     ],
     [
       "What do Plus and Premium unlock for TTS?",
-      "Plus gives your Discord account Kokoro voices and extra effects. Premium adds live transcription and a custom TTS bot avatar and banner to selected servers."
+      "Plus gives your Discord account Kokoro voices and extra effects. Eligible speakers can use live transcription with personal Plus or Premium on the server. Server Premium also adds a custom TTS bot avatar and banner to selected servers."
     ],
     [
       "Why is Vozen not reading my messages?",

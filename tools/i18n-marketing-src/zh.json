@@ -59,9 +59,9 @@
     "feat.6.t": "讓管理員安心",
     "feat.6.d": "封鎖清單、速率限制、會將洗版訊息靜音的反垃圾訊息過濾器、身分組權限控管、退出選項與緊急停用開關。一切盡在你的掌控中。",
     "feat.7.t": "語音特效",
-    "feat.7.d": "機器人、回音、低沉、花栗鼠、廣播、惡魔……你的訊息，隨心變換。免費提供兩種特效，升級 Premium 即可享用全部八種。",
-    "feat.8.t": "公道的 Premium",
-    "feat.8.d": "每月 €3.99 可解锁 Kokoro 和服务器附加功能；基础 Piper 核心仍然免费。",
+    "feat.7.d": "機械人聲與回音免費。個人 Plus 或伺服器 Premium 可使用全部八種效果。",
+    "feat.8.t": "TTS 方案",
+    "feat.8.d": "Piper 語音免費。Plus 為你的帳號解鎖 Kokoro。Premium 讓所選伺服器的成員使用 Kokoro 和共享功能。",
     "feat.9.t": "開放原始碼",
     "feat.9.d": "Vozen 的所有程式碼都公開在 GitHub 上。你可以稽核、學習，或發起 PR——沒有秘密，沒有間諜軟體。",
     "lang.eyebrow": "語言",
@@ -375,7 +375,7 @@
     "tts.chooseSample": "選擇語言範例",
     "tts.speaking": "Vozen 正在說話……",
     "tts.reading": "正在大聲朗讀……",
-    "tts.premiumEngine": "Kokoro · Premium",
+    "tts.premiumEngine": "Kokoro · Plus / Premium",
     "helper.landing.documentTitle": "Vozen Helper - 現在可用",
     "helper.landing.available": "現在可用",
     "helper.landing.heroTitle1": "你的伺服器。",
@@ -533,7 +533,9 @@
     "stat.helperCommands": "指令",
     "finale.musicTitle": "為語音通話配上音樂",
     "finale.helperTitle": "讓伺服器多一位好幫手",
-    "finale.freeNote": "核心功能免費，無需信用卡。"
+    "finale.freeNote": "核心功能免費，無需信用卡。",
+    "price.pronunciationPersonal": "個人發音",
+    "price.pronunciationServer": "伺服器發音"
   },
   "commands": {
     "general": [
@@ -738,7 +740,7 @@
     ],
     [
       "我應該選擇 Plus 還是 Premium？",
-      "Plus 為你的 Discord 帳號提供 Kokoro 語音和額外音效。Premium 為所選伺服器提供即時語音轉錄及自訂 TTS 機器人頭像與橫幅。付款目前暫停。"
+      "Plus 為你的 Discord 帳號提供 Kokoro 語音和額外音效。符合資格的使用者可透過個人 Plus 或伺服器 Premium 使用即時語音轉錄。伺服器 Premium 也能在所選伺服器中自訂 TTS 機器人的頭像與橫幅。付款目前暫停。"
     ],
     [
       "為什麼聽不到聲音？",

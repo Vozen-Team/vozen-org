@@ -1368,7 +1368,7 @@
     ["tts.chooseSample", "Choose a language sample", "Escolher uma amostra de língua", "Choisir un extrait de langue", "Elegir una muestra de idioma", "Sprachbeispiel auswählen", "Dil örneği seçin", "اختر عينة لغة", "選擇語言範例", "Выбрать языковой пример", "언어 샘플 선택"],
     ["tts.speaking", "Vozen is speaking…", "O Vozen está a falar…", "Vozen parle…", "Vozen está hablando…", "Vozen spricht…", "Vozen konuşuyor…", "Vozen يتحدث…", "Vozen 正在說話……", "Vozen говорит…", "Vozen이 말하는 중…"],
     ["tts.reading", "reading it out loud…", "a ler em voz alta…", "lecture à voix haute…", "leyéndolo en voz alta…", "liest es laut vor…", "sesli okuyor…", "يقرأه بصوت عالٍ…", "正在大聲朗讀……", "читает вслух…", "소리 내어 읽는 중…"],
-    ["tts.premiumEngine", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium", "Kokoro · Premium"],
+    ["tts.premiumEngine", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium", "Kokoro · Plus / Premium"],
   ];
   homeRows.forEach(function (row) {
     fieldLocales.forEach(function (locale, index) {

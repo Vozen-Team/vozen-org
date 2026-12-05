@@ -222,7 +222,10 @@
     ["/top-speakers","See who Vozen has read the most, with daily streaks.","stats","Free",""],
     ["/server-stats","View server messages, top talkers and game stats.","stats","Free","Free preview","Optional Premium features; base access remains available without Premium."],
     ["/premium","Check Premium status or activate a server licence.","premium","Free","info · activate · deactivate"],
-    ["/transcribe","Start or stop live voice transcription for consenting speakers.","premium","Premium","start · stop · revoke"],
+    ["/transcribe","Start or stop live voice transcription for consenting speakers.","premium","Plus / Premium",{
+      en:"Start requires Manage Server and personal Plus or server Premium. Stop requires Manage Server. Anyone can revoke their own consent.",
+      pt:"Iniciar exige Gerir Servidor e Plus pessoal ou Premium no servidor. Parar exige Gerir Servidor. Qualquer pessoa pode retirar o próprio consentimento.",
+    }],
     ["/voice","Manage your personal voice, language, engine and effects.","settings","Free","set · config · list · favorite · unfavorite · favorites · recent · browse · reset · detection · opt-out · opt-in · preview · nickname · effect","Optional Premium features; base access remains available without Premium."],
     ["/config","Manage server-wide Vozen settings.","settings","Admin","tts-channel · auto-read · max-chars · rate-limit · role · priority-role · blocked-role · enabled · x-said · auto-join · read-bots · voice-channel-reading · anti-spam · streaks · soundboard · vote-reminders · greet · greet-language · default-voice · language · show · reset · block-word add · block-word remove"],
     ["/setup","Configure the text channel, auto-read and voice permissions in one guided step.","start","Admin",""],

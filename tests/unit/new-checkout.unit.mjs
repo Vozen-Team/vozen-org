@@ -18,7 +18,8 @@ const documentNodes = file => {
 const attrs = node => Object.fromEntries((node.attrs || []).map(({name, value}) => [name, value]));
 
 test('Premium selection announces billing totals and keeps seat selection independent', () => {
-  const note = {textContent: ''};
+  const note = {dataset: {i18n: 'premium.preview.monthlyAnnouncement'}, textContent: 'Showing monthly prices.'};
+  const html = {dataset: {vozenLocale: 'en'}};
   const makeGroup = (kind, values) => {
     const buttons = values.map(value => ({
       dataset: {[kind]: value}, attributes: {},
@@ -32,7 +33,12 @@ test('Premium selection announces billing totals and keeps seat selection indepe
   const period = makeGroup('bill', ['month', 'year']);
   const seats = makeGroup('seats', ['2', '5']);
   vm.runInNewContext(read('site/js/premium-preview-v1.js'), {
-    document: {querySelectorAll: () => [period, seats], getElementById: () => note},
+    window: {VOZEN_I18N: {en: {}, pt: {}}},
+    document: {
+      documentElement: html,
+      querySelectorAll: selector => selector.startsWith('[data-i18n') ? [note] : [period, seats],
+      getElementById: () => note,
+    },
   });
   period.click({target: period.buttons[1]});
   assert.equal(note.textContent, 'Showing full yearly totals.');
@@ -42,6 +48,10 @@ test('Premium selection announces billing totals and keeps seat selection indepe
   assert.deepEqual(seats.buttons.map(button => button.attributes['aria-pressed']), ['false', 'true']);
   period.click({target: period.buttons[0]});
   assert.equal(note.textContent, 'Showing monthly prices.');
+  html.dataset.vozenLocale = 'pt';
+  period.click({target: period.buttons[1]});
+  assert.equal(note.dataset.i18n, 'premium.preview.yearlyAnnouncement');
+  assert.equal(note.textContent, 'A mostrar o total anual.');
 });
 
 test('paid plans cannot start checkout while product pages still link to their prices', () => {
@@ -125,5 +135,5 @@ test('legacy product URLs use the current TTS Premium benefits', () => {
     .find(data => data['@type'] === 'FAQPage').mainEntity;
   const benefits = questions.find(question => question.name === 'What does Premium include?').acceptedAnswer.text;
   assert.match(benefits, /Kokoro/);
-  assert.match(benefits, /live voice transcription/);
+  assert.match(benefits, /live transcription with personal Plus or server Premium/);
 });

@@ -60,7 +60,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Is Vozen really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — the core is free forever: 38 Piper voices in 35 languages, auto-read, greetings, most games and every admin control. Personal Vozen Plus or server Premium unlocks compatible Kokoro voices." } },
-        { "@type": "Question", "name": "What does Premium include?", "acceptedAnswer": { "@type": "Answer", "text": "Vozen Plus gives your Discord account compatible Kokoro voices, all eight voice effects, up to 50 personal pronunciations and additional games. Server Premium extends those perks to members of selected servers and adds shared pronunciations, 24/7 in-call, live voice transcription and a custom TTS bot profile." } },
+        { "@type": "Question", "name": "What does Premium include?", "acceptedAnswer": { "@type": "Answer", "text": "Vozen Plus gives your Discord account compatible Kokoro voices, all eight voice effects, up to 50 personal pronunciations and additional games. Eligible people can use live transcription with personal Plus or server Premium. Server Premium extends benefits to members of selected servers and adds shared pronunciations, 24/7 in-call and a custom TTS bot profile." } },
         { "@type": "Question", "name": "How do I add Vozen to my server?", "acceptedAnswer": { "@type": "Answer", "text": "Click \"Add to Discord\", pick your server (you need Manage Server), and run /setup. That's it." } },
         { "@type": "Question", "name": "Which languages does it support?", "acceptedAnswer": { "@type": "Answer", "text": "35 languages with 38 neural voices — Portuguese, English, Spanish, French, German, Japanese, Arabic, Russian and many more, each with a native voice." } },
         { "@type": "Question", "name": "Do I need to configure anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. /setup does it in one step. After that, everything works with sensible defaults — you can fine-tune later with /config." } },
@@ -201,7 +201,7 @@
           <div class="hear__engines" id="hearEngines" role="group" aria-label="Voice engine" data-i18n-aria-label="tts.engineAria">
             <button class="hear__eng is-active" data-engine="google" type="button">Google</button>
             <button class="hear__eng" data-engine="piper" type="button">Piper</button>
-            <button class="hear__eng" data-engine="kokoro" type="button" data-i18n="tts.premiumEngine">Kokoro · Premium</button>
+            <button class="hear__eng" data-engine="kokoro" type="button" data-i18n="tts.premiumEngine">Kokoro · Plus / Premium</button>
           </div>
 
           <div class="hear__stage" id="hearStage">
@@ -305,15 +305,15 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h2l2-6 3 12 3-9 2 3h6"/></svg>
               </span>
               <h3 data-i18n="feat.7.t">Voice effects</h3>
-              <p data-i18n="feat.7.d">Robot, echo, deep, chipmunk, radio, demon… your messages, transformed. Two effects free, all eight with Premium</p>
+              <p data-i18n="feat.7.d">Robot and Echo are free. All eight effects are available with personal Plus or server Premium.</p>
             </article>
 
             <article class="card reveal">
               <span class="card__ic">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21l-3-12M12 21l3-12"/></svg>
               </span>
-              <h3 data-i18n="feat.8.t">Fair Premium</h3>
-              <p data-i18n="feat.8.d">€3.99/month unlocks Kokoro and the server-wide extras. The essential Piper-powered core stays free</p>
+              <h3 data-i18n="feat.8.t">TTS plans</h3>
+              <p data-i18n="feat.8.d">Piper voices are free. Plus unlocks Kokoro for your account. Premium unlocks Kokoro and server-wide extras for members of selected servers.</p>
             </article>
 
             <article class="card card--accent reveal">
@@ -520,6 +520,7 @@
                 <li data-i18n="price.m.21">Kokoro neural engine</li>
                 <li data-i18n="price.m.9">All 8 voice effects (deep, demon, radio…)</li>
                 <li data-i18n="price.m.15">50 personal pronunciations</li>
+                <li data-i18n="price.liveTranscriptionPlus">Live voice transcription for your account</li>
                 <li data-i18n="price.m.11">Word Chain game</li>
                 <li data-i18n="price.m.12">Wordle game</li>
                 <li data-i18n="price.m.14">/rizz</li>
@@ -608,16 +609,17 @@
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.12">Wordle game</th><td role="cell" class="has-not">—</td><td role="cell" class="has">✓</td><td role="cell" class="has">✓</td></tr>
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.13">Chess game</th><td role="cell" class="has-not">—</td><td role="cell" class="has">✓</td><td role="cell" class="has">✓</td></tr>
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.14">/rizz</th><td role="cell" class="has-not">—</td><td role="cell" class="has">✓</td><td role="cell" class="has">✓</td></tr>
-                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.15">50 personal pronunciations</th><td role="cell" class="has-not">—</td><td role="cell" class="has">✓</td><td role="cell" class="has">✓</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.pronunciationPersonal">Personal pronunciations</th><td role="cell">3</td><td role="cell">50</td><td role="cell">50</td></tr>
                     <!-- Bloco C — exclusivos: pessoal (Plus) vs servidor (Premium). -->
                     <tr role="row" class="group-c"><th scope="row" role="rowheader" data-i18n="price.m.17">Goes with you to any server</th><td role="cell" class="has-not">—</td><td role="cell" class="has">✓</td><td role="cell" class="has-not">—</td></tr>
-                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.19">50 server pronunciations</th><td role="cell" class="has-not">—</td><td role="cell" class="has-not">—</td><td role="cell" class="has has--premium">✓</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.pronunciationServer">Server pronunciations</th><td role="cell">3</td><td role="cell">3</td><td role="cell">50</td></tr>
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.16">In the call 24/7</th><td role="cell" class="has-not">—</td><td role="cell" class="has-not">—</td><td role="cell" class="has has--premium">✓</td></tr>
-                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.23">Live voice transcription</th><td role="cell" class="has-not">—</td><td role="cell" class="has-not">—</td><td role="cell" class="has has--premium">✓</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" data-i18n="price.liveTranscriptionDaily">Live voice transcription per person per UTC day</th><td role="cell" class="has-not">—</td><td role="cell" data-i18n="price.liveTranscription60">60 min</td><td role="cell" data-i18n="price.liveTranscription30">30 min</td></tr>
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.25">Custom TTS bot avatar and banner</th><td role="cell" class="has-not">—</td><td role="cell" class="has-not">—</td><td role="cell" class="has has--premium">✓</td></tr>
                     <tr role="row"><th scope="row" role="rowheader" data-i18n="price.m.18">Works for everyone in the server</th><td role="cell" class="has-not">—</td><td role="cell" class="has-not">—</td><td role="cell" class="has has--premium">✓</td></tr>
                   </tbody>
                 </table>
+            <p class="price-card__note" data-i18n="price.liveTranscriptionRequirements">Starting requires Manage Server. Only eligible speakers who consent are transcribed. If both plans apply, the 60-minute personal limit takes precedence.</p>
               </div>
             </section>
           </div>

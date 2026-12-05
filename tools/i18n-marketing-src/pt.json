@@ -90,9 +90,9 @@
     "feat.6.t": "Descanso para os admins",
     "feat.6.d": "Blocklists, limites de taxa, filtro anti-spam que silencia mensagens spamadas, restrição por role, opt-out e kill-switch. O controlo é teu",
     "feat.7.t": "Efeitos de voz",
-    "feat.7.d": "Robô, eco, grave, esquilo, rádio, demónio… as tuas mensagens, transformadas. Dois efeitos grátis, os oito com Premium",
-    "feat.8.t": "Premium justo",
-    "feat.8.d": "€3,99/mês desbloqueia o Kokoro e os extras do servidor. O núcleo essencial com Piper continua grátis",
+    "feat.7.d": "Robô e Eco são grátis. Os oito efeitos estão disponíveis com Plus pessoal ou Premium no servidor.",
+    "feat.8.t": "Planos do TTS",
+    "feat.8.d": "As vozes Piper são grátis. O Plus dá acesso ao Kokoro na tua conta. O Premium dá acesso ao Kokoro e a extras partilhados pelos membros dos servidores selecionados.",
     "feat.9.t": "Open source",
     "feat.9.d": "Todo o código do Vozen é público no GitHub. Audita-o, aprende com ele ou abre um PR — sem segredos, sem spyware",
     "lang.eyebrow": "Línguas",
@@ -219,6 +219,12 @@
     "price.m.22": "Vozes Google HD",
     "price.m.24": "Vozen Helper Premium para cada servidor selecionado",
     "price.m.23": "Transcrição de voz em direto",
+    "price.liveTranscriptionPlus": "Transcrição de voz em direto para a tua conta",
+    "price.liveTranscriptionPlusOrPremium": "Transcrição em direto com Plus ou Premium",
+    "price.liveTranscriptionDaily": "Transcrição de voz em direto por pessoa por dia UTC",
+    "price.liveTranscription60": "60 min",
+    "price.liveTranscription30": "30 min",
+    "price.liveTranscriptionRequirements": "Para iniciar é preciso Gerir Servidor. Só são transcritas as pessoas elegíveis que dão consentimento. Se ambos os planos se aplicarem, vale o limite pessoal de 60 minutos.",
     "price.m.25": "Avatar e banner personalizados do bot TTS",
     "price.includesFree": "Tudo o que está no Free",
     "ecosystem.navAria": "Navegação do ecossistema Vozen",
@@ -410,7 +416,7 @@
     "tts.chooseSample": "Escolher uma amostra de língua",
     "tts.speaking": "O Vozen está a falar…",
     "tts.reading": "a ler em voz alta…",
-    "tts.premiumEngine": "Kokoro · Premium",
+    "tts.premiumEngine": "Kokoro · Plus / Premium",
     "helper.landing.documentTitle": "Vozen Helper - disponível agora",
     "helper.landing.available": "Disponível agora",
     "helper.landing.heroTitle1": "O teu servidor.",
@@ -565,7 +571,9 @@
     "stat.helperCommands": "Comandos",
     "finale.musicTitle": "Dá uma banda sonora às tuas chamadas",
     "finale.helperTitle": "Dá uma ajuda ao teu servidor",
-    "finale.freeNote": "Essencial gratuito. Sem cartão."
+    "finale.freeNote": "Essencial gratuito. Sem cartão.",
+    "price.pronunciationPersonal": "Pronúncias pessoais",
+    "price.pronunciationServer": "Pronúncias do servidor"
   },
   "commands": {
     "general": [
@@ -770,7 +778,7 @@
     ],
     [
       "O que desbloqueiam o Plus e o Premium no TTS?",
-      "O Plus dá vozes Kokoro e efeitos extra à tua conta Discord. O Premium acrescenta transcrição em direto e avatar e banner personalizados do bot TTS aos servidores escolhidos."
+      "O Plus dá vozes Kokoro e efeitos extra à tua conta Discord. Quem tem acesso elegível pode usar transcrição em direto com Plus pessoal ou Premium no servidor. O Premium do servidor também acrescenta um avatar e um banner personalizados do bot TTS aos servidores selecionados."
     ],
     [
       "Porque é que o Vozen não lê as minhas mensagens?",
