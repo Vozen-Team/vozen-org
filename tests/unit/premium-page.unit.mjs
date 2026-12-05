@@ -32,7 +32,8 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   assert.ok(rows.every(row=>row.parentNode.tagName==='tbody'&&attrs(row.childNodes[0]).scope==='rowgroup'));
   const checks=nodes.filter(node=>hasClass(node,'premium-comparison__check'));
   assert.ok(checks.length>10);
-  assert.ok(checks.every(check=>attrs(check)['aria-hidden']==='true'&&serialize(check.parentNode).includes('class="sr-only">Included')));
+  assert.ok(checks.every(check => attrs(check)['aria-hidden'] === 'true'
+    && check.parentNode.childNodes.some(node => hasClass(node, 'sr-only') && serialize(node) === 'Included')));
   const matrix=new Map(rows.flatMap(group=>group.parentNode.childNodes.filter(row=>row.tagName==='tr'&&row!==group).map(row=>{
     const [feature,...plans]=row.childNodes.filter(node=>node.tagName);
     return [serialize(feature),plans.map(plan=>hasClass(plan,'premium-comparison__empty')?'—':plan.childNodes.some(cell=>hasClass(cell,'premium-comparison__check'))?'✓':serialize(plan))];
@@ -40,7 +41,9 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   assert.deepEqual(matrix.get('Voice effects'),['Robot &amp; Echo','All 8','All 8']);
   assert.deepEqual(matrix.get('Wordle, Word Chain &amp; Chess'),['—','✓','✓']);
   assert.deepEqual(matrix.get('No daily cap on station changes'),['—','✓','✓']);
-  assert.deepEqual(matrix.get('Live voice transcription'),['—','—','✓']);
+  assert.deepEqual(matrix.get('Live voice transcription per person per UTC day'),['—','60 min','30 min']);
+  const transcriptionNote = nodes.find(node => attrs(node).id === 'liveTranscriptionPlanNote');
+  assert.match(serialize(transcriptionNote), /Manage Server.+consent.+60.minutes.+30/);
   assert.deepEqual(matrix.get('Fixed voice channel'),['—','—','✓']);
   assert.deepEqual(matrix.get('Automated workflows'),['3','3','25']);
   assert.deepEqual(matrix.get('Ticket transcript history'),['Standard','Standard','Extended']);

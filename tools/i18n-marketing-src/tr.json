@@ -59,9 +59,9 @@
     "feat.6.t": "Yöneticiye gönül rahatlığı",
     "feat.6.d": "Engel listeleri, hız sınırları, taşkın mesajları susturan bir anti-spam filtresi, rol kısıtlaması, devre dışı bırakma ve bir acil durdurma. Kontrol sende",
     "feat.7.t": "Ses efektleri",
-    "feat.7.d": "Robot, yankı, kalın, sincap, radyo, iblis… mesajların, dönüştürülmüş halde. İki efekt ücretsiz, sekizinin tamamı Premium ile",
-    "feat.8.t": "Adil Premium",
-    "feat.8.d": "Aylık €3.99 Kokoro ve sunucu ekstralarını açar. Temel Piper çekirdeği ücretsiz kalır",
+    "feat.7.d": "Robot ve Yankı ücretsizdir. Sekiz efektin tamamı kişisel Plus veya sunucu Premium ile kullanılabilir.",
+    "feat.8.t": "TTS planları",
+    "feat.8.d": "Piper sesleri ücretsizdir. Plus, hesabın için Kokoro erişimi sağlar. Premium, seçili sunucuların üyelerine Kokoro ve ortak ek özellikler sunar.",
     "feat.9.t": "Açık kaynak",
     "feat.9.d": "Vozen'in tüm kodu GitHub'da herkese açık. İncele, öğren ya da bir PR aç — gizli bir şey yok, casus yazılım yok",
     "lang.eyebrow": "Diller",
@@ -375,7 +375,7 @@
     "tts.chooseSample": "Dil örneği seçin",
     "tts.speaking": "Vozen konuşuyor…",
     "tts.reading": "sesli okuyor…",
-    "tts.premiumEngine": "Kokoro · Premium",
+    "tts.premiumEngine": "Kokoro · Plus / Premium",
     "helper.landing.documentTitle": "Vozen Helper - şimdi kullanılabilir",
     "helper.landing.available": "Şimdi kullanılabilir",
     "helper.landing.heroTitle1": "Sunucun.",
@@ -533,7 +533,9 @@
     "stat.helperCommands": "Komut",
     "finale.musicTitle": "Görüşmelerine müzik kat",
     "finale.helperTitle": "Sunucuna bir yardımcı ekle",
-    "finale.freeNote": "Temel özellikler ücretsiz. Kredi kartı gerekmez."
+    "finale.freeNote": "Temel özellikler ücretsiz. Kredi kartı gerekmez.",
+    "price.pronunciationPersonal": "Kişisel telaffuzlar",
+    "price.pronunciationServer": "Sunucu telaffuzları"
   },
   "commands": {
     "general": [
@@ -738,7 +740,7 @@
     ],
     [
       "Plus mı Premium mu seçmeliyim?",
-      "Plus, Discord hesabına Kokoro sesleri ve ek efektler ekler. Premium, seçili sunuculara canlı transkripsiyon ve TTS botuna özel avatar ve banner ekler. Ödemeler duraklatıldı."
+      "Plus, Discord hesabına Kokoro sesleri ve ek efektler ekler. Uygun kullanıcılar, kişisel Plus veya sunucudaki Premium ile canlı transkripsiyonu kullanabilir. Sunucu Premium, seçili sunucularda TTS botunun avatarını ve banner’ını özelleştirmeyi de sağlar. Ödemeler duraklatıldı."
     ],
     [
       "Neden ses duyamıyorum?",

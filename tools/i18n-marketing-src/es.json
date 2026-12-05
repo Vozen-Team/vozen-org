@@ -59,9 +59,9 @@
     "feat.6.t": "Tranquilidad para admins",
     "feat.6.d": "Listas de bloqueo, límites de uso, un filtro antispam que silencia los mensajes en avalancha, control por roles, opción de exclusión y un botón de apagado. Tú mandas",
     "feat.7.t": "Efectos de voz",
-    "feat.7.d": "Robot, eco, grave, ardilla, radio, demonio… tus mensajes, transformados. Dos efectos gratis, los ocho con Premium",
-    "feat.8.t": "Premium justo",
-    "feat.8.d": "3,99 €/mes desbloquea Kokoro y los extras del servidor. El núcleo esencial con Piper sigue siendo gratis",
+    "feat.7.d": "Robot y Eco son gratis. Los ocho efectos están disponibles con Plus personal o Premium en el servidor.",
+    "feat.8.t": "Planes de TTS",
+    "feat.8.d": "Las voces Piper son gratis. Plus da acceso a Kokoro en tu cuenta. Premium ofrece Kokoro y ventajas compartidas a los miembros de los servidores seleccionados.",
     "feat.9.t": "Código abierto",
     "feat.9.d": "Todo el código de Vozen es público en GitHub. Audítalo, aprende de él o abre un PR — sin secretos, sin spyware",
     "lang.eyebrow": "Idiomas",
@@ -375,7 +375,7 @@
     "tts.chooseSample": "Elegir una muestra de idioma",
     "tts.speaking": "Vozen está hablando…",
     "tts.reading": "leyéndolo en voz alta…",
-    "tts.premiumEngine": "Kokoro · Premium",
+    "tts.premiumEngine": "Kokoro · Plus / Premium",
     "helper.landing.documentTitle": "Vozen Helper - disponible ahora",
     "helper.landing.available": "Disponible ahora",
     "helper.landing.heroTitle1": "Tu servidor.",
@@ -533,7 +533,9 @@
     "stat.helperCommands": "Comandos",
     "finale.musicTitle": "Pon música a tus llamadas",
     "finale.helperTitle": "Dale una mano a tu servidor",
-    "finale.freeNote": "Funciones esenciales gratis. Sin tarjeta."
+    "finale.freeNote": "Funciones esenciales gratis. Sin tarjeta.",
+    "price.pronunciationPersonal": "Pronunciaciones personales",
+    "price.pronunciationServer": "Pronunciaciones del servidor"
   },
   "commands": {
     "general": [
@@ -738,7 +740,7 @@
     ],
     [
       "¿Me conviene Plus o Premium?",
-      "Plus añade voces Kokoro y efectos a tu cuenta de Discord. Premium añade transcripción en directo y un avatar y un banner personalizados para el bot TTS en los servidores seleccionados. Los pagos están suspendidos."
+      "Plus añade voces Kokoro y efectos a tu cuenta de Discord. Los usuarios que cumplan los requisitos pueden usar la transcripción en directo con Plus personal o Premium en el servidor. Premium de servidor también permite personalizar el avatar y el banner del bot TTS en los servidores seleccionados. Los pagos están suspendidos."
     ],
     [
       "¿Por qué no oigo nada?",
