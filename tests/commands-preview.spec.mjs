@@ -16,9 +16,9 @@ test('TTS separates base access from optional Premium extras',async({page})=>{
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
     await expect(row.locator('.command-tag')).toHaveText([access,'Premium extras']);
   }
-  for(const name of ['/rizz <language> <engine>','/transcribe']){
+  for(const [name,access] of [['/rizz <language> <engine>','Plus / Premium'],['/transcribe','Varies by action']]){
     const row=page.locator('.command-row').filter({has:page.getByText(name,{exact:true})});
-    await expect(row.locator('.command-tag')).toHaveText(['Premium']);
+    await expect(row.locator('.command-tag')).toHaveText([access]);
   }
   const transcription=page.locator('.command-row').filter({has:page.getByText('Transcribe voice message',{exact:true})});
   await expect(transcription.locator('.command-tag--premium')).toHaveAttribute('title',/8 MiB and 60 seconds.*20 MiB and 120 seconds/);
@@ -167,7 +167,7 @@ test('official bot icons, Music access and three-way keyboard navigation',async(
   await expect(page.locator('.command-row code')).toHaveText(['/privacy']);
   await page.locator('#commandSearch').fill('skip');
   const skip=page.locator('.command-row').filter({has:page.getByText('/skip',{exact:true})});
-  await expect(skip.locator('.command-tag')).toHaveText(['Premium']);
+  await expect(skip.locator('.command-tag')).toHaveText(['Varies by action']);
   await expect(skip.locator('.command-tag')).toHaveAttribute('title',/Plus or server Premium/);
   await page.locator('#commandSearch').fill('');
   await expect(page.locator('.command-row')).toHaveCount(registration.music.commands.length);

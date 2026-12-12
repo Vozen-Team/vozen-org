@@ -298,6 +298,7 @@
     "commands.generic.utilities": "使用 {command} 操作此伺服器工具。",
     "commands.freeTag": "免費",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "視操作而定",
     "commands.adminTag": "管理員",
     "commands.moderatorTag": "版主",
     "commands.freePremiumTag": "免費 + Premium",

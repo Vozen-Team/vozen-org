@@ -298,6 +298,7 @@
     "commands.generic.utilities": "Bu sunucu aracını kullanmak için {command} kullanın.",
     "commands.freeTag": "Ücretsiz",
     "commands.premiumTag": "Premium",
+    "commands.actionAccessTag": "İşleme göre değişir",
     "commands.adminTag": "Admin",
     "commands.moderatorTag": "Moderatör",
     "commands.freePremiumTag": "Ücretsiz + Premium",
