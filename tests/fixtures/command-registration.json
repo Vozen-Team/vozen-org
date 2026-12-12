@@ -91,7 +91,7 @@
         "subcommands": [],
         "options": [],
         "description": "Skip or vote to skip the current track",
-        "access": "Premium",
+        "access": "Varies by action",
         "permission": "",
         "premiumExtras": "",
         "optionSyntax": {

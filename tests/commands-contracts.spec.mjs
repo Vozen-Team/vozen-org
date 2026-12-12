@@ -6,7 +6,7 @@ const ttsContracts = [
   ['/joke <language> <laughter>', 'Laughter required (true or false) · optional engine', 'laughter obrigatório (true ou false) · engine opcional'],
   ['/sound', 'Optional name · lists sounds when omitted', 'name opcional · lista os sons se omitido'],
   ['/randomizer <language> <engine>', 'options uses the first 50 non-empty comma-separated choices (1000 characters total) and takes precedence over amount · without options, amount (2–5) opens a form (120 characters per choice) · leave both blank to choose a count', 'options usa as primeiras 50 escolhas não vazias separadas por vírgulas (1000 caracteres no total) e tem prioridade sobre amount · sem options, amount (2–5) abre um formulário (120 caracteres por escolha) · deixa ambos vazios para escolher a quantidade'],
-  ['/rizz <language> <engine>', 'Optional sound', 'sound opcional'],
+  ['/rizz <language> <engine>', 'Needs personal Plus or server Premium. Optional sound.', 'Requer Plus pessoal ou Premium no servidor. A opção sound é facultativa.'],
   ['/8-ball <question> <language> <engine>'],
   ['/fortune <language> <engine>'],
   ['/fact <language> <engine>'],
