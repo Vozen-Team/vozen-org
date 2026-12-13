@@ -41,9 +41,12 @@ for (const width of [390, 768, 1280]) {
 
     for (const plan of ['plus', 'premium']) {
       const button = page.locator('[data-billing-plan="' + plan + '"]');
-      await expect(button).toHaveText('Pagamentos em pausa');
-      await expect(button).toBeDisabled();
-      await expect(button).toHaveAttribute('aria-describedby', 'paymentsNotice');
+      await expect(button).toHaveText('Continuar para o pagamento');
+      await expect(button).toBeEnabled();
+      await button.click();
+      await expect(page.locator('#vozenBillingLogin')).toBeVisible();
+      await page.locator('#vozenBillingClose').click();
+      await expect(button).toBeEnabled();
     }
 
     await page.locator('.premium-comparison summary').click();
