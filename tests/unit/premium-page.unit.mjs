@@ -49,6 +49,6 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   assert.deepEqual(matrix.get('Ticket transcript history'),['Standard','Standard','Extended']);
   const checkout=nodes.filter(node=>attrs(node)['data-billing-plan']);
   assert.equal(checkout.length,2);
-  assert.ok(checkout.every(node=>attrs(node).disabled === ''));
+  assert.ok(checkout.every(node=>attrs(node).disabled === undefined && attrs(node)['data-i18n'] === 'price.checkout'));
   assert.doesNotMatch(html,/data-buy|Google HD|Most popular/);
 });
