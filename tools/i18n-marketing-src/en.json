@@ -420,7 +420,6 @@
     "premium.proFeature1": "Premium TTS voices and effects for everyone",
     "premium.proFeature2": "Helper Premium for every selected server",
     "premium.proFeature3": "More panels, workflows, feeds and templates",
-    "premium.proFeature4": "Longer audit, analytics and transcript history",
     "premium.proFeature5": "Advanced roles, XP and automation options",
     "premium.freeBadge": "forever",
     "premium.plusBadge": "PERSONAL",
@@ -671,7 +670,7 @@
     "helper.landing.reviewPermissions": "Review permissions",
     "helper.landing.makeYours": "Make it yours",
     "helper.landing.plansTitle": "More room for your community.",
-    "helper.landing.plansText": "Keep the essentials free. Add capacity, history and automation with Premium.",
+    "helper.landing.plansText": "Keep the essentials free. Add capacity and automation with Premium.",
     "helper.landing.freeWelcome": "Welcome messages + basic tickets",
     "helper.landing.freeModeration": "Essential moderation + community tools",
     "helper.landing.premiumAria": "Premium Helper bundle highlights",
@@ -679,8 +678,6 @@
     "helper.landing.premiumTickets": "More ticket panels",
     "helper.landing.premiumWorkflows": "More automated workflows",
     "helper.landing.premiumFeeds": "More feeds and templates",
-    "helper.landing.premiumAudit": "Longer audit and analytics history",
-    "helper.landing.premiumTranscripts": "Longer ticket transcript history",
     "helper.landing.premiumRoles": "Advanced roles and XP options",
     "helper.landing.premiumTts": "Premium TTS voices and effects for your community",
     "helper.landing.compareAll": "Compare all Free & Premium features",
@@ -726,7 +723,7 @@
     "notFound.support": "Get support",
     "legal.privacyTitle": "Privacy Policy — Vozen",
     "legal.termsTitle": "Terms of Service — Vozen",
-    "legal.privacyDescription": "What data the Vozen Discord TTS bot stores, why, and how to delete it.",
+    "legal.privacyDescription": "What data the Vozen bots for Discord store, why, and how to delete it.",
     "legal.termsDescription": "The terms for using the Vozen Discord TTS bot.",
     "legal.back": "← Back to Vozen",
     "legal.lastUpdated": "Last updated:",
@@ -939,7 +936,7 @@
     ],
     [
       "What does Helper Premium include?",
-      "Higher limits for panels and workflows, plus longer history. Core tools stay free."
+      "Higher limits for panels and workflows. Core tools stay free."
     ]
   ],
   "faq": [

@@ -20,7 +20,7 @@ test('product pricing preserves prices, full comparisons and links to the shared
     assert.match(markup,/TTS, Music and Helper Premium for everyone in your selected servers\./);
     const highlights=nodes.filter(node=>attrs(node).class?.split(' ').includes('price-card__highlights'));
     const listCounts=highlights.map(node=>(node.childNodes||[]).filter(child=>child.tagName==='li').length);
-    assert.deepEqual(product==='tts'?listCounts:listCounts.filter((_,i)=>i!==1),product==='tts'?[6,8,9]:[4,8]);
+    assert.deepEqual(product==='tts'?listCounts:listCounts.filter((_,i)=>i!==1),product==='tts'?[6,8,9]:[4,6]);
     assert.match(markup,/href="\/premium#plans"/);
     assert.doesNotMatch(markup,/class="plan-scene |Google HD|price\.m\.22/);
     assert.doesNotMatch(markup,/data-billing-plan|data-buy|Most popular|−20%|-20%/);

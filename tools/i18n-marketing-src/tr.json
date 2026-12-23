@@ -416,7 +416,6 @@
     "premium.proFeature1": "Herkes için Premium TTS sesleri ve efektleri",
     "premium.proFeature2": "Seçilen her sunucuda Helper Premium",
     "premium.proFeature3": "Daha fazla panel, iş akışı, akış ve şablon",
-    "premium.proFeature4": "Daha uzun denetim, analiz ve transkript geçmişi",
     "premium.proFeature5": "Gelişmiş rol, XP ve otomasyon seçenekleri",
     "premium.freeBadge": "sonsuza kadar",
     "premium.plusBadge": "KİŞİSEL",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "İzinleri gözden geçirin",
     "helper.landing.makeYours": "Kendinize göre ayarlayın",
     "helper.landing.plansTitle": "Topluluğun için daha fazla alan.",
-    "helper.landing.plansText": "Temel özellikler ücretsiz kalır. Premium ile kapasite, geçmiş ve otomasyon ekle.",
+    "helper.landing.plansText": "Temel özellikler ücretsiz kalır. Premium ile kapasite ve otomasyon ekle.",
     "helper.landing.freeWelcome": "Karşılama mesajları + temel destek talepleri",
     "helper.landing.freeModeration": "Temel moderasyon + topluluk araçları",
     "helper.landing.premiumAria": "Helper için Premium paketinin öne çıkanları",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "Daha fazla destek talebi paneli",
     "helper.landing.premiumWorkflows": "Daha fazla otomatik iş akışı",
     "helper.landing.premiumFeeds": "Daha fazla akış ve şablon",
-    "helper.landing.premiumAudit": "Daha uzun denetim ve analiz geçmişi",
-    "helper.landing.premiumTranscripts": "Daha uzun destek talebi dökümü geçmişi",
     "helper.landing.premiumRoles": "Gelişmiş rol ve XP seçenekleri",
     "helper.landing.premiumTts": "Topluluğun için Premium TTS sesleri ve efektleri",
     "helper.landing.compareAll": "Tüm Free ve Premium özelliklerini karşılaştır",
@@ -722,7 +719,7 @@
     "notFound.support": "Destek al",
     "legal.privacyTitle": "Gizlilik politikası — Vozen",
     "legal.termsTitle": "Hizmet şartları — Vozen",
-    "legal.privacyDescription": "Vozen Discord TTS botunun sakladığı veriler, nedenleri ve silme yöntemi.",
+    "legal.privacyDescription": "Vozen Discord botlarının sakladığı veriler, nedenleri ve silme yöntemi.",
     "legal.termsDescription": "Vozen Discord TTS botunu kullanma şartları.",
     "legal.back": "← Vozen'e dön",
     "legal.lastUpdated": "Son güncelleme:",
@@ -938,8 +935,8 @@
       "Helper; koruma ve moderasyon, destek talepleri, roller ve topluluk araçları, etkinlikler, otomasyon ve operasyon bilgilerini bir araya getirir. Panel, sunucunuzda bulunan seçenekleri tam olarak gösterir."
     ],
     [
-      "Premium'u şimdi satın alabilir miyim?",
-      "Ödemeler geçici olarak devre dışı. Fiyatlar yalnızca referans içindir."
+      "Helper Premium neler içerir?",
+      "Paneller ve iş akışları için daha yüksek sınırlar. Temel araçlar ücretsiz kalır."
     ]
   ],
   "faq": [

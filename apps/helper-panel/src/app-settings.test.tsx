@@ -407,6 +407,32 @@ it.each([
   expect(container.textContent).toContain(`0/30 ${word} used`);
 });
 
+it('lets a server over the Free limit switch and delete its automations, and only refuses a new one', async () => {
+  const feature = { ...(catalogue.features as Json[]).find(item => item.key === 'management.workflows')!, available: true, enabled: true, premium_required: false, premium_unlocked: true };
+  const workflows = [1, 2, 3, 4].map(id => ({ id, name: `Rule ${id}`, trigger: 'message', condition: 'hi', action: 'reply', payload: 'Hello', enabled: true }));
+  await open('management.workflows', {}, (method, path) => {
+    if (path === '/api/config/features') return { guildId: '10', features: [feature] };
+    if (path === '/api/config/features/management.workflows') return { ...feature, guildId: '10', revision: 1, config: {}, defaults: {} };
+    if (path === '/api/workflows') return method === 'GET'
+      ? { workflows, enabled: true, planLimit: 3, maxWorkflows: 3, maxReplyLength: 500 }
+      : Response.json({ code: 'workflow_quota_exceeded' }, { status: 429 });
+    if (path.startsWith('/api/workflows/')) return { ok: true };
+  });
+  const rules = () => Array.from(container.querySelectorAll<HTMLElement>('[aria-label="Workflows"] .template-row'));
+  const inRule = (index: number, label: string) => Array.from(rules()[index].querySelectorAll('button')).find(item => item.textContent === label)!;
+  expect(container.textContent).toContain('4/3 automations used');
+  await type(field('Name'), 'Rule 5');
+  await type(field('Response'), 'Hello');
+  await press(button('Add automation'));
+  expect(container.textContent).toContain('You have reached the limit of your plan. Delete one or upgrade to add more.');
+  expect(rules()).toHaveLength(4);
+  await press(inRule(0, 'Disable'));
+  expect(inRule(0, 'Enable')).toBeTruthy();
+  await press(inRule(1, 'Delete'));
+  expect(rules()).toHaveLength(3);
+  expect(container.textContent).toContain('3/3 automations used');
+});
+
 const newsFeed = { id: 4, featureKey: 'social.rss', feedUrl: 'https://example.com/news', targetChannelId: '20', messageTemplate: 'News', mention: '', enabled: true, intervalSeconds: 900, nextPollAt: 0, failureCount: 0 };
 const podcastFeed = { ...newsFeed, id: 5, featureKey: 'social.podcasts', feedUrl: 'https://example.com/podcast', targetChannelId: '21', messageTemplate: 'Episode' };
 /** The RSS alerts are on; `rows` are the stored feeds and Podcasts has no settings of its own. */
@@ -554,7 +580,7 @@ const events = { message_id: '200', channel_id: '21', title: 'Events', descripti
 async function openRolePanels(...published: Json[]) { return openRolePanelsWith('ready', published); }
 async function openRolePanelsWith(health: string, published: Json[]) {
   const feature = (catalogue.features as Json[]).find(item => item.key === 'community.role_panels')!;
-  const api = { panels: published, broken: false, refused: false };
+  const api = { panels: published, broken: false, refused: false, refusal: 'discord_role_panel_publish_failed' };
   let config: Json = { channel: '20', roleIds: ['31'], panelTitle: 'Games', panelDescription: 'Pick a game.', maxRoles: 5, selectionMode: 'multiple', removeOnUnselect: true };
   let revision = 1;
   let message = 900;
@@ -567,7 +593,7 @@ async function openRolePanelsWith(health: string, published: Json[]) {
     if (path.endsWith('/preflight') && body!.config.roleIds?.length === 0)
       return { guildId: '10', ok: false, issues: [{ path: 'roleIds', code: 'invalid_role_ids', message: 'Choose between one and five valid Discord roles.', severity: 'error' }] };
     if (path === '/api/config/features/community.role_panels/repair') return { ...feature, enabled: true, guildId: '10', revision: ++revision, config, discordApply: null };
-    if (api.refused && path.startsWith('/api/role-panels') && method !== 'GET') return Response.json({ code: 'discord_role_panel_publish_failed' }, { status: 502 });
+    if (api.refused && path.startsWith('/api/role-panels') && method !== 'GET') return Response.json({ code: api.refusal }, { status: 502 });
     if (path === '/api/config/features/community.role_panels') {
       if (api.broken) return Response.json({}, { status: 503 });
       if (method === 'PUT') {
@@ -993,6 +1019,23 @@ it('sends a role panel that Discord refused again to the panel that was being ed
   await type(field('Panel title'), 'Weekly meetups');
   await leave(field('Panel title'));
   expect(api.panels.map(panel => panel.title).sort()).toEqual(['Games', 'Weekly meetups']);
+});
+
+it.each([
+  ['role_panel_quota_exceeded', 'You have reached the limit of your plan.', false],
+  ['premium_unavailable', planText, true],
+])('explains a new role panel refused with %s, and offers to send it again only when that can help', async (refusal, text, again) => {
+  const api = await openRolePanels();
+  Object.assign(api, { refused: true, refusal });
+  await type(field('Panel title'), 'Meetups');
+  await leave(field('Panel title'));
+  expect(toast()).toContain(text);
+  expect(api.panels).toEqual([]);
+  expect(container.textContent!.includes('Repair publication')).toBe(again);
+  if (!again) return;
+  api.refused = false;
+  await press(button('Repair publication'));
+  expect(api.panels).toEqual([expect.objectContaining({ title: 'Meetups' })]);
 });
 
 it('keeps offering to repair the only role panel while every part of it is changed', async () => {

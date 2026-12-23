@@ -47,7 +47,9 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   assert.match(serialize(transcriptionNote), /Manage Server.+consent.+60.minutes.+30/);
   assert.deepEqual(matrix.get('Fixed voice channel'),['—','—','✓']);
   assert.deepEqual(matrix.get('Automated workflows'),['3','3','25']);
-  assert.deepEqual(matrix.get('Ticket transcript history'),['Standard','Standard','Extended']);
+  assert.deepEqual(matrix.get('Role panels'),['3','3','25']);
+  // Records are kept for the same time on every plan, so no row may sell a longer history.
+  assert.ok(![...matrix.keys()].some(feature=>/history/i.test(feature)));
   const checkout=nodes.filter(node=>attrs(node)['data-billing-plan']);
   assert.equal(checkout.length,2);
   assert.ok(checkout.every(node=>attrs(node).disabled === undefined && attrs(node)['data-i18n'] === 'price.checkout'));
@@ -85,4 +87,19 @@ test('the home page does not call Helper unfinished while the plans page sells i
   const badges=[...home.matchAll(/<span class="eco-status ([^"]+)">[\s\S]*?<span data-i18n="([^"]+)">([^<]+)<\/span>/g)].map(([,...badge])=>badge);
   assert.deepEqual(badges,Array(3).fill(['eco-status--live','home.available','Available']));
   assert.doesNotMatch(home,/In development/i);
+});
+
+test('no page or translation sells a longer history with Helper Premium',()=>{
+  const read=file=>readFileSync(file,'utf8');
+  const promise=/(?:longer|extended|more)[^.<"]{0,40}histor|365 days|capacity, history/i;
+  for(const file of ['site/premium.html','site/helper.html','site/helper/index.html','site/commands/index.html','site/js/commands-v1.js','site/js/i18n-public/en.js','tools/i18n-marketing-src/en.json']) assert.doesNotMatch(read(file),promise,file);
+  const removed=/helper\.landing\.premium(?:Audit|Transcripts)|premium\.proFeature4|premium\.preview\.(?:premiumAudit|helperHistory|table(?:Audit|Analytics|Transcripts|Days30|Days365|Standard|Extended))/;
+  const locales=['en','pt','fr','es','de','tr','ar','zh','ru','ko'];
+  for(const file of [
+    'site/premium.html','site/js/premium-preview-v1.js','site/js/i18n-v42.js',
+    ...locales.flatMap(locale=>[`site/${locale==='en'?'':`${locale}/`}helper/index.html`,`site/js/i18n-public/${locale}.js`,`tools/i18n-marketing-src/${locale}.json`]),
+  ]) assert.doesNotMatch(read(file),removed,file);
+  // The Helper plans intro named history in every language.
+  const word={en:/histor/i,pt:/histór/i,fr:/histor/i,es:/histor/i,de:/verlauf|histor/i,tr:/geçmiş/i,ar:/سجل/,zh:/記錄/,ru:/истори/i,ko:/기록/};
+  for(const locale of locales) assert.doesNotMatch(JSON.parse(read(`tools/i18n-marketing-src/${locale}.json`)).messages['helper.landing.plansText'],word[locale],locale);
 });

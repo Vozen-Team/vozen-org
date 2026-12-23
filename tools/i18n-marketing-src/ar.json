@@ -416,7 +416,6 @@
     "premium.proFeature1": "أصوات ومؤثرات TTS Premium للجميع",
     "premium.proFeature2": "Helper Premium لكل خادم مختار",
     "premium.proFeature3": "مزيد من اللوحات وسير العمل والموجزات والقوالب",
-    "premium.proFeature4": "سجل أطول للتدقيق والتحليلات والنصوص",
     "premium.proFeature5": "خيارات متقدمة للأدوار وXP والأتمتة",
     "premium.freeBadge": "إلى الأبد",
     "premium.plusBadge": "شخصي",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "راجع الأذونات",
     "helper.landing.makeYours": "خصّصه لك",
     "helper.landing.plansTitle": "مساحة أكبر لمجتمعك.",
-    "helper.landing.plansText": "تبقى الأساسيات مجانية. أضف السعة والسجل والأتمتة مع Premium.",
+    "helper.landing.plansText": "تبقى الأساسيات مجانية. أضف السعة والأتمتة مع Premium.",
     "helper.landing.freeWelcome": "رسائل الترحيب + التذاكر الأساسية",
     "helper.landing.freeModeration": "الإشراف الأساسي + أدوات المجتمع",
     "helper.landing.premiumAria": "أبرز مزايا باقة Premium في Helper",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "مزيد من لوحات التذاكر",
     "helper.landing.premiumWorkflows": "مزيد من سير العمل المؤتمت",
     "helper.landing.premiumFeeds": "مزيد من الموجزات والقوالب",
-    "helper.landing.premiumAudit": "سجل أطول للتدقيق والتحليلات",
-    "helper.landing.premiumTranscripts": "سجل أطول لنصوص التذاكر",
     "helper.landing.premiumRoles": "خيارات متقدمة للأدوار وXP",
     "helper.landing.premiumTts": "أصوات ومؤثرات TTS Premium لمجتمعك",
     "helper.landing.compareAll": "قارن جميع ميزات Free وPremium",
@@ -722,7 +719,7 @@
     "notFound.support": "الحصول على الدعم",
     "legal.privacyTitle": "سياسة الخصوصية — Vozen",
     "legal.termsTitle": "شروط الخدمة — Vozen",
-    "legal.privacyDescription": "البيانات التي يخزنها روبوت Vozen الصوتي في Discord وسبب ذلك وكيفية حذفها.",
+    "legal.privacyDescription": "البيانات التي تخزنها روبوتات Vozen في Discord وسبب ذلك وكيفية حذفها.",
     "legal.termsDescription": "شروط استخدام روبوت Vozen الصوتي في Discord.",
     "legal.back": "← العودة إلى Vozen",
     "legal.lastUpdated": "آخر تحديث:",
@@ -938,8 +935,8 @@
       "يجمع Helper الحماية والإشراف، والتذاكر، والأدوار وأدوات المجتمع، والفعاليات، والأتمتة، والمعلومات التشغيلية. تعرض لوحة التحكم الخيارات المتاحة بالضبط لخادمك."
     ],
     [
-      "هل يمكنني شراء Premium الآن؟",
-      "المدفوعات متوقفة مؤقتًا. الأسعار معروضة للمرجع فقط."
+      "ماذا يتضمن Helper Premium؟",
+      "حدود أعلى للوحات وسير العمل. تبقى الأدوات الأساسية مجانية."
     ]
   ],
   "faq": [

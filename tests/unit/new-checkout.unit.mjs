@@ -102,8 +102,12 @@ test('the terms describe the paid subscription while payments are enabled', () =
     /cancel at any time in your Account, under Manage subscription/,
     /keep access until the end of the period you already paid for/,
     /smaller plan starts at the end of the current paid period/,
-    /to request a refund, contact us on the support server/,
-    /14-day right of withdrawal may apply/,
+    /Cancelling is different from a refund: it does not return a payment you already made/,
+    /ask for a refund on the support server as long as the plan has not been used/,
+    /counts as used once you activate it on a server or use a paid function after buying it/,
+    /After that, the payment is not refunded/,
+    /Rights that the law does not allow us to remove still apply, such as a remedy for a faulty service/,
+    /the 14-day right of withdrawal where the legal conditions for it are met/,
     /Nothing in these terms limits mandatory consumer rights/,
   ]) assert.match(terms, fact);
   // Checkout collects no consent to lose the withdrawal right, so the terms must not claim it.

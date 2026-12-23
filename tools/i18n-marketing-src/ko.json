@@ -416,7 +416,6 @@
     "premium.proFeature1": "모두를 위한 Premium TTS 음성 및 효과",
     "premium.proFeature2": "선택한 각 서버의 Helper Premium",
     "premium.proFeature3": "더 많은 패널, 워크플로, 피드 및 템플릿",
-    "premium.proFeature4": "더 긴 감사, 분석 및 기록 내역",
     "premium.proFeature5": "고급 역할, XP 및 자동화 옵션",
     "premium.freeBadge": "영구",
     "premium.plusBadge": "개인",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "권한 검토",
     "helper.landing.makeYours": "내 서버에 맞추기",
     "helper.landing.plansTitle": "커뮤니티를 위한 더 넓은 공간.",
-    "helper.landing.plansText": "필수 기능은 무료로 유지됩니다. Premium으로 용량, 기록, 자동화를 더하세요.",
+    "helper.landing.plansText": "필수 기능은 무료로 유지됩니다. Premium으로 용량과 자동화를 더하세요.",
     "helper.landing.freeWelcome": "환영 메시지 + 기본 티켓",
     "helper.landing.freeModeration": "필수 관리 + 커뮤니티 도구",
     "helper.landing.premiumAria": "Helper Premium 번들 주요 기능",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "더 많은 티켓 패널",
     "helper.landing.premiumWorkflows": "더 많은 자동 워크플로",
     "helper.landing.premiumFeeds": "더 많은 피드 및 템플릿",
-    "helper.landing.premiumAudit": "더 긴 감사 및 분석 기록",
-    "helper.landing.premiumTranscripts": "더 긴 티켓 대화 기록 보관",
     "helper.landing.premiumRoles": "고급 역할 및 XP 옵션",
     "helper.landing.premiumTts": "커뮤니티를 위한 Premium TTS 음성 및 효과",
     "helper.landing.compareAll": "Free와 Premium 기능 모두 비교",
@@ -722,7 +719,7 @@
     "notFound.support": "지원 받기",
     "legal.privacyTitle": "개인정보 처리방침 — Vozen",
     "legal.termsTitle": "서비스 약관 — Vozen",
-    "legal.privacyDescription": "Vozen Discord TTS 봇이 저장하는 데이터와 이유, 삭제 방법을 안내합니다.",
+    "legal.privacyDescription": "Vozen Discord 봇이 저장하는 데이터와 이유, 삭제 방법을 안내합니다.",
     "legal.termsDescription": "Vozen Discord TTS 봇 사용 약관입니다.",
     "legal.back": "← Vozen으로 돌아가기",
     "legal.lastUpdated": "마지막 업데이트:",
@@ -938,8 +935,8 @@
       "Helper는 보호 및 관리, 티켓, 역할과 커뮤니티 도구, 이벤트, 자동화, 운영 정보를 하나로 제공합니다. 패널에는 서버에서 사용할 수 있는 정확한 옵션이 표시됩니다."
     ],
     [
-      "지금 Premium을 구매할 수 있나요?",
-      "결제가 일시적으로 비활성화되었습니다. 가격은 참고용입니다."
+      "Helper Premium에는 무엇이 포함되나요?",
+      "패널과 워크플로의 한도가 더 높아집니다. 핵심 도구는 계속 무료입니다."
     ]
   ],
   "faq": [

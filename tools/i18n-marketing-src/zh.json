@@ -416,7 +416,6 @@
     "premium.proFeature1": "所有人都能使用 Premium TTS 語音與特效",
     "premium.proFeature2": "每個選取伺服器都能使用 Helper Premium",
     "premium.proFeature3": "更多面板、工作流程、摘要與範本",
-    "premium.proFeature4": "更長的稽核、分析與轉錄記錄",
     "premium.proFeature5": "進階身分組、XP 與自動化選項",
     "premium.freeBadge": "永久",
     "premium.plusBadge": "個人",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "檢查權限",
     "helper.landing.makeYours": "依你的需求調整",
     "helper.landing.plansTitle": "為你的社群提供更多空間。",
-    "helper.landing.plansText": "基本功能保持免費。使用 Premium 增加容量、記錄與自動化。",
+    "helper.landing.plansText": "基本功能保持免費。使用 Premium 增加容量與自動化。",
     "helper.landing.freeWelcome": "歡迎訊息 + 基本客服單",
     "helper.landing.freeModeration": "必要管理 + 社群工具",
     "helper.landing.premiumAria": "Helper Premium 套裝重點",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "更多客服單面板",
     "helper.landing.premiumWorkflows": "更多自動化工作流程",
     "helper.landing.premiumFeeds": "更多摘要與範本",
-    "helper.landing.premiumAudit": "更長的稽核與分析記錄",
-    "helper.landing.premiumTranscripts": "更長的客服單對話記錄",
     "helper.landing.premiumRoles": "進階身分組與 XP 選項",
     "helper.landing.premiumTts": "為你的社群提供 Premium TTS 語音與特效",
     "helper.landing.compareAll": "比較 Free 與 Premium 的所有功能",
@@ -722,7 +719,7 @@
     "notFound.support": "取得支援",
     "legal.privacyTitle": "隱私權政策——Vozen",
     "legal.termsTitle": "服務條款——Vozen",
-    "legal.privacyDescription": "Vozen Discord TTS 機器人儲存哪些資料、原因及刪除方式。",
+    "legal.privacyDescription": "Vozen Discord 機器人儲存哪些資料、原因及刪除方式。",
     "legal.termsDescription": "使用 Vozen Discord TTS 機器人的條款。",
     "legal.back": "← 返回 Vozen",
     "legal.lastUpdated": "最後更新：",
@@ -938,8 +935,8 @@
       "Helper 整合保護與管理、客服單、身分組與社群工具、活動、自動化及營運資訊。控制台會顯示你的伺服器可用的確切選項。"
     ],
     [
-      "我現在可以購買 Premium 嗎？",
-      "付款暫時停用。價格僅供參考。"
+      "Helper Premium 包含哪些內容？",
+      "面板與工作流程的上限更高。核心工具維持免費。"
     ]
   ],
   "faq": [

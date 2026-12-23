@@ -416,7 +416,6 @@
     "premium.proFeature1": "Voces y efectos TTS Premium para todos",
     "premium.proFeature2": "Helper Premium en cada servidor seleccionado",
     "premium.proFeature3": "Más paneles, flujos, feeds y plantillas",
-    "premium.proFeature4": "Historial más largo de auditoría, análisis y transcripciones",
     "premium.proFeature5": "Opciones avanzadas de roles, XP y automatización",
     "premium.freeBadge": "para siempre",
     "premium.plusBadge": "PERSONAL",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "Revisa los permisos",
     "helper.landing.makeYours": "Hazlo tuyo",
     "helper.landing.plansTitle": "Más espacio para tu comunidad.",
-    "helper.landing.plansText": "Lo esencial sigue siendo gratis. Suma capacidad, historial y automatización con Premium.",
+    "helper.landing.plansText": "Lo esencial sigue siendo gratis. Suma capacidad y automatización con Premium.",
     "helper.landing.freeWelcome": "Mensajes de bienvenida + tickets básicos",
     "helper.landing.freeModeration": "Moderación esencial + herramientas para la comunidad",
     "helper.landing.premiumAria": "Aspectos destacados del paquete Premium para Helper",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "Más paneles de tickets",
     "helper.landing.premiumWorkflows": "Más flujos automatizados",
     "helper.landing.premiumFeeds": "Más feeds y plantillas",
-    "helper.landing.premiumAudit": "Historial más largo de auditoría y análisis",
-    "helper.landing.premiumTranscripts": "Historial más largo de transcripciones de tickets",
     "helper.landing.premiumRoles": "Opciones avanzadas de roles y XP",
     "helper.landing.premiumTts": "Voces y efectos TTS Premium para tu comunidad",
     "helper.landing.compareAll": "Comparar todas las funciones de Free y Premium",
@@ -722,7 +719,7 @@
     "notFound.support": "Obtener soporte",
     "legal.privacyTitle": "Política de privacidad — Vozen",
     "legal.termsTitle": "Términos del servicio — Vozen",
-    "legal.privacyDescription": "Qué datos guarda el bot TTS de Discord Vozen, por qué y cómo eliminarlos.",
+    "legal.privacyDescription": "Qué datos guardan los bots de Discord de Vozen, por qué y cómo eliminarlos.",
     "legal.termsDescription": "Términos para usar el bot TTS de Discord Vozen.",
     "legal.back": "← Volver a Vozen",
     "legal.lastUpdated": "Última actualización:",
@@ -938,8 +935,8 @@
       "Helper reúne protección y moderación, tickets, roles y herramientas de comunidad, eventos, automatización e información operativa. El panel muestra las opciones exactas disponibles para tu servidor."
     ],
     [
-      "¿Puedo comprar Premium ahora?",
-      "Los pagos están desactivados temporalmente. Los precios se muestran como referencia."
+      "¿Qué incluye Helper Premium?",
+      "Límites más altos para paneles y flujos. Las herramientas básicas siguen siendo gratis."
     ]
   ],
   "faq": [

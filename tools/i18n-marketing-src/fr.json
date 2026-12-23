@@ -416,7 +416,6 @@
     "premium.proFeature1": "Voix et effets TTS Premium pour tous",
     "premium.proFeature2": "Helper Premium sur chaque serveur sélectionné",
     "premium.proFeature3": "Plus de panneaux, workflows, flux et modèles",
-    "premium.proFeature4": "Historique plus long des audits, analyses et transcriptions",
     "premium.proFeature5": "Options avancées de rôles, XP et automatisation",
     "premium.freeBadge": "pour toujours",
     "premium.plusBadge": "PERSONNEL",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "Vérifiez les permissions",
     "helper.landing.makeYours": "Adaptez-le à votre serveur",
     "helper.landing.plansTitle": "Plus de place pour votre communauté.",
-    "helper.landing.plansText": "L’essentiel reste gratuit. Ajoutez capacité, historique et automatisation avec Premium.",
+    "helper.landing.plansText": "L’essentiel reste gratuit. Ajoutez capacité et automatisation avec Premium.",
     "helper.landing.freeWelcome": "Messages de bienvenue + tickets de base",
     "helper.landing.freeModeration": "Modération essentielle + outils communautaires",
     "helper.landing.premiumAria": "Points forts de l’offre Premium pour Helper",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "Plus de panneaux de tickets",
     "helper.landing.premiumWorkflows": "Plus de workflows automatisés",
     "helper.landing.premiumFeeds": "Plus de flux et de modèles",
-    "helper.landing.premiumAudit": "Historique plus long des audits et des analyses",
-    "helper.landing.premiumTranscripts": "Historique plus long des transcriptions de tickets",
     "helper.landing.premiumRoles": "Options avancées de rôles et d’XP",
     "helper.landing.premiumTts": "Voix et effets TTS Premium pour votre communauté",
     "helper.landing.compareAll": "Comparer toutes les fonctionnalités Free et Premium",
@@ -722,7 +719,7 @@
     "notFound.support": "Obtenir de l’aide",
     "legal.privacyTitle": "Politique de confidentialité — Vozen",
     "legal.termsTitle": "Conditions d’utilisation — Vozen",
-    "legal.privacyDescription": "Données stockées par le bot TTS Discord Vozen, raisons et suppression.",
+    "legal.privacyDescription": "Données stockées par les bots Discord Vozen, raisons et suppression.",
     "legal.termsDescription": "Conditions d’utilisation du bot TTS Discord Vozen.",
     "legal.back": "← Retour à Vozen",
     "legal.lastUpdated": "Dernière mise à jour :",
@@ -938,8 +935,8 @@
       "Helper réunit protection et modération, tickets, rôles et outils communautaires, événements, automatisation et informations opérationnelles. Le tableau de bord affiche les options exactes disponibles pour votre serveur."
     ],
     [
-      "Puis-je acheter Premium maintenant ?",
-      "Les paiements sont temporairement désactivés. Les prix sont affichés à titre indicatif."
+      "Que comprend Helper Premium ?",
+      "Des limites plus élevées pour les panneaux et les workflows. Les outils essentiels restent gratuits."
     ]
   ],
   "faq": [

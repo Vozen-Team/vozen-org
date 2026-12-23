@@ -54,7 +54,7 @@ test('published and minified policy keeps the quota erasure exception consistent
 test('privacy policy and auth copy avoid obsolete blanket claims', () => {
   const document = parse(policy);
   const copy = text(find(document, (node) => node.tagName === 'main'));
-  assert.match(copy, /22 December 2026/);
+  assert.match(copy, /23 December 2026/);
   assert.doesNotMatch(copy, /sets no cookies|no consent banner is required|GitHub Pages|token lives only in your browser session/);
   assert.match(section(document, 6), /^6\. Voice transcription \(Plus or Premium, consent-first\)/);
   assert.match(section(document, 7), /browser-held OAuth credentials/);
@@ -72,8 +72,39 @@ test('promises that Helper does not keep name the bots they apply to', () => {
   // Streak cards and games show the username, and nothing is spoken there.
   assert.match(section(document, 2), /server nickname, display name or username/);
   assert.doesNotMatch(section(document, 2), /only at the moment it is spoken/);
-  assert.match(section(document, 11), /Server data — for Vozen TTS and Vozen Music, automatically deleted 30 days/);
+  assert.match(section(document, 11), /Server data — for Vozen TTS, Vozen Helper and Vozen Music, automatically deleted 30 days/);
   assert.doesNotMatch(section(document, 11), /after Vozen is removed from a server/);
+});
+
+test('the policy says what Vozen Helper and Vozen Music store and for how long', () => {
+  const document = parse(policy);
+  const [collection, bases, sharing, retention, rights] = [2, 3, 9, 11, 12].map((number) => section(document, number));
+  for (const record of [
+    /Levels and achievements — your XP/, /Moderation records — /, /Tickets — who opened a ticket/, /What you add — suggestions, tags/,
+    /refuse private welcome messages, Helper keeps that choice for every server/, /Server economy — /, /Activity log — .*It never holds the text of a message/, /TikTok account/, /Your ratings — /,
+    /Your listening time — off unless the server allows it and you turn it on/, /saved in the database/,
+    /OpenAI receives only that instruction and the language of the reply, not the text of your ticket/,
+  ]) assert.match(collection, record);
+  // Both leaderboards list only the members who chose to appear.
+  assert.match(collection, /leaderboards and rank cards only if you choose to with \/leaderboard-privacy/);
+  assert.match(bases, /consent .*appearing on the leaderboards of Vozen Helper and Vozen Music/);
+  assert.match(sharing, /OpenAI — /);
+  assert.match(sharing, /Blockchain data provider — .*without your Discord ID/);
+  assert.match(collection, /Reports to us — if you use Report to Vozen on a message, Helper sends/);
+  // The periods of prune_retention in the Helper store.
+  for (const period of [
+    /who changed what in the panel: 30 days/, /activity log: 90 days/, /Giveaways and polls: 90 days after they end/,
+    /history of how you earned XP: 1 year/, /Tickets: 1 year after they close/, /Moderation cases: 2 years/,
+  ]) assert.match(retention, period);
+  assert.match(retention, /your economy data 30 days later/);
+  assert.match(retention, /\/privacy erase only works inside the server, so use it before you leave/);
+  // Three commands share one name and do different things.
+  assert.match(rights, /Erasure in Vozen TTS — \/privacy erase deletes .* across all servers/);
+  assert.match(rights, /Erasure in Vozen Helper — \/privacy erase works on one server at a time/);
+  assert.match(rights, /choice about private welcome messages and the list of messages you took off a starboard also stay/);
+  assert.match(rights, /Erasure in Vozen Music — in one server, \/privacy erase:true .*Delete my data in every server/);
+  for (let number = 1; number <= 15; number += 1) assert.ok(section(document, number), `section ${number}`);
+  assert.doesNotMatch(policy, /Discord TTS bot|365 days/);
 });
 
 test('only Vozen TTS is called open source', () => {

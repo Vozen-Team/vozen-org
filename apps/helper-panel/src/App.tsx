@@ -78,7 +78,7 @@ import { NEW_ROLE_PANEL, rolePanelTarget } from './role-panel-target';
 import { rssSubscriptionFor } from './rss-subscription';
 import { UTC_OFFSETS } from './utc-offsets';
 import { errorText, SettingsIssuesError, settingsIssuesText, type SettingsNames } from './settings-error';
-import { publicationNeedsRepair, publicationText } from './publication';
+import { publicationNeedsRepair, publicationText, rolePanelCanBeSentAgain } from './publication';
 import { onlyAntiSpamSaved, protectionProfileConfigs, roleStepLocked, startingPointRoleNames, stepDefaultsStatus, withDraftPatches, type RoleStartingPoint } from './quick-setup';
 import {
   helperLocale,
@@ -2846,8 +2846,8 @@ function App() {
           // The configuration write already succeeded. Preserve its revision
           // even if publishing the Discord message failed, instead of retrying
           // the whole write with an obsolete revision or creating duplicates.
-          const full = cause instanceof ApiError && cause.code === 'role_panel_quota_exceeded';
-          return { ...result, discordApply: { applied: false, code: full ? cause.code : 'role_panel_publish_failed', messageId: rolePanelMessage.current ?? undefined } };
+          const plan = cause instanceof ApiError && (cause.code === 'role_panel_quota_exceeded' || cause.code === PLAN_UNAVAILABLE);
+          return { ...result, discordApply: { applied: false, code: plan ? cause.code : 'role_panel_publish_failed', messageId: rolePanelMessage.current ?? undefined } };
         }
       } else {
         // Nothing to publish (disabled, no channel or no roles): leaving a field must not save again.
@@ -2918,8 +2918,8 @@ function App() {
   // again from the stored settings; otherwise the published panel is repaired as it is.
   async function repairRolePanel(result: SavedFeature): Promise<SavedFeature> {
     const failed = featuresRef.current.find(item => item.key === result.key)?.discordApply;
-    if (failed?.code === 'role_panel_publish_failed') {
-      rolePanelMessage.current = failed.messageId ?? null;
+    if (rolePanelCanBeSentAgain(failed)) {
+      rolePanelMessage.current = failed?.messageId ?? null;
       return publishRolePanel(me?.guildId, result, result);
     }
     const chosen = rolePanelMessage.current;

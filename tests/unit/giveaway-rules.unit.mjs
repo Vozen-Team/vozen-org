@@ -11,5 +11,5 @@ test('Premium giveaway prizes are the server numbers that Premium is sold for', 
   const plans = text('site/premium.html');
   for (const number of seats) assert.match(plans, new RegExp(`\\b${number} servers\\b`));
   assert.match(rules, /Giveaways already announced keep the number of servers shown on their card\./);
-  assert.match(rules, /Last updated: 22 December 2026/);
+  assert.match(rules, /Last updated: 23 December 2026/);
 });

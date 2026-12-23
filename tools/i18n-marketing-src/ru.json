@@ -416,7 +416,6 @@
     "premium.proFeature1": "Premium-голоса и эффекты TTS для всех",
     "premium.proFeature2": "Helper Premium на каждом выбранном сервере",
     "premium.proFeature3": "Больше панелей, процессов, лент и шаблонов",
-    "premium.proFeature4": "Расширенная история аудита, аналитики и транскриптов",
     "premium.proFeature5": "Расширенные роли, XP и автоматизация",
     "premium.freeBadge": "навсегда",
     "premium.plusBadge": "ЛИЧНЫЙ",
@@ -667,7 +666,7 @@
     "helper.landing.reviewPermissions": "Проверьте права",
     "helper.landing.makeYours": "Настройте под себя",
     "helper.landing.plansTitle": "Больше возможностей для вашего сообщества.",
-    "helper.landing.plansText": "Основное остаётся бесплатным. Premium добавляет лимиты, историю и автоматизацию.",
+    "helper.landing.plansText": "Основное остаётся бесплатным. Premium добавляет лимиты и автоматизацию.",
     "helper.landing.freeWelcome": "Приветственные сообщения + базовые тикеты",
     "helper.landing.freeModeration": "Основная модерация + инструменты сообщества",
     "helper.landing.premiumAria": "Преимущества Premium для Helper",
@@ -675,8 +674,6 @@
     "helper.landing.premiumTickets": "Больше панелей тикетов",
     "helper.landing.premiumWorkflows": "Больше автоматических процессов",
     "helper.landing.premiumFeeds": "Больше лент и шаблонов",
-    "helper.landing.premiumAudit": "Более длинная история аудита и аналитики",
-    "helper.landing.premiumTranscripts": "Более длинная история транскриптов тикетов",
     "helper.landing.premiumRoles": "Расширенные настройки ролей и XP",
     "helper.landing.premiumTts": "Premium-голоса и эффекты TTS для вашего сообщества",
     "helper.landing.compareAll": "Сравнить все возможности Free и Premium",
@@ -722,7 +719,7 @@
     "notFound.support": "Получить поддержку",
     "legal.privacyTitle": "Политика конфиденциальности — Vozen",
     "legal.termsTitle": "Условия использования — Vozen",
-    "legal.privacyDescription": "Какие данные хранит Discord TTS-бот Vozen, зачем и как их удалить.",
+    "legal.privacyDescription": "Какие данные хранят Discord-боты Vozen, зачем и как их удалить.",
     "legal.termsDescription": "Условия использования Discord TTS-бота Vozen.",
     "legal.back": "← Вернуться в Vozen",
     "legal.lastUpdated": "Последнее обновление:",
@@ -938,8 +935,8 @@
       "Helper объединяет защиту и модерацию, тикеты, роли и инструменты сообщества, события, автоматизацию и операционную информацию. В панели показаны точные возможности, доступные для вашего сервера."
     ],
     [
-      "Можно ли сейчас купить Premium?",
-      "Платежи временно отключены. Цены приведены только для справки."
+      "Что входит в Helper Premium?",
+      "Более высокие лимиты для панелей и рабочих процессов. Основные инструменты остаются бесплатными."
     ]
   ],
   "faq": [
