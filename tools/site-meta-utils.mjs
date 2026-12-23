@@ -43,6 +43,14 @@ export function titleContent(html) {
   return html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '';
 }
 
+// With a <base> tag, href="#section" opens the base address instead of moving inside the page.
+export function baseFragmentLinks(html) {
+  if (!/<base\b/i.test(html)) return [];
+  return (html.match(/<a\b[^>]*>/gi) || [])
+    .map((tag) => tagAttributes(tag).href || '')
+    .filter((href) => href.startsWith('#'));
+}
+
 export function isNoindex(html) {
   return /<meta\b[^>]*(?:name=["']robots["'][^>]*content=["'][^"']*noindex|content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["'])/i.test(html);
 }

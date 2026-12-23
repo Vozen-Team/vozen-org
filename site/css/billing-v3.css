@@ -306,24 +306,9 @@
 }
 
 
-/* Stripe custom Checkout: Vozen owns the shell; Stripe owns every payment field. */
-.billing-elements { display: grid; gap: 14px; padding: 18px; }
-.billing-elements__label { color: var(--text-1, #a3a9c4); font-size: .78rem; font-weight: 750; letter-spacing: .02em; }
-.billing-elements__email, .billing-elements__promo input { width: 100%; min-height: 46px; box-sizing: border-box; border: 1px solid var(--line-2, rgba(255,255,255,.16)); border-radius: 10px; background: var(--bg-0, #05060f); color: var(--text-0, #f6f7fe); padding: 0 13px; font: inherit; }
-.billing-elements__email:focus, .billing-elements__promo input:focus { outline: 2px solid rgba(46,230,200,.5); outline-offset: 2px; }
-.billing-elements__express { padding: 4px 0; }
-.billing-elements__express[hidden] { display: none; }
-.billing-elements__or { display: flex; align-items: center; gap: 12px; color: var(--text-2, #6b7192); font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; }
-.billing-elements__or::before, .billing-elements__or::after { height: 1px; flex: 1; background: var(--line, rgba(255,255,255,.08)); content: ""; }
-.billing-elements__promo { display: grid; gap: 7px; }
-.billing-elements__promo > div { display: flex; gap: 8px; }
-.billing-elements__promo button, .billing-modal__hosted { min-height: 42px; border: 1px solid var(--line-2, rgba(255,255,255,.16)); border-radius: 10px; background: transparent; color: var(--aqua-2, #7cf5e2); padding: 0 13px; font: inherit; font-weight: 750; cursor: pointer; }
-.billing-elements__promo button { flex: 0 0 auto; }
-.billing-elements__promo p, .billing-elements__status { min-height: 1.25em; margin: 0; color: var(--text-1, #a3a9c4); font-size: .8rem; }
-.billing-elements__pay { width: 100%; min-height: 50px; margin-top: 4px; }
+.billing-modal__hosted { min-height: 42px; border: 1px solid var(--line-2, rgba(255,255,255,.16)); border-radius: 10px; background: transparent; color: var(--aqua-2, #7cf5e2); padding: 0 13px; font: inherit; font-weight: 750; cursor: pointer; }
 .billing-modal__hosted { margin-top: 2px; }
 .billing-modal__error { min-height: 320px; }
-@media (max-width: 600px) { .billing-elements { padding: 14px; } .billing-elements__pay { position: sticky; bottom: 8px; z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,.34); } }
 
 /* Compact checkout shell: Stripe remains the owner of every payment field. */
 .billing-modal { padding: 16px; }
@@ -342,6 +327,8 @@
 .billing-modal__eyebrow { margin-bottom: 6px; font-size: 0.66rem; letter-spacing: 0.12em; }
 .billing-modal__head h2 { font-size: clamp(1.4rem, 5vw, 1.7rem); letter-spacing: -0.035em; line-height: 1.08; }
 .billing-modal__head p { margin-top: 7px; color: #aeb8c9; font-size: 0.78rem; line-height: 1.4; }
+.billing-modal__head .billing-modal__offer { color: #f7f8ff; font-size: 0.95rem; font-weight: 700; }
+.billing-modal__head p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .billing-modal__close { width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.035); font-size: 1.25rem; }
 .billing-modal__steps { display: none; }
 .billing-modal__body { min-height: 400px; }

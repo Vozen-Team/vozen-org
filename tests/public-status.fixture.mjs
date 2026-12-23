@@ -5,8 +5,9 @@ export async function mockPublicStatus(page) {
   const responses = {
     tts: {status:'operational',components:{bot:'operational',database:'operational',providers:'operational'}},
     helper: {status:'ok'},
+    music: {status:'ok',gateway:true,sessions_stuck:false},
     stats: {product:'tts',guilds:42,observedAt:'2026-10-27T00:00:00.000Z'},
-    history: {version:1,intervalSeconds:60,startedAt:null,updatedAt:null,services:{tts:[],helper:[],website:[]}},
+    history: {version:1,intervalSeconds:60,startedAt:null,updatedAt:null,services:{tts:[],helper:[],music:[],website:[]}},
   };
   await page.route('**/__preview/public-status/*', route => {
     const key = new URL(route.request().url()).pathname.split('/').pop();

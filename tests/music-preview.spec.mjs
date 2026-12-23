@@ -88,6 +88,8 @@ test('Music hero starts with TTS and product hero actions share its buttons', as
       expect(await actions.locator('.btn--primary').evaluate(style)).toEqual(primary);
       await expect(actions.locator('.btn--primary svg')).toHaveCount(1);
       expect(new URL(await actions.locator('.btn--primary').getAttribute('href')).searchParams.get('client_id')).toBe('1564573935234973817');
+      const invites = await page.locator('a[href*="/oauth2/authorize"]').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('permissions')));
+      expect(invites).toEqual(['3197952','3197952','3197952']);
     }
     for(const width of [390,320]) {
       await page.setViewportSize({width,height:844});
@@ -318,14 +320,14 @@ test('approved monthly and yearly prices agree across product and checkout pages
     const plus = page.locator('.pricing .price-card--plus');
     for (const yearly of [false, true]) {
       await page.locator('.bill-toggle [data-bill="' + (yearly ? 'year' : 'month') + '"]').click();
-      for (const [seats, amount, previous] of [['2', yearly ? '€37.99' : '€3.99', yearly ? '€66.99' : '€7.99'], ['5', yearly ? '€70.99' : '€7.99', yearly ? '€133.99' : '€15.99']]) {
+      for (const [seats, amount, previous, discount] of [['2', yearly ? '€37.99' : '€3.99', yearly ? '€66.99' : '€6.99', '−43%'], ['5', yearly ? '€70.99' : '€7.99', yearly ? '€133.99' : '€14.99', '−47%']]) {
         await premium.locator('[data-seats="' + seats + '"]').click();
         await expect(premium.locator('.amt:visible')).toHaveText(amount);
         await checkPrevious(premium, previous);
         await expect(premium.locator('[data-discount]:visible')).toHaveCount(yearly ? 0 : 1);
         if (!yearly) {
           const badge = await premium.locator('s.was:visible').evaluate(el => getComputedStyle(el, '::after').content);
-          expect(badge).toBe('"−50%"');
+          expect(badge).toBe('"' + discount + '"');
         }
       }
       if (await plus.isVisible()) {
@@ -445,6 +447,28 @@ test('all three bots use rounded FAQ cards with product-specific answers', async
   await expect(page.locator('#music-start-title')).toHaveText('Start in three steps');
 });
 
+test('the Music page follows the language menu', async ({ page }) => {
+  const choose = async (language) => {
+    await page.locator('[data-vozen-docs-language-button]').click();
+    await page.locator(`[data-vozen-docs-language-panel] [data-language="${language}"]`).click();
+  };
+  await page.goto('/music/');
+  await choose('pt');
+  await expect(page.locator('#music-title')).toHaveText('Música para as tuas chamadas.');
+  await expect(page.locator('#music')).toHaveAttribute('lang', 'pt-PT');
+  await expect(page.locator('#music-play')).toHaveAttribute('aria-label', 'Ouvir a pré-visualização');
+  await expect(page.locator('#faq .qa__a code').first()).toHaveText('/play');
+  await page.reload();
+  await expect(page.locator('#music-start-title')).toHaveText('Começa em três passos');
+
+  await page.setViewportSize({ width: 320, height: 812 });
+  await choose('ar');
+  await expect(page.locator('#music')).toHaveCSS('direction', 'rtl');
+  await expect(page.locator('#music-stations-track')).toHaveCSS('direction', 'ltr');
+  await expect(page.locator('#music-stations-position')).toHaveText(/^\d+(?:–\d+)? \/ 16$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('FAQ headings render every glyph in Outfit, including Portuguese accents', async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('DOM.enable');
@@ -462,6 +486,11 @@ test('FAQ headings render every glyph in Outfit, including Portuguese accents', 
 });
 
 test('both lines of the Music headline use the TTS display face', async ({ page }) => {
+  // The fonts are optional: a slow machine may skip them for the visit. This test is about their letters.
+  await page.route('**/css/*.css*', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/font-display:\s*optional/g, 'font-display:block') });
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/music/');
   const heading = page.locator('#music-title');
@@ -479,6 +508,16 @@ test('both lines of the Music headline use the TTS display face', async ({ page 
   for (const nodeId of nodeIds) {
     const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
     expect(fonts.map(({ familyName, isCustomFont }) => [familyName, isCustomFont])).toEqual([['Unbounded', true]]);
+  }
+  for (const [code, title] of [['tr', 'Aramaların için müzik.'], ['ru', 'Музыка для ваших звонков.']]) {
+    await page.evaluate(text => document.fonts.load('800 40px "Vozen Critical Display"', text), title);
+    await page.locator('[data-vozen-docs-language-button]').click();
+    await page.locator(`[data-vozen-docs-language-panel] [data-language="${code}"]`).click();
+    await expect(heading).toHaveText(title);
+    for (const nodeId of nodeIds) {
+      const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+      expect([...new Set(fonts.map(({ familyName, isCustomFont }) => `${familyName} ${isCustomFont}`))], code).toEqual(['Unbounded true']);
+    }
   }
 });
 

@@ -18,10 +18,15 @@ test('Helper boot indicator respects reduced motion',async({page})=>{
   expect(await page.locator('.helper-boot .vp-pulse').first().evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
 });
 test('Helper replaces its boot indicator when React starts',async({page})=>{
-  await page.route('**/api/**',route=>route.fulfill({status:401,json:{}}));
+  // The answer is held, because without a session the panel leaves for the account page at once.
+  let refuse;
+  const held=new Promise(resolve=>{refuse=resolve;});
+  await page.route('**/api/**',async route=>{await held;await route.fulfill({status:401,json:{}});});
   await page.goto('/panel/helper-tracker/');
   await expect(page.locator('.helper-boot')).toHaveCount(0);
   await expect(page.locator('#root')).not.toBeEmpty();
+  refuse();
+  await expect(page).toHaveURL(/\/account\//);
 });
 test('Helper keeps account guidance available without JavaScript',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});

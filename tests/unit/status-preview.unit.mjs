@@ -11,14 +11,15 @@ test('the loopback preview reads only fixed public status and count endpoints, w
   try {
     assert.equal((await fetch(origin + '/__preview/public-status/tts', { headers: { cookie: 'test-cookie', authorization: 'test-credential' } })).status, 200);
     assert.equal((await fetch(origin + '/__preview/public-status/helper')).status, 200);
+    assert.equal((await fetch(origin + '/__preview/public-status/music')).status, 200);
     assert.equal((await fetch(origin + '/__preview/public-status/history')).status, 200);
     assert.equal((await fetch(origin + '/__preview/public-status/stats')).status, 200);
-    assert.deepEqual(requests.map(request => request.url), ['https://api.vozen.org/api/public/status', 'https://api.vozen.org/rust/health', 'https://api.vozen.org/api/public/status/history', 'https://api.vozen.org/api/public/stats']);
+    assert.deepEqual(requests.map(request => request.url), ['https://api.vozen.org/api/public/status', 'https://api.vozen.org/rust/health', 'https://api.vozen.org/music/health', 'https://api.vozen.org/api/public/status/history', 'https://api.vozen.org/api/public/stats']);
     assert.ok(requests.every(request => request.options.redirect === 'error'));
     assert.ok(requests.every(request => !request.options.headers.authorization && !request.options.headers.cookie));
     assert.equal((await fetch(origin + '/__preview/public-status/other?url=https://example.com')).status, 404);
     assert.equal((await fetch(origin + '/__preview/public-status/tts', { method: 'POST' })).status, 405);
-    assert.equal(requests.length, 4);
+    assert.equal(requests.length, 5);
   } finally { await closeSiteServer(server); }
 });
 

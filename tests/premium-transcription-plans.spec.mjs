@@ -1,10 +1,24 @@
 import { expect, test } from '@playwright/test';
 
-for (const [route, localized] of [
-  ['/premium.html', false],
-  ['/tts/', false],
-  ['/tts.html', false],
-  ['/pt/tts/', true],
+const english = {
+  daily: /per person per UTC day/, manage: 'Manage Server', consent: 'consent', minutes: /60.minutes?/,
+  plus: 'for your account', faq: 'personal Plus or Premium on the server',
+};
+const portuguese = {
+  daily: /por pessoa por dia UTC/, manage: 'Gerir Servidor', consent: 'consentimento', minutes: '60 minutos',
+  plus: 'para a tua conta', faq: 'Plus pessoal ou Premium no servidor',
+};
+const french = {
+  daily: /par personne et par jour UTC/, manage: 'Gérer le serveur', consent: 'consentement', minutes: '60 minutes',
+  plus: 'pour votre compte', faq: 'Plus personnel ou Premium sur le serveur',
+};
+
+for (const [route, copy] of [
+  ['/premium.html', english],
+  ['/tts/', english],
+  ['/tts.html', english],
+  ['/pt/tts/', portuguese],
+  ['/fr/tts/', french],
 ]) {
   test(route + ' shows transcription entitlement in the static comparison', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
@@ -15,20 +29,19 @@ for (const [route, localized] of [
       expect(response.status()).toBe(200);
       const table = page.locator('[data-i18n="price.liveTranscriptionDaily"], [data-i18n="premium.preview.tableTranscription"]').locator('..');
       await expect(table.locator('td')).toHaveText([route === '/premium.html' ? '—Not included' : '—', '60 min', '30 min']);
-      await expect(table.locator('th')).toHaveText(localized ? /por pessoa por dia UTC/ : /per person per UTC day/);
+      await expect(table.locator('th')).toHaveText(copy.daily);
       const personal = page.locator('[data-i18n="price.pronunciationPersonal"], [data-i18n="premium.preview.tablePronPersonal"]').locator('..');
       const server = page.locator('[data-i18n="price.pronunciationServer"], [data-i18n="premium.preview.tablePronServer"]').locator('..');
       await expect(personal.locator('td')).toHaveText(['3', '50', '50']);
       await expect(server.locator('td')).toHaveText(['3', '3', '50']);
       const note = page.locator('[data-i18n="price.liveTranscriptionRequirements"], #liveTranscriptionPlanNote');
-      await expect(note).toContainText(localized ? 'Gerir Servidor' : 'Manage Server');
-      await expect(note).toContainText(localized ? 'consentimento' : 'consent');
-      await expect(note).toContainText(localized ? '60 minutos' : /60.minutes?/);
+      await expect(note).toContainText(copy.manage);
+      await expect(note).toContainText(copy.consent);
+      await expect(note).toContainText(copy.minutes);
       const plus = page.locator('.price-card--plus [data-i18n="price.liveTranscriptionPlus"], .price-card--plus [data-i18n="premium.preview.plusTranscription"]');
-      await expect(plus).toContainText(localized ? 'para a tua conta' : 'for your account');
-      if (route === '/tts/' || route === '/pt/tts/') {
-        const faqText = localized ? 'Plus pessoal ou Premium no servidor' : 'personal Plus or Premium on the server';
-        await expect(page.locator('#qa-3')).toContainText(faqText);
+      await expect(plus).toContainText(copy.plus);
+      if (route.endsWith('/tts/')) {
+        await expect(page.locator('#qa-3')).toContainText(copy.faq);
       }
     } finally {
       await context.close();

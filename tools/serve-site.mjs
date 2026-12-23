@@ -27,6 +27,7 @@ const productionCsp = "default-src 'self'; base-uri 'self'; object-src 'none'; s
 const publicStatusEndpoints = {
   tts: 'https://api.vozen.org/api/public/status',
   helper: 'https://api.vozen.org/rust/health',
+  music: 'https://api.vozen.org/music/health',
   history: 'https://api.vozen.org/api/public/status/history',
   stats: 'https://api.vozen.org/api/public/stats',
 };

@@ -36,7 +36,7 @@ test('timeline focus marks the selected day without outlining the whole history'
 });
 
 test('each status card keeps explanations and help in one closed disclosure', () => {
-  assert.equal(cards.length, 3);
+  assert.equal(cards.length, 4);
   for (const card of cards) {
     const details = walk(card).filter(node => node.tagName === 'details');
     assert.equal(details.length, 1);

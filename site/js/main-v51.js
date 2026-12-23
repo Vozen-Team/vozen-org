@@ -45,6 +45,10 @@
   // The API also enforces its independent new-purchases switch.
   const PAYMENTS_ENABLED = true;
   const PREMIUM_PLANS_URL = "/premium#plans";
+  // The plans were once a section of the home page, and links already posted in Discord still say so.
+  if (location.hash === "#premium" && document.body.getAttribute("data-i18n-document-title") === "home.documentTitle") {
+    location.replace(PREMIUM_PLANS_URL);
+  }
   // Deterministic fixture for local visual QA. The hostname gate keeps this branch unreachable on
   // vozen.org; it exists so the authenticated layout can be reviewed without copying a real token
   // or Discord profile into development tools.
@@ -90,6 +94,9 @@
   // utilizador carrega no toggle EN/PT). Chave nova ("vozen.lang") para ignorar o valor que
   // a versão anterior auto-guardava a partir do navigator — assim toda a gente recomeça em EN.
   const LS_KEY = "vozen.lang";
+  // Língua desta visita (por separador). A chave acima é a escolha guardada, partilhada com o
+  // painel do Helper e os dashboards: abrir uma página em inglês não a segue nem a substitui.
+  const VISIT_LANG_KEY = "vozen.visitLang";
   const DEFAULT_LANG = "en";
   let lang = DEFAULT_LANG;
 
@@ -129,8 +136,9 @@
     ["ru", "ru", "Русский"],
     ["ko", "kr", "한국어"],
   ];
-  const flagMarkup = (flag, className = "lang__flag") =>
-    `<img class="${className}" src="/assets/flags-v2/${flag}.svg" width="24" height="18" alt="" loading="lazy" decoding="async">`;
+  // Options stay lazy; the flag on the button is always visible, alone on narrow screens.
+  const flagMarkup = (flag, className = "lang__flag", lazy = true) =>
+    `<img class="${className}" src="/assets/flags-v2/${flag}.svg" width="24" height="18" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">`;
   const LANG_META = Object.fromEntries(LANG_UI.map(([c, flag, name]) => [c, { flag, name }]));
   const LANG_HTML = { pt: "pt-PT", zh: "zh-Hant" };
 
@@ -140,15 +148,22 @@
   function isSupportedLanguage(value) {
     return typeof value === "string" && Object.prototype.hasOwnProperty.call(LANG_META, value);
   }
-  try {
-    const routeLanguage = location.pathname.split('/')[1];
-    const storedLanguage = localStorage.getItem(LS_KEY);
-    if (isSupportedLanguage(routeLanguage)) {
-      lang = routeLanguage;
-      localStorage.setItem(LS_KEY, routeLanguage);
-    } else if (isSupportedLanguage(storedLanguage)) lang = storedLanguage;
-    else if (storedLanguage) localStorage.setItem(LS_KEY, DEFAULT_LANG);
-  } catch {}
+  const routeLanguage = location.pathname.split('/')[1];
+  if (isSupportedLanguage(routeLanguage)) {
+    lang = routeLanguage;
+    try { localStorage.setItem(LS_KEY, routeLanguage); } catch {}
+  } else if (typeof window.vozenLoadPublicLocale === "function" || IS_PREMIUM) {
+    try {
+      const visitLanguage = sessionStorage.getItem(VISIT_LANG_KEY);
+      if (isSupportedLanguage(visitLanguage)) lang = visitLanguage;
+    } catch {}
+  } else {
+    try {
+      const storedLanguage = localStorage.getItem(LS_KEY);
+      if (isSupportedLanguage(storedLanguage)) lang = storedLanguage;
+      else if (storedLanguage) localStorage.setItem(LS_KEY, DEFAULT_LANG);
+    } catch {}
+  }
 
   // Sincroniza o dropdown custom com a língua ativa: trigger (bandeira+nome) e o item ativo.
   function syncLangMenu(code) {
@@ -156,7 +171,7 @@
     if (!m) return;
     const bf = $("#langBtnFlag"),
       bn = $("#langBtnName");
-    if (bf) bf.innerHTML = flagMarkup(m.flag);
+    if (bf) bf.innerHTML = flagMarkup(m.flag, "lang__flag", false);
     if (bn) bn.textContent = m.name;
     $$(".lang__opt").forEach((o) => {
       const on = o.dataset.lang === code;
@@ -235,11 +250,25 @@
       btn.setAttribute("aria-expanded", "false");
       if (focusBtn) btn.focus({ preventScroll: true });
     };
+    let choice = 0;
+    // Persistence is optional; the current page must work in private mode too.
+    const saveChoice = (code) => {
+      try { sessionStorage.setItem(VISIT_LANG_KEY, code); } catch {}
+      try { localStorage.setItem(LS_KEY, code); } catch {}
+    };
     const choose = async (code) => {
-      localStorage.setItem(LS_KEY, code); // escolha explícita persiste
+      const currentChoice = ++choice;
+      // Saved before the language file loads: leaving the page or a network error must not lose the choice.
+      saveChoice(code);
+      // A translated address always opens in its own language, so another language is another address.
+      if (isSupportedLanguage(routeLanguage) && code !== routeLanguage && typeof window.vozenLocalizedUrl === "function") {
+        window.location.assign(window.vozenLocalizedUrl(code));
+        return;
+      }
       if (typeof window.vozenLoadPublicLocale === "function") {
         try { await window.vozenLoadPublicLocale(code); } catch { code = DEFAULT_LANG; }
       }
+      if (choice !== currentChoice) return;
       applyLang(code);
     };
     btn.addEventListener("click", () => (isOpen() ? close(false) : open()));
@@ -338,21 +367,11 @@
   let billingPendingScrollY = null;
   let billingBodyStyle = null;
   let billingStripeCheckout = null;
-  let billingActions = null;
-  let billingPaymentElement = null;
-  let billingExpressElement = null;
-  let billingSessionId = null;
-  let billingConfirming = false;
-
-  const billingAppearance = {
-    theme: "night",
-    variables: {
-      colorPrimary: "#2ee6c8", colorBackground: "#0a0c1a", colorText: "#f6f7fe",
-      colorTextSecondary: "#a3a9c4", colorDanger: "#ff6ea9", borderRadius: "12px",
-      fontFamily: "Outfit, system-ui, sans-serif", spacingUnit: "4px",
-    },
-    rules: { ".Input": { border: "1px solid rgba(255,255,255,.13)", boxShadow: "none" } },
-  };
+  // Closing or restarting the checkout ends the current attempt: its late replies must not reach
+  // the next one. A counter, because Retry keeps the same billingRequest object.
+  let billingAttempt = 0;
+  // Stripe refuses a second embedded checkout while one exists, so creations run one at a time.
+  let billingStripeQueue = Promise.resolve();
 
   function lockBillingScroll() {
     if (billingBodyStyle) return;
@@ -385,20 +404,42 @@
     window.scrollTo(0, billingScrollY);
   }
 
-  function billingCheckoutModal(plan, interval) {
-    const planName = plan === "plus" ? t("price.plus.name") : plan === "premium" ? t("price.pro.name") : t("price.max.name");
-    const cadence = interval === "yearly" ? t("price.billYearly") : t("price.billMonthly");
+  // The return from Stripe's own page does not say which plan was paid, so its texts stay neutral.
+  const billingPlanName = (plan) =>
+    t(plan === "plus" ? "price.plus.name" : plan === "premium" ? "price.pro.name" : "billing.yourPlan");
+
+  // The plan cards hold the only copy of the prices, with the period and servers already translated.
+  function billingOffer(plan, interval, seats) {
+    const period = interval === "yearly" ? "y" : "m";
+    const cardText = (part) => $(plan === "plus"
+      ? `.price-card--plus .${part}--${period}`
+      : `.price-card--pro .${part}--${period}.${part}--s${seats === 5 ? 5 : 2}`)?.textContent || "";
+    return `${cardText("amt")} ${cardText("per")}`.trim();
+  }
+
+  // After sign-in the page starts over, so the cards go back to the saved choice.
+  function showBillingChoice({ plan, interval, seats }) {
+    $(`.bill-toggle__btn[data-bill="${interval === "yearly" ? "year" : "month"}"]`)?.click();
+    if (plan === "premium") $(`.seat-toggle__btn[data-seats="${seats === 5 ? 5 : 2}"]`)?.click();
+  }
+
+  function billingCheckoutModal(plan, interval, seats) {
+    const planName = billingPlanName(plan);
+    const summary = plan
+      ? `<p class="billing-modal__offer">${esc(billingOffer(plan, interval, seats))}</p>` +
+        `<p>${t("billing.renewal")} <a href="/terms" target="_blank" rel="noopener">${t("foot.terms")}</a> · <a href="/privacy" target="_blank" rel="noopener">${t("foot.privacy")}</a></p>`
+      : `<p>${t("billing.secure")}</p>`;
     return (
       `<div class="billing-modal" id="vozenBillingModal" hidden>` +
       `<div class="billing-modal__backdrop" id="vozenBillingBackdrop"></div>` +
       `<section class="billing-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="vozenBillingTitle" tabindex="-1">` +
-      `<header class="billing-modal__head"><div><span class="billing-modal__eyebrow">${t("billing.eyebrow")}</span><h2 id="vozenBillingTitle">${planName}</h2><p>${cadence} · ${t("billing.secure")}</p></div>` +
+      `<header class="billing-modal__head"><div><span class="billing-modal__eyebrow">${t("billing.eyebrow")}</span><h2 id="vozenBillingTitle">${planName}</h2>${summary}</div>` +
       `<button class="billing-modal__close" id="vozenBillingClose" type="button" aria-label="${esc(t("claim.help.close"))}">&times;</button></header>` +
       `<div class="billing-modal__steps" aria-label="${esc(t("billing.progress"))}"><span class="is-active" id="vozenBillingStepPayment"><i>1</i><b>${t("billing.stepPayment")}</b></span><span id="vozenBillingStepDone"><i>2</i><b>${t("billing.stepDone")}</b></span></div>` +
       `<div class="billing-modal__body" id="vozenBillingBody">` +
       `<div class="billing-modal__auth" id="vozenBillingAuth" hidden><p class="billing-modal__lead">${t("panel.login")}</p><p>${t("price.idNote")}</p><button type="button" class="btn btn--primary btn--discord-cta billing-modal__login" id="vozenBillingLogin">${DISCORD_MARK}<span>${t("panel.login")}</span></button><p class="billing-modal__status" id="vozenBillingAuthStatus" role="status" aria-live="polite"></p></div>` +
-      `<div class="billing-modal__payment" id="vozenBillingPayment" hidden><div class="billing-modal__checkout" id="vozenEmbeddedCheckout" aria-live="polite"><div class="billing-modal__loading"><span class="billing-modal__spinner" aria-hidden="true"></span><p>${t("billing.loading")}</p></div></div><p class="billing-modal__trust"><span aria-hidden="true">⌁</span> ${t("billing.secure")}</p></div>` +
-      `<div class="billing-modal__done" id="vozenBillingDone" hidden><div class="billing-modal__done-icon" aria-hidden="true">✓</div><h3>${t("billing.doneTitle")}</h3><p id="vozenBillingDoneText" role="status" aria-live="polite">${t("billing.processing")}</p><button type="button" class="btn btn--primary" id="vozenBillingDoneClose">${t("claim.help.close")}</button></div>` +
+      `<div class="billing-modal__payment" id="vozenBillingPayment" hidden><div class="billing-modal__checkout" id="vozenEmbeddedCheckout" aria-live="polite"><div class="billing-modal__loading"><span class="billing-modal__spinner" aria-hidden="true"></span><p>${t("billing.loading")}</p></div></div><p class="billing-modal__trust"><span aria-hidden="true">⌁</span> ${t("billing.secure")}</p><span id="vozenBillingFocusEnd" tabindex="0"></span></div>` +
+      `<div class="billing-modal__done" id="vozenBillingDone" hidden><div class="billing-modal__done-icon" aria-hidden="true">✓</div><h3>${t("billing.doneTitle")}</h3><p id="vozenBillingDoneText" role="status" aria-live="polite">${t("billing.processing")}</p>${IS_ACCOUNT ? "" : `<a class="btn btn--ghost" href="/account/">${t("account.yourAccount")}</a>`}<button type="button" class="btn btn--primary" id="vozenBillingDoneClose">${t("claim.help.close")}</button></div>` +
       `</div></section></div>`
     );
   }
@@ -419,29 +460,36 @@
     modal.dataset.phase = phase;
   }
 
-  function showBillingError(message = t("panel.error"), allowHostedFallback = false) {
+  function showBillingError(message = t("panel.error"), { hosted = false, retry = true, account = false } = {}) {
     const checkout = document.getElementById("vozenEmbeddedCheckout");
     if (!checkout) return;
-    checkout.innerHTML = `<div class="billing-modal__error"><span class="billing-modal__error-icon" aria-hidden="true">!</span><strong>${esc(message)}</strong><button type="button" class="btn btn--primary" id="vozenBillingRetry">${t("panel.retry")}</button>${allowHostedFallback ? `<button type="button" class="billing-modal__hosted" id="vozenBillingHostedFallback">${t("billing.hostedFallback")}</button>` : ""}</div>`;
+    checkout.innerHTML = `<div class="billing-modal__error"><span class="billing-modal__error-icon" aria-hidden="true">!</span><strong>${esc(message)}</strong>${account ? `<a class="btn btn--primary" href="/account/">${t("account.changePlan")}</a>` : ""}${retry ? `<button type="button" class="btn btn--primary" id="vozenBillingRetry">${t("panel.retry")}</button>` : ""}${hosted ? `<button type="button" class="billing-modal__hosted" id="vozenBillingHostedFallback">${t("billing.hostedFallback")}</button>` : ""}</div>`;
     document.getElementById("vozenBillingRetry")?.addEventListener("click", () => void continueBillingCheckout());
     document.getElementById("vozenBillingHostedFallback")?.addEventListener("click", () => void continueHostedBillingCheckout());
   }
 
+  // Refusals that the Stripe page would only repeat, so it is not offered as a way around them.
+  function showBillingRefusal(status, code) {
+    if (status === 409 && code === "subscription_exists") {
+      const plan = t(billingRequest?.plan === "plus" ? "price.plus.name" : "price.pro.name");
+      showBillingError(t("billing.alreadySubscribed").replace("{plan}", plan), { retry: false, account: true });
+    } else if (status === 429) {
+      showBillingError(t("billing.tooManyAttempts"));
+    } else if (status === 503 && code === "payments_disabled") {
+      showBillingError(t("price.paused"), { retry: false });
+    } else return false;
+    return true;
+  }
+
   function resetBillingStripe() {
-    try { billingPaymentElement?.destroy?.(); } catch {}
-    try { billingExpressElement?.destroy?.(); } catch {}
+    billingAttempt += 1;
     try { billingStripeCheckout?.destroy?.(); } catch {}
     billingStripeCheckout = null;
-    billingActions = null;
-    billingPaymentElement = null;
-    billingExpressElement = null;
-    billingSessionId = null;
-    billingConfirming = false;
   }
 
   function closeBillingCheckout() {
     const modal = document.getElementById("vozenBillingModal");
-    if (!modal || modal.hidden || billingConfirming) return;
+    if (!modal || modal.hidden) return;
     resetBillingStripe();
     modal.remove();
     document.body.classList.remove("is-modal-open");
@@ -464,13 +512,18 @@
     billingCheckoutOpener = document.activeElement;
     billingRequest = { plan, interval, seats, button };
     lockBillingScroll();
-    document.documentElement.insertAdjacentHTML("beforeend", billingCheckoutModal(plan, interval));
+    document.documentElement.insertAdjacentHTML("beforeend", billingCheckoutModal(plan, interval, seats));
     const modal = document.getElementById("vozenBillingModal");
     if (!modal) { unlockBillingScroll(); return null; }
     modal.hidden = false;
     document.body.classList.add("is-modal-open");
     document.getElementById("vozenBillingClose")?.addEventListener("click", closeBillingCheckout);
-    document.getElementById("vozenBillingBackdrop")?.addEventListener("click", closeBillingCheckout);
+    // Tab leaving the payment frame lands here: its key presses never reach this page.
+    document.getElementById("vozenBillingFocusEnd")?.addEventListener("focus", () => document.getElementById("vozenBillingClose")?.focus());
+    // A stray click must not throw away a payment in progress; the close button and Esc still do.
+    document.getElementById("vozenBillingBackdrop")?.addEventListener("click", () => {
+      if (modal.dataset.phase !== "payment") closeBillingCheckout();
+    });
     document.getElementById("vozenBillingDoneClose")?.addEventListener("click", closeBillingCheckout);
     document.getElementById("vozenBillingLogin")?.addEventListener("click", beginBillingAuth);
     modal.querySelector(".billing-modal__dialog")?.focus();
@@ -503,72 +556,55 @@
 
   function checkoutRequestBody() {
     const request = billingRequest;
-    return { plan: request.seats === 5 ? "max" : request.plan, interval: request.interval };
+    return { plan: request.seats === 5 ? "max" : request.plan, interval: request.interval, locale: lang };
   }
 
   async function continueHostedBillingCheckout() {
     if (!PAYMENTS_ENABLED) return;
     const token = storedToken();
     if (!token || !billingRequest) { setBillingPhase("auth"); return; }
+    const hostedButton = document.getElementById("vozenBillingHostedFallback");
+    if (hostedButton) hostedButton.disabled = true;
+    const attempt = billingAttempt;
     try {
       const res = await fetch(PREMIUM_API_BASE + "/api/billing/checkout", {
         method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify(checkoutRequestBody()),
       });
       const payload = await res.json().catch(() => ({}));
-      if (res.status === 401) { clearAuthCache(); setBillingPhase("auth"); return; }
+      if (attempt !== billingAttempt) return;
+      if (res.status === 401) { forgetRefusedToken(token); setBillingPhase("auth"); return; }
+      if (showBillingRefusal(res.status, payload.error)) return;
       if (!res.ok || !payload.url) throw new Error("hosted checkout unavailable");
       window.location.assign(payload.url);
-    } catch { showBillingError(t("billing.hostedUnavailable")); }
+    } catch { if (attempt === billingAttempt) showBillingError(t("billing.hostedUnavailable")); }
   }
 
-  async function mountPaymentElement(payload) {
-    const checkoutRoot = document.getElementById("vozenEmbeddedCheckout");
-    if (!checkoutRoot) return;
+  async function mountPaymentElement(payload, attempt) {
     const Stripe = await ensureStripeJs();
+    if (attempt !== billingAttempt) return;
     const stripe = Stripe(payload.publishableKey);
     if (!stripe?.createEmbeddedCheckoutPage) throw new Error("Stripe embedded checkout unavailable");
-    billingSessionId = payload.sessionId;
-    billingStripeCheckout = await stripe.createEmbeddedCheckoutPage({
-      clientSecret: payload.clientSecret,
-      onComplete: async () => {
-        setBillingPhase("done");
-        const done = document.getElementById("vozenBillingDoneText");
-        if (done) done.textContent = t("billing.processing");
-        await refreshBillingAfterPayment(billingSessionId);
-      },
+    const mounted = billingStripeQueue.then(async () => {
+      if (attempt !== billingAttempt) return;
+      const checkout = await stripe.createEmbeddedCheckoutPage({
+        clientSecret: payload.clientSecret,
+        onComplete: async () => {
+          if (attempt !== billingAttempt) return;
+          setBillingPhase("done");
+          const done = document.getElementById("vozenBillingDoneText");
+          if (done) done.textContent = t("billing.processing");
+          await refreshBillingAfterPayment(payload.sessionId);
+        },
+      });
+      if (attempt !== billingAttempt) { checkout.destroy?.(); return; }
+      billingStripeCheckout = checkout;
+      const checkoutRoot = document.getElementById("vozenEmbeddedCheckout");
+      if (checkoutRoot) checkoutRoot.innerHTML = "";
+      checkout.mount("#vozenEmbeddedCheckout");
     });
-    if (!document.getElementById("vozenBillingModal")) {
-      billingStripeCheckout.destroy?.();
-      billingStripeCheckout = null;
-      return;
-    }
-    checkoutRoot.innerHTML = "";
-    billingStripeCheckout.mount("#vozenEmbeddedCheckout");
-  }
-
-  async function confirmBillingPayment(options = {}) {
-    if (!billingActions || billingConfirming) return;
-    billingConfirming = true;
-    const button = document.getElementById("vozenBillingPay");
-    if (button) { button.disabled = true; button.textContent = t("billing.processing"); }
-    const status = document.getElementById("vozenPaymentStatus");
-    if (status) status.textContent = "";
-    try {
-      const result = await billingActions.confirm({ ...options, redirect: "if_required" });
-      if (result?.type === "error" || result?.error) {
-        if (status) status.textContent = result.error?.message || t("billing.confirmError");
-        return;
-      }
-      setBillingPhase("done");
-      const done = document.getElementById("vozenBillingDoneText");
-      if (done) done.textContent = t("billing.processing");
-      await refreshBillingAfterPayment(billingSessionId);
-    } catch { if (status) status.textContent = t("billing.confirmError"); }
-    finally {
-      billingConfirming = false;
-      if (button) { button.disabled = false; button.textContent = t("billing.pay"); }
-    }
+    billingStripeQueue = mounted.catch(() => {});
+    await mounted;
   }
 
   async function paymentSessionStatus(sessionId) {
@@ -578,8 +614,17 @@
     const res = await fetch(PREMIUM_API_BASE + "/api/billing/checkout/status", {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
       body: JSON.stringify({ session_id: sessionId }),
-    });
-    return res.ok ? res.json().catch(() => null) : null;
+    }).catch(() => null);
+    const payload = await res?.json().catch(() => null);
+    if (res?.ok && payload) return payload;
+    // No answer is not a refusal: the payment may well have gone through.
+    const refused = res && !res.ok && res.status !== 429 && (res.status < 500 || payload?.error === "stripe_provider_rejected");
+    return refused ? null : { status: "unknown" };
+  }
+
+  function showBillingOutcome(paid, plan) {
+    const done = document.getElementById("vozenBillingDoneText");
+    if (done) done.textContent = t(paid ? "billing.paymentReceived" : "billing.pending").replace("{plan}", billingPlanName(plan));
   }
 
   async function refreshBillingAfterPayment(sessionId) {
@@ -587,15 +632,27 @@
       if (delay) await new Promise((resolve) => window.setTimeout(resolve, delay));
       const result = await paymentSessionStatus(sessionId);
       if (result?.status === "complete" && result?.paymentStatus === "paid") {
-        const done = document.getElementById("vozenBillingDoneText");
-        if (done) done.textContent = t("billing.paymentReceived");
+        showBillingOutcome(true, billingRequest?.plan);
         void loadPanel();
         return;
       }
     }
-    const done = document.getElementById("vozenBillingDoneText");
-    if (done) done.textContent = t("billing.pending");
+    showBillingOutcome(false, billingRequest?.plan);
     void loadPanel();
+  }
+
+  // The payment is confirmed before the plan reaches the account, so the account is read again for
+  // about 15 seconds until it shows up.
+  async function waitForPaidPlan() {
+    const token = storedToken();
+    const activePlans = () => `${!!panelState.data?.plus?.active} ${!!panelState.data?.pass?.active}`;
+    const before = activePlans();
+    for (const delay of [0, 2000, 3000, 4000, 6000]) {
+      if (delay) await new Promise((resolve) => window.setTimeout(resolve, delay));
+      if (storedToken() !== token) return;
+      await loadPanel();
+      if (activePlans() !== before) return;
+    }
   }
 
   async function continueBillingCheckout() {
@@ -603,6 +660,7 @@
     const token = storedToken();
     if (!billingRequest || !token) { setBillingPhase("auth"); return; }
     resetBillingStripe();
+    const attempt = billingAttempt;
     setBillingPhase("payment");
     const checkout = document.getElementById("vozenEmbeddedCheckout");
     if (checkout) checkout.innerHTML = `<div class="billing-modal__loading"><span class="billing-modal__spinner" aria-hidden="true"></span><p>${t("billing.loading")}</p></div>`;
@@ -612,17 +670,19 @@
         body: JSON.stringify(checkoutRequestBody()),
       });
       const payload = await res.json().catch(() => ({}));
+      if (attempt !== billingAttempt) return;
       if (res.status === 401) {
-        clearAuthCache();
+        forgetRefusedToken(token);
         setBillingPhase("auth");
         const authStatus = document.getElementById("vozenBillingAuthStatus");
         if (authStatus) authStatus.textContent = t("claim.loginAgain");
         return;
       }
+      if (showBillingRefusal(res.status, payload.error)) return;
       if (!res.ok || !payload.clientSecret || !payload.publishableKey || !payload.sessionId) throw new Error(payload.error || "checkout unavailable");
-      await mountPaymentElement(payload);
+      await mountPaymentElement(payload, attempt);
     } catch {
-      showBillingError(t("billing.elementsUnavailable"), true);
+      if (attempt === billingAttempt) showBillingError(t("billing.elementsUnavailable"), { hosted: true });
     }
   }
 
@@ -633,14 +693,13 @@
     if (url.searchParams.get("checkout") !== "return" || !sessionId) return false;
     url.searchParams.delete("checkout");
     url.searchParams.delete("session_id");
-    history.replaceState(null, "", url.pathname + url.search + (url.hash || (IS_PREMIUM ? "#plans" : "#premium")));
+    history.replaceState(null, "", url.pathname + url.search + (url.hash || (IS_PREMIUM ? "#plans" : "")));
     const result = await paymentSessionStatus(sessionId);
     if (!result) return false;
-    openBillingCheckout("premium", "monthly", 2, null);
+    openBillingCheckout(null, null, null, null);
     setBillingPhase("done");
-    const done = document.getElementById("vozenBillingDoneText");
-    if (done) done.textContent = result.status === "complete" && result.paymentStatus === "paid" ? t("billing.paymentReceived") : t("billing.pending");
-    void loadPanel();
+    showBillingOutcome(result.status === "complete" && result.paymentStatus === "paid");
+    void waitForPaidPlan();
     return true;
   }
 
@@ -743,7 +802,8 @@
         auth.expiresAt > Date.now() &&
         auth.expiresAt <= Date.now() + AUTH_MAX_TTL_MS;
       if (!valid) {
-        clearPersistentAuth();
+        // Without oauth-config.js this page cannot tell whose login it is, and every other page still needs it.
+        if (ECOSYSTEM_CLIENT_ID || (auth && auth.expiresAt <= Date.now())) clearPersistentAuth();
         return null;
       }
       return auth;
@@ -753,7 +813,7 @@
     }
   }
   function persistAuth(token, revision, expiresAt, nav = readSessionValue(NAV_USER_KEY)) {
-    if (!validSharedToken(token) || !Number.isSafeInteger(revision) || revision <= 0) return;
+    if (!ECOSYSTEM_CLIENT_ID || !validSharedToken(token) || !Number.isSafeInteger(revision) || revision <= 0) return;
     try {
       localStorage.setItem(AUTH_STORE_KEY, JSON.stringify({
         version: 2,
@@ -862,13 +922,15 @@
       // Never allow the old shared TTS key to participate in the Ecosystem
       // flow.  It is safe to remove because the new key above is independent.
       sessionStorage.removeItem(LEGACY_TOK_KEY);
-      if (sessionStorage.getItem(OAUTH_CLIENT_KEY) !== ECOSYSTEM_CLIENT_ID) {
+      const client = sessionStorage.getItem(OAUTH_CLIENT_KEY);
+      if (client !== ECOSYSTEM_CLIENT_ID) {
         sessionStorage.removeItem(TOK_KEY);
         sessionStorage.removeItem(NAV_USER_KEY);
         sessionStorage.removeItem(STATE_KEY);
         sessionStorage.removeItem(AUTH_REV_KEY);
         sessionStorage.removeItem(AUTH_EXP_KEY);
-        sessionStorage.removeItem("vozen.returnTo");
+        // The first visit of a tab has no client yet, and a product page may just have left its address.
+        if (client) sessionStorage.removeItem("vozen.returnTo");
       }
       sessionStorage.setItem(OAUTH_CLIENT_KEY, ECOSYSTEM_CLIENT_ID);
     } catch {
@@ -888,6 +950,8 @@
     "billing.stepPayment": "Plan & payment",
     "billing.stepDone": "Done",
     "billing.loading": "Preparing secure checkout…",
+    "billing.alreadySubscribed": "You already have a {plan} subscription. To change the number of servers or the billing period, use Change plan in your account.",
+    "billing.tooManyAttempts": "Too many attempts. Wait at least 10 minutes. If it still fails, try again tomorrow.",
     "billing.doneTitle": "Payment update",
     "billing.processing": "Confirming your payment…",
     "billing.email": "Email",
@@ -896,10 +960,10 @@
     "billing.promoPlaceholder": "Enter code",
     "billing.apply": "Apply",
     "billing.promoApplied": "Promotion code applied",
-    "billing.pay": "Pay and subscribe",
-    "billing.confirmError": "Your payment could not be confirmed. Check the details and try again.",
-    "billing.paymentReceived": "Payment received. Your Premium access is being activated.",
-    "billing.pending": "Your payment is being processed. Premium access will appear here shortly.",
+    "billing.yourPlan": "Your plan",
+    "billing.paymentReceived": "Payment received. {plan} is being activated.",
+    "billing.pending": "Your payment is being processed. {plan} will appear on your account page shortly.",
+    "billing.renewal": "Renews automatically. Cancel any time in your account.",
     "billing.elementsUnavailable": "Secure on-site checkout is unavailable right now. You can continue on Stripe instead.",
     "billing.hostedFallback": "Open secure Stripe checkout",
     "billing.hostedUnavailable": "Stripe checkout is temporarily unavailable. Please try again shortly.",
@@ -929,11 +993,12 @@
     const expiresAt = Number(readSessionValue(AUTH_EXP_KEY));
     if (validSharedToken(token) && (!Number.isFinite(expiresAt) || expiresAt <= 0 || expiresAt > Date.now())) return token;
     if (token) {
+      writeSessionValue("vozen.authReason", "account.sessionExpired");
       writeSessionValue(TOK_KEY, null);
       writeSessionValue(NAV_USER_KEY, null);
       writeSessionValue(AUTH_EXP_KEY, null);
-      clearPersistentAuth();
     }
+    // Another tab may have saved a newer login; one past its date is dropped while it is read.
     return restorePersistentAuth();
   }
   function setStoredToken(token, revision = nextAuthRevision(), expiresAt = Date.now() + AUTH_DEFAULT_TTL_MS) {
@@ -959,6 +1024,22 @@
     writeSessionValue(AUTH_REV_KEY, String(revision));
     clearPersistentAuth();
     publishAuth({ type: "logout", revision });
+  }
+
+  // The API refused `token`. Another tab may have signed in later: only the refused login ends, for every tab.
+  // Returns true when this tab now holds the newer one.
+  function forgetRefusedToken(token) {
+    if (storedToken() !== token) return !!storedToken();
+    const saved = readPersistentAuth();
+    if (saved && saved.token !== token) {
+      writeSessionValue(NAV_USER_KEY, null);
+      restorePersistentAuth();
+      return storedToken() === saved.token;
+    }
+    // Without the client id nobody can tell whose login is saved, so only the copy of this tab goes away.
+    if (ECOSYSTEM_CLIENT_ID) clearAuthCache();
+    else for (const key of [TOK_KEY, NAV_USER_KEY, AUTH_EXP_KEY]) writeSessionValue(key, null);
+    return false;
   }
 
   let musicBridgeController = null;
@@ -990,8 +1071,12 @@
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }), signal: controller.signal,
       }).then((response) => {
         if (storedToken() !== token) return;
-        if (response.ok) window.location.assign(target.href);
-        else showHelperHandoffError(target);
+        if (response.ok) {
+          // Music opens in English unless the address names another language.
+          const url = new URL(target.href);
+          if (lang !== DEFAULT_LANG) url.searchParams.set("lang", lang);
+          window.location.assign(url.href);
+        } else showHelperHandoffError(target);
       }).catch(() => {
         if (storedToken() === token) showHelperHandoffError(target);
       }).finally(() => {
@@ -1017,7 +1102,7 @@
   }
 
   async function bootstrapHelperSession(token = storedToken()) {
-    if (!token || token !== storedToken() || !PREMIUM_API_BASE) return false;
+    if (!token || token !== storedToken() || !PREMIUM_API_BASE) return { ok: false, code: null };
     const revision = currentAuthRevision();
     if (helperSessionBridge?.token === token && helperSessionBridge.revision === revision) {
       return helperSessionBridge.promise;
@@ -1039,14 +1124,21 @@
       body: JSON.stringify({ token }),
       ...(controller ? { signal: controller.signal } : {}),
     })
-      .then((response) =>
-        response.ok && helperSessionBridge === bridge &&
-        storedToken() === token && currentAuthRevision() === revision,
-      )
-      .catch(() => false)
-      .then((ready) => {
-        if (!ready && helperSessionBridge === bridge) helperSessionBridge = null;
-        return ready;
+      .then(async (response) => {
+        if (!response.ok) {
+          const payload = await response.json().catch(() => null);
+          return { ok: false, code: payload?.code || null };
+        }
+        return {
+          ok: helperSessionBridge === bridge &&
+            storedToken() === token && currentAuthRevision() === revision,
+          code: null,
+        };
+      })
+      .catch(() => ({ ok: false, code: null }))
+      .then((result) => {
+        if (!result.ok && helperSessionBridge === bridge) helperSessionBridge = null;
+        return result;
       })
       .finally(() => {
         if (timer) window.clearTimeout(timer);
@@ -1057,7 +1149,7 @@
 
   let helperSessionHandoffWired = false;
   let helperNavigationPending = false;
-  function showHelperHandoffError(target) {
+  function showHelperHandoffError(target, code) {
     let message = document.getElementById("helperSessionMessage");
     if (!message) {
       message = document.createElement("p");
@@ -1067,7 +1159,14 @@
       message.setAttribute("aria-live", "polite");
       (target.closest(".account-tasklist") || target.parentElement)?.append(message);
     }
-    message.textContent = t("panel.error");
+    if (code === "guild_not_managed") {
+      const install = document.createElement("a");
+      install.href = PREMIUM_API_BASE + "/rust/api/install/start";
+      install.textContent = t("dashboard.addServer");
+      message.replaceChildren(t("helper.noServers"), " · ", install);
+    } else {
+      message.textContent = t("panel.error");
+    }
     target.setAttribute("aria-describedby", message.id);
     message.scrollIntoView?.({ block: "nearest" });
   }
@@ -1078,9 +1177,10 @@
     document.addEventListener(
       "click",
       (event) => {
+        // Only panel links need the session; /helper/ is the public product page.
         const target =
           event.target instanceof Element
-            ? event.target.closest('a[href*="/panel/helper"], a[href*="/helper/"]')
+            ? event.target.closest('a[href*="/panel/helper"], a[href*="/helper/#/"]')
             : null;
         if (
           !target ||
@@ -1110,12 +1210,12 @@
         helperNavigationPending = true;
         target.setAttribute("aria-busy", "true");
         void bootstrapHelperSession(token)
-          .then((ready) => {
+          .then((result) => {
             // A failed exchange must leave the account intact, not enter a
             // panel/account redirect loop. Do not navigate after logout either.
             if (!isCurrentSession()) return;
-            if (ready) window.location.assign(href);
-            else showHelperHandoffError(target);
+            if (result.ok) window.location.assign(href);
+            else showHelperHandoffError(target, result.code);
           })
           .catch(() => {
             if (isCurrentSession()) showHelperHandoffError(target);
@@ -1127,9 +1227,6 @@
       },
       { capture: true },
     );
-
-    const token = storedToken();
-    if (token) void bootstrapHelperSession(token);
   }
 
   function cachedNavData() {
@@ -1197,6 +1294,8 @@
       const isMusicReturn = IS_ACCOUNT && options?.billing !== true &&
         new URLSearchParams(location.search).get("music") === "1";
       writeSessionValue(MUSIC_RETURN_STATE_KEY, isMusicReturn ? state : null);
+      // A purchase or a Music sign-in goes back to its own page.
+      if (isMusicReturn || options?.billing === true) writeSessionValue("vozen.returnTo", null);
       if (options && options.billing === true) {
         const request = billingRequest;
         if (request && ["plus", "premium"].includes(request.plan) && ["monthly", "yearly"].includes(request.interval)) {
@@ -1299,9 +1398,11 @@
   function setPanel(s) {
     if (s.mode === "ok") cacheNavData(s.data);
     if (s.mode === "anon" || (s.mode === "hidden" && !storedToken())) cacheNavData(null);
+    // Drawing the same account again would only take the focus and the open log out question away.
+    const unchanged = s.mode === "ok" && panelState.mode === "ok" && JSON.stringify(s.data) === JSON.stringify(panelState.data);
     panelState = s;
     renderNavLogin(navDataForState(s));
-    renderPanel();
+    if (!unchanged) renderPanel();
   }
 
   window.addEventListener("vozen:authsync", () => {
@@ -1315,11 +1416,14 @@
       else renderNavLogin(null);
       return;
     }
+    writeSessionValue("vozen.authReason", null);
     renderNavLogin(cachedNavData());
     if (IS_ACCOUNT) void loadPanel();
   });
 
   let panelLoadRevision = 0;
+  // Kept outside loadPanel(): another tab can make the account load again before the first answer arrives.
+  let musicReturn = false;
   // Loopback-only visual fixtures: /account/?preview=account&state=<name>. Never reads a token
   // or calls the API, so every account state can be reviewed without a Discord session.
   function accountPreviewState() {
@@ -1337,6 +1441,7 @@
       unassigned: ok({ active: false }, { active: true, used: 0, seats: 2, expiresAt: renews, servers: [] }),
       plus: ok({ active: true, expiresAt: renews }, { active: false, servers: [] }),
       free: ok({ active: false }, { active: false, servers: [] }),
+      renewing: ok({ active: true, expiresAt: ended }, { active: true, used: 1, seats: 2, expiresAt: ended, servers: [lab] }),
       expired: ok({ active: false, expiresAt: ended }, { active: false, used: 0, seats: 2, expiresAt: ended, servers: [], inactiveServers: [lab] }),
       anon: { mode: "anon" },
       loading: { mode: "loading" },
@@ -1355,6 +1460,7 @@
     // Always consume and clean an OAuth response before checking the API flag. Otherwise a
     // valid callback can leave the token fragment in the URL and the page can appear to loop.
     const fromHash = readTokenFromHash();
+    if (fromHash) musicReturn = fromHash.returnToMusic;
     if (!PREMIUM_API_BASE) {
       // Backend ainda não está no ar: na página da conta mostramos "em breve"
       // (nunca disparamos o OAuth, senão o redirect não registado dava erro no
@@ -1370,28 +1476,46 @@
         location.replace(PREMIUM_PLANS_URL);
         return;
       }
-      // Bounce de regresso: o /dashboard reutiliza o redirect /account (o único registado no
-      // portal) para o OAuth com scope `guilds`. O token fica no sessionStorage (mesmo
-      // domínio), e saltamos de volta. Só caminhos internos (anti open-redirect).
+      // Bounce de regresso: o /dashboard manda para aqui quem não tem sessão (/account é o único
+      // redirect registado no portal) e deixa o seu caminho em `vozen.returnTo`. Só saltamos de
+      // volta depois de um login novo: com uma sessão já válida, voltar sozinho podia entrar em
+      // ciclo. Só caminhos internos (anti open-redirect).
       let rt = null;
       try {
         rt = sessionStorage.getItem("vozen.returnTo");
         sessionStorage.removeItem("vozen.returnTo");
       } catch {}
       // `^\/[^/]` (not just `^\/`): a leading "//" is protocol-relative, so "//evil"
-      // would navigate OFF-SITE. Not reachable today (only our own code writes this key,
-      // always "/dashboard") and the charset already rejects dots, so no real host could
+      // would navigate OFF-SITE. Not reachable today (only our own pages write this key, with
+      // their own path) and the charset already rejects dots, so no real host could
       // be named — but this is the check that stops it becoming an open redirect the day
       // returnTo ever comes from somewhere less trusted.
       if (!fromHash.returnToMusic && rt && /^\/[A-Za-z0-9_-][A-Za-z0-9/_-]*$/.test(rt)) {
+        // The Helper panel shows the name that is stored here, and has no other way to ask for it.
+        if (rt.startsWith("/panel/")) {
+          try {
+            // The limit also covers an answer that starts and never ends.
+            const res = await fetch(PREMIUM_API_BASE + "/api/me/premium", {
+              cache: "no-store",
+              headers: { Authorization: "Bearer " + fromHash.token },
+              signal: AbortSignal.timeout(3000),
+            });
+            const data = res.ok ? await res.json() : null;
+            if (data && storedToken() === fromHash.token) cacheNavData(data);
+          } catch {}
+        }
         location.replace(rt);
         return;
       }
     }
     const tok = storedToken();
+    // Left by storedToken(), global-nav-v1.js or the dashboard when a session ended. A new one makes it old news.
+    const sessionEnded = !!readSessionValue("vozen.authReason");
+    if (sessionEnded && (IS_ACCOUNT || tok)) writeSessionValue("vozen.authReason", null);
     if (!tok) {
+      musicReturn = false;
       if (IS_ACCOUNT) {
-        setPanel({ mode: "anon", messageKey: oauthReturnMessageKey });
+        setPanel({ mode: "anon", messageKey: oauthReturnMessageKey || (sessionEnded ? "account.sessionExpired" : "") });
         return;
       }
       setPanel({ mode: "hidden" });
@@ -1410,8 +1534,9 @@
       // stale response overwrite that newer state.
       if (loadRevision !== panelLoadRevision || storedToken() !== tok) return;
       if (res.status === 401) {
-        if (storedToken() === tok) clearAuthCache();
-        else return;
+        if (forgetRefusedToken(tok)) return loadPanel();
+        // The dashboard sends people to /account/ later and finds no login by then.
+        if (!IS_ACCOUNT) writeSessionValue("vozen.authReason", "account.sessionExpired");
         setPanel({ mode: "anon", messageKey: "account.sessionExpired" });
         return;
       }
@@ -1419,7 +1544,8 @@
       const data = await res.json();
       if (loadRevision !== panelLoadRevision || storedToken() !== tok) return;
       setPanel({ mode: "ok", data });
-      if (fromHash?.returnToMusic) {
+      if (musicReturn) {
+        musicReturn = false;
         document.querySelector("a.account-task--music")?.click();
         return;
       }
@@ -1430,6 +1556,7 @@
           location.replace(PREMIUM_PLANS_URL);
           return;
         }
+        showBillingChoice(purchase);
         window.setTimeout(() => void startCheckout(purchase.plan, purchase.interval, purchase.seats), 0);
         return;
       }
@@ -1493,12 +1620,15 @@
   };
 
   // One membership row. Expired plans keep their end date, so "not active" never hides what
-  // happened; inactive rows point to the plans page instead of an alarming state.
+  // happened; inactive rows point to the plans page instead of an alarming state. An active plan
+  // past its paid date is one whose renewal Stripe is still charging.
   function planRow(kind, label, active, expiresAt, extra, offerPlans = true) {
     const state = active ? "is-on" : expiresAt ? "is-expired" : "is-off";
     const mark = active ? t("account.active") : t("account.notActive");
+    const dateKey = !active ? "panel.expiredOn"
+      : new Date(expiresAt).getTime() <= Date.now() ? "panel.renewing" : "panel.activeUntil";
     const date = expiresAt
-      ? `<p class="ppanel__plandate">${active ? t("panel.activeUntil") : t("panel.expiredOn")} ${esc(fmtDate(expiresAt))}</p>`
+      ? `<p class="ppanel__plandate">${t(dateKey)} ${esc(fmtDate(expiresAt))}</p>`
       : "";
     const action = active || !offerPlans
       ? ""
@@ -1791,6 +1921,7 @@
   let logoutConfirmOpener = null;
 
   function mountLogoutConfirm(el) {
+    closeLogoutConfirm(); // An open one leaves with the old panel and must give the page its scroll back.
     document.getElementById("ppLogoutConfirm")?.remove();
     if (!el.querySelector("#ppLogout")) return;
     document.body.insertAdjacentHTML("beforeend", logoutConfirmModal());
@@ -1828,7 +1959,7 @@
   document.addEventListener("keydown", (ev) => {
     const billingModal = document.getElementById("vozenBillingModal");
     if (billingModal && !billingModal.hidden && ev.key === "Tab") {
-      const focusable = [...billingModal.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+      const focusable = [...billingModal.querySelectorAll("button, a[href], input, select, textarea, iframe, [tabindex]:not([tabindex='-1']):not(#vozenBillingFocusEnd)")]
         .filter((element) => !element.disabled && element.getClientRects().length > 0);
       if (focusable.length) {
         const first = focusable[0];
@@ -1937,42 +2068,16 @@
   }
   if (planDialog && PAYMENTS_ENABLED) {
     const node = (id) => document.getElementById("planChange" + id);
-    const copy = (key) => {
-      const en = {
-        title: "Change plan", policy: "Upgrades require payment. Downgrades and yearly-to-monthly changes start when your current paid period ends.",
-        subtitle: "Preview an upgrade or schedule a downgrade",
-        subscription: "Subscription", plan: "New plan", interval: "Billing interval", monthly: "Monthly", yearly: "Yearly",
-        preview: "Preview change", close: "Close", loading: "Loading your subscriptions…",
-        empty: "No eligible active Stripe subscription. You can still manage billing through the Stripe portal.",
-        error: "The change could not be confirmed. Open billing management and check for a pending payment before trying again.",
-        choose: "Choose a different plan or billing interval.", pay: "Confirm and pay", schedule: "Schedule change",
-        next: "New recurring price", due: "Due now", effective: "Starts on", pending: "Stripe is confirming your payment. Access updates after payment succeeds.",
-        scheduled: "Change scheduled. Your current paid access remains until", seats: "On a smaller server plan, the oldest linked servers keep access up to the new limit. Other server links stay saved.",
-        personal: "Plus covers your account, not server licenses. Stripe server access ends on that date; independent benefits remain.",
-        pendingChange: "A change is already scheduled. Remove it to choose another plan or cancel renewal through billing management. Your current subscription stays active.",
-        remove: "Remove scheduled change", removed: "Scheduled change removed. Your current subscription is unchanged. Open billing management if you want to cancel renewal.",
-      };
-      const pt = {
-        title: "Trocar de plano", policy: "Os upgrades exigem pagamento. Os downgrades e as trocas de anual para mensal começam no fim do período já pago.",
-        subtitle: "Pré-visualiza um upgrade ou agenda um downgrade",
-        subscription: "Subscrição", plan: "Novo plano", interval: "Periodicidade", monthly: "Mensal", yearly: "Anual",
-        preview: "Pré-visualizar troca", close: "Fechar", loading: "A carregar as tuas subscrições…",
-        empty: "Não há uma subscrição Stripe ativa elegível. Podes gerir a faturação no portal Stripe.",
-        error: "Não foi possível confirmar a troca. Abre a gestão de faturação e verifica se existe um pagamento pendente antes de tentar novamente.",
-        choose: "Escolhe outro plano ou outra periodicidade.", pay: "Confirmar e pagar", schedule: "Agendar troca",
-        next: "Novo preço recorrente", due: "A pagar agora", effective: "Começa em", pending: "A Stripe está a confirmar o pagamento. O acesso muda após o pagamento ter sucesso.",
-        scheduled: "Troca agendada. Manténs o acesso já pago até", seats: "Num plano com menos servidores, os servidores associados há mais tempo mantêm o acesso até ao novo limite. As restantes associações ficam guardadas.",
-        personal: "O Plus cobre a tua conta, não licenças de servidor. O acesso Stripe dos servidores termina nessa data; os benefícios independentes mantêm-se.",
-        pendingChange: "Já existe uma troca agendada. Remove-a para escolher outro plano ou cancelar a renovação na gestão de faturação. A tua subscrição atual mantém-se ativa.",
-        remove: "Remover troca agendada", removed: "Troca agendada removida. A tua subscrição atual não mudou. Abre a gestão de faturação se quiseres cancelar a renovação.",
-      };
-      return (lang.startsWith("pt") ? pt : en)[key];
-    };
+    const copy = (key) => t("account.plan." + key);
+    const planLabel = (plan) => plan === "plus"
+      ? t("price.plus.name")
+      : `${t("price.pro.name")}, ${t(plan === "max" ? "price.pro.seats5" : "price.pro.seats2")}`;
     let quote = null;
     let busy = false;
     let subscriptions = [];
     let pendingToken = null;
     const status = (message) => { node("Status").textContent = message; };
+    const selected = () => subscriptions.find((item) => item.id === node("Subscription").value);
     const resetQuote = () => {
       quote = null;
       node("Preview").hidden = false;
@@ -1985,44 +2090,59 @@
       ["Subscription", "Plan", "Interval", "Preview", "Close"].forEach((id) => {
         node(id).disabled = value || (["Subscription", "Plan", "Interval"].includes(id) && !subscriptions.length);
       });
-      node("Preview").disabled = value || !subscriptions.length;
-      ["Plan", "Interval", "Preview"].forEach((id) => { node(id).disabled ||= !!pendingToken; });
+      const current = selected();
+      node("Preview").disabled = value || !current
+        || (node("Plan").value === current.plan && node("Interval").value === current.interval);
+      ["Plan", "Interval", "Preview"].forEach((id) => { node(id).disabled ||= !!pendingToken || !current?.changeable; });
       node("CancelScheduled").disabled = value || !pendingToken;
       node("Confirm").disabled = value || !quote;
     };
     async function planApi(route, body = {}) {
       const token = storedToken();
-      if (!token) throw new Error("login required");
+      if (!token) throw Object.assign(new Error("login required"), { status: 401 });
       const response = await fetch(PREMIUM_API_BASE + "/api/billing/" + route, {
         method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify(body), signal: AbortSignal.timeout(45000),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error("plan change unavailable");
+      if (!response.ok) throw Object.assign(new Error("plan change unavailable"), { status: response.status, code: payload.error });
       return payload;
     }
+    const failureText = (error) => {
+      if (error.status === 401) return t("claim.loginAgain");
+      if (error.status === 429) return copy("wait");
+      if (error.code === "subscription_not_changeable") return copy("choose");
+      if (["preview_expired_or_invalid", "preview_stale"].includes(error.code)) return copy("expired");
+      return copy("unavailable");
+    };
+    // The API gives these answers before it asks Stripe to change anything. After any other failure, its own
+    // 408 included, the result is unknown.
+    const nothingChanged = (error) => [401, 429].includes(error.status)
+      || ["preview_expired_or_invalid", "preview_stale", "payments_disabled", "authorization_unavailable", "subscription_unavailable"].includes(error.code);
     function selectCurrentSubscription() {
       pendingToken = null;
       resetQuote();
-      const current = subscriptions.find((item) => item.id === node("Subscription").value);
+      const current = selected();
       if (current) { node("Plan").value = current.plan; node("Interval").value = current.interval; }
       pendingToken = current?.cancelToken || null;
       node("CancelScheduled").hidden = !pendingToken;
       node("Preview").hidden = !!pendingToken;
-      status(copy(pendingToken ? "pendingChange" : "choose"));
+      if (current && !pendingToken && !current.changeable) {
+        status(copy(["cancelling", "discount"].includes(current.reason) ? current.reason : "other"));
+      } else status(copy(pendingToken ? "pendingChange" : "choose"));
       setBusy(false);
     }
     const trigger = document.getElementById("accountPlanChange");
-    trigger.querySelector("b").textContent = copy("title");
+    trigger.querySelector("b").textContent = t("account.changePlan");
     trigger.querySelector("small").textContent = copy("subtitle");
     window.addEventListener("vozen:languagechange", () => {
-      trigger.querySelector("b").textContent = copy("title");
+      trigger.querySelector("b").textContent = t("account.changePlan");
       trigger.querySelector("small").textContent = copy("subtitle");
     });
     trigger.addEventListener("click", async () => {
       if (!storedToken()) return login();
       if (planDialog.open || busy) return;
-      node("Title").textContent = copy("title");
+      node("Title").textContent = t("account.changePlan");
       node("Policy").textContent = copy("policy");
       node("Close").textContent = copy("close");
       node("CancelScheduled").textContent = copy("remove");
@@ -2030,6 +2150,7 @@
       ["Subscription", "Plan", "Interval"].forEach((id) => {
         document.querySelector(`label[for="planChange${id}"]`).textContent = copy(id.toLowerCase());
       });
+      [...node("Plan").options].forEach((option) => { option.textContent = planLabel(option.value); });
       [...node("Interval").options].forEach((option) => { option.textContent = copy(option.value); });
       subscriptions = [];
       pendingToken = null;
@@ -2037,22 +2158,28 @@
       resetQuote(); setBusy(true); status(copy("loading")); planDialog.showModal();
       try {
         const payload = await planApi("plans");
-        subscriptions = (payload.subscriptions || []).filter((item) => item.changeable || item.cancelToken);
+        // An answer that cannot be read is not an empty list.
+        if (!payload.subscriptions) throw new Error("subscriptions unavailable");
+        subscriptions = payload.subscriptions;
         subscriptions.forEach((item, index) => {
           const option = document.createElement("option");
           option.value = item.id;
-          option.textContent = `${item.plan.toUpperCase()} / ${copy(item.interval)}${subscriptions.length > 1 ? ` (${index + 1})` : ""}`;
+          option.textContent = `${planLabel(item.plan)} / ${copy(item.interval)}${subscriptions.length > 1 ? ` (${index + 1})` : ""}`;
           node("Subscription").append(option);
         });
-        if (subscriptions.length) selectCurrentSubscription(); else status(copy("empty"));
-      } catch { status(copy("error")); }
+        if (subscriptions.length) {
+          // Start on one that can be acted on; the others are listed to say why they cannot.
+          node("Subscription").value = (subscriptions.find((item) => item.changeable || item.cancelToken) || subscriptions[0]).id;
+          selectCurrentSubscription();
+        } else status(copy("empty"));
+      } catch (error) { status(failureText(error)); }
       finally { setBusy(false); }
     });
     node("Close").addEventListener("click", () => { if (!busy) planDialog.close(); });
     planDialog.addEventListener("cancel", (event) => { if (busy) event.preventDefault(); });
     planDialog.addEventListener("close", resetQuote);
     node("Subscription").addEventListener("change", selectCurrentSubscription);
-    ["Plan", "Interval"].forEach((id) => node(id).addEventListener("change", () => { resetQuote(); status(copy("choose")); }));
+    ["Plan", "Interval"].forEach((id) => node(id).addEventListener("change", () => { resetQuote(); setBusy(busy); status(copy("choose")); }));
     node("Form").addEventListener("submit", async (event) => {
       event.preventDefault();
       if (busy || !subscriptions.length || pendingToken) return;
@@ -2060,11 +2187,11 @@
       try {
         quote = await planApi("change/preview", { subscription_id: node("Subscription").value, plan: node("Plan").value, interval: node("Interval").value });
         const money = (cents) => new Intl.NumberFormat(lang, { style: "currency", currency: quote.currency }).format(cents / 100);
-        status(`${quote.plan.toUpperCase()}: ${copy("next")} ${money(quote.recurringAmount)} / ${copy(quote.interval)}.\n${quote.deferred ? `${copy("effective")} ${fmtDate(quote.effectiveAt * 1000)}.\n${copy(quote.plan === "plus" ? "personal" : "seats")}` : `${copy("due")} ${money(quote.amountDue)}.`}`);
+        status(`${planLabel(quote.plan)}: ${copy("next")} ${money(quote.recurringAmount)} / ${copy(quote.interval)}.\n${quote.deferred ? `${copy("effective")} ${fmtDate(quote.effectiveAt * 1000)}.\n${copy(quote.plan === "plus" ? "personal" : "seats")}` : `${copy("due")} ${money(quote.amountDue)}.`}`);
         node("Confirm").textContent = quote.deferred ? copy("schedule") : `${copy("pay")} ${money(quote.amountDue)}`;
         node("Confirm").hidden = false;
         node("Preview").hidden = true;
-      } catch { resetQuote(); status(copy("error")); }
+      } catch (error) { resetQuote(); status(failureText(error)); }
       finally { setBusy(false); }
     });
     node("Confirm").addEventListener("click", async () => {
@@ -2081,21 +2208,33 @@
         status(result.status === "scheduled" ? `${copy("scheduled")} ${fmtDate(result.effectiveAt * 1000)}.` : copy("pending"));
         subscriptions = []; // Require a fresh read before another change.
         void loadPanel();
-      } catch { status(copy("error")); subscriptions = []; }
+      } catch (error) {
+        if (nothingChanged(error)) status(failureText(error));
+        else { status(copy("error")); subscriptions = []; }
+      }
       finally { setBusy(false); }
     });
     node("CancelScheduled").addEventListener("click", async () => {
       if (busy || !pendingToken) return;
       const token = pendingToken;
+      let retry = false;
       setBusy(true);
       try {
         await planApi("change/cancel", { token });
         status(copy("removed"));
-      } catch { status(copy("error")); }
+      } catch (error) {
+        if ([400, 409].includes(error.status)) status(copy("reopen"));
+        else {
+          retry = nothingChanged(error);
+          status(retry ? failureText(error) : copy("error"));
+        }
+      }
       finally {
-        pendingToken = null;
-        subscriptions = [];
-        resetQuote();
+        if (!retry) {
+          pendingToken = null;
+          subscriptions = [];
+          resetQuote();
+        }
         setBusy(false);
       }
     });
@@ -2106,18 +2245,22 @@
     const token = storedToken();
     if (!token) return login();
     button.disabled = true;
+    let problem = "account.billingUnavailable";
     try {
       const response = await fetch(PREMIUM_API_BASE + "/api/billing/portal", {
         method: "POST", headers: { Authorization: "Bearer " + token },
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok || !payload.url) throw new Error("portal unavailable");
-      window.location.href = payload.url;
-    } catch {
-      button.disabled = false;
-      const message = document.getElementById("accountBillingMessage");
-      if (message) message.textContent = t("account.billingUnavailable");
-    }
+      if (response.ok && payload.url) {
+        window.location.href = payload.url;
+        return;
+      }
+      if (response.status === 404 && payload.error === "no_subscription") problem = "account.noPaidSubscription";
+      if (response.status === 401) problem = "claim.loginAgain";
+    } catch {}
+    button.disabled = false;
+    const message = document.getElementById("accountBillingMessage");
+    if (message) message.textContent = t(problem);
   });
 
   // Botão de login na navbar: leva à página dedicada da conta (account.html). Já na
@@ -2209,15 +2352,16 @@
         cio.unobserve(e.target);
         const el = e.target;
         const to = +el.dataset.to;
+        const suffix = el.dataset.suffix || "";
         if (reduce) {
-          el.textContent = to;
+          el.textContent = to + suffix;
           return;
         }
         const dur = 1100;
         const start = performance.now();
         const tick = (now) => {
           const p = Math.min(1, (now - start) / dur);
-          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -2228,8 +2372,8 @@
   counters.forEach((c) => cio.observe(c));
 
   /* ── language marquee ────────────────────────────────── */
-  // Vitrina de línguas (marquee): cada uma NA SUA PRÓPRIA LÍNGUA (autónimo). ~35, a par
-  // do "35 languages" anunciado no site. É só showcase — não é a lista funcional do bot.
+  // Vitrina de línguas (marquee): cada uma NA SUA PRÓPRIA LÍNGUA (autónimo). Uma
+  // amostra das "65+ languages" anunciadas no site. É só showcase — não é a lista funcional do bot.
   const LANGS = [
     ["🇬🇧", "English"], ["🇵🇹", "Português"], ["🇪🇸", "Español"], ["🇫🇷", "Français"],
     ["🇩🇪", "Deutsch"], ["🇮🇹", "Italiano"], ["🇳🇱", "Nederlands"], ["🇵🇱", "Polski"],

@@ -69,6 +69,14 @@ export function navigatePanel(route: string, replace = false): boolean {
   return true;
 }
 
+// The account page returns here after a new sign-in. It only accepts plain paths, so the query stays out.
+export function rememberPanelReturn(pathname: string): void {
+  if (!/^\/panel\/[A-Za-z0-9/_-]*$/.test(pathname)) return;
+  try {
+    sessionStorage.setItem('vozen.returnTo', pathname);
+  } catch { /* Without storage the person stays on the account page. */ }
+}
+
 export function normalizePanelRoute(): void {
   // OAuth bearer fragments are consumed by api.ts before this bootstrap runs.
   if (window.location.hash.startsWith('#session=')) return;

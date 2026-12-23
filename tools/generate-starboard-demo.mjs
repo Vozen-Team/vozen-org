@@ -237,7 +237,7 @@ try {
         label(text.demo, 42, 70, 13, '#a3b6d1');
         label(pt ? 'Consulta o top e controla a tua privacidade' : 'Check the top and control your privacy', 42, 111, 28);
         card(42, 135, 876, 65);
-        label(time < 4 || hidden ? '/leaderboard' : '/leaderboard-privacy opt_out: true', 64, 176, 23, '#8ee5d2');
+        label(time < 4 || hidden ? '/leaderboard' : '/leaderboard-privacy show: False', 64, 176, 23, '#8ee5d2');
         if (time >= 2) {
           card(42, 217, 876, 211);
           label(pt ? 'Vozen Helper · Top XP · resposta pública' : 'Vozen Helper · Top XP · public response', 64, 250, 19, '#8ee5d2');
@@ -251,7 +251,7 @@ try {
           if (hidden) label(pt ? 'Nova consulta · Membro 2 oculto · XP guardado' : 'New response · Member 2 hidden · XP saved', 64, 401, 18, '#a3b6d1');
         }
         label(time < 2 ? (pt ? '1. Consulta /leaderboard com a feature ativa' : '1. Run /leaderboard with the feature enabled')
-          : time < 4 ? (pt ? '2. Os membros aparecem por ordem de XP' : '2. Members appear in XP order')
+          : time < 4 ? (pt ? '2. Aparece quem o escolheu, por ordem de XP' : '2. Members who chose to appear, in XP order')
           : (pt ? '3. Podes ocultar a tua entrada sem perder XP' : '3. Hide your entry without losing XP'), 42, 482, 22);
         label(pt ? 'Dados de exemplo · visibilidade e limite definidos no dashboard' : 'Sample data · visibility and limit are set in the dashboard', 42, 516, 14, '#a3b6d1');
       }

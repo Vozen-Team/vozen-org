@@ -15,7 +15,7 @@ test('product pricing preserves prices, full comparisons and links to the shared
     const section=nodes.find(node=>attrs(node).class?.split(' ').includes('plan-preview'));
     assert.ok(section);
     const markup=parse5.serialize(section);
-    for(const price of ['€0','€1.99','€18.99','€7.99','€15.99','€37.99','€70.99'])assert.ok(markup.includes(price),product+price);
+    for(const price of ['€0','€1.99','€18.99','€7.99','€6.99','€14.99','€37.99','€70.99'])assert.ok(markup.includes(price),product+price);
     assert.match(markup,/Three bots\. One subscription\./);
     assert.match(markup,/TTS, Music and Helper Premium for everyone in your selected servers\./);
     const highlights=nodes.filter(node=>attrs(node).class?.split(' ').includes('price-card__highlights'));
@@ -46,6 +46,7 @@ test('the TTS FAQ is concise, consistent across locales and uses registered comm
     assert.equal(faq.length,7,locale);
     assert.equal(new Set(faq.map(([question])=>question)).size,7,locale);
     assert.doesNotMatch(JSON.stringify(faq),/Google HD|€\d/,locale);
+    assert.doesNotMatch(JSON.stringify(faq),/suspendus|suspendidos|pausiert|duraklatıldı|معلّقة|暫停|приостановлены|중단되었습니다/,`${locale}: checkout is open`);
     for (const [question,answer] of faq) {
       assert.ok(question.trim() && answer.trim(),locale);
       for (const [,command] of answer.matchAll(/\/([a-z][a-z-]*)/g)) assert.ok(registered.has(command),command);
@@ -90,4 +91,76 @@ test('plan selection exposes the same pressed state as the existing controls',as
   selected=1;handlers[1]();
   assert.deepEqual(states,[['aria-pressed','false'],['aria-pressed','true']]);
   await new Promise(resolve=>setImmediate(resolve));
+});
+
+const locales=['en','pt','fr','es','de','tr','ar','zh','ru','ko'];
+const catalogue=locale=>JSON.parse(readFileSync(`tools/i18n-marketing-src/${locale}.json`,'utf8')).messages;
+const elements=html=>{const nodes=[];const visit=node=>{if(node.tagName)nodes.push(node);for(const child of node.childNodes||[])visit(child);};visit(parse5.parse(html));return nodes;};
+const attr=(node,name)=>node.attrs.find(item=>item.name===name)?.value;
+const text=node=>(node.childNodes||[]).map(child=>child.value??text(child)).join('').trim();
+// Translation keys of a comparison row, in the order Free, Plus, Premium.
+function rowKeys(html,key){
+  const header=elements(html).find(node=>node.tagName==='th'&&attr(node,'data-i18n')===key);
+  assert.ok(header,key);
+  return header.parentNode.childNodes.filter(node=>node.tagName==='td').map(cell=>attr(cell,'data-i18n'));
+}
+// Messages of the Premium page in every language, after its own script has run.
+function premiumMessages(){
+  const html=readFileSync('site/premium.html','utf8');
+  const nodes=elements(html).filter(node=>attr(node,'data-i18n')?.startsWith('premium.preview.'));
+  const VOZEN_I18N=Object.fromEntries(locales.map(locale=>[locale,{}]));
+  vm.runInNewContext(readFileSync('site/js/premium-preview-v1.js','utf8'),{window:{VOZEN_I18N},document:{
+    querySelectorAll:selector=>selector==='[data-i18n^="premium.preview."]'?nodes.map(node=>({dataset:{i18n:attr(node,'data-i18n')},textContent:text(node)})):[],
+  }});
+  return {html,messages:VOZEN_I18N};
+}
+
+test('pricing table lists translation and voice-message limits in every language',()=>{
+  const limits=[['TranslationPerson',[10000,100000,100000]],['TranslationServer',[100000,100000,500000]],['VoiceMessage',[60,120,120]]];
+  const numbers=(messages,keys)=>keys.map(key=>Number(messages[key].replace(/\D/g,'')));
+  const premium=premiumMessages();
+  for(const [name,expected] of limits){
+    const label=`price.${name[0].toLowerCase()}${name.slice(1)}`,premiumLabel=`premium.preview.table${name}`;
+    for(const locale of locales){
+      const messages=catalogue(locale);
+      for(const page of ['site/tts/index.html','site/tts.html'])assert.deepEqual(numbers(messages,rowKeys(readFileSync(page,'utf8'),label)),expected,`${page} ${locale}`);
+      assert.deepEqual(numbers(premium.messages[locale],rowKeys(premium.html,premiumLabel)),expected,`premium ${locale}`);
+      for(const value of [messages[label],premium.messages[locale][premiumLabel]]){
+        assert.ok(value,`${locale} ${name}`);
+        if(name!=='VoiceMessage')assert.match(value,/30/,`${locale} ${name}`);
+        assert.doesNotMatch(value,/daily|per day|por dia/i);
+      }
+      if(locale!=='en')assert.notEqual(premium.messages[locale][premiumLabel],premium.messages.en[premiumLabel],`${locale} ${name}`);
+    }
+  }
+});
+
+test('the plan cards name chess and the people who are transcribed in the words of each language',()=>{
+  for(const locale of locales.filter(code=>code!=='en')){
+    const messages=catalogue(locale);
+    for(const key of ['price.gamesPlus','price.gamesPremium'])assert.doesNotMatch(messages[key],/Chess/,`${locale} ${key}`);
+  }
+  assert.match(catalogue('ko')['price.liveTranscriptionRequirements'],/이용 자격이 있고 동의한 참여자/);
+  assert.match(catalogue('es')['price.liveTranscriptionRequirements'],/personas que cumplen los requisitos y dan su consentimiento/);
+});
+
+test('Music Premium-only controls are listed on the pricing and Music pages',()=>{
+  const controls=['MusicAutoJoin','MusicDj','MusicChannelRules','MusicPlayer','MusicProfile'];
+  const premium=premiumMessages();
+  const music=readFileSync('site/music/index.html','utf8');
+  const plans=(html,key)=>{
+    const header=elements(html).find(node=>node.tagName==='th'&&attr(node,'data-i18n')===key);
+    assert.ok(header,key);
+    return header.parentNode.childNodes.filter(node=>node.tagName==='td').map(cell=>text(cell)[0]);
+  };
+  for(const name of controls){
+    const label=`price.${name[0].toLowerCase()}${name.slice(1)}`,premiumLabel=`premium.preview.table${name}`;
+    assert.deepEqual(plans(music,label),['—','—','✓'],label);
+    assert.deepEqual(plans(premium.html,premiumLabel),['—','—','✓'],premiumLabel);
+    for(const locale of locales){
+      assert.ok(catalogue(locale)[label],`${locale} ${label}`);
+      assert.equal(premium.messages[locale][premiumLabel],catalogue(locale)[label],`${locale} ${premiumLabel}`);
+      if(locale!=='en')assert.notEqual(catalogue(locale)[label],catalogue('en')[label],`${locale} ${label}`);
+    }
+  }
 });

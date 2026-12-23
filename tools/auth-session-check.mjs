@@ -22,7 +22,10 @@ assert.match(main, /if \(!storedToken\(\) && !hasOAuthResponseHash\(\)\)\s*publi
 assert.match(main, /message\.revision >= currentAuthRevision\(\)/);
 assert.match(main, /Number\.isSafeInteger\(message\.revision\) &&\s*message\.revision > 0/);
 assert.match(main, /setStoredToken\(fromHash\.token, nextAuthRevision\(\), fromHash\.expiresAt\)/);
-assert.match(main, /if \(storedToken\(\) === tok\) clearAuthCache\(\)/);
+assert.match(main, /if \(res\.status === 401\) \{\s*if \(forgetRefusedToken\(tok\)\) return loadPanel\(\);/);
+// Only a sign-out and a refused login that is still the saved one may end the login of every tab.
+assert.match(main, /if \(saved && saved\.token !== token\) \{[^}]*\}\s*[^\n]*\s*if \(ECOSYSTEM_CLIENT_ID\) clearAuthCache\(\);/);
+assert.equal(main.match(/(?<!function )clearAuthCache\(\)/g).length, 2);
 assert.doesNotMatch(main, /await bootstrapHelperSession\((?:fromHash\.token|tok)\)/);
 assert.match(main, /fetchWithTimeout\(PREMIUM_API_BASE \+ "\/api\/me\/premium"/);
 assert.match(main, /let panelLoadRevision = 0/);
@@ -33,10 +36,10 @@ assert.doesNotMatch(main, /if \(!IS_ACCOUNT \|\| helperSessionHandoffWired\)/);
 assert.match(main, /keepalive: true/);
 assert.match(main, /void bootstrapHelperSession\(token\);/);
 assert.match(main, /event\.preventDefault\(\);\s*if \(helperNavigationPending\) return;/);
-assert.match(main, /if \(ready\) window\.location\.assign\(href\);\s*else showHelperHandoffError\(target\)/);
+assert.match(main, /if \(result\.ok\) window\.location\.assign\(href\);\s*else showHelperHandoffError\(target, result\.code\)/);
 assert.match(main, /window\.location\.assign\(href\)/);
 assert.match(main, /helperSessionBridge\?\.token === token && helperSessionBridge\.revision === revision/);
-assert.match(main, /if \(!ready && helperSessionBridge === bridge\) helperSessionBridge = null/);
+assert.match(main, /if \(!result\.ok && helperSessionBridge === bridge\) helperSessionBridge = null/);
 assert.match(main, /if \(changed\) publishAuth\(\{ type: "profile"/);
 assert.match(nav, /new BroadcastChannel\(AUTH_CHANNEL_NAME\)/);
 assert.match(nav, /const AUTH_REV_KEY = ["']vozen\.ecosystem\.authrev["']/);

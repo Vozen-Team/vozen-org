@@ -35,6 +35,22 @@ test('Helper API health does not invent a Discord or database observation', () =
   assert.equal(api().helper({ status: 'something-else' }).state, 'unknown');
 });
 
+test('Music health reports playback trouble as degraded and never guesses a missing reading', () => {
+  const healthy = api().music({ status: 'ok', gateway: true, sessions_stuck: false });
+  assert.equal(healthy.state, 'operational');
+  assert.equal(healthy.components.bot, 'operational');
+  assert.equal(healthy.components.playback, 'operational');
+  const stuck = api().music({ status: 'degraded', gateway: true, sessions_stuck: true });
+  assert.equal(stuck.state, 'degraded');
+  assert.equal(stuck.components.bot, 'operational');
+  assert.equal(stuck.components.playback, 'degraded');
+  for (const payload of [null, {}, { status: 'constructor' }, { status: true }]) {
+    const missing = api().music(payload);
+    assert.equal(missing.state, 'unknown');
+    assert.equal(missing.components.bot, 'unknown');
+  }
+});
+
 test('aggregate summaries preserve outages and missing observations', () => {
   const summarize = api().summarize;
   assert.equal(summarize(['operational', 'operational', 'operational']), 'operational');
@@ -54,13 +70,14 @@ test('the status page does not contain fictional uptime or shard totals', () => 
   const html = readFileSync('site/status.html', 'utf8');
   assert.ok(html.includes('data-status-service="tts"'));
   assert.ok(html.includes('data-status-service="helper"'));
+  assert.ok(html.includes('data-status-service="music"'));
   assert.ok(html.includes('data-status-service="website"'));
   assert.equal(/99\.9|data-demo|fake.?history|shards?\s*[:=]\s*\d/i.test(html), false);
 });
 
 test('live status labels use the selected locale rather than the English fallback', () => {
   const window = { VOZEN_I18N: { en: { 'status.degraded': 'Degraded' }, pt: { 'status.degraded': 'Degradado' } }, addEventListener() {} };
-  const document = { title: 'Status', body: { dataset: { vozenStaticPage: 'status' } }, documentElement: {}, querySelectorAll: () => [], querySelector: () => null };
-  vm.runInNewContext(readFileSync('site/js/static-pages-i18n-v1.js', 'utf8'), { window, document, localStorage: { getItem: () => 'pt' } });
+  const document = { title: 'Status', body: { dataset: { vozenStaticPage: 'status' } }, documentElement: { dataset: {} }, querySelectorAll: () => [], querySelector: () => null };
+  vm.runInNewContext(readFileSync('site/js/static-pages-i18n-v1.js', 'utf8'), { window, document, sessionStorage: { getItem: key => (key === 'vozen.visitLang' ? 'pt' : null) } });
   assert.equal(window.VOZEN_PAGE_T('status.degraded', 'Degraded'), 'Degradado');
 });

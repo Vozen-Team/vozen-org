@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { preferredGuild, rememberGuild } from './last-guild';
+import { addedGuild, preferredGuild, rememberGuild } from './last-guild';
 describe('last server per account', () => {
   const values = new Map<string, string>();
   const storage = {getItem:(key:string) => values.get(key) ?? null,setItem:(key:string,value:string) => { values.set(key,value); }};
@@ -14,6 +14,12 @@ describe('last server per account', () => {
     expect(preferredGuild(storage,'alice','a',guilds)).toBe('a');
     rememberGuild(storage,'alice','denied');
     expect(preferredGuild(storage,'alice','a',guilds)).toBe('a');
+  });
+  it('opens the server Helper was just added to', () => {
+    expect(addedGuild(true,'b',guilds)?.id).toBe('b');
+    expect(addedGuild(false,'b',guilds)).toBeUndefined();
+    expect(addedGuild(true,'denied',guilds)).toBeUndefined();
+    expect(addedGuild(true,'missing',guilds)).toBeUndefined();
   });
   it('works when browser storage is unavailable', () => {
     const blocked = {getItem:() => {throw Error('blocked');},setItem:() => {throw Error('blocked');}};

@@ -772,6 +772,11 @@ body.page-account .account-task-message {
   line-height: 1.5;
 }
 
+body.page-account .account-task-message a {
+  color: var(--acc-action);
+  text-decoration: underline;
+}
+
 body.page-account .account-task-message:empty {
   display: none;
 }

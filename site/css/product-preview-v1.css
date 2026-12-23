@@ -61,6 +61,17 @@ body.product-preview :is(.hero__sub,.helper-hero__lede) {
   line-height: 1.6;
   color: var(--scene-muted);
 }
+body.product-preview .helper-install-notice {
+  max-width: 48ch;
+  margin: 22px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(150,184,246,.3);
+  border-radius: 10px;
+  background: rgba(8,14,31,.72);
+  color: var(--text-0);
+  font-size: 15px;
+  line-height: 1.5;
+}
 body.product-preview :is(.hero__cta,.helper-hero__actions) { gap: 12px; margin-top: 28px; }
 body.product-preview :is(.hero__cta a,.helper-hero__actions a) { min-height: 54px; border-radius: 12px; }
 body.product-preview :is(.hero__cta,.helper-hero__actions) .btn--ghost { margin-top: 0; justify-content: center; color: var(--text-0); border-radius: 10px; border-color: rgba(150,184,246,.16); background: rgba(8,14,31,.58); }

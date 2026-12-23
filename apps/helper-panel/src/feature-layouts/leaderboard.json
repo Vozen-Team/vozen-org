@@ -65,7 +65,7 @@
         "messages": [
           {
             "author": "Rexy",
-            "command": "/leaderboard-privacy opt_out: true"
+            "command": "/leaderboard-privacy show: False"
           },
           {
             "bot": true,
@@ -106,9 +106,9 @@
   "copy": {
     "en": {
       "tabLeaderboard": "Leaderboard",
-      "intro": "Members see the XP ranking with /leaderboard. Each member can hide their own entry.",
+      "intro": "Members see the XP ranking with /leaderboard. It only lists members who chose to appear.",
       "cmdView": "Shows members ranked from highest to lowest XP.",
-      "cmdPrivacy": "Hides or shows your own entry. Your XP is kept.",
+      "cmdPrivacy": "Shows or hides your own entry. It stays hidden until you turn it on. Your XP is kept.",
       "groupReply": "Command reply",
       "safety": "Example only. Sample ranking, not your server's. No XP or settings change and no messages are sent to Discord.",
       "stageView": "Ranking",
@@ -121,9 +121,9 @@
     },
     "pt": {
       "tabLeaderboard": "Classificação",
-      "intro": "Os membros veem a classificação de XP com /leaderboard. Cada membro pode ocultar a sua entrada.",
+      "intro": "Os membros veem a classificação de XP com /leaderboard. Só mostra os membros que escolheram aparecer.",
       "cmdView": "Mostra os membros por ordem decrescente de XP.",
-      "cmdPrivacy": "Oculta ou volta a mostrar a tua entrada. O teu XP mantém-se.",
+      "cmdPrivacy": "Mostra ou oculta a tua entrada. Fica oculta até a ativares. O teu XP mantém-se.",
       "groupReply": "Resposta ao comando",
       "safety": "Apenas um exemplo. Classificação fictícia, não a do teu servidor. Nenhum XP ou definição é alterado e nenhuma mensagem é enviada para o Discord.",
       "stageView": "Classificação",
@@ -136,9 +136,9 @@
     },
     "fr": {
       "tabLeaderboard": "Classement",
-      "intro": "Les membres consultent le classement XP avec /leaderboard. Chacun peut masquer sa propre entrée.",
+      "intro": "Les membres consultent le classement XP avec /leaderboard. Il n'affiche que les membres qui ont choisi d'y apparaître.",
       "cmdView": "Affiche les membres classés du plus au moins d'XP.",
-      "cmdPrivacy": "Masque ou réaffiche votre entrée. Votre XP est conservé.",
+      "cmdPrivacy": "Affiche ou masque votre entrée. Elle reste masquée tant que vous ne l'activez pas. Votre XP est conservé.",
       "groupReply": "Réponse à la commande",
       "safety": "Exemple uniquement. Classement fictif, pas celui de votre serveur. Aucun XP ni paramètre n'est modifié et aucun message n'est envoyé sur Discord.",
       "stageView": "Classement",
@@ -151,9 +151,9 @@
     },
     "es": {
       "tabLeaderboard": "Clasificación",
-      "intro": "Los miembros ven la clasificación de XP con /leaderboard. Cada miembro puede ocultar su propia entrada.",
+      "intro": "Los miembros ven la clasificación de XP con /leaderboard. Solo muestra a los miembros que eligieron aparecer.",
       "cmdView": "Muestra a los miembros ordenados de más a menos XP.",
-      "cmdPrivacy": "Oculta o vuelve a mostrar tu entrada. Tu XP se conserva.",
+      "cmdPrivacy": "Muestra u oculta tu entrada. Está oculta hasta que la actives. Tu XP se conserva.",
       "groupReply": "Respuesta del comando",
       "safety": "Solo es un ejemplo. Clasificación ficticia, no la de tu servidor. No cambia ningún XP ni ajuste y no se envían mensajes a Discord.",
       "stageView": "Clasificación",
@@ -166,9 +166,9 @@
     },
     "de": {
       "tabLeaderboard": "Bestenliste",
-      "intro": "Mitglieder sehen die XP-Rangliste mit /leaderboard. Jedes Mitglied kann seinen eigenen Eintrag ausblenden.",
+      "intro": "Mitglieder sehen die XP-Rangliste mit /leaderboard. Sie zeigt nur Mitglieder, die sich dafür entschieden haben.",
       "cmdView": "Zeigt Mitglieder nach XP sortiert, von hoch nach niedrig.",
-      "cmdPrivacy": "Blendet deinen Eintrag aus oder wieder ein. Deine XP bleiben erhalten.",
+      "cmdPrivacy": "Blendet deinen Eintrag ein oder aus. Er bleibt ausgeblendet, bis du ihn einschaltest. Deine XP bleiben erhalten.",
       "groupReply": "Antwort auf den Befehl",
       "safety": "Nur ein Beispiel. Beispielrangliste, nicht die deines Servers. Keine XP oder Einstellungen werden geändert und keine Nachricht an Discord gesendet.",
       "stageView": "Rangliste",
@@ -181,9 +181,9 @@
     },
     "tr": {
       "tabLeaderboard": "Sıralama",
-      "intro": "Üyeler XP sıralamasını /leaderboard ile görür. Her üye kendi kaydını gizleyebilir.",
+      "intro": "Üyeler XP sıralamasını /leaderboard ile görür. Yalnızca görünmeyi seçen üyeler listelenir.",
       "cmdView": "Üyeleri en yüksek XP'den en düşüğe sıralar.",
-      "cmdPrivacy": "Kendi kaydınızı gizler veya yeniden gösterir. XP'niz korunur.",
+      "cmdPrivacy": "Kendi kaydınızı gösterir veya gizler. Siz açana kadar gizli kalır. XP'niz korunur.",
       "groupReply": "Komut yanıtı",
       "safety": "Yalnızca örnektir. Örnek sıralama, sunucunun değil. Hiçbir XP veya ayar değişmez ve Discord'a mesaj gönderilmez.",
       "stageView": "Sıralama",
@@ -196,9 +196,9 @@
     },
     "ar": {
       "tabLeaderboard": "الترتيب",
-      "intro": "يرى الأعضاء ترتيب XP عبر /leaderboard. يمكن لكل عضو إخفاء اسمه من الترتيب.",
+      "intro": "يرى الأعضاء ترتيب XP عبر /leaderboard. لا يعرض إلا الأعضاء الذين اختاروا الظهور.",
       "cmdView": "يعرض الأعضاء مرتبين من الأعلى إلى الأقل في XP.",
-      "cmdPrivacy": "يخفي اسمك من الترتيب أو يظهره مجددًا. يبقى رصيد XP كما هو.",
+      "cmdPrivacy": "يظهر اسمك في الترتيب أو يخفيه. يبقى مخفيًا حتى تفعّل ظهوره. يبقى رصيد XP كما هو.",
       "groupReply": "رد الأمر",
       "safety": "مثال فقط. ترتيب تجريبي وليس ترتيب خادمك. لا يتغير أي XP أو إعداد ولا تُرسل أي رسائل إلى Discord.",
       "stageView": "الترتيب",
@@ -211,9 +211,9 @@
     },
     "zh": {
       "tabLeaderboard": "排行榜",
-      "intro": "成員使用 /leaderboard 查看 XP 排名。每位成員都可以隱藏自己的項目。",
+      "intro": "成員使用 /leaderboard 查看 XP 排名。只會列出選擇顯示的成員。",
       "cmdView": "依 XP 由高至低顯示成員。",
-      "cmdPrivacy": "隱藏或重新顯示你的項目。你的 XP 會保留。",
+      "cmdPrivacy": "顯示或隱藏你的項目。在你開啟之前會保持隱藏。你的 XP 會保留。",
       "groupReply": "指令回覆",
       "safety": "僅為示範。這是範例排名，不是你伺服器的資料。不會變更 XP 或設定，也不會在 Discord 傳送訊息。",
       "stageView": "排名",
@@ -226,9 +226,9 @@
     },
     "ru": {
       "tabLeaderboard": "Рейтинг",
-      "intro": "Участники смотрят рейтинг по XP через /leaderboard. Каждый может скрыть свою запись.",
+      "intro": "Участники смотрят рейтинг по XP через /leaderboard. Показаны только те, кто решил в нём появиться.",
       "cmdView": "Показывает участников по убыванию XP.",
-      "cmdPrivacy": "Скрывает или снова показывает вашу запись. XP сохраняется.",
+      "cmdPrivacy": "Показывает или скрывает вашу запись. Она скрыта, пока вы её не включите. XP сохраняется.",
       "groupReply": "Ответ на команду",
       "safety": "Только пример. Условный рейтинг, а не рейтинг вашего сервера. XP и настройки не меняются, сообщения в Discord не отправляются.",
       "stageView": "Рейтинг",
@@ -241,9 +241,9 @@
     },
     "ko": {
       "tabLeaderboard": "순위표",
-      "intro": "멤버는 /leaderboard로 XP 순위를 봅니다. 각 멤버는 자신의 항목을 숨길 수 있습니다.",
+      "intro": "멤버는 /leaderboard로 XP 순위를 봅니다. 표시되기로 선택한 멤버만 나옵니다.",
       "cmdView": "XP가 높은 순서대로 멤버를 보여 줍니다.",
-      "cmdPrivacy": "내 항목을 숨기거나 다시 표시합니다. XP는 유지됩니다.",
+      "cmdPrivacy": "내 항목을 표시하거나 숨깁니다. 직접 켜기 전까지는 숨겨져 있습니다. XP는 유지됩니다.",
       "groupReply": "명령어 응답",
       "safety": "예시일 뿐입니다. 실제 서버가 아닌 예시 순위입니다. XP나 설정이 바뀌지 않으며 Discord로 메시지가 전송되지 않습니다.",
       "stageView": "순위",

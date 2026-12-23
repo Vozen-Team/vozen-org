@@ -1,7 +1,7 @@
 # Daily public status history
 
 The dedicated `vozen-status-monitor` systemd service records one public check per
-UTC minute for TTS, Helper API and the website. It does not connect to Discord,
+UTC minute for TTS, Helper API, Music and the website. It does not connect to Discord,
 read bot databases, forward credentials, or install another bot process.
 
 `tools/status-monitor.mjs` uses the shared browser/monitor model from
@@ -25,6 +25,8 @@ unknown observations. Past gaps are not backfilled. One check cannot establish
 a complete healthy day. Availability percentages describe known recorded checks;
 coverage separately shows how much of the selected period was observed. Browser
 checks never write history. Failed probes with no trustworthy status are unknown.
+A 5xx answer from TTS, Helper API or Music counts as unavailable only from the
+second consecutive minute, so a normal restart does not mark the day as down.
 
 Because the observer runs on the same VPS, a VPS outage can also stop collection;
 such gaps remain unknown, not asserted healthy or offline. Independent external

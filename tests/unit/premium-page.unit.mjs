@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import vm from 'node:vm';
 import {parse,serialize} from 'parse5';
 
 test('Premium uses one price row, correct product scopes and shared checkout',()=>{
@@ -20,7 +21,7 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   }
   assert.match(serialize(cards[1]),/TTS \+ Music\./);
   assert.match(serialize(cards[2]),/Premium for every member of your servers\./);
-  for(const price of ['€1.99','€18.99','€7.99','€15.99','€37.99','€70.99'])assert.ok(html.includes(price));
+  for(const price of ['€1.99','€18.99','€7.99','€6.99','€14.99','€37.99','€70.99'])assert.ok(html.includes(price));
   const products=nodes.find(node=>hasClass(node,'premium-products'));
   for(const name of ['Vozen TTS','Vozen Music','Vozen Helper'])assert.ok(serialize(products).includes(name));
   const comparison=nodes.find(node=>hasClass(node,'premium-comparison'));
@@ -51,4 +52,37 @@ test('Premium uses one price row, correct product scopes and shared checkout',()
   assert.equal(checkout.length,2);
   assert.ok(checkout.every(node=>attrs(node).disabled === undefined && attrs(node)['data-i18n'] === 'price.checkout'));
   assert.doesNotMatch(html,/data-buy|Google HD|Most popular/);
+});
+
+test('the plans page and the payment window are translated in every language',()=>{
+  const nodes=[];
+  const visit=node=>{nodes.push(node);for(const child of node.childNodes||[])visit(child);};
+  visit(parse(readFileSync('site/premium.html','utf8')));
+  const text=node=>node.nodeName==='#text'?node.value:(node.childNodes||[]).map(text).join('');
+  const key=node=>node.attrs?.find(({name})=>name==='data-i18n')?.value;
+  const marked=nodes.filter(node=>key(node)?.startsWith('premium.preview.')).map(node=>({dataset:{i18n:key(node)},textContent:text(node)}));
+  const window={dispatchEvent(){}};
+  const context=vm.createContext({window,CustomEvent:class{},document:{querySelectorAll:selector=>selector==='[data-i18n^="premium.preview."]'?marked:[]}});
+  for(const file of ['i18n-v41.js','i18n-v42.js','premium-preview-v1.js'])vm.runInContext(readFileSync(`site/js/${file}`,'utf8'),context);
+  const messages=window.VOZEN_I18N;
+  const keys=Object.keys(messages.en).filter(name=>/^(?:premium\.preview|billing)\./.test(name));
+  assert.ok(keys.includes('premium.preview.yearlyAnnouncement')&&keys.includes('premium.preview.transcriptionRequirements')&&keys.includes('billing.pay'));
+  const pageKeys=[...new Set(nodes.map(key).filter(Boolean))];
+  // These two are written together with the plan name shown after a payment.
+  const afterPayment=['billing.paymentReceived','billing.pending'];
+  for(const locale of ['pt','fr','es','de','tr','ar','zh','ru','ko']){
+    assert.deepEqual(keys.filter(name=>!messages[locale][name]?.trim()),[],`${locale} misses texts`);
+    assert.deepEqual(pageKeys.filter(name=>!messages[locale][name]?.trim()),[],`${locale} misses texts of the page`);
+    const english=keys.filter(name=>!afterPayment.includes(name)&&messages.en[name].split(/\s+/).length>=3&&messages[locale][name]===messages.en[name]);
+    assert.deepEqual(english,[],`${locale} shows English`);
+  }
+});
+
+test('the home page does not call Helper unfinished while the plans page sells it',()=>{
+  const home=readFileSync('site/index.html','utf8');
+  const plans=readFileSync('site/premium.html','utf8');
+  assert.match(plans,/Vozen Helper/);
+  const badges=[...home.matchAll(/<span class="eco-status ([^"]+)">[\s\S]*?<span data-i18n="([^"]+)">([^<]+)<\/span>/g)].map(([,...badge])=>badge);
+  assert.deepEqual(badges,Array(3).fill(['eco-status--live','home.available','Available']));
+  assert.doesNotMatch(home,/In development/i);
 });

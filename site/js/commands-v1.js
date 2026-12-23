@@ -10,6 +10,9 @@
       "/privacy": [
         "/privacy data",
         "/privacy erase",
+        "/privacy welcome-dms <receive>",
+        "/privacy delete-tag <name>",
+        "/privacy delete-suggestion <id>",
       ],
     },
     music: {
@@ -273,13 +276,16 @@
     ["/ping","Check Helper latency","utilities","Free","","",""],
     ["/language","View or set the Helper language","utilities","Admin","","MANAGE_GUILD",""],
     ["/help","Show Helper modules","utilities","Free","","",""],
-    ["/setup","Run the guided Helper setup for this server","utilities","Admin","","MANAGE_GUILD",""],
+    ["/setup","Get the dashboard link to turn on Helper features in this server","utilities","Admin","","MANAGE_GUILD",""],
     ["/modules","Show enabled Helper modules","utilities","Free","","",""],
     ["/status","Show Helper setup and health status","utilities","Free","","",""],
     ["/dashboard","Open the Helper dashboard","utilities","Free","","",""],
     ["/plan","Show the active Vozen plan","utilities","Free","","",""],
-    ["/premium","Open the Premium activation page for this server","utilities","Admin",premiumActivationUsage,"MANAGE_GUILD",""],
-    ["/privacy","Request your Helper data or erase voluntary data","utilities","Free",{en:"data · erase",pt:"data · erase"},"",""],
+    ["/premium","Manage Vozen Premium on this server","utilities","Admin",premiumActivationUsage,"MANAGE_GUILD",""],
+    ["/privacy","Your Helper data: export, erase, welcome DMs and your own content","utilities","Free",{
+      en:"data · erase · welcome-dms · delete-tag · delete-suggestion",
+      pt:"data · erase · welcome-dms · delete-tag · delete-suggestion",
+    },"",""],
     ["/permissions","Show the Helper Permission Passport","utilities","Free","","",""],
     ["/cases","List recent moderation cases","management","Admin","","MODERATE_MEMBERS",""],
     ["/modlogs <user>","Show a member's moderation history","management","Admin","","MODERATE_MEMBERS",""],
@@ -291,9 +297,9 @@
     ["/ban <user>","Ban a member","management","Admin","","BAN_MEMBERS",""],
     ["/timeout <user>","Timeout a member","management","Admin","","MODERATE_MEMBERS",""],
     ["/tempban <user> <duration>","Temporarily ban a member; automatically unban after the duration","management","Admin","","BAN_MEMBERS",""],
-    ["/softban <user>","Ban a member, then attempt to lift that ban","management","Admin",{
-      en:"No message deletion",
-      pt:"Sem apagar mensagens",
+    ["/softban <user>","Ban and immediately unban a member to clear recent messages","management","Admin",{
+      en:"Deletes the member's messages from the last 24 hours",
+      pt:"Apaga as mensagens do membro das últimas 24 horas",
     },"BAN_MEMBERS",""],
     ["/untimeout <user>","Remove a member timeout","management","Admin","","MODERATE_MEMBERS",""],
     ["/unban <user_id>","Unban a user","management","Admin","","BAN_MEMBERS",""],
@@ -308,7 +314,7 @@
     ["/tag-delete <name>","Delete a tag","management","Admin","","MANAGE_GUILD",""],
     ["/rank","Show a member's XP rank","community","Free","","","Premium unlocks custom rank-card styling; the default rank card is free."],
     ["/leaderboard","Show the XP leaderboard","community","Free","","",""],
-    ["/leaderboard-privacy <opt_out>","Choose whether your XP appears on the leaderboard","community","Free","","",""],
+    ["/leaderboard-privacy <show>","Choose whether you appear on this server's leaderboards and rank cards","community","Free","","",""],
     ["/achievements","Show your community achievements","community","Free","","",""],
     ["/serverstats","Show basic server statistics","insights","Free","","",""],
     ["/crypto <coins>","Show read-only CoinGecko prices","utilities","Free","","",""],
@@ -321,7 +327,7 @@
     ["/daily","Claim your daily community reward","community","Free","","",""],
     ["/work","Claim a cooldown-based community work reward","community","Free","","",""],
     ["/economy-top","Show the richest community members","community","Free","","",""],
-    ["/temp-channel","Create a temporary voice channel for yourself","utilities","Admin","","MANAGE_CHANNELS",""],
+    ["/temp-channel","Set up the Creator Channel for temporary voice rooms","utilities","Admin","","MANAGE_CHANNELS",""],
     ["/embed <title> <description>","Publish a safe embed in this channel (staff)","utilities","Admin","","MANAGE_MESSAGES",""],
     ["/starboard-set <channel>","Configure the starboard channel (staff)","community","Admin","","MANAGE_GUILD",""],
     ["/suggest <text>","Submit a community suggestion","community","Free","","",""],
@@ -346,8 +352,8 @@
     ["/rolepanel <title> <role1>","Create a self-role panel","community","Admin","","MANAGE_ROLES","Free: 3 role panels per server. Premium: 25."],
     ["/slowmode <seconds>","Set channel slowmode","management","Admin","","MANAGE_CHANNELS",""],
     ["/userinfo <user>","Show basic user information","utilities","Free","","",""],
-    ["/quarantine <user>","Remove a member's roles and quarantine them","protection","Admin","","MODERATE_MEMBERS",""],
-    ["/unquarantine <user>","Restore a quarantined member's roles","protection","Admin","","MODERATE_MEMBERS",""],
+    ["/quarantine <user>","Remove a member's roles and quarantine them","protection","Admin","","MODERATE_MEMBERS and MANAGE_ROLES",""],
+    ["/unquarantine <user>","Restore a quarantined member's roles","protection","Admin","","MODERATE_MEMBERS and MANAGE_ROLES",""],
     ["/join-gate <enabled>","Configure the bounded new-member join gate","protection","Admin","","MANAGE_ROLES",""],
     ["/verify-panel","Post the verification panel using the configured join gate","protection","Admin","","MANAGE_GUILD",""],
     ["/lockdown","Lock text channels for @everyone","protection","Admin","","MANAGE_CHANNELS",""],
@@ -486,7 +492,7 @@
 
   const locale = () => {
     try {
-      const value = localStorage.getItem("vozen.lang") || "en";
+      const value = document.documentElement.dataset.vozenLocale || sessionStorage.getItem("vozen.visitLang") || "en";
       return window.VOZEN_I18N && window.VOZEN_I18N[value] ? value : "en";
     } catch (_) { return "en"; }
   };
@@ -512,7 +518,6 @@
     utilities: ["commands.groupUtilities", "Utilities"],
     insights: ["commands.groupInsights", "Insights"],
   };
-  const genericCategory = (category) => t(`commands.generic.${category}`, "Use {command} to manage this feature.");
   const localizedAccess = (access) => {
     if (!access) return "";
     const keys = {
@@ -529,13 +534,13 @@
   const localizedCommand = (command) => {
     const language = locale();
     const translatedUsage = typeof command.usage === "object" ? command.usage[language] : undefined;
-    if (language === "en") {
-      return { ...command, usage: translatedUsage ?? command.usage, access: localizedAccess(command.access) };
-    }
+    // Descriptions, and most option notes, are only written in English. The real text says what
+    // the command does, so it stays on translated pages, marked as English.
     return {
       ...command,
-      description: genericCategory(command.category).replace("{command}", command.name),
-      usage: translatedUsage ?? (command.usage ? t("commands.usageAvailable", "Options available in Discord.") : ""),
+      usage: translatedUsage ?? command.usage?.en ?? command.usage,
+      descriptionAttributes: language === "en" ? "" : ' lang="en" dir="ltr"',
+      usageAttributes: language === "en" || translatedUsage ? "" : ' lang="en" dir="ltr"',
       access: localizedAccess(command.access),
     };
   };
@@ -567,8 +572,9 @@
       else element.textContent = value;
     });
     document.querySelectorAll(".commands-legend .command-tag").forEach((tag) => {
-      const raw = tag.textContent.trim();
-      tag.textContent = localizedAccess(raw);
+      // Later language changes translate from the original label, not from an earlier translation.
+      tag.dataset.access ||= tag.textContent.trim();
+      tag.textContent = localizedAccess(tag.dataset.access);
     });
   };
 
@@ -666,7 +672,7 @@
     const variants = syntaxVariants(command);
     const disclosure = syntaxDisclosure(variants, query);
     const usage = localized.usage && (!nestedSyntax(command).length || typeof command.usage === "object")
-      ? '<span class="command-row__usage">' + escapeHtml(localized.usage) + '</span>'
+      ? '<span class="command-row__usage"' + localized.usageAttributes + '>' + escapeHtml(localized.usage) + '</span>'
       : "";
     const permission = command.permission?.toLowerCase().replaceAll("_", " ").replace("manage guild", "manage server");
     const accessTitle = command.access === "Varies by action" || command.access === "Plus / Premium"
@@ -678,10 +684,10 @@
     const tags = command.premiumExtras
       ? `<span class="command-row__tags">${baseTag}<span class="command-tag command-tag--premium" title="${escapeHtml(command.premiumExtras)}" aria-label="${escapeHtml(command.premiumExtras)}">${escapeHtml(t("commands.premiumExtrasTag", "Premium extras"))}</span></span>`
       : baseTag;
-    if (!simple) return `<article class="command-row"><div class="command-row__top"><code>${escapeHtml(localized.name)}</code>${tags}</div><p>${escapeHtml(localized.description)}</p>${usage}${disclosure}</article>`;
+    if (!simple) return `<article class="command-row"><div class="command-row__top"><code>${escapeHtml(localized.name)}</code>${tags}</div><p${localized.descriptionAttributes}>${escapeHtml(localized.description)}</p>${usage}${disclosure}</article>`;
     return `<article class="command-row" data-category="${escapeHtml(command.category)}">
       <div class="command-row__copy"><code>${escapeHtml(localized.name)}</code>
-      <p>${escapeHtml(localized.description)}</p>
+      <p${localized.descriptionAttributes}>${escapeHtml(localized.description)}</p>
       ${usage}${disclosure}</div>
       ${tags}
     </article>`;

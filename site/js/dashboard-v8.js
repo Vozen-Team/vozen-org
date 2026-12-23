@@ -346,6 +346,12 @@
     renderForm(workspaceState.guild, workspaceState.data.config, workspaceState.guilds, workspaceState.data, false);
   }
 
+  // The answer to a save can arrive after another view was opened with the old settings. Edits already
+  // started there stay as they are.
+  function refreshOpenedView() {
+    if (!workspaceState.dirty && workspaceState.view !== "bot-profile") renderCurrentTtsView();
+  }
+
   function navigateTtsView(viewName) {
     var next = TTS_VIEWS[viewName] ? viewName : "overview";
     if (next === workspaceState.view) return;
@@ -435,16 +441,8 @@
     votePromos: { type: "toggle" },
     stayInCall: { type: "toggle" },
   };
-  var NEW_FIELD_COPY = {
-    priorityRoleId: ["Priority queue role", "Members with this role use the accessibility queue lane."],
-    blockedRoleId: ["Blocked TTS role", "This restriction always wins over priority and subscriptions."],
-    translationEnabled: ["Automatic translation", "Allow only the channel mappings explicitly configured for this server."],
-    votePromos: ["Community reminders", "Show the opt-in Top.gg and support rotation."],
-    stayInCall: ["Stay in call", "Keep the bot connected when an active Premium server is empty."],
-  };
   function fieldCopy(key, description) {
-    var copy = NEW_FIELD_COPY[key];
-    return copy ? copy[description ? 1 : 0] : t("dashboard." + (description ? "d_" : "f_") + key);
+    return t("dashboard." + (description ? "d_" : "f_") + key);
   }
 
   function sectionsFor(meta) {
@@ -554,7 +552,7 @@
   function addServer() {
     // State signing, replay protection and code exchange all happen server-side.
     // No Discord credential or authorization code is handled by this bundle.
-    window.location.assign(ttsInstallUrl("home"));
+    window.location.assign(ttsInstallUrl("dashboard"));
   }
 
   /* ── estilos inline (CSP permite; usam as vars do tema do site) ── */
@@ -620,11 +618,13 @@
     ".dash-status{font-size:.9rem;color:var(--text-2,#9a9ab0)}",
     ".dash-status--ok{color:var(--aqua,#38e0c8)}",
     ".dash-status--err{color:var(--amber,#e6b34d)}",
+    ".dash-status a{color:inherit;text-decoration:underline}",
     ".dash-profiles{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-2,#23233a)}",
     ".dash-profiles__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}",
     ".dash-profile-field{display:flex;flex-direction:column;gap:6px;color:var(--text-2,#9a9ab0);font-size:.78rem}",
     ".dash-profile-field .dash-sel,.dash-profile-field .dash-num{width:100%;max-width:none;text-align:left;box-sizing:border-box}",
     ".dash-profile-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}",
+    ".dash-profiles :is(button,input,select):disabled{opacity:.55;cursor:not-allowed;box-shadow:none}",
     /* mobile: barra de guardar colada ao fundo (forms longos) */
     "@media(max-width:720px){.dash-savebar--visible{position:sticky;bottom:0;margin:22px -22px -22px;padding:14px 22px;background:var(--panel-2,#171613);border-top:1px solid var(--line-2,#23233a)}.dash-sel{max-width:150px}.dash-profiles__grid{grid-template-columns:1fr}.dash-server{grid-template-columns:38px minmax(0,1fr) auto;gap:11px;padding-left:11px;padding-right:11px}.dash-server__img,.dash-server__ph{width:38px;height:38px}}",
     "@media(prefers-reduced-motion:reduce){.dash-server,.dash-sw__tr,.dash-sw__tr::after,.dash-num,.dash-sel{transition:none}}",
@@ -656,6 +656,12 @@
     // redirect there and reuse its shared session instead of showing a second
     // Discord login card inside the dashboard.
     if (!window.location.pathname.startsWith("/account")) {
+      // Read by main-v51.js on /account: where to come back to after the login, and why.
+      // Without a message, a reason that is already there stays.
+      try {
+        sessionStorage.setItem("vozen.returnTo", "/dashboard");
+        if (msgKey) sessionStorage.setItem("vozen.authReason", msgKey);
+      } catch (e) {}
       window.location.replace("/account/");
       return;
     }
@@ -663,6 +669,27 @@
     // as a compatibility guard for stale dashboard bundles, but never renders
     // a second login card inside a product workspace.
     return;
+  }
+
+  // A login that ends during a save is renewed in another tab, so the edits here are not lost.
+  // main-v51.js hands the new session to this tab.
+  function showExpiredLogin(status) {
+    var link = document.createElement("a");
+    link.href = "/account/";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = t("dashboard.expired");
+    status.replaceChildren(link);
+  }
+  function rejectSave(res) {
+    return res.json().catch(function () { return null; }).then(function (body) {
+      throw Object.assign(new Error("save"), { status: res.status, code: body && body.error, field: body && body.field });
+    });
+  }
+  function showSaveError(status, error) {
+    if (error.status === 401) showExpiredLogin(status);
+    else if (error.code === "premium_required") status.textContent = t("dashboard.profilePremium");
+    else status.textContent = t(error.status === 429 ? "dashboard.botProfileRate" : "dashboard.saveFail");
   }
 
   function renderMessage(titleKey, hintKey, opts) {
@@ -890,7 +917,8 @@
       var label = option.label;
       if (option.unavailable) {
         var unavailableKey =
-          key === "ttsChannelId" ? "dashboard.unavailableChannel" : "dashboard.unavailableVoice";
+          key === "ttsChannelId" ? "dashboard.unavailableChannel" :
+          key === "defaultVoice" ? "dashboard.unavailableVoice" : "dashboard.unavailableRole";
         label = t(unavailableKey).replace("{name}", option.label);
       }
       opts +=
@@ -1049,7 +1077,7 @@
       '<label class="dash-profile-field">' + esc(t("dashboard.f_defaultVoice")) + '<select class="dash-sel" data-p="defaultVoice">' +
       profileOptionHtml(voices, "", t("dashboard.inheritVoice")) +
       "</select></label>" +
-      '<label class="dash-profile-field">' + esc(t("dashboard.engine")) + '<select class="dash-sel" data-p="engine"><option value="">' + esc(t("dashboard.inherit")) + '</option><option value="google">' + esc(t("dashboard.default")) + '</option><option value="piper">Piper</option><option value="kokoro">Kokoro ' + esc(t("dashboard.paid")) + '</option><option value="gcloud">Google HD ' + esc(t("dashboard.paid")) + '</option></select></label>' +
+      '<label class="dash-profile-field">' + esc(t("dashboard.engine")) + '<select class="dash-sel" data-p="engine"><option value="">' + esc(t("dashboard.inherit")) + '</option><option value="google">' + esc(t("dashboard.default")) + '</option><option value="piper">Piper</option><option value="kokoro">Kokoro ' + esc(t("dashboard.paid")) + '</option></select></label>' +
       '<label class="dash-profile-field">' + esc(t("dashboard.f_locale")) + '<select class="dash-sel" data-p="locale">' +
       profileOptionHtml(locales, "", t("dashboard.inferVoice")) +
       "</select></label>" +
@@ -1066,13 +1094,23 @@
     );
   }
 
-  function wireProfileEditor(guild, guilds, meta) {
-    if (!meta.capabilities.channelProfiles) return;
+  // Google HD is no longer offered: a channel that still has it shows the default engine.
+  function savedProfileValue(profile, key) {
+    var value = profile ? profile[key] : null;
+    return key === "engine" && value === "gcloud" ? "google" : value;
+  }
+
+  // Returns a function that says whether the chosen channel has edits that were not saved.
+  function wireProfileEditor(guild, guilds, meta, onLoaded) {
+    function noEdits() { return false; }
+    if (!meta.capabilities.channelProfiles) return noEdits;
     var channel = document.getElementById("dashProfileChannel");
     var save = document.getElementById("dashProfileSave");
     var remove = document.getElementById("dashProfileDelete");
     var status = document.getElementById("dashProfileStatus");
-    if (!channel || !save || !remove || !status) return;
+    if (!channel || !save || !remove || !status) return noEdits;
+    var loadedChannel = "";
+    var loadedBody = "";
 
     function selectedProfile() {
       var profiles = Array.isArray(meta.channelProfiles) ? meta.channelProfiles : [];
@@ -1086,13 +1124,29 @@
       if (!input) return;
       input.value = value === null || value === undefined ? "" : String(value);
     }
+    var pending = false;
+    var editableFields = root.querySelectorAll("[data-p]:not(:disabled)");
+    function syncProfileActions(busy) {
+      pending = busy;
+      channel.disabled = busy;
+      save.disabled = busy || !channel.value;
+      remove.disabled = busy || !selectedProfile();
+      editableFields.forEach(function (field) {
+        field.disabled = busy || !channel.value;
+      });
+    }
     function loadSelected() {
       var profile = selectedProfile();
       ["autoRead", "translationEnabled", "readBots", "defaultVoice", "engine", "locale", "effect", "voiceChannelId", "speed", "maxChars"].forEach(function (key) {
-        setProfileValue(key, profile ? profile[key] : null);
+        setProfileValue(key, savedProfileValue(profile, key));
       });
-      remove.disabled = !profile;
+      syncProfileActions(pending);
       status.textContent = "";
+      loadedChannel = channel.value;
+      loadedBody = JSON.stringify(profileBody());
+    }
+    function hasEdits() {
+      return loadedChannel !== "" && JSON.stringify(profileBody()) !== loadedBody;
     }
     function profileBody() {
       var out = {};
@@ -1110,60 +1164,82 @@
       });
       return out;
     }
-    channel.addEventListener("change", loadSelected);
+    channel.addEventListener("change", function () {
+      if (hasEdits() && !window.confirm(t("dashboard.unsavedConfirm"))) {
+        channel.value = loadedChannel;
+        return;
+      }
+      loadSelected();
+    });
     save.addEventListener("click", function () {
+      if (pending) return;
       if (!channel.value) {
         status.textContent = t("dashboard.chooseChannelFirst");
         return;
       }
+      var body = JSON.stringify(profileBody());
+      var requestId = workspaceState.requestSeq;
+      syncProfileActions(true);
       status.textContent = t("dashboard.saving");
       fetchWithTimeout(API + "/api/dashboard/guild/" + guild.id + "/profile/" + channel.value, {
         method: "POST",
         headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
-        body: JSON.stringify(profileBody()),
+        body: body,
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("profile-save");
-          return res.json();
+          return res.ok ? res.json() : rejectSave(res);
         })
         .then(function (data) {
-          if (!channel.isConnected) return;
+          if (requestId !== workspaceState.requestSeq) return;
           meta = data;
           workspaceState.data = Object.assign({}, data, { leaderboard: workspaceState.data.leaderboard });
+          if (!channel.isConnected) return refreshOpenedView();
           loadSelected();
+          onLoaded();
           status.textContent = t("dashboard.saved");
         })
-        .catch(function () {
-          status.textContent = t("dashboard.saveFail");
+        .catch(function (error) {
+          if (error.field === "limit") status.textContent = t("dashboard.profileLimit");
+          else showSaveError(status, error);
+        })
+        .finally(function () {
+          if (channel.isConnected) syncProfileActions(false);
         });
     });
     remove.addEventListener("click", function () {
-      if (!channel.value || !selectedProfile()) return;
+      if (pending || !channel.value || !selectedProfile()) return;
+      var requestId = workspaceState.requestSeq;
+      syncProfileActions(true);
       status.textContent = t("dashboard.saving");
       fetchWithTimeout(API + "/api/dashboard/guild/" + guild.id + "/profile/" + channel.value, {
         method: "DELETE",
         headers: authHeaders(),
       })
         .then(function (res) {
-          if (res.status !== 204) throw new Error("profile-delete");
+          if (res.status !== 204) return rejectSave(res);
           return fetchWithTimeout(API + "/api/dashboard/guild/" + guild.id, { headers: authHeaders() });
         })
         .then(function (res) {
-          if (!res.ok) throw new Error("profile-reload");
-          return res.json();
+          return res.ok ? res.json() : rejectSave(res);
         })
         .then(function (data) {
-          if (!channel.isConnected) return;
+          if (requestId !== workspaceState.requestSeq) return;
           meta = data;
           workspaceState.data = data;
+          if (!channel.isConnected) return refreshOpenedView();
           loadSelected();
+          onLoaded();
           status.textContent = t("dashboard.saved");
         })
-        .catch(function () {
-          status.textContent = t("dashboard.saveFail");
+        .catch(function (error) {
+          showSaveError(status, error);
+        })
+        .finally(function () {
+          if (channel.isConnected) syncProfileActions(false);
         });
     });
     loadSelected();
+    return hasEdits;
   }
 
   // Valor normalizado de um campo (bool/num/string) a partir de um objeto de config.
@@ -1232,14 +1308,18 @@
       if (uploads[key]) return uploads[key];
       return botProfileImageUrl(saved, guild, key);
     }
+    // Only a new image needs Premium. A server can always remove the ones it has.
+    function resetsImages() {
+      return saved.canEditImages === true || !!(saved.avatar || saved.banner);
+    }
     function refresh() {
       if (!saved || !section.isConnected) return;
       var dirty = nick.value !== (saved.nick || "") || pending > 0 || Object.keys(uploads).length > 0;
       workspaceState.dirty = dirty;
       apply.disabled = !dirty || pending > 0 || saving;
       var canEditImages = saved.canEditImages === true;
-      reset.disabled = saving || pending > 0 || !(dirty || saved.nick || (canEditImages && (saved.avatar || saved.banner)));
-      reset.textContent = t(canEditImages ? "dashboard.botProfileReset" : "dashboard.botProfileResetName");
+      reset.disabled = saving || pending > 0 || !(dirty || saved.nick || saved.avatar || saved.banner);
+      reset.textContent = t(resetsImages() ? "dashboard.botProfileReset" : "dashboard.botProfileResetName");
       section.querySelector("[data-image-note]").textContent = t(canEditImages ? "dashboard.botProfileImages" : "dashboard.botProfilePremium");
       nick.disabled = saving;
       section.querySelector("#ttsProfileCount").textContent = t("dashboard.botProfileCount").replace("{n}", Array.from(nick.value).length);
@@ -1325,7 +1405,7 @@
     function save(restore) {
       if (restore ? reset.disabled : apply.disabled) return;
       var patch = restore
-        ? (saved.canEditImages === true ? { reset: true } : { nick: "" })
+        ? (resetsImages() ? { reset: true } : { nick: "" })
         : Object.assign({}, uploads);
       if (!restore && nick.value !== (saved.nick || "")) patch.nick = nick.value;
       saving = true;
@@ -1402,7 +1482,7 @@
     nick.addEventListener("input", function () { setStatus(""); refresh(); });
     form.addEventListener("submit", function (event) { event.preventDefault(); save(false); });
     reset.addEventListener("click", function () {
-      var message = saved.canEditImages === true ? "dashboard.botProfileConfirm" : "dashboard.botProfileConfirmName";
+      var message = resetsImages() ? "dashboard.botProfileConfirm" : "dashboard.botProfileConfirmName";
       if (window.confirm(t(message))) save(true);
     });
     retry.addEventListener("click", load);
@@ -1505,7 +1585,8 @@
     var discardBtn = document.getElementById("dashDiscard");
     var savebarEl = document.getElementById("dashSavebar");
     var statusEl = document.getElementById("dashStatus");
-    wireProfileEditor(guild, guilds, meta);
+    var saving = false;
+    var profileHasEdits = wireProfileEditor(guild, guilds, meta, refresh);
 
     function countChanges() {
       var n = 0;
@@ -1522,26 +1603,34 @@
     }
     function refresh() {
       var n = countChanges();
-      workspaceState.dirty = n > 0;
-      saveBtn.disabled = n === 0;
-      discardBtn.disabled = n === 0;
+      workspaceState.dirty = n > 0 || profileHasEdits();
+      saveBtn.disabled = saving || n === 0;
+      discardBtn.disabled = saving || n === 0;
       if (savebarEl) {
         savebarEl.classList.toggle("dash-savebar--visible", n > 0 || !!saved);
         savebarEl.classList.toggle("dash-savebar--dirty", n > 0);
       }
       saveBtn.textContent =
-        n === 0 ? t("dashboard.save") : n === 1 ? t("dashboard.save1") : t("dashboard.saveN").replace("{n}", n);
+        saving ? t("dashboard.saving") : n === 0 ? t("dashboard.save") : n === 1 ? t("dashboard.save1") : t("dashboard.saveN").replace("{n}", n);
       if (n > 0) setStatus(""); // limpa "Guardado ✓" assim que se volta a mexer
+    }
+
+    function showSaved(key) {
+      var control = root.querySelector('[data-k="' + key + '"]');
+      if (FIELD[key].type === "toggle") {
+        control.checked = baseline[key];
+        return;
+      }
+      var value = baseline[key] === null ? "" : String(baseline[key]);
+      control.value = value;
+      // The saved value can be missing from the list this page was opened with.
+      if (control.tagName === "SELECT" && control.value !== value) control.innerHTML = selectOptionsHtml(key, baseline[key], meta);
     }
 
     discardBtn.addEventListener("click", function () {
       if (!workspaceState.dirty) return;
       workspaceState.dirty = false;
-      eachField(sections, function (key) {
-        var control = root.querySelector('[data-k="' + key + '"]');
-        if (FIELD[key].type === "toggle") control.checked = baseline[key];
-        else control.value = baseline[key] === null ? "" : String(baseline[key]);
-      });
+      eachField(sections, showSaved);
       saved = false;
       refresh();
       setStatus("");
@@ -1559,17 +1648,34 @@
       refresh();
     });
 
+    // The field can be in another tab of the settings.
+    function focusField(key) {
+      var control = root.querySelector('[data-k="' + key + '"]');
+      var panel = control.closest("[data-settings-panel]");
+      if (panel.hidden) root.querySelector('[data-settings-section="' + panel.dataset.settingsPanel + '"]').click();
+      control.focus();
+    }
+
     saveBtn.addEventListener("click", function () {
       if (saveBtn.disabled) return;
       var patch = {};
+      var shown = {};
       eachField(sections, function (key) {
         var v = domValue(key);
+        shown[key] = v;
         if (v === baseline[key]) return;
         if (FIELD[key].type === "num" && !isFinite(v)) return; // campo vazio -> não envia
         patch[key] = v;
       });
-      saveBtn.disabled = true;
-      saveBtn.textContent = t("dashboard.saving");
+      // Without a channel the server turns automatic reading back off.
+      if (shown.autoread && shown.ttsChannelId === null && ("autoread" in patch || "ttsChannelId" in patch)) {
+        setStatus(t("dashboard.chooseChannelFirst"), "err");
+        focusField("ttsChannelId");
+        return;
+      }
+      var requestId = workspaceState.requestSeq;
+      saving = true;
+      refresh();
       setStatus("");
       fetchWithTimeout(API + "/api/dashboard/guild/" + guild.id, {
         method: "POST",
@@ -1577,46 +1683,48 @@
         body: JSON.stringify(patch),
       })
         .then(function (res) {
-          if (!formEl.isConnected) return;
-          if (res.status === 401) {
-            clearToken();
-            renderLogin("dashboard.expired");
-            return;
-          }
+          // Another server (or the server list) was opened while this one was saving.
+          if (requestId !== workspaceState.requestSeq) return null;
+          if (!formEl.isConnected) return res.ok ? res.json() : null;
           if (res.status === 403) {
             renderMessage("dashboard.forbidden", "dashboard.noneHint");
-            return;
+            return null;
           }
-          if (!res.ok) {
-            refresh();
-            setStatus(t("dashboard.saveFail"), "err");
-            return;
-          }
-          return res.json();
+          return res.ok ? res.json() : rejectSave(res);
         })
         .then(function (data) {
-          // Rebuild the controls and dirty baseline from the authoritative server response.
-          if (data && data.config) {
-            if (!formEl.isConnected) return;
-            workspaceState.dirty = false;
-            workspaceState.data = Object.assign({}, data, { leaderboard: workspaceState.data.leaderboard });
-            workspaceState.guild = guild;
-            cfg = data.config;
-            eachField(sections, function (key) {
-              baseline[key] = fieldValue(key, cfg);
-              var control = root.querySelector('[data-k="' + key + '"]');
-              if (FIELD[key].type === "toggle") control.checked = baseline[key];
-              else control.value = baseline[key] === null ? "" : String(baseline[key]);
-            });
-            saved = true;
-            refresh();
-            setStatus(t("dashboard.saved"), "ok");
-          }
-        })
-        .catch(function () {
-          if (!formEl.isConnected) return;
+          if (!data || requestId !== workspaceState.requestSeq) return;
+          if (!data.config) throw new Error("settings-save");
+          workspaceState.data = Object.assign({}, data, { leaderboard: workspaceState.data.leaderboard });
+          if (!formEl.isConnected) return refreshOpenedView();
+          // Rebuild the controls and dirty baseline from the authoritative server response,
+          // except the controls that changed again while the request was running.
+          saving = false;
+          cfg = data.config;
+          meta = data;
+          eachField(sections, function (key) {
+            var current = domValue(key);
+            baseline[key] = fieldValue(key, cfg);
+            if (current === shown[key]) showSaved(key);
+          });
+          saved = countChanges() === 0;
           refresh();
-          setStatus(t("dashboard.saveFail"), "err");
+          // The channel list was not available, so this could not be checked before saving.
+          if (patch.autoread && !cfg.autoread) setStatus(t("dashboard.chooseChannelFirst"), "err");
+          else if (saved) setStatus(t("dashboard.saved"), "ok");
+        })
+        .catch(function (error) {
+          if (!formEl.isConnected || requestId !== workspaceState.requestSeq) return;
+          saving = false;
+          refresh();
+          // The same field is also refused when its role no longer exists in the server.
+          if (error.field === "blockedRoleId" && shown.blockedRoleId && shown.blockedRoleId === shown.priorityRoleId) {
+            setStatus(t("dashboard.rolesMustDiffer"), "err");
+            focusField(error.field);
+            return;
+          }
+          setStatus("", "err");
+          showSaveError(statusEl, error);
         });
     });
 
@@ -1672,11 +1780,13 @@
   }
 
   function loadGuilds(savedId) {
+    // Read before the request: main-v51.js may forget a refused login while this one is on its way.
+    var hadSession = !!token();
     fetchWithTimeout(API + "/api/dashboard/guilds", { headers: authHeaders() })
       .then(function (res) {
         if (res.status === 401) {
           clearToken();
-          renderLogin("dashboard.expired");
+          renderLogin(hadSession ? "dashboard.expired" : "");
           return null;
         }
         if (!res.ok) {

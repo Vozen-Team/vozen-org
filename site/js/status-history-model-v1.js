@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const services = ['tts', 'helper', 'website'];
+  const services = ['tts', 'helper', 'music', 'website'];
   const states = ['operational', 'degraded', 'unavailable', 'unknown'];
   const dayMs = 86400000;
   const dateKey = time => new Date(time).toISOString().slice(0, 10);
@@ -12,10 +12,13 @@
       if (input[field] !== null && (typeof input[field] !== 'string' || !Number.isFinite(Date.parse(input[field])))) throw new Error('Invalid timestamp');
       result[field] = input[field];
     }
+    if (!services.some(key => Array.isArray(input.services?.[key]))) throw new Error('Invalid history length');
     for (const key of services) {
-      if (!Array.isArray(input.services?.[key]) || input.services[key].length > 90) throw new Error('Invalid history length');
+      // A history written before a service was monitored has no list for it yet.
+      const rows = input.services[key] === undefined ? [] : input.services[key];
+      if (!Array.isArray(rows) || rows.length > 90) throw new Error('Invalid history length');
       const dates = new Set();
-      result.services[key] = input.services[key].map(row => {
+      result.services[key] = rows.map(row => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !Number.isFinite(Date.parse(row.date)) || dateKey(Date.parse(row.date)) !== row.date || dates.has(row.date)) throw new Error('Invalid history date');
         dates.add(row.date);
         const clean = { date: row.date };

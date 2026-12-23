@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type BotProfileChanges, type BotProfileState } from './api';
 import { helperLocale, helperText } from './i18n';
+import { errorText } from './settings-error';
 import copy from './bot-profile-copy.json';
 import './bot-profile.css';
 
@@ -8,7 +9,7 @@ const defaultAvatar = '/assets/settings-helper.png';
 const maxBytes = 2 * 1024 * 1024;
 const acceptedImages = 'image/png,image/jpeg,image/webp';
 type ImageField = 'avatar' | 'banner';
-type Message = 'failed' | 'saved' | 'invalidImage' | 'invalidName' | 'permission' | 'premium' | 'rate' | 'syncFailed';
+type Message = 'failed' | 'saved' | 'invalidImage' | 'invalidName' | 'permission' | 'planUnavailable' | 'premium' | 'rate' | 'syncFailed';
 
 export const botProfileTitle = () => copy[helperLocale()].title;
 
@@ -46,6 +47,7 @@ function saveError(error: unknown): Message {
   if (error instanceof ApiError) {
     if (error.status === 429) return 'rate';
     if (error.message === 'premium_required') return 'premium';
+    if (error.message === 'premium_unavailable') return 'planUnavailable';
     if (error.message === 'invalid_nickname') return 'invalidName';
     if (error.message === 'invalid_bot_profile_image') return 'invalidImage';
     if (error.message === 'bot_profile_sync_failed') return 'syncFailed';
@@ -126,6 +128,23 @@ export function BotProfile({ guildId, preview }: { guildId: string; preview: boo
     }
   }
 
+  // Reads the plan again without losing the name or the images that were not applied yet.
+  async function checkPlan() {
+    if (!saved || busy) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const profile = await api.botProfile(guildId);
+      if (profile.guildId !== guildId) throw new Error('guild_changed');
+      if (nick === saved.nick) setNick(profile.nick);
+      setSaved(profile);
+    } catch {
+      setMessage('failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function restore() {
     if (!saved || busy) return;
     if (!custom) {
@@ -181,7 +200,9 @@ export function BotProfile({ guildId, preview }: { guildId: string; preview: boo
           <p className="tts-profile-caption">{labels.preview}</p>
         </div>
       </div>
-      <p>{saved.canEditImages ? labels.images : labels.premium}</p>
+      <p>{saved.canEditImages ? labels.images : saved.premiumUnavailable ? errorText('premium_unavailable') : labels.premium}</p>
+      {!saved.canEditImages && saved.premiumUnavailable && <button type="button" className="workspace-button workspace-button--secondary"
+        disabled={busy} onClick={() => void checkPlan()}>{helperText('Try again')}</button>}
       <div className="tts-profile-actions">
         <button type="submit" className="workspace-button" disabled={!changed || busy}>{labels.apply}</button>
         <button type="button" className="workspace-button workspace-button--secondary"
@@ -189,7 +210,7 @@ export function BotProfile({ guildId, preview }: { guildId: string; preview: boo
       </div>
     </form>}
     <p className="tts-profile-status" role={message && message !== 'saved' ? 'alert' : 'status'}>
-      {message ? labels[message] : !saved ? labels.loading : busy ? helperText('Saving…') : ''}
+      {message ? message === 'planUnavailable' ? errorText('premium_unavailable') : labels[message] : !saved ? labels.loading : busy ? helperText('Saving…') : ''}
     </p>
     {!saved && message && <button type="button" className="workspace-button workspace-button--secondary"
       onClick={() => { setMessage(null); setRetry(value => value + 1); }}>{helperText('Try again')}</button>}

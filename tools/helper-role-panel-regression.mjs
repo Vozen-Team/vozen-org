@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const base = process.env.HELPER_TEST_URL || 'http://127.0.0.1:4190/panel/helper-tracker/';
+const base = process.env.HELPER_TEST_URL || 'http://127.0.0.1:5179/panel/helper-tracker/';
 const catalogue = JSON.parse(await readFile(new URL('./fixtures/helper-features.json', import.meta.url)));
 const schema = catalogue.features.find(feature => feature.key === 'community.role_panels').schema;
 const browser = await chromium.launch();
 try {
-  for (const scenario of ['edit', 'mobile', 'future-field', 'manage', 'load-error', 'repair-error', 'delete-error', 'save-error', 'disabled', 'reduced-motion', 'dismiss', 'route-change']) {
+  for (const scenario of ['edit', 'two-edits', 'two-panels', 'mobile', 'future-field', 'manage', 'load-error', 'repair-error', 'delete-error', 'save-error', 'disabled', 'reduced-motion', 'dismiss', 'route-change']) {
     if (process.env.ROLE_PANEL_SCENARIO && scenario !== process.env.ROLE_PANEL_SCENARIO) continue;
     const page = await browser.newPage({ viewport: { width: scenario === 'mobile' ? 390 : 1440, height: 900 } });
     const reduced = scenario === 'reduced-motion';
@@ -17,6 +17,8 @@ try {
     if (scenario === 'future-field') saved.futureOption = 'preserve this';
     let revision = 1, writes = 0, publishes = 0, repairs = 0, deletes = 0;
     let panels = [{ message_id: '100', channel_id: '20', title: saved.panelTitle, role_ids: saved.roleIds, selection_mode: 'multiple' }];
+    const other = { message_id: '200', channel_id: '20', title: 'Event roles', description: 'Pick your events.', role_ids: ['32'], selection_mode: 'unique', remove_on_unselect: false };
+    if (scenario === 'two-panels') panels.push(other);
     const enabled = scenario !== 'disabled';
     const feature = { key: 'community.role_panels', label: 'Role panels', category: 'community', available: true, enabled };
     await page.route('**/api/**', async route => {
@@ -39,7 +41,7 @@ try {
           const input = request.postDataJSON();
           assert.equal(input.expected_revision, revision);
           assert.equal(input.enabled, enabled);
-          assert.equal(input.config.panelDescription, saved.panelDescription);
+          if (scenario !== 'two-panels') assert.equal(input.config.panelDescription, saved.panelDescription);
           assert.equal(input.config.maxRoles, saved.maxRoles);
           if (scenario === 'future-field') assert.equal(input.config.futureOption, 'preserve this');
           if (scenario === 'save-error') { await route.fulfill({ status: 503, json: { code: 'temporary_failure' } }); return; }
@@ -58,7 +60,15 @@ try {
         assert.deepEqual(input.roleIds, saved.roleIds);
         assert.equal(input.selectionMode, saved.selectionMode);
         panels = [{ ...panels[0], title: input.title, role_ids: input.roleIds, selection_mode: input.selectionMode }];
-        value = { ok: true, messageId: '100', config: saved };
+        // The real API republishes the feature configuration with the panel, which bumps the revision.
+        revision++;
+        value = { ok: true, messageId: '100', config: saved, ...(scenario === 'two-edits' ? { revision } : {}) };
+      } else if (scenario === 'two-panels' && path === '/api/role-panels/200' && method === 'PUT') {
+        publishes++;
+        const input = request.postDataJSON();
+        panels = panels.map(panel => panel.message_id === '200' ? { ...panel, title: input.title } : panel);
+        revision++;
+        value = { ok: true, messageId: '200', config: saved, revision };
       } else if (path.endsWith('/repair') && method === 'POST') {
         repairs++;
         if (scenario === 'repair-error') { await route.fulfill({ status: 503, json: { code: 'temporary_failure' } }); return; }
@@ -96,6 +106,16 @@ try {
         await page.locator('.role-panel-manager .template-row b').filter({ hasText: 'My community' }).waitFor();
         assert.ok(writes > 0); assert.ok(publishes > 0); assert.equal(saved.panelTitle, 'My community');
         if (scenario === 'edit') {
+          await tabs.first().click();
+          const before = publishes;
+          await title.fill('');
+          await title.pressSequentially('Roles', { delay: 500 });
+          await new Promise(resolve => setTimeout(resolve, 600));
+          assert.equal(publishes, before, 'typing saves but does not republish the Discord panel');
+          await title.blur();
+          for (let i = 0; i < 50 && publishes < before + 1; i++) await new Promise(resolve => setTimeout(resolve, 100));
+          await new Promise(resolve => setTimeout(resolve, 500));
+          assert.equal(publishes, before + 1, 'leaving the field publishes the panel once');
           await tabs.nth(1).click();
           const published = () => page.waitForResponse(response => response.request().method() === 'PUT'
             && new URL(response.url()).pathname.endsWith('/api/role-panels/100'));
@@ -113,8 +133,47 @@ try {
           assert.deepEqual(saved.roleIds, ['31']);
           await tabs.first().click();
           assert.deepEqual(await page.locator('.role-panel-preview .role-panel-chips > span').allTextContents(), ['Gaming']);
+          // With no roles there is nothing to publish: leaving a field must not save again.
+          await tabs.nth(1).click();
+          await page.getByRole('checkbox', { name: '@Gaming', exact: true }).uncheck();
+          for (let i = 0; i < 50 && saved.roleIds.length > 0; i++) await new Promise(resolve => setTimeout(resolve, 100));
+          assert.deepEqual(saved.roleIds, []);
+          await new Promise(resolve => setTimeout(resolve, 600));
+          const settled = writes;
+          await tabs.first().click();
+          for (let i = 0; i < 2; i++) {
+            await title.focus(); await title.blur();
+            await new Promise(resolve => setTimeout(resolve, 500));
+          }
+          assert.equal(writes, settled, 'leaving a field with nothing to publish does not save again');
         }
       }
+    } else if (scenario === 'two-edits') {
+      for (const text of ['First title', 'Second title']) {
+        await title.fill(text); await title.blur();
+        for (let i = 0; i < 50 && panels[0].title !== text; i++) await new Promise(resolve => setTimeout(resolve, 100));
+        assert.equal(panels[0].title, text);
+      }
+      await page.waitForTimeout(600);
+      assert.equal(saved.panelTitle, 'Second title');
+      assert.equal(await page.locator('.panel-toast').count(), 0, 'both edits are saved');
+    } else if (scenario === 'two-panels') {
+      const [first] = panels;
+      await tabs.nth(2).click();
+      await page.locator('.role-panel-manager .template-row').filter({ hasText: 'Event roles' }).getByRole('button', { name: 'Edit', exact: true }).click();
+      await title.waitFor();
+      assert.equal(await title.inputValue(), 'Event roles');
+      assert.equal(await page.getByRole('textbox', { name: /^Panel description/ }).inputValue(), 'Pick your events.');
+      await page.waitForTimeout(600);
+      assert.equal(writes + publishes, 0, 'opening a panel saves nothing');
+      for (const text of ['Meetup roles', 'Weekly meetups']) {
+        await title.fill(text); await title.blur();
+        for (let i = 0; i < 50 && panels[1].title !== text; i++) await new Promise(resolve => setTimeout(resolve, 100));
+        assert.equal(panels[1].title, text);
+      }
+      assert.deepEqual(panels[0], first, 'the other panel is never updated');
+      await tabs.nth(2).click();
+      await page.getByRole('button', { name: 'New panel', exact: true }).waitFor();
     } else if (scenario === 'manage') {
       await tabs.nth(2).click();
       const manager = page.locator('.role-panel-manager');

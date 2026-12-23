@@ -2277,15 +2277,15 @@
     "ko": "이 채널을 바로 엽니다. 비워 두면 규칙 읽기를 숨깁니다."
   },
   "Optional: choose a template created in Models and importação.": {
-    "pt": "Opcional: escolhe um modelo criado em Modelos e importação.",
-    "fr": "Facultatif : choisissez un modèle créé dans Modèles et importation.",
-    "es": "Opcional: elige una plantilla creada en Modelos e importación.",
-    "de": "Optional: eine unter Vorlagen und Import erstellte Vorlage wählen.",
-    "tr": "İsteğe bağlı: Modeller ve içe aktarma bölümünde oluşturulan şablonu seçin.",
-    "ar": "اختياري: اختر قالبًا أُنشئ في القوالب والاستيراد.",
-    "zh": "選填：選擇在「範本與匯入」建立的範本。",
-    "ru": "Необязательно: выберите шаблон из раздела «Шаблоны и импорт».",
-    "ko": "선택 사항: 템플릿 및 가져오기에서 만든 템플릿을 선택하세요."
+    "pt": "Opcional: escolhe um modelo criado em Modelos de mensagens.",
+    "fr": "Facultatif : choisissez un modèle créé dans Modèles de messages.",
+    "es": "Opcional: elige una plantilla creada en Plantillas de mensajes.",
+    "de": "Optional: Wähle eine unter „Nachrichtenvorlagen“ erstellte Vorlage.",
+    "tr": "İsteğe bağlı: Mesaj şablonları bölümünde oluşturulmuş bir şablon seçin.",
+    "ar": "اختياري: اختر قالبًا أُنشئ في «قوالب الرسائل».",
+    "zh": "選用：選擇在「訊息範本」中建立的範本。",
+    "ru": "Необязательно: выберите шаблон, созданный в разделе «Шаблоны сообщений».",
+    "ko": "선택 사항: 메시지 템플릿에서 만든 템플릿을 선택하세요."
   },
   "Panel channel (optional)": {
     "pt": "Canal do painel (opcional)",
@@ -2429,17 +2429,6 @@
     "zh": "Polygon",
     "ru": "Polygon",
     "ko": "폴리곤"
-  },
-  "Portable templates": {
-    "pt": "Modelos portáteis",
-    "fr": "Modèles transférables",
-    "es": "Plantillas portátiles",
-    "de": "Übertragbare Vorlagen",
-    "tr": "Taşınabilir şablonlar",
-    "ar": "قوالب قابلة للنقل",
-    "zh": "可攜式範本",
-    "ru": "Переносимые шаблоны",
-    "ko": "이식 가능한 템플릿"
   },
   "Post one reminder before each new event in the announcement channel.": {
     "pt": "Publica um lembrete antes de cada novo evento no canal de anúncios.",
@@ -2902,17 +2891,6 @@
     "zh": "規則頻道（選填）",
     "ru": "Канал правил (необязательно)",
     "ko": "규칙 채널 (선택)"
-  },
-  "Save and transfer validated server configuration without copying secrets.": {
-    "pt": "Guarda e transfere configurações validadas do servidor sem copiar segredos.",
-    "fr": "Enregistrez et transférez une configuration serveur validée sans copier de secrets.",
-    "es": "Guarda y transfiere configuraciones validadas del servidor sin copiar secretos.",
-    "de": "Geprüfte Serverkonfigurationen speichern und übertragen, ohne Geheimnisse zu kopieren.",
-    "tr": "Gizli bilgileri kopyalamadan doğrulanmış sunucu ayarlarını kaydedip aktarın.",
-    "ar": "احفظ وانقل إعدادات خادم معتمدة دون نسخ الأسرار.",
-    "zh": "儲存及轉移已驗證的伺服器設定，不複製機密資料。",
-    "ru": "Сохраняйте и переносите проверенные настройки сервера без копирования секретов.",
-    "ko": "비밀 정보를 복사하지 않고 검증된 서버 설정을 저장하고 전송하세요."
   },
   "Saved responses are deliberately bounded and never execute code.": {
     "pt": "As respostas guardadas têm limites deliberados e nunca executam código.",
@@ -3431,16 +3409,16 @@
     "ru": "Начальное сообщение упоминает эту роль через @. Её участники могут просматривать, брать в работу, закрывать и открывать обращения снова. Разрешите упоминание роли или дайте боту право упоминать роли. Личные настройки уведомлений Discord по-прежнему действуют.",
     "ko": "시작 메시지에서 이 역할을 @멘션합니다. 역할 멤버는 문의를 보고, 담당하고, 닫고, 다시 열 수 있습니다. 역할 멘션을 허용하거나 봇에 역할 멘션 권한을 주세요. 개인 Discord 알림 설정은 계속 적용됩니다."
   },
-  "The public channel for the Open ticket button. Saving publishes or updates the panel in this channel; private tickets are created in the category below. Existing panels in other channels are kept.": {
-    "pt": "Canal público onde aparece o botão Abrir ticket. Ao guardar, o Helper publica ou atualiza o painel neste canal. Os tickets privados são criados na categoria abaixo. Os painéis existentes noutros canais são mantidos.",
-    "fr": "Canal public du bouton Ouvrir un ticket. L’enregistrement publie ou actualise le panneau ici ; les tickets privés sont créés dans la catégorie ci-dessous. Les panneaux des autres canaux sont conservés.",
-    "es": "Canal público del botón Abrir ticket. Guardar publica o actualiza el panel aquí; los tickets privados se crean en la categoría inferior. Se conservan los paneles de otros canales.",
-    "de": "Öffentlicher Kanal für Ticket öffnen. Speichern veröffentlicht oder aktualisiert hier das Panel; private Tickets entstehen in der Kategorie unten. Panels in anderen Kanälen bleiben erhalten.",
-    "tr": "Destek talebi aç düğmesinin herkese açık kanalı. Kaydetmek paneli burada yayımlar veya günceller; özel talepler aşağıdaki kategoride oluşturulur. Diğer kanallardaki paneller korunur.",
-    "ar": "القناة العامة لزر فتح تذكرة. ينشر الحفظ اللوحة هنا أو يحدّثها؛ تُنشأ التذاكر الخاصة في الفئة أدناه. تبقى اللوحات الموجودة في القنوات الأخرى.",
-    "zh": "「開啟支援單」按鈕所在的公開頻道。儲存會在此頻道發佈或更新面板；私人支援單會建立於下方類別。其他頻道的現有面板會保留。",
-    "ru": "Публичный канал кнопки «Открыть обращение». Сохранение публикует или обновляет панель здесь; закрытые обращения создаются в категории ниже. Панели других каналов сохраняются.",
-    "ko": "문의 열기 버튼을 표시할 공개 채널입니다. 저장하면 이 채널에 패널을 게시하거나 갱신하며, 비공개 문의는 아래 카테고리에 생성됩니다. 다른 채널의 기존 패널은 유지됩니다."
+  "The public channel for the Open ticket button. Saving publishes or updates the panel in this channel; private tickets are created in the category below. Panels in other channels are kept when the plan allows several; with a limit of one, the panel moves to this channel.": {
+    "pt": "Canal público onde aparece o botão Abrir ticket. Ao guardar, o Helper publica ou atualiza o painel neste canal. Os tickets privados são criados na categoria abaixo. Os painéis noutros canais são mantidos quando o plano permite vários; com o limite de um, o painel passa para este canal.",
+    "fr": "Canal public du bouton Ouvrir un ticket. L’enregistrement publie ou actualise le panneau ici ; les tickets privés sont créés dans la catégorie ci-dessous. Les panneaux des autres canaux sont conservés si l’offre en autorise plusieurs ; avec une limite d’un seul, le panneau est déplacé dans ce canal.",
+    "es": "Canal público del botón Abrir ticket. Guardar publica o actualiza el panel aquí; los tickets privados se crean en la categoría inferior. Los paneles de otros canales se conservan si el plan permite varios; con un límite de uno, el panel se mueve a este canal.",
+    "de": "Öffentlicher Kanal für Ticket öffnen. Speichern veröffentlicht oder aktualisiert hier das Panel; private Tickets entstehen in der Kategorie unten. Panels in anderen Kanälen bleiben erhalten, wenn der Tarif mehrere erlaubt; bei einem Limit von einem zieht das Panel in diesen Kanal um.",
+    "tr": "Destek talebi aç düğmesinin herkese açık kanalı. Kaydetmek paneli burada yayımlar veya günceller; özel talepler aşağıdaki kategoride oluşturulur. Plan birden fazla panele izin veriyorsa diğer kanallardaki paneller korunur; sınır bir ise panel bu kanala taşınır.",
+    "ar": "القناة العامة لزر فتح تذكرة. ينشر الحفظ اللوحة هنا أو يحدّثها؛ تُنشأ التذاكر الخاصة في الفئة أدناه. تبقى اللوحات في القنوات الأخرى عندما تسمح الخطة بأكثر من لوحة؛ وإذا كان الحد لوحة واحدة، تنتقل اللوحة إلى هذه القناة.",
+    "zh": "「開啟支援單」按鈕所在的公開頻道。儲存會在此頻道發佈或更新面板；私人支援單會建立於下方類別。方案允許多個面板時，其他頻道的面板會保留；若上限為一個，面板會移至此頻道。",
+    "ru": "Публичный канал кнопки «Открыть обращение». Сохранение публикует или обновляет панель здесь; закрытые обращения создаются в категории ниже. Панели в других каналах сохраняются, если тариф допускает несколько; при лимите в одну панель она переносится в этот канал.",
+    "ko": "문의 열기 버튼을 표시할 공개 채널입니다. 저장하면 이 채널에 패널을 게시하거나 갱신하며, 비공개 문의는 아래 카테고리에 생성됩니다. 요금제에서 여러 패널을 허용하면 다른 채널의 패널은 유지되며, 한도가 하나이면 패널이 이 채널로 이동합니다."
   },
   "The role panel command applies these values to newly published panels.": {
     "pt": "O comando do painel de cargos aplica estes valores aos novos painéis publicados.",

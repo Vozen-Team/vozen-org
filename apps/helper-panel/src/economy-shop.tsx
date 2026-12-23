@@ -2,7 +2,9 @@ import {useEffect,useState} from 'react';
 import {api,type GuildContext,type ShopProduct,type ShopProductInput,type ShopOrder,type ShopPage} from './api';
 import {shopText as t} from './economy-shop-i18n';
 import {helperLocale} from './i18n';
+import {intlLocale} from './intl-locale';
 import {roleResourceLabel} from './role-resource';
+import {errorText} from './settings-error';
 import './economy-shop.css';
 
 const blank:ShopProductInput={name:'',price:100,delivery:'manual',roleId:null};
@@ -29,11 +31,20 @@ export function EconomyShop({context,localPreviewMode}:{context:GuildContext|nul
     void load(undefined,controller.signal).catch(()=>{if(!controller.signal.aborted)setError(t('loadError'));}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
   },[guild,usable]);
+  // By now the change is stored: a list that cannot be read again is not a failed save.
+  const reload=()=>load().catch(()=>setError(t('reloadError')));
+  async function refresh() {
+    if(busy||!usable)return;
+    setBusy(true);setError('');
+    try {await load();}
+    catch {setError(t('loadError'));}
+    finally {setBusy(false);}
+  }
   async function mutate(action:()=>Promise<unknown>,reset=false) {
     if(busy||!usable)return;
     setBusy(true);setError('');
-    try {await action();if(reset){setDraft(blank);setEditing(undefined);}await load();}
-    catch(cause){const message=cause instanceof Error?cause.message:'';setError(t(message==='shop_invalid_channel'?'channelError':message==='shop_role_unavailable'?'roleError':message==='shop_changed'?'changed':'error'));}
+    try {await action();if(reset){setDraft(blank);setEditing(undefined);}await reload();}
+    catch(cause){const message=cause instanceof Error?cause.message:'';setError(message==='rate_limited'?errorText(cause):t(message==='shop_invalid_channel'?'channelError':message==='shop_role_unavailable'?'roleError':message==='shop_changed'?'changed':'error'));}
     finally {setBusy(false);}
   }
   const products=data?.products??[];
@@ -47,8 +58,8 @@ export function EconomyShop({context,localPreviewMode}:{context:GuildContext|nul
       const result=await api.createShopChannel(guild,channelName.trim().toLowerCase());
       if(result.guildId!==guild)throw new Error('guild_changed');
       setCreatedChannel({guildId:guild,...result.channel});
-      await load();
-    } catch {setError(t('createError'));}
+      await reload();
+    } catch(cause) {setError(cause instanceof Error&&cause.message==='rate_limited'?errorText(cause):t('createError'));}
     finally {setBusy(false);}
   }
   async function resolve(order:ShopOrder,status:'delivered'|'refunded') {
@@ -71,13 +82,13 @@ export function EconomyShop({context,localPreviewMode}:{context:GuildContext|nul
     <div className="economy-shop__tabs" role="group" aria-label={t('shop')}>
       <button type="button" className="secondary" aria-pressed={tab==='products'} onClick={()=>setTab('products')}>{t('products')} · {products.length}/20</button>
       <button type="button" className="secondary" aria-pressed={tab==='orders'} onClick={()=>setTab('orders')}>{t('orders')}</button>
-      <button type="button" className="link-button" disabled={busy||loading||!usable} onClick={()=>void mutate(()=>Promise.resolve())}>{t('refresh')}</button>
+      <button type="button" className="link-button" disabled={busy||loading||!usable} onClick={()=>void refresh()}>{t('refresh')}</button>
     </div>
     {error&&<p role="alert">{error}</p>}
     <div aria-busy={busy||loading}>
     {tab==='products'?<>
       <div className="economy-shop__list">{products.map(product=><div className="economy-shop__row" key={product.id}>
-        <div><strong>{product.name}</strong><small>{product.price.toLocaleString(helperLocale())} · {t(product.delivery==='role'?'role':'manual')}</small></div>
+        <div><strong>{product.name}</strong><small>{product.price.toLocaleString(intlLocale(helperLocale()))} · {t(product.delivery==='role'?'role':'manual')}</small></div>
         <div className="economy-shop__actions">
           <button type="button" className="secondary" disabled={busy} aria-label={`${t('edit')}: ${product.name}`} onClick={()=>{setEditing(product);setDraft({name:product.name,price:product.price,delivery:product.delivery,roleId:product.roleId});}}>{t('edit')}</button>
           <button type="button" className="secondary" disabled={busy||!usable} aria-label={`${t('remove')}: ${product.name}`} onClick={()=>{if(window.confirm(t('removeConfirm')))void mutate(()=>api.removeShopProduct(guild,product),editing?.id===product.id);}}>{t('remove')}</button>
@@ -98,7 +109,7 @@ export function EconomyShop({context,localPreviewMode}:{context:GuildContext|nul
       </form>
     </>:<>
       <div className="economy-shop__list">{data?.orders.map(order=><div className="economy-shop__row" key={order.id}>
-        <div><strong>#{order.id} · {order.displayName}</strong><span>{order.productName} · {order.price.toLocaleString(helperLocale())}</span><small>{new Date(order.createdAt).toLocaleString(helperLocale())} · {t(order.delivery==='role'?'role':'manual')}</small></div>
+        <div><strong>#{order.id} · {order.displayName}</strong><span>{order.productName} · {order.price.toLocaleString(intlLocale(helperLocale()))}</span><small>{new Date(order.createdAt).toLocaleString(intlLocale(helperLocale()))} · {t(order.delivery==='role'?'role':'manual')}</small></div>
         <div className="economy-shop__actions"><span className="economy-shop__status">{t(order.status==='pending'?'pending':order.status==='delivered'?'delivered':'refunded')}</span>
           {order.status==='pending'&&<><button type="button" className="secondary" disabled={busy||!usable} onClick={()=>void resolve(order,'delivered')}>{t('complete')}</button><button type="button" className="secondary" disabled={busy||!usable} onClick={()=>void resolve(order,'refunded')}>{t('refund')}</button></>}
         </div>

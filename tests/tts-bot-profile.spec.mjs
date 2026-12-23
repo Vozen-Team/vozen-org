@@ -85,7 +85,7 @@ for (const [width, locale] of [[390, 'pt'], [1440, 'en']]) {
   });
 }
 
-test('TTS Bot Profile without guild Premium can rename and restore only the name', async ({ page }) => {
+test('TTS Bot Profile without guild Premium can rename, remove the images and restore the name', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('vozen.lang', 'en');
     sessionStorage.setItem('vozen.ecosystem.dtoken', 'fixture-token');
@@ -106,6 +106,7 @@ test('TTS Bot Profile without guild Premium can rename and restore only the name
         const patch = route.request().postDataJSON();
         writes.push(patch);
         profile.nick = patch.nick || null;
+        if (patch.reset) Object.assign(profile, { avatar: null, banner: null });
       }
       return route.fulfill({ json: profile });
     }
@@ -127,10 +128,58 @@ test('TTS Bot Profile without guild Premium can rename and restore only the name
   await form.getByRole('button', { name: 'Apply profile' }).click();
   await expect.poll(() => writes).toEqual([{ nick: 'New name' }]);
   await expect(form.getByRole('button', { name: 'Apply profile' })).toBeDisabled();
-  page.once('dialog', dialog => dialog.accept());
-  await form.getByRole('button', { name: 'Restore default name' }).click();
-  await expect.poll(() => writes).toEqual([{ nick: 'New name' }, { nick: '' }]);
+  const questions = [];
+  page.on('dialog', dialog => { questions.push(dialog.message()); void dialog.accept(); });
+  await form.getByRole('button', { name: 'Restore Vozen profile' }).click();
+  await expect.poll(() => writes).toEqual([{ nick: 'New name' }, { reset: true }]);
   await expect(form.getByLabel('Display name')).toHaveValue('');
-  await expect(avatar).toHaveAttribute('src', new RegExp(profile.avatar));
-  await expect(banner).toHaveAttribute('src', new RegExp(profile.banner));
+  await expect(avatar).toHaveAttribute('src', '/assets/settings-tts.png');
+  await expect(banner).toBeHidden();
+  const restoreName = form.getByRole('button', { name: 'Restore default name' });
+  await expect(restoreName).toBeDisabled();
+  await form.getByLabel('Display name').fill('Other name');
+  await restoreName.click();
+  await expect.poll(() => writes).toEqual([{ nick: 'New name' }, { reset: true }, { nick: '' }]);
+  expect(questions).toEqual([expect.stringMatching(/name, avatar and banner/), expect.not.stringMatching(/avatar/)]);
 });
+
+for (const [locale, limits, leaderboard, profile, name, apply, confirmation] of [
+  ['de', '600 Zeichen · 20 Nachrichten/Min.', 'Serien-Rangliste', 'Bot-Profil', 'Anzeigename', 'Profil anwenden', /^Standardnamen, Standardavatar/],
+  ['ru', '600 символов · 20 сообщ./мин', 'Лидеры по сериям', 'Профиль бота', 'Отображаемое имя', 'Применить профиль', /^Восстановить имя, аватар/],
+]) {
+  test('TTS Overview and Bot Profile are translated and fit 320px in ' + locale, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 1000 });
+    await page.addInitScript(({ locale }) => {
+      localStorage.setItem('vozen.lang', locale);
+      sessionStorage.setItem('vozen.tts.lastGuild', '123456789012345678');
+      sessionStorage.setItem('vozen.ecosystem.dtoken', 'fixture-token');
+      sessionStorage.setItem('vozen.ecosystem.authexp', String(Date.now() + 3600000));
+    }, { locale });
+    const writes = [];
+    await page.route('https://api.vozen.org/**', async route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/api/dashboard/guilds') return route.fulfill({ json: { guilds: [{ id: guildId, name: 'Profile QA' }] } });
+      if (path.endsWith('/bot-profile')) {
+        if (route.request().method() === 'POST') writes.push(route.request().postDataJSON());
+        return route.fulfill({ json: { botId, canEditImages: true, defaultName: 'Vozen TTS', nick: 'QA', avatar: null, banner: null } });
+      }
+      return route.fulfill({ json: { config: { maxChars: 600, ratePerMin: 20 } } });
+    });
+    await page.route('https://cdn.discordapp.com/**', route => route.abort());
+    const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+    await page.goto('/dashboard.html');
+    await expect(page.locator('.tts-leaderboard h2')).toContainText(leaderboard);
+    await expect(page.locator('.tts-overview-choices')).toContainText(limits);
+    expect(await width()).toBe(320);
+    await page.getByRole('button', { name: profile, exact: true }).click();
+    const form = page.locator('.tts-bot-profile form');
+    await expect(form.getByLabel(name)).toHaveValue('QA');
+    await expect(form.getByRole('button', { name: apply })).toBeDisabled();
+    expect(await width()).toBe(320);
+    let asked = '';
+    page.once('dialog', dialog => { asked = dialog.message(); void dialog.dismiss(); });
+    await form.locator('[data-reset]').click();
+    expect(asked).toMatch(confirmation);
+    expect(writes).toEqual([]);
+  });
+}

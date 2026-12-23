@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { parse } from 'parse5';
 
 const root = path.resolve('.');
 const locales = ['en', 'pt', 'fr', 'es', 'de', 'tr', 'ar', 'zh', 'ru', 'ko'];
@@ -9,6 +10,8 @@ const privatePrefixes = ['account.', 'billing.', 'dashboard.', 'panel.', 'claim.
 
 const loaderPath = path.join(root, 'site', 'js', 'i18n-public-loader-v1.js');
 assert.ok(fs.existsSync(loaderPath), 'public locale loader is missing');
+
+const bundles = {};
 
 for (const locale of locales) {
   const sourcePath = path.join(root, 'tools', 'i18n-marketing-src', `${locale}.json`);
@@ -34,6 +37,7 @@ for (const locale of locales) {
   vm.runInContext(fs.readFileSync(bundlePath, 'utf8'), context, { filename: bundlePath });
   assert.deepEqual(Object.keys(context.window.VOZEN_I18N), [locale]);
   assert.equal(context.window.VOZEN_I18N[locale]['ecosystem.tts'], source.messages['ecosystem.tts']);
+  bundles[locale] = context.window.VOZEN_I18N[locale];
   assert.ok(context.window.VOZEN_COMMANDS, `${locale} bundle does not provide command copy`);
   assert.ok(context.window.VOZEN_FAQ, `${locale} bundle does not provide FAQ copy`);
 }
@@ -54,6 +58,23 @@ for (const relative of [
   assert.match(html, /i18n-public-loader-v1\.js/, `${relative} does not use the public locale loader`);
   assert.doesNotMatch(html, /i18n-v4[12]\.js/, `${relative} still loads the full workspace catalogue`);
   assert.doesNotMatch(html, /i18n-marketing-v1\.js/, `${relative} still loads the all-language overlay`);
+}
+
+function translationKeys(node, keys = new Set()) {
+  for (const { name, value } of node.attrs || []) if (/^data-(?:preview-)?i18n(?:-|$)/.test(name)) keys.add(value);
+  for (const child of node.childNodes || []) translationKeys(child, keys);
+  if (node.content) translationKeys(node.content, keys);
+  return keys;
+}
+
+const site = path.join(root, 'site');
+for (const relative of fs.readdirSync(site, { recursive: true }).filter((file) => file.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(site, relative), 'utf8');
+  if (!html.includes('i18n-public-loader-v1.js')) continue;
+  const keys = [...translationKeys(parse(html))];
+  for (const locale of locales) {
+    assert.deepEqual(keys.filter((key) => !bundles[locale][key]?.trim()), [], `${relative} uses texts that ${locale} does not have`);
+  }
 }
 
 console.log('Public i18n check passed: 10 isolated locale bundles and no private workspace copy');

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { helperT, LOCALE_OPTIONS, setHelperLocale, useHelperLocale } from './i18n';
+import { helperT, LOCALE_OPTIONS, readLocale, setHelperLocale, useHelperLocale } from './i18n';
+
+// The public pages of vozen.org open in the language kept here for the current tab.
+const VISIT_LANG_KEY = 'vozen.visitLang';
 
 type EcosystemAccount = {
   id?: string;
@@ -101,8 +104,21 @@ function EcosystemLanguageMenu() {
     };
   }, []);
 
+  useEffect(() => {
+    try {
+      if (!window.sessionStorage.getItem(VISIT_LANG_KEY)) window.sessionStorage.setItem(VISIT_LANG_KEY, readLocale());
+    } catch {
+      // Without browser storage the public pages open in English.
+    }
+  }, []);
+
   const chooseLocale = (nextLocale: string) => {
-    setHelperLocale(nextLocale);
+    const chosen = setHelperLocale(nextLocale);
+    try {
+      window.sessionStorage.setItem(VISIT_LANG_KEY, chosen);
+    } catch {
+      // The choice still applies to this page.
+    }
     setOpen(false);
   };
 

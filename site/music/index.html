@@ -7,14 +7,15 @@
   <link rel="preload" href="/assets/fonts/unbounded-critical-latin.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="preload" href="/assets/fonts/unbounded-brand-latin.woff2?no-inline" as="font" type="font/woff2" crossorigin="">
   <link rel="preload" href="/assets/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="stylesheet" href="/css/tts-page-v1.css?v=92afa5092f6c">
-  <link rel="stylesheet" href="/css/music-v1.css?v=de5a87995d14">
-  <link rel="stylesheet" href="/css/product-stats-v1.css?v=2abc44e54492">
-  <link rel="stylesheet" href="/css/product-faq-v1.css?v=96f644e91b00">
-  <script defer="" src="/js/i18n-public-loader-v1.js?v=98c704b59e0e"></script>
-  <script defer="" src="/js/global-nav-v1.js?v=59f6b314479f"></script>
-  <script defer="" src="/js/music-preview-v1.js?v=1ec8569b1440"></script>
-<link rel="stylesheet" href="/css/vozen-footer-v1.css?v=88f5acb301b7">
+  <link rel="stylesheet" href="/css/tts-page-v1.css?v=a905fb66f1a1">
+  <link rel="stylesheet" href="/css/music-v1.css?v=4016055b2967">
+  <link rel="stylesheet" href="/css/product-stats-v1.css?v=42081418526c">
+  <link rel="stylesheet" href="/css/product-faq-v1.css?v=041a315ce08f">
+  <script defer="" src="/js/i18n-public-loader-v1.js?v=f09b7cedbb43"></script>
+  <script defer="" src="/js/oauth-config.js?v=c602d9835d1d"></script>
+  <script defer="" src="/js/global-nav-v1.js?v=2b39ab473e18"></script>
+  <script defer="" src="/js/music-preview-v1.js?v=df3f72c7dd82"></script>
+<link rel="stylesheet" href="/css/vozen-footer-v1.css?v=15f94bd176ca">
     <link rel="canonical" href="https://vozen.org/music/">
     <link rel="describedby" href="/llms.txt">
       <meta property="og:site_name" content="Vozen">
@@ -29,11 +30,11 @@
       <meta name="twitter:description" content="Listen together in Discord voice channels with Vozen Music. Preview curated stations, from lofi and jazz to piano and ambient, then add the bot to your server.">
       <meta name="twitter:image" content="https://vozen.org/assets/og-image.png">
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vozen Music - Music for Discord","description":"Listen together in Discord voice channels with Vozen Music. Preview curated stations, from lofi and jazz to piano and ambient, then add the bot to your server.","url":"https://vozen.org/music/","isPartOf":{"@type":"WebSite","name":"Vozen","url":"https://vozen.org/"},"publisher":{"@type":"Organization","name":"Vozen","url":"https://vozen.org/"}}</script>
-<script defer="" src="/js/product-stats-v1.js?v=8074d070aa94"></script>
-<link rel="stylesheet" href="/css/product-finale-v1.css?v=104324528f89">
+<script defer="" src="/js/product-stats-v1.js?v=056a1d2978a8"></script>
+<link rel="stylesheet" href="/css/product-finale-v1.css?v=f6a929ee5597">
 </head>
 <body class="music-page product-preview">
-  <a class="skip-link" href="#music">Skip to content</a>
+  <a class="skip-link" href="#music" data-i18n="common.skipToContent">Skip to content</a>
   <header class="nav vozen-global-nav docs-ecosystem-nav" data-vozen-standalone-nav="" data-vozen-nav="" data-nav-root="/" data-nav-current="music" data-nav-surface="docs" data-nav-prerendered="true" data-prerender-fragment="navigation">
         <div class="docs-ecosystem-nav__inner nav__inner">
           <a class="docs-ecosystem-nav__brand brand" href="/" aria-label="Vozen ecosystem home" data-i18n-aria-label="ecosystem.homeAria">
@@ -52,11 +53,11 @@
           <div class="docs-ecosystem-nav__actions nav__actions">
             <a class="docs-ecosystem-nav__github nav__gh" href="https://github.com/Rexy40407/vozen" target="_blank" rel="noopener noreferrer" aria-label="Vozen on GitHub" data-i18n-aria-label="ecosystem.githubAria"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg></a>
             <div class="docs-ecosystem-nav__language lang" data-vozen-docs-language-menu="">
-              <button class="docs-ecosystem-nav__language-button lang__btn" type="button" data-vozen-docs-language-button="" aria-haspopup="listbox" aria-expanded="false" aria-label="Site language">
-                <img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/gb.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-name lang__name">English</span>
+              <button class="docs-ecosystem-nav__language-button lang__btn" type="button" data-vozen-docs-language-button="" aria-haspopup="listbox" aria-expanded="false" aria-label="Site language" aria-controls="vozen-language-panel-0">
+                <img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/gb.svg" width="24" height="18" alt="" decoding="async"><span class="docs-ecosystem-nav__language-name lang__name">English</span>
                 <svg class="docs-ecosystem-nav__language-chevron lang__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
               </button>
-              <ul class="docs-ecosystem-nav__language-panel lang__panel" data-vozen-docs-language-panel="" role="listbox" tabindex="-1" aria-label="Choose language"><li role="option" aria-selected="true"><a class="docs-ecosystem-nav__language-option lang__opt is-active" href="/music/" data-language="en"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/gb.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">English</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="pt"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/pt.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Português</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="fr"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/fr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Français</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="es"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/es.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Español</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="de"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/de.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Deutsch</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="tr"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/tr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Türkçe</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ar"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/sa.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">العربية</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="zh"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/tw.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">繁體中文</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ru"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/ru.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Русский</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="option" aria-selected="false"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ko"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/kr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">한국어</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li></ul>
+              <ul class="docs-ecosystem-nav__language-panel lang__panel" data-vozen-docs-language-panel="" role="listbox" tabindex="-1" aria-label="Choose language" id="vozen-language-panel-0"><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt is-active" href="/music/" data-language="en" role="option" tabindex="-1" aria-selected="true"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/gb.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">English</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="pt" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/pt.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Português</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="fr" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/fr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Français</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="es" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/es.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Español</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="de" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/de.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Deutsch</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="tr" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/tr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Türkçe</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ar" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/sa.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">العربية</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="zh" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/tw.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">繁體中文</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ru" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/ru.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">Русский</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li><li role="presentation"><a class="docs-ecosystem-nav__language-option lang__opt" href="/music/" data-language="ko" role="option" tabindex="-1" aria-selected="false"><img class="docs-ecosystem-nav__language-flag" src="/assets/flags-v2/kr.svg" width="24" height="18" alt="" loading="lazy" decoding="async"><span class="docs-ecosystem-nav__language-option-name lang__optname">한국어</span><span class="docs-ecosystem-nav__language-check lang__check" aria-hidden="true">✓</span></a></li></ul>
             </div>
             <a class="docs-ecosystem-nav__login nav__login" data-vozen-docs-login="" href="/account/"><svg viewBox="0 0 24 18" width="18" height="14" fill="currentColor" aria-hidden="true"><path d="M20.3 1.6A19.8 19.8 0 0 0 15.4.1a14 14 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.5 0A13 13 0 0 0 8.6.1 19.7 19.7 0 0 0 3.7 1.6C.6 6.3-.3 10.8.2 15.3a19.9 19.9 0 0 0 6 3 14.7 14.7 0 0 0 1.3-2.1 12.9 12.9 0 0 1-2-1c.2-.1.3-.3.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 1 14.5 14.5 0 0 0 1.3 2.1 19.8 19.8 0 0 0 6-3c.6-5.2-.8-9.7-3.5-13.7ZM8 12.6c-1.2 0-2.1-1.1-2.1-2.4S6.8 7.8 8 7.8s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2-1-2-2.3 0-1.24.88-2.28 2-2.28s2.02 1.04 2 2.28c0 1.26-.9 2.3-2 2.3Z"></path></svg><span data-i18n="ecosystem.login">Log in</span></a>
             <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="vozen-primary-links"><span></span><span></span><span></span></button>
@@ -87,18 +88,18 @@
         </svg>
       <div class="music-intro">
         <div class="music-brand product-hero-brand"><img src="/assets/music/avatar.webp" alt="" width="44" height="44"> Vozen Music</div>
-        <h1 id="music-title"><span>Music for</span> <span>your calls.</span></h1>
-        <p>Pick a station and listen together in Discord.</p>
+        <h1 id="music-title"><span data-i18n="music.title1">Music for</span> <span data-i18n="music.title2">your calls.</span></h1>
+        <p data-i18n="music.lede">Pick a station and listen together in Discord.</p>
         <div class="music-actions hero__cta">
-          <a class="btn btn--primary btn--discord-cta" href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3165184&amp;integration_type=0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+          <a class="btn btn--primary btn--discord-cta" href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3197952&amp;integration_type=0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
                   <path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.24.48a17.6 17.6 0 0 1 4.16 1.3 15 15 0 0 0-11.06 0A17.6 17.6 0 0 1 12.63 3.5L12.4 3A19 19 0 0 0 7.7 4.4C4.8 8.7 4 13 4.2 17.2A19 19 0 0 0 9.9 20l.4-.6a12 12 0 0 1-1.9-.9c.16-.12.32-.24.47-.37a13.6 13.6 0 0 0 11.6 0c.15.13.3.25.47.37-.6.36-1.24.66-1.9.9l.4.6a19 19 0 0 0 5.7-2.8c.28-4.9-.76-9.16-3.36-12.8ZM9.7 14.7c-1.1 0-2-1-2-2.3 0-1.24.88-2.28 2-2.28s2.02 1.04 2 2.28c0 1.26-.9 2.3-2 2.3Zm4.6 0c-1.1 0-2-1-2-2.3 0-1.24.88-2.28 2-2.28s2.02 1.04 2 2.28c0 1.26-.88 2.3-2 2.3Z"></path>
                 </svg><span data-i18n="cta.add">Add to Discord</span></a>
           <a class="btn btn--ghost js-support" href="https://discord.gg/4kYw2WUbNN" data-i18n="cta.support">Join support server</a>
         </div>
       </div>
       <div class="music-scene" id="player">
-        <div class="music-deck" role="group" aria-label="Music player preview">
-          <div class="music-message"><i aria-hidden="true"></i><strong># music</strong><small>Player preview</small></div>
+        <div class="music-deck" dir="ltr" role="group" aria-label="Music player preview" data-i18n-aria-label="music.playerPreviewAria">
+          <div class="music-message"><i aria-hidden="true"></i><strong data-i18n="music.channel"># music</strong><small data-i18n="music.playerPreview">Player preview</small></div>
           <div class="music-embed">
             <img class="music-art" id="music-art" src="/assets/music/lofi-cover.webp" alt="" width="768" height="768" fetchpriority="high">
             <div class="music-console">
@@ -107,42 +108,42 @@
               <a id="music-artist" href="https://opengameart.org/content/chill-beats-collection" target="_blank" rel="noopener">HoliznaCC0</a>
             </div>
             <div class="music-player-meta">
-              <span><span id="music-station">Vozen Lofi</span> · <span id="music-state">Ready</span> · <span id="music-volume">50%</span></span>
+              <span><span id="music-station">Vozen Lofi</span> · <span id="music-state" data-i18n="music.stateReady">Ready</span> · <span id="music-volume">50%</span></span>
               <span id="music-time">0:00 / 0:18</span>
             </div>
             <div class="music-meter">
               <div class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <progress id="music-progress" max="1" value="0" aria-label="Preview progress"></progress>
+              <progress id="music-progress" max="1" value="0" aria-label="Preview progress" data-i18n-aria-label="music.progress"></progress>
             </div>
-          <div class="music-controls" role="group" aria-label="Playback controls">
-            <button id="music-quieter" type="button" aria-label="Decrease preview volume" title="Volume down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 12h6"></path></svg></button>
-            <button id="music-previous" type="button" aria-label="Previous station preview" title="Previous station"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6h2v12H5zm13 0L8 12l10 6z"></path></svg></button>
-            <button id="music-play" type="button" aria-label="Play preview">
+          <div class="music-controls" role="group" aria-label="Playback controls" data-i18n-aria-label="music.controls">
+            <button id="music-quieter" type="button" aria-label="Decrease preview volume" data-i18n-aria-label="music.quieter" title="Volume down" data-i18n-title="music.quieterTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 12h6"></path></svg></button>
+            <button id="music-previous" type="button" aria-label="Previous station preview" data-i18n-aria-label="music.previous" title="Previous station" data-i18n-title="music.previousTitle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6h2v12H5zm13 0L8 12l10 6z"></path></svg></button>
+            <button id="music-play" type="button" aria-label="Play preview" data-i18n-aria-label="music.play">
               <svg class="music-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
               <svg class="music-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"></path></svg>
             </button>
-            <button id="music-next" type="button" aria-label="Next station preview" title="Next station"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 6h2v12h-2zM6 6l10 6-10 6z"></path></svg></button>
-            <button id="music-louder" type="button" aria-label="Increase preview volume" title="Volume up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 12h6m-3-3v6"></path></svg></button>
+            <button id="music-next" type="button" aria-label="Next station preview" data-i18n-aria-label="music.next" title="Next station" data-i18n-title="music.nextTitle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 6h2v12h-2zM6 6l10 6-10 6z"></path></svg></button>
+            <button id="music-louder" type="button" aria-label="Increase preview volume" data-i18n-aria-label="music.louder" title="Volume up" data-i18n-title="music.louderTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 12h6m-3-3v6"></path></svg></button>
           </div>
-          <div class="music-controls music-controls--secondary" role="group" aria-label="More player controls">
-            <button id="music-like" type="button" aria-label="Like or unlike preview track" title="Like track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 4.5 13.5C-1 8 6.5 2 12 7c5.5-5 13 1 7.5 6.5Z"></path></svg></button>
-            <button id="music-loop" type="button" aria-label="Repeat current preview" aria-pressed="false" title="Repeat track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"></path></svg><span aria-hidden="true">1</span></button>
-            <button id="music-leave" type="button" aria-label="Leave preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"></path></svg>Leave</button>
+          <div class="music-controls music-controls--secondary" role="group" aria-label="More player controls" data-i18n-aria-label="music.moreControls">
+            <button id="music-like" type="button" aria-label="Like or unlike preview track" data-i18n-aria-label="music.like" title="Like track" data-i18n-title="music.likeTitle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 4.5 13.5C-1 8 6.5 2 12 7c5.5-5 13 1 7.5 6.5Z"></path></svg></button>
+            <button id="music-loop" type="button" aria-label="Repeat current preview" data-i18n-aria-label="music.loop" aria-pressed="false" title="Repeat track" data-i18n-title="music.loopTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"></path></svg><span aria-hidden="true">1</span></button>
+            <button id="music-leave" type="button" aria-label="Leave preview" data-i18n-aria-label="music.leaveAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"></path></svg><span data-i18n="music.leave">Leave</span></button>
           </div>
             </div>
           </div>
-          <p class="music-feedback" id="music-feedback" role="status"></p>
-          <p class="music-error" id="music-error" role="status"></p>
+          <p class="music-feedback" id="music-feedback" dir="auto" role="status"></p>
+          <p class="music-error" id="music-error" dir="auto" role="status"></p>
           <audio id="music-audio" preload="none" src="/assets/music/lofi.mp3"></audio>
         </div>
       </div>
     </section>
     <section class="music-wrap music-stations" id="stations" aria-labelledby="stations-title">
         <div class="music-station-heading">
-          <h2 id="stations-title">Try a station</h2>
-          <a href="#music-play">Player <span aria-hidden="true">↑</span></a>
+          <h2 id="stations-title" data-i18n="music.stationsTitle">Try a station</h2>
+          <a href="#music-play"><span data-i18n="music.player">Player</span> <span aria-hidden="true">↑</span></a>
         </div>
-      <div class="music-station-grid" id="music-stations-track" role="group" aria-label="Station previews">
+      <div class="music-station-grid" id="music-stations-track" dir="ltr" role="group" aria-label="Station previews" data-i18n-aria-label="music.stationPreviews">
         <button type="button" class="music-station" aria-pressed="true" data-station="lofi" data-title="Families" data-artist="HoliznaCC0" data-source="https://opengameart.org/content/chill-beats-collection">
           <img src="/assets/music/lofi.webp" width="72" height="72" alt=""><span>Lofi</span>
         </button>
@@ -192,69 +193,69 @@
           <img src="/assets/music/bossa-nova.webp" width="640" height="640" alt=""><span>Bossa Nova</span>
         </button>
       </div>
-      <div class="music-station-navigation" role="group" aria-label="Browse stations">
-        <button type="button" id="music-stations-previous" aria-label="Previous stations" aria-controls="music-stations-track"><span aria-hidden="true">←</span></button>
+      <div class="music-station-navigation" dir="ltr" role="group" aria-label="Browse stations" data-i18n-aria-label="music.browseStations">
+        <button type="button" id="music-stations-previous" aria-label="Previous stations" data-i18n-aria-label="music.previousStations" aria-controls="music-stations-track"><span aria-hidden="true">←</span></button>
         <span class="music-station-assistive" id="music-stations-position" aria-live="polite" aria-atomic="true"></span>
-        <button type="button" id="music-stations-next" aria-label="Next stations" aria-controls="music-stations-track"><span aria-hidden="true">→</span></button>
-        <button type="button" class="music-station-assistive" id="music-stations-rotation" aria-label="Pause automatic station browsing" aria-controls="music-stations-track"><span aria-hidden="true">Ⅱ</span></button>
+        <button type="button" id="music-stations-next" aria-label="Next stations" data-i18n-aria-label="music.nextStations" aria-controls="music-stations-track"><span aria-hidden="true">→</span></button>
+        <button type="button" class="music-station-assistive" id="music-stations-rotation" aria-label="Pause automatic station browsing" data-i18n-aria-label="music.pauseRotation" aria-controls="music-stations-track"><span aria-hidden="true">Ⅱ</span></button>
       </div>
     </section>
 
-    <section class="music-wrap product-stats" aria-label="Vozen Music at a glance">
-      <div><b data-count-to="16">16</b><span>Stations</span></div>
-      <div><b class="product-stats__time" data-count-to="771" data-count-format="duration">12h 51m</b><span>Music time</span></div>
-      <div><b data-count-to="3">3</b><span>Setup steps</span></div>
-      <div><b class="product-stats__free">∞</b><span>Core free forever</span></div>
+    <section class="music-wrap product-stats" aria-label="Vozen Music at a glance" data-i18n-aria-label="music.statsAria">
+      <div><b data-count-to="16">16</b><span data-i18n="music.statStations">Stations</span></div>
+      <div><b class="product-stats__time" data-count-to="771" data-count-format="duration">12h 51m</b><span data-i18n="music.statTime">Music time</span></div>
+      <div><b data-count-to="3">3</b><span data-i18n="stat.setupSteps">Setup steps</span></div>
+      <div><b class="product-stats__free">∞</b><span data-i18n="music.statFree">Core free forever</span></div>
     </section>
 
     <section class="music-wrap music-features" id="features" aria-labelledby="music-features-title">
-      <h2 id="music-features-title">Made for your voice channel</h2>
+      <h2 id="music-features-title" data-i18n="music.featuresTitle">Made for your voice channel</h2>
       <div class="music-feature-grid">
         <article class="music-feature">
           <div class="music-feature-art music-feature-art--radio" aria-hidden="true"><img src="/assets/music/lofi.webp" alt="" loading="lazy" width="64" height="64"><img src="/assets/music/jazz.webp" alt="" loading="lazy" width="64" height="64"><img src="/assets/music/piano.webp" alt="" loading="lazy" width="64" height="64"></div>
-          <h3>Curated stations</h3><p>Choose a station and listen together.</p>
+          <h3 data-i18n="music.curatedTitle">Curated stations</h3><p data-i18n="music.curatedText">Choose a station and listen together.</p>
         </article>
         <article class="music-feature">
           <div class="music-feature-art" aria-hidden="true"><span class="music-feature-key">⏮</span><span class="music-feature-key music-feature-key--active">Ⅱ</span><span class="music-feature-key">↻ 1</span></div>
-          <h3>One shared player</h3><p>Pause or repeat from the Discord player.</p>
+          <h3 data-i18n="music.sharedTitle">One shared player</h3><p data-i18n="music.sharedText">Pause or repeat from the Discord player.</p>
         </article>
         <article class="music-feature">
-          <div class="music-feature-art" aria-hidden="true"><span class="music-feature-heart">♥</span><span class="music-feature-chip">Saved for you</span></div>
-          <h3>Private likes</h3><p>Save a track without posting in the channel.</p>
+          <div class="music-feature-art" aria-hidden="true"><span class="music-feature-heart">♥</span><span class="music-feature-chip" data-i18n="music.savedForYou">Saved for you</span></div>
+          <h3 data-i18n="music.likesTitle">Private likes</h3><p data-i18n="music.likesText">Save a track without posting in the channel.</p>
         </article>
         <article class="music-feature">
           <div class="music-feature-art" aria-hidden="true"><span class="music-feature-chip">Lofi</span><span class="music-feature-arrow">→</span><span class="music-feature-chip music-feature-chip--active">Jazz</span></div>
-          <h3>Switch it up <small>Plus</small></h3><p>Skip tracks and switch stations with fewer limits.</p>
+          <h3><span data-i18n="music.switchTitle">Switch it up</span> <small>Plus</small></h3><p data-i18n="music.switchText">Skip tracks and switch stations with fewer limits.</p>
         </article>
         <article class="music-feature">
           <div class="music-feature-art" aria-hidden="true"><span class="music-feature-key music-feature-key--gold">♫</span><span class="music-feature-chip">My Station</span></div>
-          <h3>Your server’s station <small>Premium</small></h3><p>Build a station for your community.</p>
+          <h3><span data-i18n="music.ownTitle">Your server’s station</span> <small>Premium</small></h3><p data-i18n="music.ownText">Build a station for your community.</p>
         </article>
         <article class="music-feature">
           <div class="music-feature-art" aria-hidden="true"><span class="music-feature-key">−</span><span class="music-feature-level"></span><span class="music-feature-key">+</span></div>
-          <h3>Sound for the whole call <small>Premium</small></h3><p>Adjust the shared volume and set a fixed voice channel.</p>
+          <h3><span data-i18n="music.volumeTitle">Sound for the whole call</span> <small>Premium</small></h3><p data-i18n="music.volumeText">Adjust the shared volume and set a fixed voice channel.</p>
         </article>
       </div>
     </section>
 
     <section class="music-wrap music-start" id="setup" aria-labelledby="music-start-title">
-      <h2 id="music-start-title">Start in three steps</h2>
+      <h2 id="music-start-title" data-i18n="music.startTitle">Start in three steps</h2>
       <ol>
-        <li><div class="music-step-art" aria-hidden="true"><svg viewBox="0 0 32 32" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h5l7-6v20l-7-6H5zM22 11a7 7 0 0 1 0 10m4-14a12 12 0 0 1 0 18"></path></svg><span class="music-step-channel">Lounge</span></div><strong><span>1</span> Join a voice channel</strong></li>
-        <li><div class="music-step-art"><code>/play</code><img src="/assets/music/lofi.webp" alt="" width="34" height="34" loading="lazy"></div><strong><span>2</span> Pick a station</strong></li>
-        <li><div class="music-step-art"><code>/panel</code><span class="music-feature-key music-feature-key--active" aria-hidden="true">▶</span></div><strong><span>3</span> Open the player</strong></li>
+        <li><div class="music-step-art" aria-hidden="true"><svg viewBox="0 0 32 32" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h5l7-6v20l-7-6H5zM22 11a7 7 0 0 1 0 10m4-14a12 12 0 0 1 0 18"></path></svg><span class="music-step-channel" data-i18n="music.stepChannel">Lounge</span></div><strong><span>1</span> <span data-i18n="music.step1">Join a voice channel</span></strong></li>
+        <li><div class="music-step-art"><code>/play</code><img src="/assets/music/lofi.webp" alt="" width="34" height="34" loading="lazy"></div><strong><span>2</span> <span data-i18n="music.step2">Pick a station</span></strong></li>
+        <li><div class="music-step-art"><code>/panel</code><span class="music-feature-key music-feature-key--active" aria-hidden="true">▶</span></div><strong><span>3</span> <span data-i18n="music.step3">Open the player</span></strong></li>
       </ol>
     </section>
 
     <section class="music-wrap music-plans plan-preview" id="plans" aria-labelledby="music-plans-title">
       <header class="head">
-        <h2 id="music-plans-title">Vozen plans for Music</h2>
-        <p>Preview of Music benefits. Payments are not available here.</p>
+        <h2 id="music-plans-title" data-i18n="music.plansTitle">Vozen plans for Music</h2>
+        <p><span data-i18n="music.plansText">Compare what each plan adds to Music. Subscribe on the</span> <a href="/premium#plans"><span data-i18n="music.plansLink">Premium page</span></a>.</p>
       </header>
       <div class="price-toolbar">
-        <div class="bill-toggle" role="group" aria-label="Billing period">
-          <button type="button" class="bill-toggle__btn is-active" data-bill="month" aria-pressed="true">Monthly</button>
-          <button type="button" class="bill-toggle__btn" data-bill="year" aria-pressed="false">Yearly</button>
+        <div class="bill-toggle" role="group" aria-label="Billing period" data-i18n-aria-label="price.billingPeriod">
+          <button type="button" class="bill-toggle__btn is-active" data-bill="month" aria-pressed="true" data-i18n="price.billMonthly">Monthly</button>
+          <button type="button" class="bill-toggle__btn" data-bill="year" aria-pressed="false" data-i18n="price.billYearly">Yearly</button>
         </div>
       </div>
       <div class="bundle-ribbon" role="note">
@@ -266,88 +267,93 @@
       </div>
       <div class="pricing">
         <article class="price-card price-card--free">
-          <h3>Free</h3>
-          <p class="price-card__pitch">Music for your calls. No card, no trial.</p>
-          <div class="price-card__price"><span class="price-line"><b><span class="amt">€0</span></b></span><span class="per">forever</span></div>
+          <h3 data-i18n="price.free.name">Free</h3>
+          <p class="price-card__pitch" data-i18n="music.freePitch">Music for your calls. No card, no trial.</p>
+          <div class="price-card__price"><span class="price-line"><b><span class="amt">€0</span></b></span><span class="per" data-i18n="price.free.per">forever</span></div>
           <ul class="ticks price-card__highlights">
-            <li>Curated music stations</li>
-            <li>Start a station with <code>/play</code></li>
-            <li>Shared player with <code>/panel</code></li>
-            <li>Save tracks with private likes</li>
+            <li data-i18n="music.curatedMusic">Curated music stations</li>
+            <li data-i18n="music.startWithPlay">Start a station with <code>/play</code></li>
+            <li data-i18n="music.sharedPanel">Shared player with <code>/panel</code></li>
+            <li data-i18n="music.saveTracks">Save tracks with private likes</li>
           </ul>
-          <a class="price-card__buy price-card__buy--free" href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3165184&amp;integration_type=0">Add to Discord</a>
+          <a class="price-card__buy price-card__buy--free" href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3197952&amp;integration_type=0" data-i18n="cta.add">Add to Discord</a>
         </article>
         <div class="paid-plans">
           <article class="price-card price-card--plus">
             <h3>Vozen Plus</h3>
-            <p class="price-card__pitch">Personal playback perks, wherever you listen.<small class="price-card__products">Music + TTS.</small></p>
+            <p class="price-card__pitch"><span data-i18n="music.plusPitch">Personal playback perks, wherever you listen.</span><small class="price-card__products">Music + TTS.</small></p>
             <div class="price-card__price" aria-live="polite">
               <span class="price-line"><s class="was was--m" data-discount="−50%">€3.99</s><s class="was was--y">€37.99</s><b><span class="amt amt--m">€1.99</span><span class="amt amt--y">€18.99</span></b></span>
-              <span class="per per--m">/ month · per user</span><span class="per per--y">/ year · per user</span>
+              <span class="per per--m" data-i18n="price.plus.per">/ month · per user</span><span class="per per--y" data-i18n="price.plus.perYear">/ year · per user</span>
             </div>
             <ul class="ticks price-card__highlights">
-              <li>Everything in Free</li>
-              <li>Skip tracks with your account</li>
-              <li>Switch stations without the free daily limit</li>
-              <li>Shorter wait between station changes</li>
+              <li data-i18n="price.includesFree">Everything in Free</li>
+              <li data-i18n="music.plusSkip">Skip tracks with your account</li>
+              <li data-i18n="music.plusSwitch">Switch stations without the free daily limit</li>
+              <li data-i18n="music.shorterWait">Shorter wait between station changes</li>
             </ul>
-            <a class="price-card__buy" href="/premium#plans">View Plus</a>
+            <a class="price-card__buy" href="/premium#plans" data-i18n="price.viewPlus">View Plus</a>
           </article>
           <article class="price-card price-card--pro">
             <h3>Vozen Premium</h3>
             <p class="price-card__pitch"><span class="price-card__audience" data-i18n="price.pro.audience">Premium for every member of your servers.</span><small class="price-card__products" data-i18n="price.pro.pitchMusic">Music + TTS + Helper.</small></p>
-            <div class="seat-toggle" role="group" aria-label="Servers per subscription">
-              <button type="button" class="seat-toggle__btn is-active" data-seats="2" aria-pressed="true">2 servers</button>
-              <button type="button" class="seat-toggle__btn" data-seats="5" aria-pressed="false">5 servers</button>
+            <div class="seat-toggle" role="group" aria-label="Servers per subscription" data-i18n-aria-label="price.serversPerSubscription">
+              <button type="button" class="seat-toggle__btn is-active" data-seats="2" aria-pressed="true" data-i18n="price.pro.seats2">2 servers</button>
+              <button type="button" class="seat-toggle__btn" data-seats="5" aria-pressed="false" data-i18n="price.pro.seats5">5 servers</button>
             </div>
             <div class="price-card__price" aria-live="polite">
-              <span class="price-line"><s class="was was--m was--s2" data-discount="−50%">€7.99</s><s class="was was--m was--s5" data-discount="−50%">€15.99</s><s class="was was--y was--s2">€66.99</s><s class="was was--y was--s5">€133.99</s><b><span class="amt amt--m amt--s2">€3.99</span><span class="amt amt--m amt--s5">€7.99</span><span class="amt amt--y amt--s2">€37.99</span><span class="amt amt--y amt--s5">€70.99</span></b></span>
-              <span class="per per--m per--s2">/ month · 2 servers</span><span class="per per--m per--s5">/ month · 5 servers</span>
-              <span class="per per--y per--s2">/ year · 2 servers</span><span class="per per--y per--s5">/ year · 5 servers</span>
+              <span class="price-line"><s class="was was--m was--s2" data-discount="−43%">€6.99</s><s class="was was--m was--s5" data-discount="−47%">€14.99</s><s class="was was--y was--s2">€66.99</s><s class="was was--y was--s5">€133.99</s><b><span class="amt amt--m amt--s2">€3.99</span><span class="amt amt--m amt--s5">€7.99</span><span class="amt amt--y amt--s2">€37.99</span><span class="amt amt--y amt--s5">€70.99</span></b></span>
+              <span class="per per--m per--s2" data-i18n="price.pro.per">/ month · 2 servers</span><span class="per per--m per--s5" data-i18n="price.max.per">/ month · 5 servers</span>
+              <span class="per per--y per--s2" data-i18n="price.pro.perYear">/ year · 2 servers</span><span class="per per--y per--s5" data-i18n="price.max.perYear">/ year · 5 servers</span>
             </div>
             <ul class="ticks ticks--amber price-card__highlights">
-              <li>Playback perks for everyone in selected servers</li>
-              <li>Build a server station with My Station</li>
-              <li>Choose a fixed voice channel</li>
-              <li>Control the call volume</li>
-              <li>Better audio quality</li>
+              <li data-i18n="music.everyone">Playback perks for everyone in selected servers</li>
+              <li data-i18n="music.premiumStation">Build a server station with My Station</li>
+              <li data-i18n="music.premiumChannel">Choose a fixed voice channel</li>
+              <li data-i18n="music.premiumVolume">Control the call volume</li>
+              <li data-i18n="music.betterAudio">Better audio quality</li>
             </ul>
-            <a class="price-card__buy price-card__buy--pro" href="/premium#plans">View Premium</a>
+            <a class="price-card__buy price-card__buy--pro" href="/premium#plans" data-i18n="price.viewPremium">View Premium</a>
           </article>
         </div>
       </div>
       <details class="plan-full-comparison">
-        <summary>Compare all Free, Plus &amp; Premium features</summary>
+        <summary data-i18n="price.compareAll">Compare all Free, Plus &amp; Premium features</summary>
         <section class="plan-comparison" aria-labelledby="music-comparison-title">
           <div class="plan-comparison__head">
             <div>
-              <h3 id="music-comparison-title">See every difference</h3>
-              <p>What each Music plan includes.</p>
+              <h3 id="music-comparison-title" data-i18n="price.compare.title">See every difference</h3>
+              <p data-i18n="music.compareText">What each Music plan includes.</p>
             </div>
           </div>
-          <div class="plan-table-wrap" tabindex="0" role="region" aria-label="Music plan comparison">
+          <div class="plan-table-wrap" tabindex="0" role="region" aria-label="Music plan comparison" data-i18n-aria-label="music.compareAria">
             <table class="plan-table" role="table">
               <thead>
                 <tr role="row">
-                  <th scope="col" role="columnheader">Features</th>
-                  <th scope="col" role="columnheader">Free</th>
+                  <th scope="col" role="columnheader" data-i18n="nav.features">Features</th>
+                  <th scope="col" role="columnheader" data-i18n="price.free.name">Free</th>
                   <th scope="col" role="columnheader">Vozen Plus</th>
                   <th scope="col" role="columnheader">Vozen Premium</th>
                 </tr>
               </thead>
               <tbody>
-                <tr role="row"><th scope="row" role="rowheader">Curated music stations</th><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Play a station with <code>/play</code></th><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Shared player with <code>/panel</code></th><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Private track likes</th><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row" class="group-b"><th scope="row" role="rowheader">Skip tracks</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">No daily limit on station changes</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Shorter wait between station changes</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Better audio quality</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has" aria-label="Included">✓</td><td role="cell" class="has" aria-label="Included">✓</td></tr>
-                <tr role="row" class="group-c"><th scope="row" role="rowheader">My Station: build a server station</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has has--premium" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Fixed voice channel</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has has--premium" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Call volume controls</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has has--premium" aria-label="Included">✓</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Playback perks for everyone in selected servers</th><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has-not" aria-label="Not included">—</td><td role="cell" class="has has--premium" aria-label="Included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.curatedMusic">Curated music stations</th><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.playWithPlay">Play a station with <code>/play</code></th><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.sharedPanel">Shared player with <code>/panel</code></th><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.privateLikes">Private track likes</th><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row" class="group-b"><th scope="row" role="rowheader" data-i18n="music.skipTracks">Skip tracks</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.noDailyLimit">No daily limit on station changes</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.shorterWait">Shorter wait between station changes</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.betterAudio">Better audio quality</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td><td role="cell" class="has" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row" class="group-c"><th scope="row" role="rowheader" data-i18n="music.myStationRow">My Station: build a server station</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.fixedChannel">Fixed voice channel</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.volumeControls">Call volume controls</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="price.musicAutoJoin">Auto-join a voice channel</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="price.musicDj">DJ roles and player lock</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="price.musicChannelRules">Voice and text channel rules</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="price.musicPlayer">Choose the default station and player messages</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="price.musicProfile">Custom Music avatar &amp; banner</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-i18n="music.everyone">Playback perks for everyone in selected servers</th><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has-not" aria-label="Not included" data-i18n-aria-label="helper.landing.notIncluded">—</td><td role="cell" class="has has--premium" aria-label="Included" data-i18n-aria-label="helper.landing.included">✓</td></tr>
               </tbody>
             </table>
           </div>
@@ -355,34 +361,34 @@
       </details>
     </section>
     <section class="product-faq" id="faq" aria-labelledby="music-faq-title">
-      <header class="product-faq__heading"><h2 id="music-faq-title">Questions, answered</h2></header>
+      <header class="product-faq__heading"><h2 id="music-faq-title" data-i18n="faq.title">Questions, answered</h2></header>
       <div class="faq">
         <details class="qa">
-          <summary class="qa__q">How do I start playing music?</summary>
-          <div class="qa__a"><p>Add Vozen Music, join a Discord voice channel and use <code>/play</code> to pick a station.</p></div>
+          <summary class="qa__q" data-i18n="music.faq.1.q">How do I start playing music?</summary>
+          <div class="qa__a"><p data-i18n="music.faq.1.a">Add Vozen Music, join a Discord voice channel and use <code>/play</code> to pick a station.</p></div>
         </details>
         <details class="qa">
-          <summary class="qa__q">How do I open the player?</summary>
-          <div class="qa__a"><p>Use <code>/panel</code> to open the Discord player. Use its controls to pause, repeat or leave the call.</p></div>
+          <summary class="qa__q" data-i18n="music.faq.2.q">How do I open the player?</summary>
+          <div class="qa__a"><p data-i18n="music.faq.2.a">Use <code>/panel</code> to open the Discord player. Use its controls to pause, repeat or leave the call.</p></div>
         </details>
         <details class="qa">
-          <summary class="qa__q">Can I listen for free?</summary>
-          <div class="qa__a"><p>Yes. The curated stations and shared player are free. Use <code>/station</code> to switch to another station.</p></div>
+          <summary class="qa__q" data-i18n="music.faq.3.q">Can I listen for free?</summary>
+          <div class="qa__a"><p data-i18n="music.faq.3.a">Yes. The curated stations and shared player are free. Use <code>/station</code> to switch to another station.</p></div>
         </details>
         <details class="qa">
-          <summary class="qa__q">Can others see my likes?</summary>
-          <div class="qa__a"><p>No. The confirmation is only shown to you. Press the heart again to remove your like.</p></div>
+          <summary class="qa__q" data-i18n="music.faq.4.q">Can others see my likes?</summary>
+          <div class="qa__a"><p data-i18n="music.faq.4.a">No. The confirmation is only shown to you. Press the heart again to remove your like.</p></div>
         </details>
         <details class="qa">
-          <summary class="qa__q">What do Plus and Premium unlock?</summary>
-          <div class="qa__a"><p>Plus gives you track skipping and fewer station limits. Premium extends playback perks to selected servers and adds My Station and shared volume controls.</p></div>
+          <summary class="qa__q" data-i18n="music.faq.5.q">What do Plus and Premium unlock?</summary>
+          <div class="qa__a"><p data-i18n="music.faq.5.a">Plus gives you track skipping and fewer station limits. Premium extends playback perks to selected servers and adds My Station and shared volume controls.</p></div>
         </details>
       </div>
     </section>
   <section class="product-finale" id="get-started" aria-labelledby="product-finale-title">
  <img class="product-finale__icon" src="/assets/music/avatar.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
  <div class="product-finale__copy"><span class="product-finale__name">Vozen Music</span><h2 class="product-finale__title" id="product-finale-title" data-i18n="finale.musicTitle">Give your calls a soundtrack</h2></div>
- <div class="product-finale__action"><a class="btn btn--primary btn--discord-cta product-finale__button " href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3165184&amp;integration_type=0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+ <div class="product-finale__action"><a class="btn btn--primary btn--discord-cta product-finale__button " href="https://discord.com/oauth2/authorize?client_id=1564573935234973817&amp;scope=bot%20applications.commands&amp;permissions=3197952&amp;integration_type=0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
                   <path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.24.48a17.6 17.6 0 0 1 4.16 1.3 15 15 0 0 0-11.06 0A17.6 17.6 0 0 1 12.63 3.5L12.4 3A19 19 0 0 0 7.7 4.4C4.8 8.7 4 13 4.2 17.2A19 19 0 0 0 9.9 20l.4-.6a12 12 0 0 1-1.9-.9c.16-.12.32-.24.47-.37a13.6 13.6 0 0 0 11.6 0c.15.13.3.25.47.37-.6.36-1.24.66-1.9.9l.4.6a19 19 0 0 0 5.7-2.8c.28-4.9-.76-9.16-3.36-12.8ZM9.7 14.7c-1.1 0-2-1-2-2.3 0-1.24.88-2.28 2-2.28s2.02 1.04 2 2.28c0 1.26-.9 2.3-2 2.3Zm4.6 0c-1.1 0-2-1-2-2.3 0-1.24.88-2.28 2-2.28s2.02 1.04 2 2.28c0 1.26-.88 2.3-2 2.3Z"></path>
                 </svg><span data-i18n="cta.add">Add to Discord</span></a><p class="product-finale__note" data-i18n="finale.freeNote">Free core. No credit card.</p></div>
 </section>

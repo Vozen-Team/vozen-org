@@ -11,6 +11,10 @@
     "ar": "الحساب",
     "zh": "帳號"
   },
+  "Account or channel not found. Check the name or ID.": {
+    "ar": "لم يُعثر على الحساب أو القناة. تحقق من الاسم أو المعرّف.",
+    "zh": "找不到帳號或頻道。請檢查名稱或 ID。"
+  },
   "Actions before containment": {
     "ar": "الإجراءات قبل الاحتواء",
     "zh": "啟動圍堵前的操作次數"
@@ -26,6 +30,10 @@
   "Alerts you when a new podcast episode is published.": {
     "ar": "ينبّهك عند نشر حلقة بودكاست جديدة.",
     "zh": "發布新的 Podcast 單集時通知你。"
+  },
+  "All features": {
+    "ar": "كل الميزات",
+    "zh": "所有功能"
   },
   "All settings for this server.": {
     "ar": "جميع إعدادات هذا الخادم.",
@@ -46,6 +54,14 @@
   "Announcement timezone": {
     "ar": "المنطقة الزمنية للإعلانات",
     "zh": "公告時區"
+  },
+  "Announcements, Events, News": {
+    "ar": "الإعلانات, الفعاليات, الأخبار",
+    "zh": "公告, 活動, 新聞"
+  },
+  "Anti-spam was saved, but anti-raid was not.": {
+    "ar": "تم حفظ مكافحة الرسائل المزعجة، لكن لم يتم حفظ مكافحة الغارات.",
+    "zh": "反垃圾訊息已儲存，但反突襲未儲存。"
   },
   "Append the dashboard URL for server managers.": {
     "ar": "إضافة رابط لوحة التحكم لمديري الخادم.",
@@ -231,9 +247,33 @@
     "ar": "تحقق من اتصالك وحاول مجددًا.",
     "zh": "請檢查連線後再試一次。"
   },
+  "Choose a channel that still exists in this server.": {
+    "ar": "اختر قناة لا تزال موجودة في هذا الخادم.",
+    "zh": "請選擇此伺服器中仍存在的頻道。"
+  },
+  "Choose a role below your highest role and below Helper’s highest role.": {
+    "ar": "اختر دورًا أدنى من أعلى دور لديك ومن أعلى دور لـ Helper.",
+    "zh": "請選擇低於你最高身分組，也低於 Helper 最高身分組的身分組。"
+  },
+  "Choose a role other than @everyone.": {
+    "ar": "اختر دورًا غير ‎@everyone.",
+    "zh": "請選擇 @everyone 以外的身分組。"
+  },
+  "Choose a role that still exists in this server.": {
+    "ar": "اختر دورًا لا يزال موجودًا في هذا الخادم.",
+    "zh": "請選擇此伺服器中仍存在的身分組。"
+  },
+  "Choose a value between {min} and {max}.": {
+    "ar": "اختر قيمة بين {min} و{max}.",
+    "zh": "請選擇 {min} 到 {max} 之間的數值。"
+  },
   "Choose an existing channel or create one below.": {
     "ar": "اختر قناة موجودة أو أنشئ واحدة أدناه.",
     "zh": "選擇現有頻道，或在下方建立新頻道。"
+  },
+  "Choose between one and five roles.": {
+    "ar": "اختر من دور واحد إلى خمسة أدوار.",
+    "zh": "請選擇一到五個身分組。"
   },
   "Choose curated backgrounds and colours for the XP card rendered by /rank.": {
     "ar": "اختر خلفيات وألوانًا منتقاة لبطاقة XP التي يعرضها /rank.",
@@ -383,6 +423,10 @@
     "ar": "اربط مشغّلًا ذا حدود برد معتمد دون برمجة.",
     "zh": "將有限制的觸發條件連結至已核准的回覆，無須寫程式。"
   },
+  "Connect the TikTok account again.": {
+    "ar": "اربط حساب TikTok مجددًا.",
+    "zh": "請重新連結 TikTok 帳號。"
+  },
   "Connect the account that publishes the videos": {
     "ar": "اربط الحساب الذي ينشر الفيديوهات",
     "zh": "連結發布影片的帳號"
@@ -402,6 +446,10 @@
   "Control how many members appear in the XP leaderboard.": {
     "ar": "حدّد عدد الأعضاء الظاهرين في ترتيب XP.",
     "zh": "設定 XP 排行榜顯示的成員人數。"
+  },
+  "Control how members view and erase their own data.": {
+    "ar": "تحكّم في كيفية اطلاع الأعضاء على بياناتهم الخاصة ومحوها.",
+    "zh": "控制成員如何檢視與刪除自己的資料。"
   },
   "Control submission frequency and give staff a private notification channel.": {
     "ar": "اضبط وتيرة تقديم الطلبات وخصص للفريق قناة إشعارات خاصة.",
@@ -443,6 +491,26 @@
     "ar": "تعذّر التحقق من اتصال TikTok.",
     "zh": "無法檢查 TikTok 連線。"
   },
+  "Could not check the plan of this server. Try again in a moment.": {
+    "ar": "تعذّر التحقق من خطة هذا الخادم. حاول مجددًا بعد قليل.",
+    "zh": "無法確認此伺服器的方案。請稍後再試。"
+  },
+  "Could not load the current settings. Nothing was changed.": {
+    "ar": "تعذّر تحميل الإعدادات الحالية. لم يتم تغيير أي شيء.",
+    "zh": "無法載入目前的設定。沒有任何變更。"
+  },
+  "Could not load the guided setup": {
+    "ar": "تعذّر تحميل الإعداد الموجّه",
+    "zh": "無法載入引導式設定"
+  },
+  "Could not load the level card. Reload the page before changing the card.": {
+    "ar": "تعذّر تحميل بطاقة المستوى. أعد تحميل الصفحة قبل تغيير البطاقة.",
+    "zh": "無法載入等級卡片。變更卡片前請重新載入頁面。"
+  },
+  "Could not read this feed. Check the address and try again.": {
+    "ar": "تعذّرت قراءة هذه الخلاصة. تحقق من العنوان وحاول مجددًا.",
+    "zh": "無法讀取此摘要。請檢查網址後再試一次。"
+  },
   "Could not remove the TikTok connection.": {
     "ar": "تعذّر إلغاء ربط TikTok.",
     "zh": "無法解除 TikTok 連結。"
@@ -451,9 +519,17 @@
     "ar": "تعذّر الحفظ. لا تزال تغييراتك في هذا النموذج.",
     "zh": "無法儲存。你的變更仍保留在此表單中。"
   },
+  "Could not send the YouTube test. Check the channel ID and the server credentials.": {
+    "ar": "تعذّر إرسال اختبار YouTube. تحقّق من معرّف القناة وبيانات اعتماد الخادم.",
+    "zh": "無法傳送 YouTube 測試。請檢查頻道 ID 與伺服器憑證。"
+  },
   "Could not start TikTok authorization.": {
     "ar": "تعذّر بدء تفويض TikTok.",
     "zh": "無法開始 TikTok 授權。"
+  },
+  "Could not turn this feature off. Try again.": {
+    "ar": "تعذّر إيقاف هذه الميزة. حاول مجددًا.",
+    "zh": "無法關閉此功能。請再試一次。"
   },
   "Create bounded messages with a Discord-like preview.": {
     "ar": "أنشئ رسائل ضمن حدود مع معاينة شبيهة بـ Discord.",
@@ -530,6 +606,10 @@
   "Current plan": {
     "ar": "الخطة الحالية",
     "zh": "目前方案"
+  },
+  "Custom XP cards": {
+    "ar": "بطاقات XP مخصصة",
+    "zh": "自訂 XP 卡片"
   },
   "Custom command behaviour": {
     "ar": "سلوك الأوامر المخصصة",
@@ -627,6 +707,10 @@
     "ar": "رسالة خاصة",
     "zh": "私訊"
   },
+  "Discard my changes": {
+    "ar": "تجاهل تغييراتي",
+    "zh": "捨棄我的變更"
+  },
   "Disconnect TikTok": {
     "ar": "إلغاء ربط TikTok",
     "zh": "解除 TikTok 連結"
@@ -642,6 +726,14 @@
   "Discord channel ID": {
     "ar": "معرّف قناة Discord",
     "zh": "Discord 頻道 ID"
+  },
+  "Discord is not responding. Try again in a moment.": {
+    "ar": "لا يستجيب Discord. حاول مجددًا بعد قليل.",
+    "zh": "Discord 沒有回應。請稍後再試。"
+  },
+  "Discord refused this action. Check the channel and Helper’s permissions.": {
+    "ar": "رفض Discord هذا الإجراء. تحقق من القناة وصلاحيات Helper.",
+    "zh": "Discord 拒絕了此操作。請檢查頻道與 Helper 權限。"
   },
   "ERC-1155": {
     "ar": "ERC-1155",
@@ -674,6 +766,14 @@
   "Enchanted Forest": {
     "ar": "الغابة المسحورة",
     "zh": "魔法森林"
+  },
+  "Enter a full address that starts with http:// or https://.": {
+    "ar": "أدخل عنوانًا كاملًا يبدأ بـ http:// أو https://.",
+    "zh": "請輸入以 http:// 或 https:// 開頭的完整網址。"
+  },
+  "Enter a whole number.": {
+    "ar": "أدخل عددًا صحيحًا.",
+    "zh": "請輸入整數。"
   },
   "Enter the Twitch channel name and validate it through the official API before publishing.": {
     "ar": "أدخل اسم قناة Twitch وتحقق منه عبر API الرسمية قبل النشر.",
@@ -715,6 +815,10 @@
     "ar": "استكشاف القنوات",
     "zh": "探索頻道"
   },
+  "Fill in this field.": {
+    "ar": "املأ هذا الحقل.",
+    "zh": "請填寫此欄位。"
+  },
   "Filter new accounts before granting full access.": {
     "ar": "افحص الحسابات الجديدة قبل منحها الوصول الكامل.",
     "zh": "授予完整存取權前先篩選新帳號。"
@@ -746,6 +850,10 @@
   "Frost Citadel": {
     "ar": "قلعة الصقيع",
     "zh": "冰霜城堡"
+  },
+  "Gaming, Music, Art, Movies": {
+    "ar": "الألعاب, الموسيقى, الفن, الأفلام",
+    "zh": "遊戲, 音樂, 藝術, 電影"
   },
   "Give new members a safer, explainable entry path.": {
     "ar": "وفّر للأعضاء الجدد مسار دخول أكثر أمانًا وواضح الأسباب.",
@@ -811,9 +919,17 @@
     "ar": "هوية Helper",
     "zh": "Helper 身分設定"
   },
+  "Helper needs this Discord permission: {permission}.": {
+    "ar": "يحتاج Helper إلى صلاحية Discord هذه: {permission}.",
+    "zh": "Helper 需要這項 Discord 權限：{permission}。"
+  },
   "Helper posts the reason and decision mode here.": {
     "ar": "ينشر Helper السبب ووضع اتخاذ القرار هنا.",
     "zh": "Helper 會在這裡發布原因與決策模式。"
+  },
+  "Helper was added to {server}.": {
+    "ar": "تمت إضافة Helper إلى {server}.",
+    "zh": "Helper 已加入 {server}。"
   },
   "Helps members avoid missing the start.": {
     "ar": "يساعد الأعضاء على عدم تفويت البداية.",
@@ -1055,6 +1171,10 @@
     "ar": "قناة العداد المباشر (اختياري)",
     "zh": "即時計數頻道（選填）"
   },
+  "Loading the current settings…": {
+    "ar": "جارٍ تحميل الإعدادات الحالية…",
+    "zh": "正在載入目前的設定…"
+  },
   "Longer generated replies are rejected before they can be sent.": {
     "ar": "تُرفض الردود المولّدة الأطول قبل إرسالها.",
     "zh": "超過長度限制的產生回覆會在傳送前被拒絕。"
@@ -1070,6 +1190,10 @@
   "Manage an auditable points economy with bounded rewards.": {
     "ar": "أدر اقتصاد نقاط قابلًا للتدقيق بمكافآت ضمن حدود.",
     "zh": "管理可稽核、獎勵有上限的點數經濟。"
+  },
+  "Maximum XP cannot be lower than minimum XP.": {
+    "ar": "لا يمكن أن يكون الحد الأقصى لـ XP أقل من الحد الأدنى.",
+    "zh": "最高 XP 不能低於最低 XP。"
   },
   "Maximum XP per message": {
     "ar": "الحد الأقصى لـ XP لكل رسالة",
@@ -1191,6 +1315,10 @@
     "ar": "بلا رتبة تلقائية",
     "zh": "不自動指派身分組"
   },
+  "Nobody will be held during a raid yet. In “Join protection”, choose a Quarantine role below Helper’s highest role and set the action to Quarantine. Until then, Helper only sends alerts.": {
+    "ar": "حاليًا لن يُحتجز أحد أثناء الغارة. في «حماية الانضمام»، اختر دور الحجر على أن يكون أدنى من أعلى دور لدى Helper، واختر الإجراء «حجر». حتى ذلك الحين، يرسل Helper تنبيهات فقط.",
+    "zh": "目前發生突襲時不會攔下任何人。請在「加入防護」中選擇低於 Helper 最高身分組的隔離身分組，並將動作設為「隔離」。在此之前，Helper 只會傳送警示。"
+  },
   "Notified when a ticket opens and can manage requests. Make the role mentionable or allow Helper to mention roles. Discord notification preferences still apply.": {
     "ar": "تتلقى إشعارًا عند فتح تذكرة ويمكنها إدارة الطلبات. اجعل الرتبة قابلة للإشارة أو اسمح لـ Helper بالإشارة إلى الرتب. تبقى تفضيلات إشعارات Discord سارية.",
     "zh": "開啟支援單時會收到通知，並可管理請求。請將身分組設為可提及，或允許 Helper 提及身分組。Discord 通知偏好設定仍適用。"
@@ -1291,9 +1419,9 @@
     "ar": "اختياري: عيّن رتبة أو اضبط التوقيت أو استخدم قالبًا محفوظًا.",
     "zh": "選用：指派身分組、調整時間或使用已儲存的範本。"
   },
-  "Optional: choose a template created in Templates and import.": {
-    "ar": "اختياري: اختر قالبًا أُنشئ في قسم القوالب واستورده.",
-    "zh": "選用：選擇在「範本」中建立的範本並匯入。"
+  "Optional: choose a template created in Message templates.": {
+    "ar": "اختياري: اختر قالبًا أُنشئ في «قوالب الرسائل».",
+    "zh": "選用：選擇在「訊息範本」中建立的範本。"
   },
   "Organizes and improves custom emoji usage.": {
     "ar": "ينظّم استخدام الرموز التعبيرية المخصصة ويحسّنه.",
@@ -1398,10 +1526,6 @@
   "Poppins": {
     "ar": "Poppins",
     "zh": "Poppins"
-  },
-  "Portable templates": {
-    "ar": "قوالب قابلة للنقل",
-    "zh": "可攜式範本"
   },
   "Post one reminder before each new event in the announcement channel.": {
     "ar": "انشر تذكيرًا واحدًا قبل كل فعالية جديدة في قناة الإعلانات.",
@@ -1571,6 +1695,14 @@
     "ar": "ارفض الإجراءات التخريبية التي لا تستند إلى سبب وجيه.",
     "zh": "拒絕未提供合理原因的破壞性操作。"
   },
+  "Reload latest settings": {
+    "ar": "إعادة تحميل أحدث الإعدادات",
+    "zh": "重新載入最新設定"
+  },
+  "Reload page": {
+    "ar": "إعادة تحميل الصفحة",
+    "zh": "重新載入頁面"
+  },
   "Reminder limits": {
     "ar": "حدود التذكيرات",
     "zh": "提醒限制"
@@ -1603,6 +1735,14 @@
     "ar": "تُرفض الردود الأطول من هذا الحد قبل إرسالها.",
     "zh": "超過此長度的回覆會在傳送前被拒絕。"
   },
+  "Restore default settings for this feature?": {
+    "ar": "هل تريد استعادة الإعدادات الافتراضية لهذه الميزة؟",
+    "zh": "要還原此功能的預設設定嗎？"
+  },
+  "Restore defaults": {
+    "ar": "استعادة الإعدادات الافتراضية",
+    "zh": "還原預設值"
+  },
   "Results per search": {
     "ar": "النتائج لكل بحث",
     "zh": "每次搜尋的結果數"
@@ -1626,10 +1766,6 @@
   "Review and manage server emojis within Discord limits.": {
     "ar": "راجع الرموز التعبيرية للخادم وأدرها ضمن حدود Discord.",
     "zh": "在 Discord 限制內檢視並管理伺服器表情符號。"
-  },
-  "Review, export and remove server data safely.": {
-    "ar": "راجع بيانات الخادم وصدّرها واحذفها بأمان.",
-    "zh": "安全地檢視、匯出與移除伺服器資料。"
   },
   "Reward healthy participation with a progression system you can tune.": {
     "ar": "كافئ المشاركة الإيجابية بنظام تقدّم قابل للضبط.",
@@ -1699,13 +1835,9 @@
     "ar": "القناة نفسها التي تحتوي على الرسالة",
     "zh": "與訊息相同的頻道"
   },
-  "Save and transfer validated server configuration without copying secrets.": {
-    "ar": "احفظ إعدادات الخادم المتحقق منها وانقلها دون نسخ الأسرار.",
-    "zh": "儲存並轉移已驗證的伺服器設定，無須複製機密資料。"
-  },
-  "Save the configuration and reuse it on another server.": {
-    "ar": "احفظ الإعدادات وأعد استخدامها في خادم آخر.",
-    "zh": "儲存設定，並在其他伺服器重複使用。"
+  "Save messages and reuse them in Welcome on this server.": {
+    "ar": "احفظ الرسائل وأعد استخدامها في رسائل الترحيب في هذا الخادم.",
+    "zh": "儲存訊息，並在此伺服器的歡迎訊息中重複使用。"
   },
   "Saved automatically": {
     "ar": "حُفظ تلقائيًا",
@@ -1811,6 +1943,18 @@
     "ar": "حُفظت الإعدادات، لكن تعذّر تحديث المنشور في Discord. تحقق من القناة وصلاحيات Helper قبل إصلاح المنشور.",
     "zh": "設定已儲存，但無法更新 Discord 貼文。請先檢查頻道與 Helper 權限，再修復貼文。"
   },
+  "Settings saved, but the new ticket panel was not published: this server already has as many ticket panels as its plan allows. Delete an old panel in Discord, then change any setting here to publish again.": {
+    "ar": "حُفظت الإعدادات، لكن لم تُنشر لوحة التذاكر الجديدة: لدى هذا الخادم بالفعل أقصى عدد من لوحات التذاكر تسمح به خطته. احذف لوحة قديمة في Discord، ثم غيّر أي إعداد هنا لإعادة النشر.",
+    "zh": "設定已儲存，但新的支援單面板未發佈：此伺服器的支援單面板已達方案上限。請先在 Discord 刪除舊面板，再於此處變更任一設定以重新發佈。"
+  },
+  "Settings saved. No role panel was changed in Discord because it is not clear which one this form is for. In the Published tab, choose Edit on the panel you want to change.": {
+    "ar": "تم حفظ الإعدادات. لم يتم تغيير أي لوحة أدوار في Discord لأنه ليس واضحًا أي لوحة يخصها هذا النموذج. في علامة التبويب «المنشورة»، اختر «تعديل» في اللوحة التي تريد تغييرها.",
+    "zh": "設定已儲存。由於無法確定此表單對應哪個身分組面板，Discord 中的面板都沒有變更。請在「已發布」分頁中，對要變更的面板選擇「編輯」。"
+  },
+  "Setup skipped.": {
+    "ar": "تم تخطي الإعداد.",
+    "zh": "已略過設定。"
+  },
   "Shortcuts": {
     "ar": "الاختصارات",
     "zh": "捷徑"
@@ -1843,6 +1987,10 @@
     "ar": "يعرض رسوم الشبكة الحالية للمجتمع.",
     "zh": "向社群顯示目前的網路手續費。"
   },
+  "Sign in again": {
+    "ar": "تسجيل الدخول مجددًا",
+    "zh": "重新登入"
+  },
   "Signed Stripe webhooks": {
     "ar": "إشعارات webhook موقّعة من Stripe",
     "zh": "經簽署的 Stripe webhook"
@@ -1850,6 +1998,18 @@
   "Sky Islands": {
     "ar": "جزر السماء",
     "zh": "天空群島"
+  },
+  "Some information about this server could not be loaded.": {
+    "ar": "تعذّر تحميل بعض معلومات هذا الخادم.",
+    "zh": "無法載入此伺服器的部分資訊。"
+  },
+  "Some settings are not valid. Check them and try again.": {
+    "ar": "بعض الإعدادات غير صالحة. تحقق منها وحاول مجددًا.",
+    "zh": "部分設定無效。請檢查後再試一次。"
+  },
+  "Something went wrong. Try again in a few minutes.": {
+    "ar": "حدث خطأ ما. حاول مجددًا بعد بضع دقائق.",
+    "zh": "發生錯誤。請幾分鐘後再試。"
   },
   "Space Grotesk": {
     "ar": "Space Grotesk",
@@ -1890,6 +2050,10 @@
   "Statistics message": {
     "ar": "رسالة الإحصاءات",
     "zh": "統計訊息"
+  },
+  "Still running": {
+    "ar": "ما زالت تعمل",
+    "zh": "仍在運作"
   },
   "Stop repeated messages and disruptive bursts with a clear, reviewable policy.": {
     "ar": "أوقف الرسائل المتكررة والتدفقات المزعجة بسياسة واضحة قابلة للمراجعة.",
@@ -1979,10 +2143,6 @@
     "ar": "TWITCH_EVENTSUB_SECRET",
     "zh": "TWITCH_EVENTSUB_SECRET"
   },
-  "Templates and import": {
-    "ar": "القوالب والاستيراد",
-    "zh": "範本與匯入"
-  },
   "Temporarily give this role to the member when their birthday is announced.": {
     "ar": "امنح العضو هذه الرتبة مؤقتًا عند إعلان عيد ميلاده.",
     "zh": "發布成員生日公告時，暫時授予此身分組。"
@@ -2027,6 +2187,10 @@
     "ar": "يجب على منشئ المحتوى تفويض تطبيق Vozen.",
     "zh": "創作者必須授權 Vozen 應用程式。"
   },
+  "The external service is not responding. Try again in a few minutes.": {
+    "ar": "لا تستجيب الخدمة الخارجية. حاول مجددًا بعد بضع دقائق.",
+    "zh": "外部服務沒有回應。請幾分鐘後再試。"
+  },
   "The first message should clearly explain the next step.": {
     "ar": "ينبغي أن تشرح الرسالة الأولى الخطوة التالية بوضوح.",
     "zh": "第一則訊息應清楚說明下一步。"
@@ -2051,6 +2215,10 @@
     "ar": "الحد الأقصى للردود المحفوظة التي يمكن لهذا الخادم الاحتفاظ بها.",
     "zh": "此伺服器可保留的已儲存回覆數量上限。"
   },
+  "The new ticket panel is published, but the old one could not be deleted. Delete the old panel directly in Discord.": {
+    "ar": "نُشرت لوحة التذاكر الجديدة، لكن تعذّر حذف اللوحة القديمة. احذف اللوحة القديمة مباشرةً في Discord.",
+    "zh": "新的支援單面板已發佈，但無法刪除舊面板。請直接在 Discord 刪除舊面板。"
+  },
   "The public channel with the Open ticket button.": {
     "ar": "القناة العامة التي تحتوي على زر فتح تذكرة.",
     "zh": "設有「開啟支援單」按鈕的公開頻道。"
@@ -2058,6 +2226,14 @@
   "The role panel command applies these values to newly published panels.": {
     "ar": "يطبّق أمر لوحة الرتب هذه القيم على اللوحات المنشورة حديثًا.",
     "zh": "身分組面板指令會將這些值套用至新發布的面板。"
+  },
+  "The step was saved, but the alert channel could not be set. Choose it in each protection feature.": {
+    "ar": "تم حفظ الخطوة، لكن تعذّر تعيين قناة التنبيهات. اخترها في كل ميزة حماية.",
+    "zh": "步驟已儲存，但無法設定通知頻道。請在各項防護功能中選擇。"
+  },
+  "The verified role and the quarantine role must be different.": {
+    "ar": "يجب أن يختلف دور العضو الموثّق عن دور الحجر.",
+    "zh": "已驗證身分組與隔離身分組必須不同。"
   },
   "These options are applied to every new suggestion.": {
     "ar": "تُطبّق هذه الخيارات على كل اقتراح جديد.",
@@ -2067,9 +2243,57 @@
     "ar": "تُطبّق هذه القيم على الفعاليات الجديدة المنشأة باستخدام Helper.",
     "zh": "這些值會套用至透過 Helper 建立的新活動。"
   },
+  "This address does not open an RSS or Atom feed. Copy the address of the feed, not of the page.": {
+    "ar": "لا يفتح هذا العنوان خلاصة RSS أو Atom. انسخ عنوان الخلاصة، لا عنوان الصفحة.",
+    "zh": "此網址不是 RSS 或 Atom 摘要。請複製摘要的網址，而不是網頁的網址。"
+  },
+  "This address redirects to another one. Open it in your browser, then copy the final address and paste it here.": {
+    "ar": "يعيد هذا العنوان التوجيه إلى عنوان آخر. افتحه في المتصفح، ثم انسخ العنوان النهائي والصقه هنا.",
+    "zh": "此網址會重新導向至其他網址。請在瀏覽器中開啟，再複製最終網址並貼到這裡。"
+  },
+  "This command already exists. Edit it instead.": {
+    "ar": "هذا الأمر موجود بالفعل. عدّله بدلًا من إنشاء أمر آخر.",
+    "zh": "此指令已存在，請改為編輯它。"
+  },
+  "This feature keeps working here without Premium. You can turn it off and its settings stay saved, but turning it on again needs Premium.": {
+    "ar": "ما زالت هذه الميزة تعمل هنا من دون Premium. يمكنك إيقافها وتبقى إعداداتها محفوظة، لكن تشغيلها مرة أخرى يتطلب Premium.",
+    "zh": "此功能在沒有 Premium 的情況下仍在這裡運作。你可以關閉它，設定會保留，但重新開啟需要 Premium。"
+  },
+  "This feed is too large for Helper to read. Choose a feed with shorter posts.": {
+    "ar": "هذه الخلاصة أكبر من أن يتمكن Helper من قراءتها. اختر خلاصة بمنشورات أقصر.",
+    "zh": "此摘要過大，Helper 無法讀取。請選擇貼文較短的摘要。"
+  },
+  "This is not available yet.": {
+    "ar": "هذا غير متاح بعد.",
+    "zh": "此項目尚未開放。"
+  },
+  "This item no longer exists. Reload the page.": {
+    "ar": "لم يعد هذا العنصر موجودًا. أعد تحميل الصفحة.",
+    "zh": "此項目已不存在。請重新載入頁面。"
+  },
+  "This page was opened for another server. Reload it to continue.": {
+    "ar": "فُتحت هذه الصفحة لخادم آخر. أعد تحميلها للمتابعة.",
+    "zh": "此頁面是為另一個伺服器開啟的。請重新載入以繼續。"
+  },
   "This role can claim, close and reopen tickets.": {
     "ar": "يمكن لهذه الرتبة تولّي التذاكر وإغلاقها وإعادة فتحها.",
     "zh": "此身分組可接手、關閉與重新開啟支援單。"
+  },
+  "This server already has an alert for this source.": {
+    "ar": "لدى هذا الخادم تنبيه لهذا المصدر بالفعل.",
+    "zh": "此伺服器已為這個來源設定通知。"
+  },
+  "This source has no posts yet. Check the address or choose another one.": {
+    "ar": "لا توجد منشورات في هذا المصدر بعد. تحقق من العنوان أو اختر مصدرًا آخر.",
+    "zh": "此來源尚無貼文。請檢查網址或選擇其他來源。"
+  },
+  "This text is empty or too long.": {
+    "ar": "هذا النص فارغ أو طويل جدًا.",
+    "zh": "這段文字是空的或太長。"
+  },
+  "This value is not valid. Check it and try again.": {
+    "ar": "هذه القيمة غير صالحة. تحقق منها وحاول مجددًا.",
+    "zh": "此數值無效。請檢查後再試一次。"
   },
   "Three to ten lowercase letters, for example usd or eur.": {
     "ar": "من ثلاثة إلى عشرة أحرف صغيرة، مثل usd أو eur.",
@@ -2115,6 +2339,10 @@
     "ar": "معيار الرمز",
     "zh": "代幣標準"
   },
+  "Too many requests. Wait a moment and try again.": {
+    "ar": "طلبات كثيرة جدًا. انتظر قليلًا ثم حاول مجددًا.",
+    "zh": "要求次數過多。請稍候再試一次。"
+  },
   "Track posts from a professional account authorised by Meta.": {
     "ar": "تابع منشورات حساب احترافي مفوّض من Meta.",
     "zh": "追蹤已透過 Meta 授權的專業帳號貼文。"
@@ -2155,6 +2383,10 @@
     "ar": "بحيرة ساحلية استوائية",
     "zh": "熱帶潟湖"
   },
+  "Try again to finish.": {
+    "ar": "حاول مجددًا لإكمال الخطوة.",
+    "zh": "請再試一次以完成。"
+  },
   "Tune message XP and level-up announcements.": {
     "ar": "اضبط XP الرسائل وإعلانات الارتقاء بالمستوى.",
     "zh": "調整訊息 XP 與升級公告。"
@@ -2167,9 +2399,25 @@
     "ar": "حوّل طلبات الأعضاء إلى محادثات دعم خاصة قابلة للتتبع.",
     "zh": "將成員請求轉為可追蹤的私人支援對話。"
   },
+  "Turn off": {
+    "ar": "إيقاف",
+    "zh": "關閉"
+  },
   "Turn off to post a quiet reminder without a mention.": {
     "ar": "عطّل الخيار لنشر تذكير هادئ دون إشارة.",
     "zh": "關閉後會發布不含提及的靜默提醒。"
+  },
+  "Turn on “{feature}” first. This feature depends on it.": {
+    "ar": "فعّل «{feature}» أولًا. تعتمد هذه الميزة عليها.",
+    "zh": "請先開啟「{feature}」。此功能需要它才能運作。"
+  },
+  "Turn this feature on first.": {
+    "ar": "فعّل هذه الميزة أولًا.",
+    "zh": "請先開啟此功能。"
+  },
+  "Turn this feature on to add commands.": {
+    "ar": "فعّل هذه الميزة لإضافة أوامر.",
+    "zh": "請開啟此功能以新增指令。"
   },
   "Turns any RSS feed into an automatic update.": {
     "ar": "يحوّل أي موجز RSS إلى تحديث تلقائي.",
@@ -2191,17 +2439,145 @@
     "ar": "UTC+02:00",
     "zh": "UTC+02:00"
   },
+  "UTC+03:00": {
+    "ar": "UTC+03:00",
+    "zh": "UTC+03:00"
+  },
+  "UTC+03:30": {
+    "ar": "UTC+03:30",
+    "zh": "UTC+03:30"
+  },
+  "UTC+04:00": {
+    "ar": "UTC+04:00",
+    "zh": "UTC+04:00"
+  },
+  "UTC+04:30": {
+    "ar": "UTC+04:30",
+    "zh": "UTC+04:30"
+  },
+  "UTC+05:00": {
+    "ar": "UTC+05:00",
+    "zh": "UTC+05:00"
+  },
   "UTC+05:30": {
     "ar": "UTC+05:30",
     "zh": "UTC+05:30"
+  },
+  "UTC+05:45": {
+    "ar": "UTC+05:45",
+    "zh": "UTC+05:45"
+  },
+  "UTC+06:00": {
+    "ar": "UTC+06:00",
+    "zh": "UTC+06:00"
+  },
+  "UTC+06:30": {
+    "ar": "UTC+06:30",
+    "zh": "UTC+06:30"
+  },
+  "UTC+07:00": {
+    "ar": "UTC+07:00",
+    "zh": "UTC+07:00"
   },
   "UTC+08:00": {
     "ar": "UTC+08:00",
     "zh": "UTC+08:00"
   },
+  "UTC+08:45": {
+    "ar": "UTC+08:45",
+    "zh": "UTC+08:45"
+  },
+  "UTC+09:00": {
+    "ar": "UTC+09:00",
+    "zh": "UTC+09:00"
+  },
+  "UTC+09:30": {
+    "ar": "UTC+09:30",
+    "zh": "UTC+09:30"
+  },
+  "UTC+10:00": {
+    "ar": "UTC+10:00",
+    "zh": "UTC+10:00"
+  },
+  "UTC+10:30": {
+    "ar": "UTC+10:30",
+    "zh": "UTC+10:30"
+  },
+  "UTC+11:00": {
+    "ar": "UTC+11:00",
+    "zh": "UTC+11:00"
+  },
+  "UTC+12:00": {
+    "ar": "UTC+12:00",
+    "zh": "UTC+12:00"
+  },
+  "UTC+12:45": {
+    "ar": "UTC+12:45",
+    "zh": "UTC+12:45"
+  },
+  "UTC+13:00": {
+    "ar": "UTC+13:00",
+    "zh": "UTC+13:00"
+  },
+  "UTC+14:00": {
+    "ar": "UTC+14:00",
+    "zh": "UTC+14:00"
+  },
+  "UTC-01:00": {
+    "ar": "UTC-01:00",
+    "zh": "UTC-01:00"
+  },
+  "UTC-02:00": {
+    "ar": "UTC-02:00",
+    "zh": "UTC-02:00"
+  },
+  "UTC-03:00": {
+    "ar": "UTC-03:00",
+    "zh": "UTC-03:00"
+  },
+  "UTC-03:30": {
+    "ar": "UTC-03:30",
+    "zh": "UTC-03:30"
+  },
+  "UTC-04:00": {
+    "ar": "UTC-04:00",
+    "zh": "UTC-04:00"
+  },
   "UTC-05:00": {
     "ar": "UTC-05:00",
     "zh": "UTC-05:00"
+  },
+  "UTC-06:00": {
+    "ar": "UTC-06:00",
+    "zh": "UTC-06:00"
+  },
+  "UTC-07:00": {
+    "ar": "UTC-07:00",
+    "zh": "UTC-07:00"
+  },
+  "UTC-08:00": {
+    "ar": "UTC-08:00",
+    "zh": "UTC-08:00"
+  },
+  "UTC-09:00": {
+    "ar": "UTC-09:00",
+    "zh": "UTC-09:00"
+  },
+  "UTC-09:30": {
+    "ar": "UTC-09:30",
+    "zh": "UTC-09:30"
+  },
+  "UTC-10:00": {
+    "ar": "UTC-10:00",
+    "zh": "UTC-10:00"
+  },
+  "UTC-11:00": {
+    "ar": "UTC-11:00",
+    "zh": "UTC-11:00"
+  },
+  "UTC-12:00": {
+    "ar": "UTC-12:00",
+    "zh": "UTC-12:00"
   },
   "Unable to load your servers": {
     "ar": "تعذّر تحميل خوادمك",
@@ -2214,6 +2590,14 @@
   "Understand which invite campaigns bring members to your server.": {
     "ar": "اعرف حملات الدعوات التي تجلب أعضاء إلى خادمك.",
     "zh": "瞭解哪些邀請活動為伺服器帶來新成員。"
+  },
+  "Up to 10 ticket panels.": {
+    "ar": "حتى 10 لوحات تذاكر.",
+    "zh": "最多 10 個票務面板。"
+  },
+  "Up to 25 automations.": {
+    "ar": "حتى 25 عملية أتمتة.",
+    "zh": "最多 25 個自動化。"
   },
   "Up to 32 characters. Leave empty to remove the custom name.": {
     "ar": "حتى 32 حرفًا. اتركه فارغًا لإزالة الاسم المخصص.",
@@ -2231,6 +2615,10 @@
     "ar": "استخدم 0 لتسجيل الحادثة فقط.",
     "zh": "設為 0 即僅記錄事件。"
   },
+  "Use 1 to 32 characters in the command name: letters from a to z, numbers, hyphens or underscores.": {
+    "ar": "استخدم من 1 إلى 32 حرفًا في اسم الأمر: أحرف من a إلى z أو أرقام أو شرطات أو شرطات سفلية.",
+    "zh": "指令名稱請使用 1 到 32 個字元：a 到 z 的字母、數字、連字號或底線。"
+  },
   "Use Application Commands": {
     "ar": "استخدام أوامر التطبيقات",
     "zh": "使用應用程式指令"
@@ -2238,6 +2626,10 @@
   "Use an HTTPS URL for the public feed.": {
     "ar": "استخدم رابط HTTPS للموجز العام.",
     "zh": "請為公開訂閱來源使用 HTTPS 網址。"
+  },
+  "Use one emoji, such as ⭐. For an emoji of your server, write \\ before it in Discord, send the message, and paste here the code that appears.": {
+    "ar": "استخدم رمزًا تعبيريًا واحدًا مثل ⭐. لاستخدام رمز من خادمك، اكتب \\ قبله في Discord وأرسل الرسالة، ثم الصق هنا الرمز النصي الذي يظهر.",
+    "zh": "請使用一個表情符號，例如 ⭐。若要使用伺服器的表情符號，請在 Discord 中於它前面輸入 \\ 並傳送訊息，再將顯示的代碼貼到這裡。"
   },
   "Use server system channel": {
     "ar": "استخدام قناة النظام في الخادم",
@@ -2326,10 +2718,6 @@
   "Very high": {
     "ar": "مرتفع جدًا",
     "zh": "非常高"
-  },
-  "View, export, and safely delete your server data.": {
-    "ar": "اعرض بيانات خادمك وصدّرها واحذفها بأمان.",
-    "zh": "安全地檢視、匯出與刪除伺服器資料。"
   },
   "Voice XP per minute": {
     "ar": "XP الصوتية لكل دقيقة",
@@ -2434,6 +2822,26 @@
   "YOUTUBE_API_KEY": {
     "ar": "YOUTUBE_API_KEY",
     "zh": "YOUTUBE_API_KEY"
+  },
+  "You can configure each area from here.": {
+    "ar": "يمكنك إعداد كل قسم من هنا.",
+    "zh": "你可以從這裡設定每個項目。"
+  },
+  "You have reached the limit of your plan. Delete one or upgrade to add more.": {
+    "ar": "وصلت إلى حد خطتك. احذف عنصرًا أو رقِّ خطتك لإضافة المزيد.",
+    "zh": "你已達到方案上限。請刪除一項或升級方案，才能新增更多。"
+  },
+  "You need the Manage Channels permission to create a channel here. Choose an existing channel instead.": {
+    "ar": "تحتاج إلى صلاحية إدارة القنوات لإنشاء قناة هنا. اختر قناة موجودة بدلًا من ذلك.",
+    "zh": "你需要「管理頻道」權限才能在這裡建立頻道。請改為選擇現有頻道。"
+  },
+  "You no longer have permission to manage this server.": {
+    "ar": "لم تعد لديك صلاحية إدارة هذا الخادم.",
+    "zh": "你已沒有管理此伺服器的權限。"
+  },
+  "Your Discord account needs this permission: {permission}.": {
+    "ar": "يحتاج حسابك على Discord إلى هذه الصلاحية: {permission}.",
+    "zh": "你的 Discord 帳號需要這項權限：{permission}。"
   },
   "Your session expired. Sign in again.": {
     "ar": "انتهت جلستك. سجّل الدخول مجددًا.",
@@ -2682,5 +3090,9 @@
   "{count} more members in /leaderboard.": {
     "ar": "أعضاء إضافيون في /leaderboard: {count}.",
     "zh": "/leaderboard 中還有 {count} 位成員。"
+  },
+  "{feature} was turned off.": {
+    "ar": "تم إيقاف {feature}.",
+    "zh": "已關閉：{feature}。"
   }
 }

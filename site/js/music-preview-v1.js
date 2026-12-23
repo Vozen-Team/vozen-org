@@ -1,4 +1,9 @@
 (() => {
+  // The page is written in English; the public locale bundles bring the language of the visit.
+  const language = () => {
+    try { return document.documentElement.dataset.vozenLocale || sessionStorage.getItem('vozen.visitLang') || 'en'; } catch { return 'en'; }
+  };
+  const say = (key, english) => window.VOZEN_I18N?.[language()]?.[key] || english;
   const get = id => document.getElementById(`music-${id}`);
   const audio = get('audio');
   const play = get('play');
@@ -73,9 +78,12 @@
     }
     rotationTimer = setTimeout(advanceRotation, 4000);
   };
+  const labelRotation = () => rotation.setAttribute('aria-label', rotating
+    ? say('music.pauseRotation', 'Pause automatic station browsing')
+    : say('music.startRotation', 'Start automatic station browsing'));
   const updateRotation = (fromNavigation = false) => {
     clearTimeout(rotationTimer);
-    rotation.setAttribute('aria-label', `${rotating ? 'Pause' : 'Start'} automatic station browsing`);
+    labelRotation();
     rotation.firstElementChild.textContent = rotating ? 'Ⅱ' : '▶';
     get('stations-position').setAttribute('aria-live', rotating ? 'off' : 'polite');
     if (rotating) rotationTimer = setTimeout(advanceRotation, fromNavigation ? Math.max(0, 4000 - performance.now()) : 4000);
@@ -95,10 +103,11 @@
     const duration = Number.isFinite(audio.duration) ? audio.duration : 18;
     deck.classList.toggle('is-playing', playing);
     stations.forEach((button, index) => button.classList.toggle('is-playing', playing && index === stationIndex));
-    play.setAttribute('aria-label', playing ? 'Pause preview' : 'Play preview');
+    play.setAttribute('aria-label', playing ? say('music.pause', 'Pause preview') : say('music.play', 'Play preview'));
     progress.value = duration ? audio.currentTime / duration : 0;
     clock.textContent = `${formatTime(audio.currentTime)} / ${formatTime(duration)}`;
-    get('state').textContent = playing ? 'Playing' : stopped ? 'Stopped' : audio.ended ? 'Ended' : audio.currentTime ? 'Paused' : 'Ready';
+    const state = playing ? 'Playing' : stopped ? 'Stopped' : audio.ended ? 'Ended' : audio.currentTime ? 'Paused' : 'Ready';
+    get('state').textContent = say(`music.state${state}`, state);
     get('volume').textContent = `${Math.round(audio.volume * 100)}%`;
     get('quieter').disabled = audio.volume === 0;
     get('louder').disabled = audio.volume === 1;
@@ -112,7 +121,7 @@
     try {
       await audio.play();
     } catch (cause) {
-      if (attempt === request && cause.name !== 'AbortError') error.textContent = 'Preview unavailable. Press play to try again.';
+      if (attempt === request && cause.name !== 'AbortError') error.textContent = say('music.previewError', 'Preview unavailable. Press play to try again.');
     }
     update();
   };
@@ -167,10 +176,10 @@
   });
   get('like').addEventListener('click', () => {
     error.textContent = '';
-    if (likes.delete(stationIndex)) feedback.textContent = 'Like removed from this preview.';
+    if (likes.delete(stationIndex)) feedback.textContent = say('music.unliked', 'Like removed from this preview.');
     else {
       likes.add(stationIndex);
-      feedback.textContent = 'Liked in this preview.';
+      feedback.textContent = say('music.liked', 'Liked in this preview.');
     }
   });
   get('leave').addEventListener('click', () => {
@@ -183,6 +192,37 @@
     update();
   });
   update();
+
+  // Commands stay in their own <code>, wherever the translated sentence puts them.
+  const write = (element, value) => {
+    if (element.textContent === value) return;
+    const code = element.querySelector(':scope > code');
+    const at = code ? value.indexOf(code.textContent) : -1;
+    if (at < 0) element.textContent = value;
+    else element.replaceChildren(value.slice(0, at), code, value.slice(at + code.textContent.length));
+  };
+  const translatePage = () => {
+    const locale = language();
+    const messages = window.VOZEN_I18N?.[locale];
+    if (!messages) return;
+    for (const element of [document.documentElement, document.getElementById('music')]) {
+      element.lang = { pt: 'pt-PT', zh: 'zh-Hant' }[locale] || locale;
+      element.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    }
+    document.title = messages['music.documentTitle'] || document.title;
+    for (const element of document.querySelectorAll('[data-i18n]')) write(element, messages[element.dataset.i18n] || element.textContent);
+    for (const attribute of ['aria-label', 'title']) {
+      for (const element of document.querySelectorAll(`[data-i18n-${attribute}]`)) {
+        const value = messages[element.getAttribute(`data-i18n-${attribute}`)];
+        if (value) element.setAttribute(attribute, value);
+      }
+    }
+    labelRotation();
+    update();
+  };
+  window.addEventListener('vozen:i18nready', translatePage);
+  window.addEventListener('vozen:languagechange', translatePage);
+  translatePage();
 
   const plans = document.getElementById('plans');
   for (const [attribute, target, state, selected] of [

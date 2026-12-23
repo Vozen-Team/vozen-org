@@ -16,7 +16,10 @@ function collectHtml(directory) {
 }
 
 function versionFor(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
+  const bytes = fs.readFileSync(file);
+  // A Windows checkout may hold CRLF; the version must match the LF file that is published.
+  const content = /\.(?:css|js|json|svg)$/i.test(file) ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes;
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 12);
 }
 
 function documentBase(html, relativeFile) {

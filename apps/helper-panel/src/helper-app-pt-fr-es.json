@@ -14,6 +14,11 @@
     "fr": "Compte",
     "es": "Cuenta"
   },
+  "Account or channel not found. Check the name or ID.": {
+    "pt": "Conta ou canal não encontrado. Confirma o nome ou o ID.",
+    "fr": "Compte ou chaîne introuvable. Vérifiez le nom ou l’identifiant.",
+    "es": "No se ha encontrado la cuenta o el canal. Comprueba el nombre o el ID."
+  },
   "Actions before containment": {
     "pt": "Ações antes da contenção",
     "fr": "Actions avant le confinement",
@@ -33,6 +38,11 @@
     "pt": "Avisa quando é publicado um novo episódio de podcast.",
     "fr": "Vous avertit de la publication d’un nouvel épisode de podcast.",
     "es": "Avisa cuando se publica un nuevo episodio de pódcast."
+  },
+  "All features": {
+    "pt": "Todas as funcionalidades",
+    "fr": "Toutes les fonctionnalités",
+    "es": "Todas las funciones"
   },
   "All settings for this server.": {
     "pt": "Todas as definições deste servidor.",
@@ -58,6 +68,16 @@
     "pt": "Fuso horário dos anúncios",
     "fr": "Fuseau horaire des annonces",
     "es": "Zona horaria de los anuncios"
+  },
+  "Announcements, Events, News": {
+    "pt": "Anúncios, Eventos, Novidades",
+    "fr": "Annonces, Événements, Actualités",
+    "es": "Anuncios, Eventos, Noticias"
+  },
+  "Anti-spam was saved, but anti-raid was not.": {
+    "pt": "O anti-spam foi guardado, mas o anti-raid não.",
+    "fr": "L’anti-spam a été enregistré, mais pas l’anti-raid.",
+    "es": "El anti-spam se ha guardado, pero el anti-raid no."
   },
   "Append the dashboard URL for server managers.": {
     "pt": "Acrescentar o URL do painel para os gestores do servidor.",
@@ -289,10 +309,40 @@
     "fr": "Vérifiez votre connexion et réessayez.",
     "es": "Comprueba tu conexión y vuelve a intentarlo."
   },
+  "Choose a channel that still exists in this server.": {
+    "pt": "Escolhe um canal que ainda exista neste servidor.",
+    "fr": "Choisissez un salon qui existe encore sur ce serveur.",
+    "es": "Elige un canal que siga existiendo en este servidor."
+  },
+  "Choose a role below your highest role and below Helper’s highest role.": {
+    "pt": "Escolhe um cargo abaixo do teu cargo mais alto e do cargo mais alto do Helper.",
+    "fr": "Choisissez un rôle placé sous votre rôle le plus élevé et sous celui de Helper.",
+    "es": "Elige un rol por debajo de tu rol más alto y del rol más alto de Helper."
+  },
+  "Choose a role other than @everyone.": {
+    "pt": "Escolhe um cargo que não seja o @everyone.",
+    "fr": "Choisissez un rôle autre que @everyone.",
+    "es": "Elige un rol que no sea @everyone."
+  },
+  "Choose a role that still exists in this server.": {
+    "pt": "Escolhe um cargo que ainda exista neste servidor.",
+    "fr": "Choisissez un rôle qui existe encore sur ce serveur.",
+    "es": "Elige un rol que siga existiendo en este servidor."
+  },
+  "Choose a value between {min} and {max}.": {
+    "pt": "Escolhe um valor entre {min} e {max}.",
+    "fr": "Choisissez une valeur entre {min} et {max}.",
+    "es": "Elige un valor entre {min} y {max}."
+  },
   "Choose an existing channel or create one below.": {
     "pt": "Escolhe um canal existente ou cria um abaixo.",
     "fr": "Choisissez un salon existant ou créez-en un ci-dessous.",
     "es": "Elige un canal existente o crea uno a continuación."
+  },
+  "Choose between one and five roles.": {
+    "pt": "Escolhe entre um e cinco cargos.",
+    "fr": "Choisissez entre un et cinq rôles.",
+    "es": "Elige entre uno y cinco roles."
   },
   "Choose curated backgrounds and colours for the XP card rendered by /rank.": {
     "pt": "Escolhe fundos e cores da seleção disponível para o cartão de XP apresentado pelo /rank.",
@@ -479,6 +529,11 @@
     "fr": "Reliez un déclencheur limité à une réponse approuvée, sans code.",
     "es": "Vincula un desencadenante con límites a una respuesta aprobada, sin código."
   },
+  "Connect the TikTok account again.": {
+    "pt": "Volta a ligar a conta do TikTok.",
+    "fr": "Reconnectez le compte TikTok.",
+    "es": "Vuelve a conectar la cuenta de TikTok."
+  },
   "Connect the account that publishes the videos": {
     "pt": "Liga a conta que publica os vídeos",
     "fr": "Connectez le compte qui publie les vidéos",
@@ -503,6 +558,11 @@
     "pt": "Controla quantos membros aparecem na classificação de XP.",
     "fr": "Définissez le nombre de membres affichés dans le classement d’XP.",
     "es": "Controla cuántos miembros aparecen en la clasificación de XP."
+  },
+  "Control how members view and erase their own data.": {
+    "pt": "Controla como os membros consultam e apagam os seus próprios dados.",
+    "fr": "Choisissez comment les membres consultent et effacent leurs propres données.",
+    "es": "Controla cómo los miembros consultan y borran sus propios datos."
   },
   "Control submission frequency and give staff a private notification channel.": {
     "pt": "Controla a frequência dos envios e dá à equipa um canal privado de notificações.",
@@ -554,6 +614,31 @@
     "fr": "Impossible de vérifier la connexion à TikTok.",
     "es": "No se ha podido comprobar la conexión con TikTok."
   },
+  "Could not check the plan of this server. Try again in a moment.": {
+    "pt": "Não foi possível verificar o plano deste servidor. Tenta novamente daqui a pouco.",
+    "fr": "Impossible de vérifier l’offre de ce serveur. Réessayez dans un instant.",
+    "es": "No se pudo comprobar el plan de este servidor. Inténtalo de nuevo en un momento."
+  },
+  "Could not load the current settings. Nothing was changed.": {
+    "pt": "Não foi possível carregar as definições atuais. Nada foi alterado.",
+    "fr": "Impossible de charger les réglages actuels. Rien n’a été modifié.",
+    "es": "No se ha podido cargar la configuración actual. No se ha cambiado nada."
+  },
+  "Could not load the guided setup": {
+    "pt": "Não foi possível carregar a configuração guiada",
+    "fr": "Impossible de charger la configuration guidée",
+    "es": "No se ha podido cargar la configuración guiada"
+  },
+  "Could not load the level card. Reload the page before changing the card.": {
+    "pt": "Não foi possível carregar o cartão de nível. Recarrega a página antes de alterares o cartão.",
+    "fr": "Impossible de charger la carte de niveau. Rechargez la page avant de modifier la carte.",
+    "es": "No se ha podido cargar la tarjeta de nivel. Recarga la página antes de cambiar la tarjeta."
+  },
+  "Could not read this feed. Check the address and try again.": {
+    "pt": "Não foi possível ler este feed. Confirma o endereço e tenta novamente.",
+    "fr": "Impossible de lire ce flux. Vérifiez l’adresse et réessayez.",
+    "es": "No se ha podido leer este feed. Comprueba la dirección e inténtalo de nuevo."
+  },
   "Could not remove the TikTok connection.": {
     "pt": "Não foi possível remover a ligação ao TikTok.",
     "fr": "Impossible de supprimer la connexion à TikTok.",
@@ -564,10 +649,20 @@
     "fr": "Impossible d’enregistrer. Vos modifications sont toujours dans ce formulaire.",
     "es": "No se ha podido guardar. Tus cambios siguen en este formulario."
   },
+  "Could not send the YouTube test. Check the channel ID and the server credentials.": {
+    "pt": "Não foi possível enviar o teste do YouTube. Verifica o ID do canal e as credenciais do servidor.",
+    "fr": "Impossible d’envoyer le test YouTube. Vérifiez l’ID de la chaîne et les identifiants du serveur.",
+    "es": "No se ha podido enviar la prueba de YouTube. Comprueba el ID del canal y las credenciales del servidor."
+  },
   "Could not start TikTok authorization.": {
     "pt": "Não foi possível iniciar a autorização do TikTok.",
     "fr": "Impossible de lancer l’autorisation TikTok.",
     "es": "No se ha podido iniciar la autorización de TikTok."
+  },
+  "Could not turn this feature off. Try again.": {
+    "pt": "Não foi possível desativar esta funcionalidade. Tenta novamente.",
+    "fr": "Impossible de désactiver cette fonctionnalité. Réessayez.",
+    "es": "No se pudo desactivar esta función. Inténtalo de nuevo."
   },
   "Create bounded messages with a Discord-like preview.": {
     "pt": "Cria mensagens com limites e uma pré-visualização semelhante ao Discord.",
@@ -663,6 +758,11 @@
     "pt": "Plano atual",
     "fr": "Offre actuelle",
     "es": "Plan actual"
+  },
+  "Custom XP cards": {
+    "pt": "Cartões XP personalizados",
+    "fr": "Cartes XP personnalisées",
+    "es": "Tarjetas XP personalizadas"
   },
   "Custom command behaviour": {
     "pt": "Comportamento dos comandos personalizados",
@@ -784,6 +884,11 @@
     "fr": "Message privé",
     "es": "Mensaje privado"
   },
+  "Discard my changes": {
+    "pt": "Descartar as minhas alterações",
+    "fr": "Abandonner mes modifications",
+    "es": "Descartar mis cambios"
+  },
   "Disconnect TikTok": {
     "pt": "Desligar o TikTok",
     "fr": "Déconnecter TikTok",
@@ -803,6 +908,16 @@
     "pt": "ID do canal Discord",
     "fr": "Identifiant du salon Discord",
     "es": "ID del canal de Discord"
+  },
+  "Discord is not responding. Try again in a moment.": {
+    "pt": "O Discord não está a responder. Tenta novamente daqui a pouco.",
+    "fr": "Discord ne répond pas. Réessayez dans un instant.",
+    "es": "Discord no responde. Inténtalo de nuevo en un momento."
+  },
+  "Discord refused this action. Check the channel and Helper’s permissions.": {
+    "pt": "O Discord recusou esta ação. Verifica o canal e as permissões do Helper.",
+    "fr": "Discord a refusé cette action. Vérifiez le salon et les autorisations de Helper.",
+    "es": "Discord ha rechazado esta acción. Comprueba el canal y los permisos de Helper."
   },
   "ERC-1155": {
     "pt": "ERC-1155",
@@ -843,6 +958,16 @@
     "pt": "Floresta Encantada",
     "fr": "Forêt enchantée",
     "es": "Bosque encantado"
+  },
+  "Enter a full address that starts with http:// or https://.": {
+    "pt": "Escreve um endereço completo que comece por http:// ou https://.",
+    "fr": "Saisissez une adresse complète commençant par http:// ou https://.",
+    "es": "Escribe una dirección completa que empiece por http:// o https://."
+  },
+  "Enter a whole number.": {
+    "pt": "Escreve um número inteiro.",
+    "fr": "Saisissez un nombre entier.",
+    "es": "Escribe un número entero."
   },
   "Enter the Twitch channel name and validate it through the official API before publishing.": {
     "pt": "Introduz o nome do canal Twitch e valida-o através da API oficial antes de publicar.",
@@ -894,6 +1019,11 @@
     "fr": "Explorer les salons",
     "es": "Explorar canales"
   },
+  "Fill in this field.": {
+    "pt": "Preenche este campo.",
+    "fr": "Remplissez ce champ.",
+    "es": "Rellena este campo."
+  },
   "Filter new accounts before granting full access.": {
     "pt": "Filtra as contas novas antes de lhes dar acesso completo.",
     "fr": "Filtrez les nouveaux comptes avant de leur accorder un accès complet.",
@@ -933,6 +1063,11 @@
     "pt": "Cidadela Gelada",
     "fr": "Citadelle de givre",
     "es": "Ciudadela helada"
+  },
+  "Gaming, Music, Art, Movies": {
+    "pt": "Jogos, Música, Arte, Filmes",
+    "fr": "Jeux, Musique, Art, Films",
+    "es": "Juegos, Música, Arte, Películas"
   },
   "Give new members a safer, explainable entry path.": {
     "pt": "Dá aos novos membros um percurso de entrada mais seguro e compreensível.",
@@ -1014,10 +1149,20 @@
     "fr": "Identité de Helper",
     "es": "Identidad de Helper"
   },
+  "Helper needs this Discord permission: {permission}.": {
+    "pt": "O Helper precisa desta permissão no Discord: {permission}.",
+    "fr": "Helper a besoin de cette autorisation Discord : {permission}.",
+    "es": "Helper necesita este permiso de Discord: {permission}."
+  },
   "Helper posts the reason and decision mode here.": {
     "pt": "O Helper publica aqui o motivo e o modo de decisão.",
     "fr": "Helper publie ici le motif et le mode de décision.",
     "es": "Helper publica aquí el motivo y el modo de decisión."
+  },
+  "Helper was added to {server}.": {
+    "pt": "O Helper foi adicionado a {server}.",
+    "fr": "Helper a été ajouté à {server}.",
+    "es": "Helper se ha añadido a {server}."
   },
   "Helps members avoid missing the start.": {
     "pt": "Ajuda os membros a não perder o início.",
@@ -1319,6 +1464,11 @@
     "fr": "Salon de compteur en direct (facultatif)",
     "es": "Canal de contador en directo (opcional)"
   },
+  "Loading the current settings…": {
+    "pt": "A carregar as definições atuais…",
+    "fr": "Chargement des réglages actuels…",
+    "es": "Cargando la configuración actual…"
+  },
   "Longer generated replies are rejected before they can be sent.": {
     "pt": "As respostas geradas mais longas são rejeitadas antes de serem enviadas.",
     "fr": "Les réponses générées plus longues sont rejetées avant leur envoi.",
@@ -1338,6 +1488,11 @@
     "pt": "Gere uma economia de pontos auditável, com recompensas limitadas.",
     "fr": "Gérez une économie de points vérifiable, avec des récompenses limitées.",
     "es": "Gestiona una economía de puntos auditable, con recompensas limitadas."
+  },
+  "Maximum XP cannot be lower than minimum XP.": {
+    "pt": "O XP máximo não pode ser menor do que o XP mínimo.",
+    "fr": "L’XP maximale ne peut pas être inférieure à l’XP minimale.",
+    "es": "El XP máximo no puede ser menor que el XP mínimo."
   },
   "Maximum XP per message": {
     "pt": "XP máximo por mensagem",
@@ -1489,6 +1644,11 @@
     "fr": "Aucun rôle automatique",
     "es": "Sin rol automático"
   },
+  "Nobody will be held during a raid yet. In “Join protection”, choose a Quarantine role below Helper’s highest role and set the action to Quarantine. Until then, Helper only sends alerts.": {
+    "pt": "Por agora, ninguém fica retido durante uma raid. Em “Proteção de entrada”, escolhe um Cargo de quarentena abaixo do cargo mais alto do Helper e a ação Quarentena. Até lá, o Helper só envia alertas.",
+    "fr": "Pour l’instant, personne ne sera retenu pendant un raid. Dans « Protection à l’arrivée », choisissez un Rôle de quarantaine placé sous le rôle le plus élevé de Helper et l’action Quarantaine. D’ici là, Helper envoie seulement des alertes.",
+    "es": "Por ahora, nadie quedará retenido durante un raid. En «Protección de entrada», elige un Rol de cuarentena por debajo del rol más alto de Helper y la acción Cuarentena. Hasta entonces, Helper solo envía alertas."
+  },
   "Notified when a ticket opens and can manage requests. Make the role mentionable or allow Helper to mention roles. Discord notification preferences still apply.": {
     "pt": "Recebe notificações quando um ticket é aberto e pode gerir pedidos. Permite mencionar o cargo ou autoriza o Helper a mencionar cargos. As preferências de notificação do Discord continuam a aplicar-se.",
     "fr": "Reçoit une notification à l’ouverture d’un ticket et peut gérer les demandes. Rendez le rôle mentionnable ou autorisez Helper à mentionner des rôles. Les préférences de notification Discord continuent de s’appliquer.",
@@ -1614,10 +1774,10 @@
     "fr": "Facultatif : attribuez un rôle, ajustez le délai ou utilisez un modèle enregistré.",
     "es": "Opcional: asigna un rol, ajusta el tiempo o usa una plantilla guardada."
   },
-  "Optional: choose a template created in Templates and import.": {
-    "pt": "Opcional: escolhe um modelo criado em Modelos e importação.",
-    "fr": "Facultatif : choisissez un modèle créé dans Modèles et importation.",
-    "es": "Opcional: elige una plantilla creada en Plantillas e importación."
+  "Optional: choose a template created in Message templates.": {
+    "pt": "Opcional: escolhe um modelo criado em Modelos de mensagens.",
+    "fr": "Facultatif : choisissez un modèle créé dans Modèles de messages.",
+    "es": "Opcional: elige una plantilla creada en Plantillas de mensajes."
   },
   "Organizes and improves custom emoji usage.": {
     "pt": "Organiza e melhora a utilização dos emojis personalizados.",
@@ -1748,11 +1908,6 @@
     "pt": "Poppins",
     "fr": "Poppins",
     "es": "Poppins"
-  },
-  "Portable templates": {
-    "pt": "Modelos portáteis",
-    "fr": "Modèles portables",
-    "es": "Plantillas portátiles"
   },
   "Post one reminder before each new event in the announcement channel.": {
     "pt": "Publica um lembrete no canal de anúncios antes de cada novo evento.",
@@ -1964,6 +2119,16 @@
     "fr": "Rejetez les actions destructrices sans motif pertinent.",
     "es": "Rechaza las acciones destructivas sin un motivo útil."
   },
+  "Reload latest settings": {
+    "pt": "Recarregar as definições mais recentes",
+    "fr": "Recharger les derniers réglages",
+    "es": "Recargar la configuración más reciente"
+  },
+  "Reload page": {
+    "pt": "Atualizar página",
+    "fr": "Recharger la page",
+    "es": "Recargar página"
+  },
   "Reminder limits": {
     "pt": "Limites dos lembretes",
     "fr": "Limites des rappels",
@@ -2004,6 +2169,16 @@
     "fr": "Les réponses dépassant cette limite sont rejetées avant leur envoi.",
     "es": "Las respuestas que superan este límite se rechazan antes de enviarse."
   },
+  "Restore default settings for this feature?": {
+    "pt": "Repor as definições originais desta funcionalidade?",
+    "fr": "Rétablir les paramètres par défaut de cette fonctionnalité ?",
+    "es": "¿Restablecer los ajustes predeterminados de esta función?"
+  },
+  "Restore defaults": {
+    "pt": "Repor definições originais",
+    "fr": "Rétablir les valeurs par défaut",
+    "es": "Restablecer valores predeterminados"
+  },
   "Results per search": {
     "pt": "Resultados por pesquisa",
     "fr": "Résultats par recherche",
@@ -2033,11 +2208,6 @@
     "pt": "Revê e gere os emojis do servidor dentro dos limites do Discord.",
     "fr": "Consultez et gérez les émojis du serveur dans les limites de Discord.",
     "es": "Revisa y gestiona los emojis del servidor dentro de los límites de Discord."
-  },
-  "Review, export and remove server data safely.": {
-    "pt": "Revê, exporta e remove os dados do servidor de forma segura.",
-    "fr": "Consultez, exportez et supprimez les données du serveur de manière sûre.",
-    "es": "Revisa, exporta y elimina los datos del servidor de forma segura."
   },
   "Reward healthy participation with a progression system you can tune.": {
     "pt": "Recompensa a participação saudável com um sistema de progressão ajustável.",
@@ -2124,15 +2294,10 @@
     "fr": "Même salon que le message",
     "es": "Mismo canal que el mensaje"
   },
-  "Save and transfer validated server configuration without copying secrets.": {
-    "pt": "Guarda e transfere configurações validadas do servidor sem copiar segredos.",
-    "fr": "Enregistrez et transférez une configuration de serveur validée sans copier de secrets.",
-    "es": "Guarda y transfiere configuraciones validadas del servidor sin copiar secretos."
-  },
-  "Save the configuration and reuse it on another server.": {
-    "pt": "Guarda a configuração e reutiliza-a noutro servidor.",
-    "fr": "Enregistrez la configuration et réutilisez-la sur un autre serveur.",
-    "es": "Guarda la configuración y reutilízala en otro servidor."
+  "Save messages and reuse them in Welcome on this server.": {
+    "pt": "Guarda mensagens e reutiliza-as nas Boas-vindas deste servidor.",
+    "fr": "Enregistrez des messages et réutilisez-les dans les messages de bienvenue de ce serveur.",
+    "es": "Guarda mensajes y reutilízalos en la bienvenida de este servidor."
   },
   "Saved automatically": {
     "pt": "Guardado automaticamente",
@@ -2264,6 +2429,21 @@
     "fr": "Paramètres enregistrés, mais la publication Discord n’a pas pu être mise à jour. Vérifiez le salon et les autorisations de Helper avant de réparer la publication.",
     "es": "Ajustes guardados, pero no se ha podido actualizar la publicación de Discord. Comprueba el canal y los permisos de Helper antes de reparar la publicación."
   },
+  "Settings saved, but the new ticket panel was not published: this server already has as many ticket panels as its plan allows. Delete an old panel in Discord, then change any setting here to publish again.": {
+    "pt": "Definições guardadas, mas o novo painel de tickets não foi publicado: este servidor já tem o número máximo de painéis de tickets do seu plano. Apaga um painel antigo no Discord e depois altera qualquer definição aqui para voltar a publicar.",
+    "fr": "Paramètres enregistrés, mais le nouveau panneau de tickets n’a pas été publié : ce serveur a déjà le nombre maximal de panneaux de tickets de son offre. Supprimez un ancien panneau dans Discord, puis modifiez n’importe quel réglage ici pour publier à nouveau.",
+    "es": "Ajustes guardados, pero el nuevo panel de tickets no se ha publicado: este servidor ya tiene el número máximo de paneles de tickets de su plan. Elimina un panel antiguo en Discord y después cambia cualquier ajuste aquí para volver a publicar."
+  },
+  "Settings saved. No role panel was changed in Discord because it is not clear which one this form is for. In the Published tab, choose Edit on the panel you want to change.": {
+    "pt": "Definições guardadas. Nenhum painel de cargos foi alterado no Discord, porque não é claro a qual deles pertence este formulário. No separador Publicados, escolhe Editar no painel que queres mudar.",
+    "fr": "Réglages enregistrés. Aucun panneau de rôles n’a été modifié dans Discord, car il n’est pas clair auquel correspond ce formulaire. Dans l’onglet Publiés, choisissez Modifier sur le panneau à changer.",
+    "es": "Configuración guardada. No se ha cambiado ningún panel de roles en Discord porque no está claro a cuál corresponde este formulario. En la pestaña Publicados, elige Editar en el panel que quieras cambiar."
+  },
+  "Setup skipped.": {
+    "pt": "Configuração ignorada.",
+    "fr": "Configuration ignorée.",
+    "es": "Configuración omitida."
+  },
   "Shortcuts": {
     "pt": "Atalhos",
     "fr": "Raccourcis",
@@ -2304,6 +2484,11 @@
     "fr": "Affiche les frais de réseau actuels à la communauté.",
     "es": "Muestra las tarifas de red actuales a la comunidad."
   },
+  "Sign in again": {
+    "pt": "Iniciar sessão novamente",
+    "fr": "Se reconnecter",
+    "es": "Volver a iniciar sesión"
+  },
   "Signed Stripe webhooks": {
     "pt": "Webhooks Stripe assinados",
     "fr": "Webhooks Stripe signés",
@@ -2313,6 +2498,21 @@
     "pt": "Ilhas no Céu",
     "fr": "Îles célestes",
     "es": "Islas en el cielo"
+  },
+  "Some information about this server could not be loaded.": {
+    "pt": "Não foi possível carregar algumas informações deste servidor.",
+    "fr": "Certaines informations de ce serveur n’ont pas pu être chargées.",
+    "es": "No se pudo cargar parte de la información de este servidor."
+  },
+  "Some settings are not valid. Check them and try again.": {
+    "pt": "Algumas definições não são válidas. Verifica-as e tenta novamente.",
+    "fr": "Certains paramètres ne sont pas valides. Vérifiez-les et réessayez.",
+    "es": "Algunos ajustes no son válidos. Revísalos e inténtalo de nuevo."
+  },
+  "Something went wrong. Try again in a few minutes.": {
+    "pt": "Algo correu mal. Tenta novamente daqui a alguns minutos.",
+    "fr": "Une erreur est survenue. Réessayez dans quelques minutes.",
+    "es": "Algo ha salido mal. Inténtalo de nuevo en unos minutos."
   },
   "Space Grotesk": {
     "pt": "Space Grotesk",
@@ -2363,6 +2563,11 @@
     "pt": "Mensagem de estatísticas",
     "fr": "Message de statistiques",
     "es": "Mensaje de estadísticas"
+  },
+  "Still running": {
+    "pt": "Ainda a funcionar",
+    "fr": "Toujours active",
+    "es": "Sigue funcionando"
   },
   "Stop repeated messages and disruptive bursts with a clear, reviewable policy.": {
     "pt": "Trava mensagens repetidas e envios em massa perturbadores com regras claras e fáceis de rever.",
@@ -2474,11 +2679,6 @@
     "fr": "TWITCH_EVENTSUB_SECRET",
     "es": "TWITCH_EVENTSUB_SECRET"
   },
-  "Templates and import": {
-    "pt": "Modelos e importação",
-    "fr": "Modèles et importation",
-    "es": "Plantillas e importación"
-  },
   "Temporarily give this role to the member when their birthday is announced.": {
     "pt": "Atribuir temporariamente este cargo ao membro quando o aniversário é anunciado.",
     "fr": "Attribuer temporairement ce rôle au membre lorsque son anniversaire est annoncé.",
@@ -2534,6 +2734,11 @@
     "fr": "Le créateur doit autoriser l’application Vozen.",
     "es": "El creador debe autorizar la aplicación de Vozen."
   },
+  "The external service is not responding. Try again in a few minutes.": {
+    "pt": "O serviço externo não está a responder. Tenta novamente daqui a alguns minutos.",
+    "fr": "Le service externe ne répond pas. Réessayez dans quelques minutes.",
+    "es": "El servicio externo no responde. Inténtalo de nuevo en unos minutos."
+  },
   "The first message should clearly explain the next step.": {
     "pt": "A primeira mensagem deve explicar claramente o próximo passo.",
     "fr": "Le premier message doit expliquer clairement la prochaine étape.",
@@ -2564,6 +2769,11 @@
     "fr": "Le nombre maximal de réponses enregistrées que ce serveur peut conserver.",
     "es": "El número máximo de respuestas guardadas que puede conservar este servidor."
   },
+  "The new ticket panel is published, but the old one could not be deleted. Delete the old panel directly in Discord.": {
+    "pt": "O novo painel de tickets foi publicado, mas não foi possível apagar o antigo. Apaga o painel antigo diretamente no Discord.",
+    "fr": "Le nouveau panneau de tickets est publié, mais l’ancien n’a pas pu être supprimé. Supprimez l’ancien panneau directement dans Discord.",
+    "es": "El nuevo panel de tickets está publicado, pero no se ha podido eliminar el anterior. Elimina el panel antiguo directamente en Discord."
+  },
   "The public channel with the Open ticket button.": {
     "pt": "O canal público com o botão Abrir ticket.",
     "fr": "Le salon public contenant le bouton Ouvrir un ticket.",
@@ -2573,6 +2783,16 @@
     "pt": "O comando do painel de cargos aplica estes valores aos novos painéis publicados.",
     "fr": "La commande du panneau de rôles applique ces valeurs aux nouveaux panneaux publiés.",
     "es": "El comando del panel de roles aplica estos valores a los nuevos paneles publicados."
+  },
+  "The step was saved, but the alert channel could not be set. Choose it in each protection feature.": {
+    "pt": "O passo foi guardado, mas não foi possível definir o canal de alertas. Escolhe-o em cada funcionalidade de proteção.",
+    "fr": "L’étape a été enregistrée, mais le salon d’alertes n’a pas pu être défini. Choisissez-le dans chaque fonction de protection.",
+    "es": "El paso se ha guardado, pero no se ha podido configurar el canal de alertas. Elígelo en cada función de protección."
+  },
+  "The verified role and the quarantine role must be different.": {
+    "pt": "O cargo de verificado e o cargo de quarentena têm de ser diferentes.",
+    "fr": "Le rôle vérifié et le rôle de quarantaine doivent être différents.",
+    "es": "El rol verificado y el rol de cuarentena deben ser distintos."
   },
   "These options are applied to every new suggestion.": {
     "pt": "Estas opções são aplicadas a cada nova sugestão.",
@@ -2584,10 +2804,70 @@
     "fr": "Ces valeurs sont appliquées aux nouveaux événements créés avec Helper.",
     "es": "Estos valores se aplican a los nuevos eventos creados con Helper."
   },
+  "This address does not open an RSS or Atom feed. Copy the address of the feed, not of the page.": {
+    "pt": "Este endereço não abre um feed RSS ou Atom. Copia o endereço do feed, não o da página.",
+    "fr": "Cette adresse n’ouvre pas un flux RSS ou Atom. Copiez l’adresse du flux, pas celle de la page.",
+    "es": "Esta dirección no abre un feed RSS o Atom. Copia la dirección del feed, no la de la página."
+  },
+  "This address redirects to another one. Open it in your browser, then copy the final address and paste it here.": {
+    "pt": "Este endereço reencaminha para outro. Abre-o no navegador, copia o endereço final e cola-o aqui.",
+    "fr": "Cette adresse redirige vers une autre. Ouvrez-la dans votre navigateur, puis copiez l’adresse finale et collez-la ici.",
+    "es": "Esta dirección redirige a otra. Ábrela en el navegador, copia la dirección final y pégala aquí."
+  },
+  "This command already exists. Edit it instead.": {
+    "pt": "Este comando já existe. Edita-o em vez de criares outro.",
+    "fr": "Cette commande existe déjà. Modifiez-la plutôt.",
+    "es": "Este comando ya existe. Edítalo en lugar de crear otro."
+  },
+  "This feature keeps working here without Premium. You can turn it off and its settings stay saved, but turning it on again needs Premium.": {
+    "pt": "Esta funcionalidade continua a funcionar aqui sem Premium. Podes desativá-la e as definições ficam guardadas, mas para a voltares a ativar precisas de Premium.",
+    "fr": "Cette fonctionnalité continue de fonctionner ici sans Premium. Vous pouvez la désactiver et ses réglages restent enregistrés, mais Premium est nécessaire pour la réactiver.",
+    "es": "Esta función sigue funcionando aquí sin Premium. Puedes desactivarla y sus ajustes se conservan, pero necesitas Premium para volver a activarla."
+  },
+  "This feed is too large for Helper to read. Choose a feed with shorter posts.": {
+    "pt": "Este feed é demasiado grande para o Helper o ler. Escolhe um feed com publicações mais curtas.",
+    "fr": "Ce flux est trop volumineux pour que Helper puisse le lire. Choisissez un flux avec des publications plus courtes.",
+    "es": "Este feed es demasiado grande para que Helper pueda leerlo. Elige un feed con publicaciones más cortas."
+  },
+  "This is not available yet.": {
+    "pt": "Isto ainda não está disponível.",
+    "fr": "Ce n’est pas encore disponible.",
+    "es": "Esto aún no está disponible."
+  },
+  "This item no longer exists. Reload the page.": {
+    "pt": "Este item já não existe. Atualiza a página.",
+    "fr": "Cet élément n’existe plus. Rechargez la page.",
+    "es": "Este elemento ya no existe. Recarga la página."
+  },
+  "This page was opened for another server. Reload it to continue.": {
+    "pt": "Esta página foi aberta para outro servidor. Atualiza-a para continuares.",
+    "fr": "Cette page a été ouverte pour un autre serveur. Rechargez-la pour continuer.",
+    "es": "Esta página se abrió para otro servidor. Recárgala para continuar."
+  },
   "This role can claim, close and reopen tickets.": {
     "pt": "Este cargo pode assumir, encerrar e reabrir tickets.",
     "fr": "Ce rôle peut prendre en charge, fermer et rouvrir les tickets.",
     "es": "Este rol puede hacerse cargo de tickets, cerrarlos y volver a abrirlos."
+  },
+  "This server already has an alert for this source.": {
+    "pt": "Este servidor já tem um alerta para esta fonte.",
+    "fr": "Ce serveur a déjà une alerte pour cette source.",
+    "es": "Este servidor ya tiene una alerta para esta fuente."
+  },
+  "This source has no posts yet. Check the address or choose another one.": {
+    "pt": "Esta fonte ainda não tem publicações. Confirma o endereço ou escolhe outra.",
+    "fr": "Cette source n’a encore aucune publication. Vérifiez l’adresse ou choisissez-en une autre.",
+    "es": "Esta fuente aún no tiene publicaciones. Comprueba la dirección o elige otra."
+  },
+  "This text is empty or too long.": {
+    "pt": "Este texto está vazio ou é demasiado longo.",
+    "fr": "Ce texte est vide ou trop long.",
+    "es": "Este texto está vacío o es demasiado largo."
+  },
+  "This value is not valid. Check it and try again.": {
+    "pt": "Este valor não é válido. Verifica-o e tenta novamente.",
+    "fr": "Cette valeur n’est pas valide. Vérifiez-la et réessayez.",
+    "es": "Este valor no es válido. Revísalo e inténtalo de nuevo."
   },
   "Three to ten lowercase letters, for example usd or eur.": {
     "pt": "Entre três e dez letras minúsculas, por exemplo usd ou eur.",
@@ -2644,6 +2924,11 @@
     "fr": "Norme du jeton",
     "es": "Estándar del token"
   },
+  "Too many requests. Wait a moment and try again.": {
+    "pt": "Demasiados pedidos. Espera um momento e tenta novamente.",
+    "fr": "Trop de requêtes. Patientez un instant et réessayez.",
+    "es": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+  },
   "Track posts from a professional account authorised by Meta.": {
     "pt": "Acompanha publicações de uma conta profissional autorizada pela Meta.",
     "fr": "Suivez les publications d’un compte professionnel autorisé par Meta.",
@@ -2694,6 +2979,11 @@
     "fr": "Lagon tropical",
     "es": "Laguna tropical"
   },
+  "Try again to finish.": {
+    "pt": "Tenta novamente para concluir.",
+    "fr": "Réessayez pour terminer.",
+    "es": "Inténtalo de nuevo para terminar."
+  },
   "Tune message XP and level-up announcements.": {
     "pt": "Ajusta o XP das mensagens e os anúncios de subida de nível.",
     "fr": "Réglez l’XP des messages et les annonces de montée de niveau.",
@@ -2709,10 +2999,30 @@
     "fr": "Transformez les demandes des membres en conversations d’assistance privées et traçables.",
     "es": "Convierte las solicitudes de los miembros en conversaciones de soporte privadas y rastreables."
   },
+  "Turn off": {
+    "pt": "Desativar",
+    "fr": "Désactiver",
+    "es": "Desactivar"
+  },
   "Turn off to post a quiet reminder without a mention.": {
     "pt": "Desativa para publicar um lembrete discreto, sem menção.",
     "fr": "Désactivez pour publier un rappel discret sans mention.",
     "es": "Desactiva para publicar un recordatorio discreto, sin mención."
+  },
+  "Turn on “{feature}” first. This feature depends on it.": {
+    "pt": "Ativa primeiro «{feature}». Esta funcionalidade depende dela.",
+    "fr": "Activez d’abord « {feature} ». Cette fonctionnalité en dépend.",
+    "es": "Activa primero «{feature}». Esta función depende de ella."
+  },
+  "Turn this feature on first.": {
+    "pt": "Ativa primeiro esta funcionalidade.",
+    "fr": "Activez d’abord cette fonctionnalité.",
+    "es": "Activa primero esta función."
+  },
+  "Turn this feature on to add commands.": {
+    "pt": "Ativa esta funcionalidade para adicionares comandos.",
+    "fr": "Activez cette fonctionnalité pour ajouter des commandes.",
+    "es": "Activa esta función para añadir comandos."
   },
   "Turns any RSS feed into an automatic update.": {
     "pt": "Transforma qualquer feed RSS numa atualização automática.",
@@ -2739,20 +3049,180 @@
     "fr": "UTC+02:00",
     "es": "UTC+02:00"
   },
+  "UTC+03:00": {
+    "pt": "UTC+03:00",
+    "fr": "UTC+03:00",
+    "es": "UTC+03:00"
+  },
+  "UTC+03:30": {
+    "pt": "UTC+03:30",
+    "fr": "UTC+03:30",
+    "es": "UTC+03:30"
+  },
+  "UTC+04:00": {
+    "pt": "UTC+04:00",
+    "fr": "UTC+04:00",
+    "es": "UTC+04:00"
+  },
+  "UTC+04:30": {
+    "pt": "UTC+04:30",
+    "fr": "UTC+04:30",
+    "es": "UTC+04:30"
+  },
+  "UTC+05:00": {
+    "pt": "UTC+05:00",
+    "fr": "UTC+05:00",
+    "es": "UTC+05:00"
+  },
   "UTC+05:30": {
     "pt": "UTC+05:30",
     "fr": "UTC+05:30",
     "es": "UTC+05:30"
+  },
+  "UTC+05:45": {
+    "pt": "UTC+05:45",
+    "fr": "UTC+05:45",
+    "es": "UTC+05:45"
+  },
+  "UTC+06:00": {
+    "pt": "UTC+06:00",
+    "fr": "UTC+06:00",
+    "es": "UTC+06:00"
+  },
+  "UTC+06:30": {
+    "pt": "UTC+06:30",
+    "fr": "UTC+06:30",
+    "es": "UTC+06:30"
+  },
+  "UTC+07:00": {
+    "pt": "UTC+07:00",
+    "fr": "UTC+07:00",
+    "es": "UTC+07:00"
   },
   "UTC+08:00": {
     "pt": "UTC+08:00",
     "fr": "UTC+08:00",
     "es": "UTC+08:00"
   },
+  "UTC+08:45": {
+    "pt": "UTC+08:45",
+    "fr": "UTC+08:45",
+    "es": "UTC+08:45"
+  },
+  "UTC+09:00": {
+    "pt": "UTC+09:00",
+    "fr": "UTC+09:00",
+    "es": "UTC+09:00"
+  },
+  "UTC+09:30": {
+    "pt": "UTC+09:30",
+    "fr": "UTC+09:30",
+    "es": "UTC+09:30"
+  },
+  "UTC+10:00": {
+    "pt": "UTC+10:00",
+    "fr": "UTC+10:00",
+    "es": "UTC+10:00"
+  },
+  "UTC+10:30": {
+    "pt": "UTC+10:30",
+    "fr": "UTC+10:30",
+    "es": "UTC+10:30"
+  },
+  "UTC+11:00": {
+    "pt": "UTC+11:00",
+    "fr": "UTC+11:00",
+    "es": "UTC+11:00"
+  },
+  "UTC+12:00": {
+    "pt": "UTC+12:00",
+    "fr": "UTC+12:00",
+    "es": "UTC+12:00"
+  },
+  "UTC+12:45": {
+    "pt": "UTC+12:45",
+    "fr": "UTC+12:45",
+    "es": "UTC+12:45"
+  },
+  "UTC+13:00": {
+    "pt": "UTC+13:00",
+    "fr": "UTC+13:00",
+    "es": "UTC+13:00"
+  },
+  "UTC+14:00": {
+    "pt": "UTC+14:00",
+    "fr": "UTC+14:00",
+    "es": "UTC+14:00"
+  },
+  "UTC-01:00": {
+    "pt": "UTC-01:00",
+    "fr": "UTC-01:00",
+    "es": "UTC-01:00"
+  },
+  "UTC-02:00": {
+    "pt": "UTC-02:00",
+    "fr": "UTC-02:00",
+    "es": "UTC-02:00"
+  },
+  "UTC-03:00": {
+    "pt": "UTC-03:00",
+    "fr": "UTC-03:00",
+    "es": "UTC-03:00"
+  },
+  "UTC-03:30": {
+    "pt": "UTC-03:30",
+    "fr": "UTC-03:30",
+    "es": "UTC-03:30"
+  },
+  "UTC-04:00": {
+    "pt": "UTC-04:00",
+    "fr": "UTC-04:00",
+    "es": "UTC-04:00"
+  },
   "UTC-05:00": {
     "pt": "UTC-05:00",
     "fr": "UTC-05:00",
     "es": "UTC-05:00"
+  },
+  "UTC-06:00": {
+    "pt": "UTC-06:00",
+    "fr": "UTC-06:00",
+    "es": "UTC-06:00"
+  },
+  "UTC-07:00": {
+    "pt": "UTC-07:00",
+    "fr": "UTC-07:00",
+    "es": "UTC-07:00"
+  },
+  "UTC-08:00": {
+    "pt": "UTC-08:00",
+    "fr": "UTC-08:00",
+    "es": "UTC-08:00"
+  },
+  "UTC-09:00": {
+    "pt": "UTC-09:00",
+    "fr": "UTC-09:00",
+    "es": "UTC-09:00"
+  },
+  "UTC-09:30": {
+    "pt": "UTC-09:30",
+    "fr": "UTC-09:30",
+    "es": "UTC-09:30"
+  },
+  "UTC-10:00": {
+    "pt": "UTC-10:00",
+    "fr": "UTC-10:00",
+    "es": "UTC-10:00"
+  },
+  "UTC-11:00": {
+    "pt": "UTC-11:00",
+    "fr": "UTC-11:00",
+    "es": "UTC-11:00"
+  },
+  "UTC-12:00": {
+    "pt": "UTC-12:00",
+    "fr": "UTC-12:00",
+    "es": "UTC-12:00"
   },
   "Unable to load your servers": {
     "pt": "Não foi possível carregar os teus servidores",
@@ -2768,6 +3238,16 @@
     "pt": "Percebe que campanhas de convite trazem membros para o teu servidor.",
     "fr": "Découvrez quelles campagnes d’invitation amènent des membres sur votre serveur.",
     "es": "Descubre qué campañas de invitación traen miembros a tu servidor."
+  },
+  "Up to 10 ticket panels.": {
+    "pt": "Até 10 painéis de tickets.",
+    "fr": "Jusqu’à 10 panneaux de tickets.",
+    "es": "Hasta 10 paneles de tickets."
+  },
+  "Up to 25 automations.": {
+    "pt": "Até 25 automações.",
+    "fr": "Jusqu’à 25 automatisations.",
+    "es": "Hasta 25 automatizaciones."
   },
   "Up to 32 characters. Leave empty to remove the custom name.": {
     "pt": "Até 32 carateres. Deixa vazio para remover o nome personalizado.",
@@ -2789,6 +3269,11 @@
     "fr": "Utilisez 0 pour enregistrer uniquement l’incident.",
     "es": "Usa 0 para registrar únicamente el incidente."
   },
+  "Use 1 to 32 characters in the command name: letters from a to z, numbers, hyphens or underscores.": {
+    "pt": "Usa 1 a 32 caracteres no nome do comando: letras de a a z sem acentos, números, hífenes ou underscores.",
+    "fr": "Utilisez de 1 à 32 caractères dans le nom de la commande : lettres de a à z, chiffres, tirets ou tirets bas.",
+    "es": "Usa de 1 a 32 caracteres en el nombre del comando: letras de la a a la z, números, guiones o guiones bajos."
+  },
   "Use Application Commands": {
     "pt": "Usar comandos de aplicações",
     "fr": "Utiliser les commandes d’application",
@@ -2798,6 +3283,11 @@
     "pt": "Usa um URL HTTPS para o feed público.",
     "fr": "Utilisez une URL HTTPS pour le flux public.",
     "es": "Usa una URL HTTPS para el feed público."
+  },
+  "Use one emoji, such as ⭐. For an emoji of your server, write \\ before it in Discord, send the message, and paste here the code that appears.": {
+    "pt": "Usa um só emoji, como ⭐. Para um emoji do teu servidor, escreve \\ antes dele no Discord, envia a mensagem e cola aqui o código que aparece.",
+    "fr": "Utilisez un seul emoji, comme ⭐. Pour un emoji de votre serveur, écrivez \\ devant lui dans Discord, envoyez le message et collez ici le code qui s’affiche.",
+    "es": "Usa un solo emoji, como ⭐. Para un emoji de tu servidor, escribe \\ delante de él en Discord, envía el mensaje y pega aquí el código que aparece."
   },
   "Use server system channel": {
     "pt": "Usar o canal de sistema do servidor",
@@ -2908,11 +3398,6 @@
     "pt": "Muito alto",
     "fr": "Très élevé",
     "es": "Muy alto"
-  },
-  "View, export, and safely delete your server data.": {
-    "pt": "Consulta, exporta e elimina os dados do teu servidor de forma segura.",
-    "fr": "Consultez, exportez et supprimez les données de votre serveur de manière sûre.",
-    "es": "Consulta, exporta y elimina los datos de tu servidor de forma segura."
   },
   "Voice XP per minute": {
     "pt": "XP de voz por minuto",
@@ -3043,6 +3528,31 @@
     "pt": "YOUTUBE_API_KEY",
     "fr": "YOUTUBE_API_KEY",
     "es": "YOUTUBE_API_KEY"
+  },
+  "You can configure each area from here.": {
+    "pt": "Podes configurar cada área a partir daqui.",
+    "fr": "Vous pouvez configurer chaque partie à partir d’ici.",
+    "es": "Puedes configurar cada área desde aquí."
+  },
+  "You have reached the limit of your plan. Delete one or upgrade to add more.": {
+    "pt": "Chegaste ao limite do teu plano. Elimina um ou melhora o plano para adicionares mais.",
+    "fr": "Vous avez atteint la limite de votre offre. Supprimez un élément ou passez à une offre supérieure pour en ajouter.",
+    "es": "Has alcanzado el límite de tu plan. Elimina uno o mejora el plan para añadir más."
+  },
+  "You need the Manage Channels permission to create a channel here. Choose an existing channel instead.": {
+    "pt": "Precisas da permissão Gerir canais para criar um canal aqui. Escolhe um canal existente.",
+    "fr": "Il vous faut l’autorisation Gérer les salons pour créer un salon ici. Choisissez plutôt un salon existant.",
+    "es": "Necesitas el permiso Gestionar canales para crear un canal aquí. Elige un canal existente."
+  },
+  "You no longer have permission to manage this server.": {
+    "pt": "Já não tens permissão para gerir este servidor.",
+    "fr": "Vous n’avez plus l’autorisation de gérer ce serveur.",
+    "es": "Ya no tienes permiso para gestionar este servidor."
+  },
+  "Your Discord account needs this permission: {permission}.": {
+    "pt": "A tua conta do Discord precisa desta permissão: {permission}.",
+    "fr": "Votre compte Discord a besoin de cette autorisation : {permission}.",
+    "es": "Tu cuenta de Discord necesita este permiso: {permission}."
   },
   "Your session expired. Sign in again.": {
     "pt": "A tua sessão expirou. Inicia sessão novamente.",
@@ -3353,5 +3863,10 @@
     "pt": "Mais {count} membros no /leaderboard.",
     "fr": "{count} membres supplémentaires dans /leaderboard.",
     "es": "{count} miembros más en /leaderboard."
+  },
+  "{feature} was turned off.": {
+    "pt": "Funcionalidade desativada: {feature}.",
+    "fr": "Fonctionnalité désactivée : {feature}.",
+    "es": "Función desactivada: {feature}."
   }
 }

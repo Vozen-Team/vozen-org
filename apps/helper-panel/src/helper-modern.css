@@ -1032,6 +1032,11 @@ body:has(.workspace-standalone--helper-picker) #root,
   margin: 16px 0 0;
 }
 
+/* Without the Premium offer there is no second column. */
+.workspace-shell--helper .setup-summary:last-child {
+  grid-column: 1 / -1;
+}
+
 .workspace-shell--helper .setup-summary > div {
   min-height: 48px;
   padding: 9px 12px;
@@ -1135,6 +1140,12 @@ body:has(.workspace-standalone--helper-picker) #root,
   border-color: rgba(245, 193, 87, 0.42);
   background: rgba(69, 53, 23, 0.28);
   color: #f2d28a;
+}
+
+.workspace-shell--helper .still-running {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
 }
 
 /* The public TTS dashboard uses a 110% desktop presence scale. Applying that
@@ -1293,6 +1304,12 @@ body:has(.workspace-standalone--helper-picker) #root,
 
 .resource-status > button {
   flex: 0 1 auto;
+}
+
+.resource-status > a.secondary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .workspace-app--helper .workspace-shell.workspace-shell--helper .panel-workspace select {

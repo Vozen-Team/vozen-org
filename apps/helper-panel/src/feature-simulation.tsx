@@ -16,6 +16,7 @@ import { RolePanelDemo } from './role-panel-demo';
 import rolePanelCopy from './role-panel-copy.json';
 import { FeatureChatDemo } from './feature-chat-demo';
 import { featureDemoScript } from './feature-layouts';
+import { settingsIssuesText, type SettingsNames } from './settings-error';
 
 type Simulation = Awaited<ReturnType<typeof api.testFeature>>;
 export type SimulationDraft = {
@@ -25,6 +26,7 @@ export type SimulationDraft = {
   config: FeatureConfig;
   enabled: boolean;
   visualDemo?: boolean;
+  names: SettingsNames;
 };
 
 // Mount only for the current guild/feature. Closing or navigating unmounts this
@@ -133,7 +135,7 @@ export function FeatureSimulation({ draft, onClose }: {
           <p role="status">{errors.length ? t('helper.demoInvalid', 'These settings need changes before the feature can run.')
             : result.result.would_apply ? t('helper.demoValid', 'The API validated these settings. The simulation did not send messages or change the server.')
             : t('helper.demoNoAction', 'The API simulation reports no action for this draft.')}</p>
-          {result.result.issues.length > 0 && <ul>{result.result.issues.map((issue, index) => <li key={index}>{issue.message}</li>)}</ul>}
+          {result.result.issues.length > 0 && <ul>{result.result.issues.map((issue, index) => <li key={index}>{settingsIssuesText([issue], draft.names)}</li>)}</ul>}
           <details><summary>{t('helper.demoTechnical', 'Technical simulation details')}</summary>
             <ul>{result.result.effects.map((effect, index) => <li key={index}>{effect}</li>)}</ul>
             {result.decision && <p>{result.decision.reason}</p>}
