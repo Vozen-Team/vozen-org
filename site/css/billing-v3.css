@@ -147,6 +147,7 @@
 }
 
 .billing-modal__auth[hidden],
+.billing-modal__consent[hidden],
 .billing-modal__payment[hidden],
 .billing-modal__done[hidden] {
   display: none;
@@ -332,6 +333,15 @@
 .billing-modal__close { width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.035); font-size: 1.25rem; }
 .billing-modal__steps { display: none; }
 .billing-modal__body { min-height: 400px; }
+.billing-modal[data-phase="consent"] .billing-modal__body { min-height: 0; }
+.billing-modal__consent { display: grid; gap: 12px; padding: 22px; }
+.billing-modal__accept { display: flex; align-items: flex-start; gap: 12px; }
+.billing-modal__accept input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; accent-color: #84d8c4; }
+.billing-modal__accept input[aria-invalid="true"] { outline: 2px solid #ffc24b; outline-offset: 2px; }
+.billing-modal__accept p { min-width: 0; margin: 0; font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.billing-modal__accept a { color: #aeb8c9; text-decoration: underline; text-underline-offset: 3px; }
+.billing-modal__consent .billing-modal__status { margin: 0; font-size: 0.85rem; }
+.billing-modal__consent .btn { justify-content: center; }
 .billing-modal__checkout { margin: 0; border: 0; border-radius: 0; background: #0b0d0f; }
 .billing-modal__checkout iframe { min-height: 650px; }
 .billing-modal__trust { margin: 14px 24px 20px; color: #929db0; font-size: 0.74rem; }
@@ -347,6 +357,7 @@
     scrollbar-gutter: auto;
   }
   .billing-modal__head { padding: 18px 18px 16px; }
+  .billing-modal__consent { padding: 18px; }
   .billing-modal__checkout { margin: 0; }
   .billing-modal__checkout iframe { min-height: 620px; }
   .billing-modal__trust { margin-right: 18px; margin-left: 18px; }

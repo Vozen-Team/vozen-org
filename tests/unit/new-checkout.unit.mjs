@@ -100,17 +100,18 @@ test('the terms describe the paid subscription while payments are enabled', () =
     /price is the one shown at checkout/,
     /renew automatically every month or every year/,
     /cancel at any time in your Account, under Manage subscription/,
-    /keep access until the end of the period you already paid for/,
+    /If you only cancel, or if a refund was refused, this stops the next renewal and you keep access until the end of the period you already paid for/,
+    /Payments already made are not returned in that case/,
     /smaller plan starts at the end of the current paid period/,
-    /Cancelling is different from a refund: it does not return a payment you already made/,
     /ask for a refund on the support server as long as the plan has not been used/,
     /counts as used once you activate it on a server or use a paid function after buying it/,
     /After that, the payment is not refunded/,
+    /If we accept the refund, we return the payment and remove the subscription at once: your access ends and nothing renews/,
     /Rights that the law does not allow us to remove still apply, such as a remedy for a faulty service/,
     /the 14-day right of withdrawal where the legal conditions for it are met/,
     /Nothing in these terms limits mandatory consumer rights/,
   ]) assert.match(terms, fact);
-  // Checkout collects no consent to lose the withdrawal right, so the terms must not claim it.
+  // The box at checkout asks for that consent. The terms must not say that everyone has already lost the right.
   assert.doesNotMatch(terms, /withdrawal[^.]*\blost\b|non-refundable|no refunds/i);
 });
 
@@ -150,12 +151,12 @@ test('checkout labels agree in public and account locale catalogues', () => {
   }
 });
 
-test('all six checkout selections send only the intended plan, interval and site language', () => {
+test('all six checkout selections send only the intended plan, interval, site language and consent', () => {
   const source = script.slice(script.indexOf('  function checkoutRequestBody()'), script.indexOf('  async function continueHostedBillingCheckout()'));
   for (const interval of ['monthly', 'yearly']) {
     for (const [plan, seats, expected] of [['plus', 1, 'plus'], ['premium', 2, 'premium'], ['premium', 5, 'max']]) {
-      const body = vm.runInContext(`const lang = 'zh'; const billingRequest = ${JSON.stringify({plan, seats, interval})}; ${source}; JSON.stringify(checkoutRequestBody())`, vm.createContext({}));
-      assert.deepEqual(JSON.parse(body), {plan: expected, interval, locale: 'zh'});
+      const body = vm.runInContext(`const lang = 'zh'; const billingRequest = ${JSON.stringify({plan, seats, interval, startConsent: true})}; ${source}; JSON.stringify(checkoutRequestBody())`, vm.createContext({}));
+      assert.deepEqual(JSON.parse(body), {plan: expected, interval, locale: 'zh', start_consent: {accepted: true, version: '2026-12-23'}});
     }
   }
 });

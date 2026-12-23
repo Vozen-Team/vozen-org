@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mockCheckout, paymentSession } from './checkout.fixture.mjs';
+import { acceptStart, mockCheckout, paymentSession } from './checkout.fixture.mjs';
 
 test('a late reply from a closed checkout never reaches the new one', async ({ page }) => {
   let release;
@@ -10,9 +10,11 @@ test('a late reply from a closed checkout never reaches the new one', async ({ p
   });
   await page.goto('/premium.html');
   await page.locator('[data-billing-plan="plus"]').click();
+  await acceptStart(page);
   await expect.poll(() => requests.length).toBe(1);
   await page.locator('#vozenBillingClose').click();
   await page.locator('[data-billing-plan="premium"]').click();
+  await acceptStart(page);
   await expect(page.locator('#vozenEmbeddedCheckout iframe')).toBeVisible();
 
   const lateReply = page.waitForResponse(response =>
@@ -28,6 +30,7 @@ test('clicking outside does not close the payment step', async ({ page }) => {
   await mockCheckout(page, (_path, body) => ({ json: paymentSession(body.plan) }));
   await page.goto('/premium.html');
   await page.locator('[data-billing-plan="plus"]').click();
+  await acceptStart(page);
   await expect(page.locator('#vozenEmbeddedCheckout iframe')).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(page.locator('#vozenEmbeddedCheckout iframe')).toBeVisible();
@@ -40,8 +43,12 @@ test('after sign-in the page and the window show the choice that was saved', asy
     JSON.stringify({ plan: 'premium', interval: 'yearly', seats: 5 })));
   const requests = await mockCheckout(page, (_path, body) => ({ json: paymentSession(body.plan) }));
   await page.goto('/premium.html');
+  // The box is asked again: signing in does not keep it.
+  await expect(page.locator('#vozenBillingAccept')).not.toBeChecked();
+  expect(requests).toEqual([]);
+  await acceptStart(page);
   await expect(page.locator('#vozenEmbeddedCheckout iframe')).toBeVisible();
-  expect(requests[0].body).toEqual({ plan: 'max', interval: 'yearly', locale: 'en' });
+  expect(requests[0].body).toEqual({ plan: 'max', interval: 'yearly', locale: 'en', start_consent: { accepted: true, version: '2026-12-23' } });
   const head = page.locator('#vozenBillingModal header');
   await expect(head.locator('.billing-modal__offer')).toHaveText('€70.99 / year · 5 servers');
   await expect(head).toContainText('Renews automatically. Cancel any time in your account.');

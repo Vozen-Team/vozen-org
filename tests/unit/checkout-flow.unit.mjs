@@ -43,7 +43,8 @@ function openPage({ token = 'fixture-account-token', texts, address = 'https://v
       this.classList = { add() {}, remove() {}, toggle() {} };
     }
     addEventListener(type, handler) { (this.listeners[type] ||= []).push(handler); }
-    fire(type) { for (const handler of (!this.disabled && this.listeners[type]) || []) handler({}); }
+    fire(type) { for (const handler of (!this.disabled && this.listeners[type]) || []) handler({ preventDefault() {} }); }
+    setAttribute(name, value) { (this.attributes ||= {})[name] = value; }
     focus() { document.activeElement = this; }
     insertAdjacentHTML(_where, html) { this.inserted = html; this.children.push(...parse(html)); }
     querySelector(selector) { return selector.startsWith('#') ? live.get(selector.slice(1)) || null : new Node(); }
@@ -121,9 +122,16 @@ function openPage({ token = 'fixture-account-token', texts, address = 'https://v
     },
   });
   vm.runInContext(source, context);
+  const accept = () => {
+    live.get('vozenBillingAccept').checked = true;
+    live.get('vozenBillingConsent').fire('submit');
+  };
   return {
     context, requests, navigations, addresses, waits, stripe,
     signOut: () => { token = null; },
+    accept,
+    // Chooses a plan and accepts the immediate start, as the buyer does.
+    start: (plan, interval, seats) => { void context.startCheckout(plan, interval, seats); accept(); },
     node: id => live.get(id) || null,
     dialog: () => document.documentElement.inserted,
     text: () => live.get('vozenEmbeddedCheckout')?.html || '',
@@ -133,9 +141,9 @@ function openPage({ token = 'fixture-account-token', texts, address = 'https://v
 
 test('a late reply from a closed checkout never reaches the new one', async () => {
   const page = openPage();
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.context.closeBillingCheckout();
-  void page.context.startCheckout('premium', 'yearly', 5);
+  page.start('premium', 'yearly', 5);
   const [closed, current] = page.requests;
   current.reply(200, page.session('current'));
   await settle();
@@ -148,11 +156,11 @@ test('a late reply from a closed checkout never reaches the new one', async () =
 
 test('a late failure or sign-out from a closed checkout leaves the new one alone', async () => {
   const page = openPage();
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.context.closeBillingCheckout();
-  void page.context.startCheckout('plus', 'yearly', 1);
+  page.start('plus', 'yearly', 1);
   page.context.closeBillingCheckout();
-  void page.context.startCheckout('premium', 'monthly', 2);
+  page.start('premium', 'monthly', 2);
   const [failed, signedOut, current] = page.requests;
   failed.fail();
   signedOut.reply(401, {});
@@ -167,11 +175,11 @@ test('a late failure or sign-out from a closed checkout leaves the new one alone
 test('a Stripe form that finishes loading after its window closed is destroyed before the next one', async () => {
   const page = openPage();
   page.stripe.hold = true;
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.requests[0].reply(200, page.session('closed'));
   await settle();
   page.context.closeBillingCheckout();
-  void page.context.startCheckout('premium', 'monthly', 2);
+  page.start('premium', 'monthly', 2);
   page.requests[1].reply(200, page.session('current'));
   await settle();
   assert.equal(page.stripe.creations.length, 1, 'the next form waits for the one still loading');
@@ -187,7 +195,7 @@ test('a Stripe form that finishes loading after its window closed is destroyed b
 
 test('retry replaces the failed attempt and completion confirms the paid session', async () => {
   const page = openPage();
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.requests[0].reply(500, {});
   await settle();
   page.node('vozenBillingRetry').fire('click');
@@ -206,7 +214,7 @@ test('retry replaces the failed attempt and completion confirms the paid session
 test('a dropped connection while the payment is confirmed does not stop the confirmation', async () => {
   const confirm = async (answers) => {
     const page = openPage();
-    void page.context.startCheckout('plus', 'monthly', 1);
+    page.start('plus', 'monthly', 1);
     page.requests[0].reply(200, page.session('bought'));
     await settle();
     const confirmed = page.stripe.creations[0].options.onComplete();
@@ -239,7 +247,7 @@ test('a double click on the Stripe page button asks for one payment', async () =
 
 test('a closed window is never sent to the Stripe page', async () => {
   const page = openPage();
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.requests[0].reply(500, {});
   await settle();
   page.node('vozenBillingHostedFallback').fire('click');
@@ -257,7 +265,7 @@ test('clicking outside closes the window except during the payment step', () => 
   assert.equal(signedOut.node('vozenBillingModal'), null);
 
   const paying = openPage();
-  void paying.context.startCheckout('plus', 'monthly', 1);
+  paying.start('plus', 'monthly', 1);
   paying.node('vozenBillingBackdrop').fire('click');
   assert.ok(paying.node('vozenBillingModal'), 'a stray click must not discard the payment form');
   paying.node('vozenBillingClose').fire('click');
@@ -266,7 +274,7 @@ test('clicking outside closes the window except during the payment step', () => 
 
 async function refused(plan, seats, status, error) {
   const page = openPage();
-  void page.context.startCheckout(plan, 'monthly', seats);
+  page.start(plan, 'monthly', seats);
   page.requests[0].reply(status, { error });
   await settle();
   return page;
@@ -323,9 +331,77 @@ test('the refusal texts exist in every site language and name the plan', () => {
   }
 });
 
+test('no payment is asked for until the box is ticked', () => {
+  const page = openPage({ texts: dictionaries.en });
+  void page.context.startCheckout('plus', 'monthly', 1);
+  assert.equal(page.node('vozenBillingModal').dataset.phase, 'consent');
+  assert.equal(page.node('vozenBillingConsentError').textContent, '', 'no message before the first try');
+
+  page.node('vozenBillingConsent').fire('submit');
+  const box = page.node('vozenBillingAccept');
+  assert.equal(page.node('vozenBillingConsentError').textContent, 'Tick the box above to continue to checkout.');
+  assert.equal(box.attributes['aria-invalid'], 'true');
+  assert.equal(page.context.document.activeElement, box);
+  // Neither way to the payment gets around the box.
+  void page.context.continueBillingCheckout();
+  void page.context.continueHostedBillingCheckout();
+  assert.deepEqual(page.requests, []);
+  assert.equal(page.node('vozenBillingModal').dataset.phase, 'consent');
+
+  box.fire('change');
+  assert.equal(page.node('vozenBillingConsentError').textContent, '');
+  assert.equal(box.attributes['aria-invalid'], 'false');
+  page.accept();
+  assert.equal(page.node('vozenBillingModal').dataset.phase, 'payment');
+  assert.deepEqual(page.requests.map(request => [request.path, request.body]), [
+    ['/api/billing/checkout/elements', { plan: 'plus', interval: 'monthly', locale: 'en', start_consent: { accepted: true, version: '2026-12-23' } }],
+  ]);
+});
+
+test('Retry and the Stripe page send the same consent, and a new window asks again', async () => {
+  const page = openPage();
+  const consent = { accepted: true, version: '2026-12-23' };
+  page.start('premium', 'yearly', 2);
+  page.requests[0].reply(500, {});
+  await settle();
+  page.node('vozenBillingRetry').fire('click');
+  page.requests[1].reply(500, {});
+  await settle();
+  page.node('vozenBillingHostedFallback').fire('click');
+  assert.deepEqual(page.requests.map(request => request.path),
+    ['/api/billing/checkout/elements', '/api/billing/checkout/elements', '/api/billing/checkout']);
+  for (const request of page.requests) assert.deepEqual(request.body.start_consent, consent);
+
+  page.context.closeBillingCheckout();
+  void page.context.startCheckout('premium', 'yearly', 2);
+  assert.equal(page.node('vozenBillingModal').dataset.phase, 'consent');
+  assert.ok(!page.node('vozenBillingAccept').checked);
+  assert.equal(page.requests.length, 3);
+});
+
+test('the box is a real, empty checkbox with its label, message and Terms link in every language', () => {
+  for (const key of ['billing.startConsent', 'billing.startConsentMissing']) {
+    const texts = locales.map(locale => dictionaries[locale][key]);
+    assert.ok(texts.every(Boolean), key);
+    assert.equal(new Set(texts).size, locales.length, key);
+  }
+  // The version sent to the API names this wording: change both together.
+  assert.equal(dictionaries.en['billing.startConsent'],
+    'Start my plan now. I understand that once I use it I lose the 14-day right to cancel and get my money back.');
+  for (const locale of locales) {
+    const texts = dictionaries[locale];
+    assert.match(texts['billing.startConsent'], /14/, locale);
+    const html = openPage({ texts }).context.billingCheckoutModal('plus', 'monthly', 1);
+    const form = html.slice(html.indexOf('<form '), html.indexOf('</form>'));
+    assert.ok(form.includes('<input type="checkbox" id="vozenBillingAccept" required aria-describedby="vozenBillingConsentError">'), locale);
+    assert.ok(form.includes(`<label for="vozenBillingAccept">${texts['billing.startConsent']}</label> <a href="/terms" target="_blank" rel="noopener">${texts['foot.terms']}</a>`), locale);
+    assert.ok(form.includes('id="vozenBillingConsentError" role="alert"></p>'), locale);
+  }
+});
+
 test('choosing 5 servers with an active Premium leads to Change plan instead of a second subscription', async () => {
   const page = await refused('premium', 5, 409, 'subscription_exists');
-  assert.deepEqual(page.requests.map(request => request.body), [{ plan: 'max', interval: 'monthly', locale: 'en' }]);
+  assert.deepEqual(page.requests.map(request => request.body), [{ plan: 'max', interval: 'monthly', locale: 'en', start_consent: { accepted: true, version: '2026-12-23' } }]);
   assert.match(page.text(), /price\.pro\.name already active/);
   assert.match(page.text(), /href="\/account\/">account\.changePlan</);
   assert.equal(page.node('vozenBillingRetry'), null);
@@ -335,7 +411,7 @@ test('choosing 5 servers with an active Premium leads to Change plan instead of 
 
 // Completes a purchase whose payment Stripe reports with `status`, and returns the closing text.
 async function buy(page, plan, seats, status) {
-  void page.context.startCheckout(plan, 'monthly', seats);
+  page.start(plan, 'monthly', seats);
   page.requests[0].reply(200, page.session('bought'));
   await settle();
   void page.stripe.creations[0].options.onComplete();
@@ -547,7 +623,7 @@ test('after sign-in the cards show the saved choice before the checkout opens', 
 
 test('leaving the payment form with Tab returns to the close button', () => {
   const page = openPage();
-  void page.context.startCheckout('plus', 'monthly', 1);
+  page.start('plus', 'monthly', 1);
   page.node('vozenBillingFocusEnd').fire('focus');
   assert.equal(page.context.document.activeElement?.id, 'vozenBillingClose');
   // Outside the payment step the marker must be hidden with it, or Tab could never pass it.

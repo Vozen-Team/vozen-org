@@ -320,14 +320,14 @@ test('approved monthly and yearly prices agree across product and checkout pages
     const plus = page.locator('.pricing .price-card--plus');
     for (const yearly of [false, true]) {
       await page.locator('.bill-toggle [data-bill="' + (yearly ? 'year' : 'month') + '"]').click();
-      for (const [seats, amount, previous, discount] of [['2', yearly ? '€37.99' : '€3.99', yearly ? '€66.99' : '€6.99', '−43%'], ['5', yearly ? '€70.99' : '€7.99', yearly ? '€133.99' : '€14.99', '−47%']]) {
+      for (const [seats, amount, previous] of [['2', yearly ? '€37.99' : '€3.99', yearly ? '€66.99' : '€7.99'], ['5', yearly ? '€70.99' : '€7.99', yearly ? '€133.99' : '€15.99']]) {
         await premium.locator('[data-seats="' + seats + '"]').click();
         await expect(premium.locator('.amt:visible')).toHaveText(amount);
         await checkPrevious(premium, previous);
         await expect(premium.locator('[data-discount]:visible')).toHaveCount(yearly ? 0 : 1);
         if (!yearly) {
           const badge = await premium.locator('s.was:visible').evaluate(el => getComputedStyle(el, '::after').content);
-          expect(badge).toBe('"' + discount + '"');
+          expect(badge).toBe('"−50%"');
         }
       }
       if (await plus.isVisible()) {

@@ -31,6 +31,12 @@ export const paymentSession = name => ({
   clientSecret: `cs_${name}`, publishableKey: 'pk_test_fixture', sessionId: `session_${name}`,
 });
 
+// Ticks the box that comes before every new payment and continues.
+export async function acceptStart(page) {
+  await page.locator('#vozenBillingAccept').check();
+  await page.locator('#vozenBillingConsent button').click();
+}
+
 // Signed-in visitor on /premium. `reply(path, body)` answers the payment API with { status, json }.
 export async function mockCheckout(page, reply) {
   const requests = [];

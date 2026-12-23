@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { mockCheckout } from './checkout.fixture.mjs';
+import { acceptStart, mockCheckout } from './checkout.fixture.mjs';
 
 async function refusedCheckout(page, plan, status, error) {
   await mockCheckout(page, () => ({ status, json: { error } }));
   await page.goto('/premium.html');
   await page.locator(`[data-billing-plan="${plan}"]`).click();
+  await acceptStart(page);
   await expect(page.locator('#vozenEmbeddedCheckout .billing-modal__error')).toBeVisible();
   await expect(page.locator('#vozenBillingHostedFallback')).toHaveCount(0);
   return page.locator('#vozenEmbeddedCheckout');

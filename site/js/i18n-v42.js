@@ -2444,6 +2444,8 @@
       "billing.paymentReceived": "Payment received. {plan} is being activated.",
       "billing.pending": "Your payment is being processed. {plan} will appear on your account page shortly.",
       "billing.renewal": "Renews automatically. Cancel any time in your account.",
+      "billing.startConsent": "Start my plan now. I understand that once I use it I lose the 14-day right to cancel and get my money back.",
+      "billing.startConsentMissing": "Tick the box above to continue to checkout.",
       "panel.renewing": "Renewal in progress. Paid until",
       "account.billingUnavailable": "Billing management is temporarily unavailable. Try again in a few minutes.",
       "account.savedLinks": "Saved links (no active license)"
@@ -2477,6 +2479,8 @@
       "billing.paymentReceived": "Pagamento recebido. {plan} está a ser ativado.",
       "billing.pending": "O pagamento está a ser processado. {plan} aparecerá em breve na página da tua conta.",
       "billing.renewal": "Renova automaticamente. Podes cancelar em qualquer altura na tua conta.",
+      "billing.startConsent": "Quero que o meu plano comece já. Compreendo que, assim que o usar, perco o direito de cancelar no prazo de 14 dias e receber o dinheiro de volta.",
+      "billing.startConsentMissing": "Assinala a caixa acima para continuares para o pagamento.",
       "panel.renewing": "Renovação em curso. Pago até",
       "account.billingUnavailable": "A gestão da faturação está temporariamente indisponível. Tenta outra vez daqui a alguns minutos.",
       "account.savedLinks": "Ligações guardadas (sem licença ativa)"
@@ -2512,6 +2516,8 @@
       "billing.paymentReceived": "Paiement reçu. {plan} est en cours d’activation.",
       "billing.pending": "Votre paiement est en cours de traitement. {plan} apparaîtra bientôt sur la page de votre compte.",
       "billing.renewal": "Renouvellement automatique. Vous pouvez résilier à tout moment depuis votre compte.",
+      "billing.startConsent": "Je veux que mon offre commence maintenant. Je comprends que, dès que je l’utilise, je perds mon droit d’annuler sous 14 jours et de récupérer mon argent.",
+      "billing.startConsentMissing": "Cochez la case ci-dessus pour passer au paiement.",
       "panel.renewing": "Renouvellement en cours. Payé jusqu’au",
       "account.billingUnavailable": "La gestion de la facturation est temporairement indisponible. Réessayez dans quelques minutes.",
       "account.savedLinks": "Liens enregistrés (sans licence active)"
@@ -2547,6 +2553,8 @@
       "billing.paymentReceived": "Pago recibido. {plan} se está activando.",
       "billing.pending": "Tu pago se está procesando. {plan} aparecerá en breve en la página de tu cuenta.",
       "billing.renewal": "Se renueva automáticamente. Puedes cancelar cuando quieras desde tu cuenta.",
+      "billing.startConsent": "Quiero que mi plan empiece ahora. Entiendo que, en cuanto lo use, pierdo el derecho a cancelar en un plazo de 14 días y recuperar mi dinero.",
+      "billing.startConsentMissing": "Marca la casilla de arriba para continuar al pago.",
       "panel.renewing": "Renovación en curso. Pagado hasta",
       "account.billingUnavailable": "La gestión de la facturación no está disponible temporalmente. Inténtalo de nuevo en unos minutos.",
       "account.savedLinks": "Enlaces guardados (sin licencia activa)"
@@ -2582,6 +2590,8 @@
       "billing.paymentReceived": "Zahlung eingegangen. {plan} wird aktiviert.",
       "billing.pending": "Deine Zahlung wird verarbeitet. {plan} erscheint in Kürze auf deiner Kontoseite.",
       "billing.renewal": "Verlängert sich automatisch. Jederzeit in deinem Konto kündbar.",
+      "billing.startConsent": "Mein Plan soll jetzt beginnen. Mir ist bekannt, dass ich mein 14-tägiges Recht auf Widerruf und Rückzahlung verliere, sobald ich ihn nutze.",
+      "billing.startConsentMissing": "Setze oben das Häkchen, um weiter zur Kasse zu gehen.",
       "panel.renewing": "Verlängerung läuft. Bezahlt bis",
       "account.billingUnavailable": "Die Abrechnungsverwaltung ist vorübergehend nicht verfügbar. Versuche es in ein paar Minuten erneut.",
       "account.savedLinks": "Gespeicherte Verknüpfungen (ohne aktive Lizenz)"
@@ -2617,6 +2627,8 @@
       "billing.paymentReceived": "Ödeme alındı. {plan} etkinleştiriliyor.",
       "billing.pending": "Ödemen işleniyor. {plan} kısa süre içinde hesap sayfanda görünecek.",
       "billing.renewal": "Otomatik olarak yenilenir. İstediğin zaman hesabından iptal edebilirsin.",
+      "billing.startConsent": "Planım şimdi başlasın. Kullanmaya başladığım anda 14 gün içinde iptal edip paramı geri alma hakkımı kaybedeceğimi anlıyorum.",
+      "billing.startConsentMissing": "Ödemeye devam etmek için yukarıdaki kutuyu işaretle.",
       "panel.renewing": "Yenileme sürüyor. Ödenen dönemin sonu:",
       "account.billingUnavailable": "Fatura yönetimi geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar dene.",
       "account.savedLinks": "Kayıtlı bağlantılar (aktif lisans yok)"
@@ -2652,6 +2664,8 @@
       "billing.paymentReceived": "تم استلام الدفعة. جارٍ تفعيل {plan}.",
       "billing.pending": "تتم معالجة دفعتك. سيظهر {plan} في صفحة حسابك قريبًا.",
       "billing.renewal": "يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من حسابك.",
+      "billing.startConsent": "أريد أن يبدأ اشتراكي الآن. أفهم أنني بمجرد استخدامه أفقد حقي في الإلغاء خلال 14 يومًا واسترداد أموالي.",
+      "billing.startConsentMissing": "ضع علامة في المربع أعلاه للمتابعة إلى الدفع.",
       "panel.renewing": "التجديد قيد المعالجة. مدفوع حتى",
       "account.billingUnavailable": "إدارة الفوترة غير متاحة مؤقتًا. حاول مرة أخرى بعد بضع دقائق.",
       "account.savedLinks": "روابط محفوظة (بدون ترخيص نشط)"
@@ -2687,6 +2701,8 @@
       "billing.paymentReceived": "已收到付款，正在啟用{plan}。",
       "billing.pending": "付款處理中。{plan}很快就會顯示在你的帳戶頁面。",
       "billing.renewal": "自動續訂，可隨時在你的帳戶中取消。",
+      "billing.startConsent": "立即開始我的方案。我了解，一旦使用方案，我就會失去 14 天內取消並退款的權利。",
+      "billing.startConsentMissing": "請先勾選上方的方塊，再前往結帳。",
       "panel.renewing": "續訂處理中。已付款至",
       "account.billingUnavailable": "帳單管理暫時無法使用，請幾分鐘後再試。",
       "account.savedLinks": "已儲存的連結（無有效授權）"
@@ -2722,6 +2738,8 @@
       "billing.paymentReceived": "Платёж получен. {plan} активируется.",
       "billing.pending": "Платёж обрабатывается. {plan} скоро появится на странице вашего аккаунта.",
       "billing.renewal": "Продлевается автоматически. Отменить подписку можно в любой момент в аккаунте.",
+      "billing.startConsent": "Начать мой тариф сейчас. Я понимаю, что после начала использования теряю право в течение 14 дней отказаться от покупки и вернуть деньги.",
+      "billing.startConsentMissing": "Чтобы перейти к оплате, поставьте галочку выше.",
       "panel.renewing": "Идёт продление. Оплачено до",
       "account.billingUnavailable": "Управление оплатой временно недоступно. Попробуйте снова через несколько минут.",
       "account.savedLinks": "Сохранённые привязки (без активной лицензии)"
@@ -2757,6 +2775,8 @@
       "billing.paymentReceived": "결제가 완료되었습니다. {plan} 활성화 중입니다.",
       "billing.pending": "결제를 처리하고 있습니다. 곧 계정 페이지에서 {plan} 상태를 확인할 수 있습니다.",
       "billing.renewal": "자동으로 갱신됩니다. 계정에서 언제든지 해지할 수 있습니다.",
+      "billing.startConsent": "지금 바로 요금제를 시작합니다. 요금제를 사용하면 14일 이내에 취소하고 환불받을 권리를 잃는다는 점을 이해합니다.",
+      "billing.startConsentMissing": "결제를 계속하려면 위의 확인란을 선택하세요.",
       "panel.renewing": "갱신 처리 중. 결제된 기간 종료일:",
       "account.billingUnavailable": "결제 관리를 일시적으로 사용할 수 없습니다. 몇 분 후 다시 시도하세요.",
       "account.savedLinks": "저장된 연결 (활성 라이선스 없음)"

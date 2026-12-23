@@ -438,6 +438,8 @@
       `<div class="billing-modal__steps" aria-label="${esc(t("billing.progress"))}"><span class="is-active" id="vozenBillingStepPayment"><i>1</i><b>${t("billing.stepPayment")}</b></span><span id="vozenBillingStepDone"><i>2</i><b>${t("billing.stepDone")}</b></span></div>` +
       `<div class="billing-modal__body" id="vozenBillingBody">` +
       `<div class="billing-modal__auth" id="vozenBillingAuth" hidden><p class="billing-modal__lead">${t("panel.login")}</p><p>${t("price.idNote")}</p><button type="button" class="btn btn--primary btn--discord-cta billing-modal__login" id="vozenBillingLogin">${DISCORD_MARK}<span>${t("panel.login")}</span></button><p class="billing-modal__status" id="vozenBillingAuthStatus" role="status" aria-live="polite"></p></div>` +
+      // Without novalidate the browser would show its own message, in its own language.
+      `<form class="billing-modal__consent" id="vozenBillingConsent" novalidate hidden><div class="billing-modal__accept"><input type="checkbox" id="vozenBillingAccept" required aria-describedby="vozenBillingConsentError"><p><label for="vozenBillingAccept">${t("billing.startConsent")}</label> <a href="/terms" target="_blank" rel="noopener">${t("foot.terms")}</a></p></div><p class="billing-modal__status" id="vozenBillingConsentError" role="alert"></p><button type="submit" class="btn btn--primary">${t("price.checkout")}</button></form>` +
       `<div class="billing-modal__payment" id="vozenBillingPayment" hidden><div class="billing-modal__checkout" id="vozenEmbeddedCheckout" aria-live="polite"><div class="billing-modal__loading"><span class="billing-modal__spinner" aria-hidden="true"></span><p>${t("billing.loading")}</p></div></div><p class="billing-modal__trust"><span aria-hidden="true">⌁</span> ${t("billing.secure")}</p><span id="vozenBillingFocusEnd" tabindex="0"></span></div>` +
       `<div class="billing-modal__done" id="vozenBillingDone" hidden><div class="billing-modal__done-icon" aria-hidden="true">✓</div><h3>${t("billing.doneTitle")}</h3><p id="vozenBillingDoneText" role="status" aria-live="polite">${t("billing.processing")}</p>${IS_ACCOUNT ? "" : `<a class="btn btn--ghost" href="/account/">${t("account.yourAccount")}</a>`}<button type="button" class="btn btn--primary" id="vozenBillingDoneClose">${t("claim.help.close")}</button></div>` +
       `</div></section></div>`
@@ -448,16 +450,34 @@
     const modal = document.getElementById("vozenBillingModal");
     if (!modal) return;
     const auth = modal.querySelector("#vozenBillingAuth");
+    const consent = modal.querySelector("#vozenBillingConsent");
     const payment = modal.querySelector("#vozenBillingPayment");
     const done = modal.querySelector("#vozenBillingDone");
     const stepPayment = modal.querySelector("#vozenBillingStepPayment");
     const stepDone = modal.querySelector("#vozenBillingStepDone");
     if (auth) auth.hidden = phase !== "auth";
+    if (consent) consent.hidden = phase !== "consent";
     if (payment) payment.hidden = phase !== "payment";
     if (done) done.hidden = phase !== "done";
     stepPayment?.classList.toggle("is-active", phase !== "done");
     stepDone?.classList.toggle("is-active", phase === "done");
     modal.dataset.phase = phase;
+  }
+
+  function setBillingConsentError(message) {
+    const box = document.getElementById("vozenBillingAccept");
+    box?.setAttribute("aria-invalid", String(!!message));
+    const error = document.getElementById("vozenBillingConsentError");
+    if (error) error.textContent = message;
+    if (message) box?.focus();
+  }
+
+  // Every request that opens a payment passes here first.
+  function billingConsentMissing() {
+    if (billingRequest?.startConsent) return false;
+    setBillingPhase("consent");
+    setBillingConsentError(t("billing.startConsentMissing"));
+    return true;
   }
 
   function showBillingError(message = t("panel.error"), { hosted = false, retry = true, account = false } = {}) {
@@ -526,8 +546,16 @@
     });
     document.getElementById("vozenBillingDoneClose")?.addEventListener("click", closeBillingCheckout);
     document.getElementById("vozenBillingLogin")?.addEventListener("click", beginBillingAuth);
+    document.getElementById("vozenBillingAccept")?.addEventListener("change", () => setBillingConsentError(""));
+    document.getElementById("vozenBillingConsent")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      billingRequest.startConsent = document.getElementById("vozenBillingAccept").checked;
+      // The button is about to be hidden, and focus must stay in the window.
+      if (billingRequest.startConsent) modal.querySelector(".billing-modal__dialog")?.focus();
+      void continueBillingCheckout();
+    });
     modal.querySelector(".billing-modal__dialog")?.focus();
-    setBillingPhase(storedToken() ? "payment" : "auth");
+    setBillingPhase(storedToken() ? "consent" : "auth");
     return modal;
   }
 
@@ -556,13 +584,18 @@
 
   function checkoutRequestBody() {
     const request = billingRequest;
-    return { plan: request.seats === 5 ? "max" : request.plan, interval: request.interval, locale: lang };
+    return {
+      plan: request.seats === 5 ? "max" : request.plan, interval: request.interval, locale: lang,
+      // The version names the wording of billing.startConsent. The API refuses the ones it does not know.
+      start_consent: { accepted: request.startConsent === true, version: "2026-12-23" },
+    };
   }
 
   async function continueHostedBillingCheckout() {
     if (!PAYMENTS_ENABLED) return;
     const token = storedToken();
     if (!token || !billingRequest) { setBillingPhase("auth"); return; }
+    if (billingConsentMissing()) return;
     const hostedButton = document.getElementById("vozenBillingHostedFallback");
     if (hostedButton) hostedButton.disabled = true;
     const attempt = billingAttempt;
@@ -659,6 +692,7 @@
     if (!PAYMENTS_ENABLED) return;
     const token = storedToken();
     if (!billingRequest || !token) { setBillingPhase("auth"); return; }
+    if (billingConsentMissing()) return;
     resetBillingStripe();
     const attempt = billingAttempt;
     setBillingPhase("payment");
@@ -707,8 +741,7 @@
     if (!PAYMENTS_ENABLED) return;
     const button = document.activeElement instanceof HTMLButtonElement ? document.activeElement : null;
     if (button) { button.disabled = true; button.dataset.previousText = button.textContent || ""; }
-    if (!openBillingCheckout(plan, interval, seats, button)) return;
-    if (storedToken()) void continueBillingCheckout();
+    openBillingCheckout(plan, interval, seats, button);
   }
 
   const billingInterval = () => pricingGrid?.classList.contains("is-annual") ? "yearly" : "monthly";

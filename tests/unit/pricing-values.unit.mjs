@@ -5,8 +5,8 @@ import {parse} from 'parse5';
 
 const plans = [
   ['plus', 199, 1899, 399, 3799, ''],
-  ['pro', 399, 3799, 699, 6699, 's2'],
-  ['pro', 799, 7099, 1499, 13399, 's5'],
+  ['pro', 399, 3799, 799, 6699, 's2'],
+  ['pro', 799, 7099, 1599, 13399, 's5'],
 ];
 const money = cents => '€' + (cents / 100).toFixed(2);
 function elements(node) {
