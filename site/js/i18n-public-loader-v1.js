@@ -8,7 +8,7 @@
   var script = document.currentScript;
   var baseUrl = new URL("i18n-public/", script && script.src ? script.src : document.baseURI);
   var pending = {};
-  var bundleVersions = {"en":"d98ca0e8ef21","pt":"97d11af9c80c","fr":"30a680ad5f94","es":"d3d6e4f5dae1","de":"92de404e713b","tr":"5b8e49521a9e","ar":"ae7dbab96652","zh":"a26017ce04fe","ru":"501a081621f2","ko":"9b1e848fd713"};
+  var bundleVersions = {"en":"f5e727971a53","pt":"4c8975883e80","fr":"7fc2ff16c0ca","es":"f201f6f78c15","de":"21c6e1de5da2","tr":"fc49e14a8abe","ar":"a588d0ad6c93","zh":"9a026ffd4df4","ru":"fe725d76ac19","ko":"6cfcdadd54b9"};
   window.VOZEN_I18N = window.VOZEN_I18N || {};
 
   function safeLocale(value) {

@@ -280,6 +280,7 @@
         <li id="google-hd-quota-retention"><b>HD-voice usage counters</b> — user and active-pass HMAC counters are retained for the <b>current UTC calendar month</b> and deleted by the <b>first daily cleanup after that month ends</b>. They contain a pseudonymous marker and character total, not message text or audio. On <code>/privacy erase</code>, any current-month raw-ID user/pass count is preserved under that HMAC marker and all of that user's legacy raw-ID user/pass rows are deleted. Existing raw-ID records are not bulk-converted at startup. Server and service pools, and legacy raw-ID rows not covered by an erasure request, retain the existing approximately three-month cleanup period.</li>
         <li><b>Premium entitlement records</b> — kept while needed for an active entitlement and afterwards only for entitlement history, fraud prevention, disputes, and legal obligations; deleted or anonymized when no longer necessary.</li>
         <li><b>Website login</b> — cookie-backed sessions and browser-held credentials expire according to their session or OAuth validity. A remembered browser login can survive a tab or browser restart until expiry or logout. Basic account identity data may use a ~60-second in-memory cache; Helper authorization uses session records.</li>
+        <li><b>Backup copies</b> are kept for <b>up to 90 days</b>. Erased data disappears from them when they expire.</li>
       </ul>
 
       <h2>12. Your rights</h2>
@@ -333,7 +334,7 @@
       </p>
       </div>
     </main>
-    <script defer="" src="js/i18n-public-loader-v1.js?v=91e49f59feb8"></script>
+    <script defer="" src="js/i18n-public-loader-v1.js?v=decccc9892b5"></script>
     <script defer="" src="js/static-pages-i18n-v1.js?v=43670dacd9ad"></script>
 
 
