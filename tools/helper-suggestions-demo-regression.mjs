@@ -95,7 +95,7 @@ try {
           await route.fulfill({ status: scenario === 'unauthenticated' ? 401 : 503, json: { code: scenario === 'unauthenticated' ? 'unauthenticated' : 'unavailable' } }); return;
         }
         if (['close', 'route-change', 'timeout'].includes(scenario) || dismissScenario) await new Promise(resolve => setTimeout(resolve, dismissScenario ? 1500 : 700));
-        value = { ok: scenario !== 'invalid', key: feature.key, mode: 'simulation', result: { key: feature.key, would_apply: scenario !== 'invalid', effects: ['Synthetic feature preview'], issues: scenario === 'invalid' ? [{ severity: 'error', message: 'Select a valid channel' }] : [] } };
+        value = { ok: scenario !== 'invalid', key: feature.key, mode: 'simulation', result: { key: feature.key, would_apply: scenario !== 'invalid', effects: ['Synthetic feature preview'], issues: scenario === 'invalid' ? [{ path: 'channel', code: 'invalid_channel_id', severity: 'error', message: 'Select a valid channel' }] : [] } };
       } else {
         if (!['GET', 'HEAD'].includes(route.request().method())) writes++;
         if (path === '/api/me') value = { id: 'qa-user', guildId: 'sample', dbOk: true };
@@ -248,15 +248,15 @@ try {
       }
       if (scenario === 'ranking-error') {
         await preview.getByRole('alert').waitFor();
-        assert.equal(await preview.getByText(/No eligible XP data yet/).count(), 0, 'an API failure is not an empty leaderboard');
+        assert.equal(await preview.getByText(/No members to show yet/).count(), 0, 'an API failure is not an empty leaderboard');
       } else if (scenario === 'ranking-data') {
         await preview.getByText('#1 · Membro de teste <b>seguro</b>', { exact: true }).waitFor();
         await preview.getByText('#2 · unavailable-member', { exact: true }).waitFor();
         assert.equal(await preview.locator('b b').count(), 0, 'member names are text, not HTML');
         assert.equal(await preview.getByRole('alert').count(), 0);
-        assert.equal(await preview.getByText(/No eligible XP data yet/).count(), 0);
+        assert.equal(await preview.getByText(/No members to show yet/).count(), 0);
       } else if (scenario === 'en') {
-        await preview.getByText(/No eligible XP data yet/).waitFor();
+        await preview.getByText(/No members to show yet/).waitFor();
       }
     }
     if (events) {
@@ -422,7 +422,7 @@ try {
         await dialog.getByText('The API validated these settings.', { exact: false }).waitFor();
         assert.equal(simulations, 2);
       }
-    } else if (scenario === 'invalid') await dialog.getByText('Select a valid channel', { exact: true }).waitFor();
+    } else if (scenario === 'invalid') await dialog.getByText('Choose a channel that still exists in this server.', { exact: false }).waitFor();
     if (scenario === 'mobile' || scenario === 'en' || pt || scenario === 'api-failure') {
       await mkdir('output/playwright', { recursive: true });
       await dialog.screenshot({ path: `output/playwright/${demoFeature}-demo-${scenario}.png` });

@@ -1355,7 +1355,7 @@
       },
       {
         "name": "setup",
-        "description": "Run the guided Helper setup for this server",
+        "description": "Get the dashboard link to turn on Helper features in this server",
         "permission": "MANAGE_GUILD",
         "access": "Admin",
         "premiumExtras": "",
@@ -1434,7 +1434,7 @@
         "subcommands": [
           "activate"
         ],
-        "description": "Open the Premium activation page for this server",
+        "description": "Manage Vozen Premium on this server",
         "access": "Admin",
         "permission": "MANAGE_GUILD",
         "premiumExtras": "",
@@ -1444,17 +1444,38 @@
       },
       {
         "name": "privacy",
-        "description": "Request your Helper data or erase voluntary data",
+        "description": "Your Helper data: export, erase, welcome DMs and your own content",
         "subcommands": [
           "data",
-          "erase"
+          "erase",
+          "welcome-dms",
+          "delete-tag",
+          "delete-suggestion"
         ],
         "permission": "",
         "access": "Free",
         "premiumExtras": "",
         "optionSyntax": {
           "/privacy data": [],
-          "/privacy erase": []
+          "/privacy erase": [],
+          "/privacy welcome-dms": [
+            [
+              "receive",
+              true
+            ]
+          ],
+          "/privacy delete-tag": [
+            [
+              "name",
+              true
+            ]
+          ],
+          "/privacy delete-suggestion": [
+            [
+              "id",
+              true
+            ]
+          ]
         }
       },
       {
@@ -1689,7 +1710,7 @@
       },
       {
         "name": "softban",
-        "description": "Ban a member, then attempt to lift that ban",
+        "description": "Ban and immediately unban a member to clear recent messages",
         "permission": "BAN_MEMBERS",
         "access": "Admin",
         "premiumExtras": "",
@@ -1934,17 +1955,17 @@
       },
       {
         "name": "leaderboard-privacy",
-        "description": "Choose whether your XP appears on the leaderboard",
+        "description": "Choose whether you appear on this server's leaderboards and rank cards",
         "permission": "",
         "access": "Free",
         "premiumExtras": "",
         "requiredOptions": [
-          "opt_out"
+          "show"
         ],
         "optionSyntax": {
           "/leaderboard-privacy": [
             [
-              "opt_out",
+              "show",
               true
             ]
           ]
@@ -2102,7 +2123,7 @@
       },
       {
         "name": "temp-channel",
-        "description": "Create a temporary voice channel for yourself",
+        "description": "Set up the Creator Channel for temporary voice rooms",
         "permission": "MANAGE_CHANNELS",
         "access": "Admin",
         "premiumExtras": "",
@@ -2636,7 +2657,7 @@
       {
         "name": "quarantine",
         "description": "Remove a member's roles and quarantine them",
-        "permission": "MODERATE_MEMBERS",
+        "permission": "MODERATE_MEMBERS and MANAGE_ROLES",
         "access": "Admin",
         "premiumExtras": "",
         "requiredOptions": [
@@ -2658,7 +2679,7 @@
       {
         "name": "unquarantine",
         "description": "Restore a quarantined member's roles",
-        "permission": "MODERATE_MEMBERS",
+        "permission": "MODERATE_MEMBERS and MANAGE_ROLES",
         "access": "Admin",
         "premiumExtras": "",
         "requiredOptions": [

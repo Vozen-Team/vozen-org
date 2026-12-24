@@ -15,7 +15,14 @@
     const state = data?.status === 'ok' ? 'operational' : 'unknown';
     return { state, components: { api: state, bot: 'unknown', database: 'unknown' } };
   }
-  window.VozenPublicStatus = { tts, helper, summarize };
+  function music(data) {
+    const component = (value, healthy) => typeof value === 'boolean' ? value === healthy ? 'operational' : 'degraded' : 'unknown';
+    return {
+      state: data?.status === 'ok' ? 'operational' : data?.status === 'degraded' ? 'degraded' : 'unknown',
+      components: { bot: component(data?.gateway, true), playback: component(data?.sessions_stuck, false) },
+    };
+  }
+  window.VozenPublicStatus = { tts, helper, music, summarize };
   const root = document.querySelector('[data-vozen-status]');
   if (!root) return;
   const translate = (key, fallback, variables) => typeof window.VOZEN_PAGE_T === 'function' ? window.VOZEN_PAGE_T(key, fallback, variables) : fallback.replace(/\{(\w+)\}/g, (_, name) => variables?.[name] ?? '');
@@ -24,10 +31,11 @@
   const button = root.querySelector('[data-status-refresh]');
   const overview = root.querySelector('[data-status-overview]');
   root.querySelectorAll('[data-status-summary], [data-status-label]').forEach(node => node.removeAttribute('data-i18n'));
-  const endpoints = { tts: 'https://api.vozen.org/api/public/status', helper: 'https://api.vozen.org/rust/health', website: new URL('/', document.baseURI).href };
+  const endpoints = { tts: 'https://api.vozen.org/api/public/status', helper: 'https://api.vozen.org/rust/health', music: 'https://api.vozen.org/music/health', website: new URL('/', document.baseURI).href };
   if (['localhost', '127.0.0.1'].includes(new URL(document.baseURI).hostname)) {
     endpoints.tts = '/__preview/public-status/tts';
     endpoints.helper = '/__preview/public-status/helper';
+    endpoints.music = '/__preview/public-status/music';
   }
   const results = {};
   let checkedAt = null;
@@ -72,7 +80,7 @@
       else {
         if (!response.ok) throw new Error('Public check unavailable');
         const data = await response.json();
-        result = key === 'tts' ? tts(data) : helper(data);
+        result = { tts, helper, music }[key](data);
         if (key === 'tts' && typeof data?.incident === 'string') result.incident = data.incident.slice(0, 240);
       }
       results[key] = { ...result, latency: Math.max(0, Math.round(performance.now() - started)) };

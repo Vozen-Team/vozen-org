@@ -6,7 +6,7 @@
   const htmlLocale = (value) => ({ pt: "pt-PT", zh: "zh-Hant" })[value] || value;
   const locale = () => {
     try {
-      const value = localStorage.getItem("vozen.lang") || "en";
+      const value = document.documentElement.dataset.vozenLocale || sessionStorage.getItem("vozen.visitLang") || "en";
       return supported.has(value) ? value : "en";
     } catch (_) {
       return "en";

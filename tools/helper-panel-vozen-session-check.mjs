@@ -14,7 +14,7 @@ assert.match(
 );
 assert.match(
   api,
-  /export async function bootstrapVozenAccountSession\(signal\?: AbortSignal\): Promise<boolean>/,
+  /export async function bootstrapVozenAccountSession\(signal\?: AbortSignal\): Promise<\{ ok: boolean; code\?: string \}>/,
   'the account-to-Helper bootstrap must be explicit and testable',
 );
 assert.match(
@@ -66,6 +66,16 @@ assert.match(
   app,
   /if \(parseRoute\(panelRoute\(\)\)\.page === 'servers'\) return;/,
   'the server picker must become ready before loading dashboard-only data',
+);
+assert.match(
+  app,
+  /cause instanceof NoHelperServersError\) \{\s*setMe\(null\);\s*setGuilds\(\[\]\);\s*setStatus\('no_servers'\);/,
+  'an account without Helper servers must not be sent back to the account page',
+);
+assert.match(
+  app,
+  /if \(status === 'no_servers'\) return <ServerPicker guilds=\{\[\]\}/,
+  'an account without Helper servers must be offered the server picker',
 );
 assert.doesNotMatch(
   app,

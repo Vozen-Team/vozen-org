@@ -40,7 +40,7 @@
   "copy": {
     "en": {
       "tabTemplates": "Templates",
-      "templatesIntro": "Save a setup your team reuses: a name, the modules it covers and an optional default message. Secrets and tokens are never exported.",
+      "templatesIntro": "Save messages to reuse in Welcome on this server. Give each one a name and a text, then choose it in the Welcome settings.",
       "stageSave": "Save",
       "stageUse": "Use",
       "savedNote": "Saved the template “Welcome kit” with the message “Welcome to {server}, {member}!”",
@@ -51,7 +51,7 @@
     },
     "pt": {
       "tabTemplates": "Modelos",
-      "templatesIntro": "Guarda uma configuração que a equipa reutiliza: um nome, os módulos que abrange e uma mensagem predefinida opcional. Segredos e tokens nunca são exportados.",
+      "templatesIntro": "Guarda mensagens para reutilizar nas Boas-vindas deste servidor. Dá a cada uma um nome e um texto e escolhe-a depois nas definições das Boas-vindas.",
       "stageSave": "Guardar",
       "stageUse": "Usar",
       "savedNote": "Guardou o modelo “Kit de boas-vindas” com a mensagem “Boas-vindas ao {server}, {member}!”",
@@ -62,7 +62,7 @@
     },
     "fr": {
       "tabTemplates": "Modèles",
-      "templatesIntro": "Enregistrez une configuration que votre équipe réutilise : un nom, les modules concernés et un message par défaut facultatif. Les secrets et jetons ne sont jamais exportés.",
+      "templatesIntro": "Enregistrez des messages à réutiliser dans les messages de bienvenue de ce serveur. Donnez à chacun un nom et un texte, puis choisissez-le dans les réglages de bienvenue.",
       "stageSave": "Enregistrer",
       "stageUse": "Utiliser",
       "savedNote": "A enregistré le modèle « Kit de bienvenue » avec le message « Bienvenue sur {server}, {member} ! »",
@@ -73,7 +73,7 @@
     },
     "es": {
       "tabTemplates": "Plantillas",
-      "templatesIntro": "Guarda una configuración que tu equipo reutiliza: un nombre, los módulos que abarca y un mensaje predeterminado opcional. Los secretos y tokens nunca se exportan.",
+      "templatesIntro": "Guarda mensajes para reutilizarlos en la bienvenida de este servidor. Dale a cada uno un nombre y un texto, y elígelo después en los ajustes de bienvenida.",
       "stageSave": "Guardar",
       "stageUse": "Usar",
       "savedNote": "Guardó la plantilla «Kit de bienvenida» con el mensaje «¡Te damos la bienvenida a {server}, {member}!»",
@@ -84,7 +84,7 @@
     },
     "de": {
       "tabTemplates": "Vorlagen",
-      "templatesIntro": "Eine Einrichtung zum Wiederverwenden speichern: Name, enthaltene Module und optional eine Standardnachricht. Geheimnisse und Tokens werden nie exportiert.",
+      "templatesIntro": "Speichere Nachrichten, um sie in den Willkommensnachrichten dieses Servers wiederzuverwenden. Gib jeder einen Namen und einen Text und wähle sie dann in den Willkommenseinstellungen aus.",
       "stageSave": "Speichern",
       "stageUse": "Verwenden",
       "savedNote": "Hat die Vorlage „Willkommenspaket“ mit der Nachricht „Willkommen auf {server}, {member}!“ gespeichert.",
@@ -95,7 +95,7 @@
     },
     "tr": {
       "tabTemplates": "Şablonlar",
-      "templatesIntro": "Ekibinizin yeniden kullandığı bir kurulumu kaydedin: ad, kapsadığı modüller ve isteğe bağlı varsayılan mesaj. Gizli bilgiler ve token'lar asla dışa aktarılmaz.",
+      "templatesIntro": "Bu sunucunun hoş geldin mesajlarında yeniden kullanmak için mesajlar kaydedin. Her birine bir ad ve metin verin, ardından hoş geldin ayarlarından seçin.",
       "stageSave": "Kaydet",
       "stageUse": "Kullan",
       "savedNote": "“Karşılama kiti” şablonunu “{server} sunucusuna hoş geldin, {member}!” mesajıyla kaydetti.",
@@ -106,7 +106,7 @@
     },
     "ar": {
       "tabTemplates": "القوالب",
-      "templatesIntro": "احفظ إعدادًا يعيد فريقك استخدامه: اسمًا، والوحدات التي يشملها، ورسالة افتراضية اختيارية. لا تُصدَّر الأسرار والرموز المميزة أبدًا.",
+      "templatesIntro": "احفظ رسائل لإعادة استخدامها في رسائل الترحيب في هذا الخادم. أعطِ كل رسالة اسمًا ونصًا، ثم اخترها من إعدادات الترحيب.",
       "stageSave": "الحفظ",
       "stageUse": "الاستخدام",
       "savedNote": "حفظ القالب «حزمة الترحيب» مع الرسالة «أهلًا بك في {server}، {member}!»",
@@ -117,7 +117,7 @@
     },
     "zh": {
       "tabTemplates": "範本",
-      "templatesIntro": "儲存團隊會重複使用的設定：名稱、包含的模組和選用的預設訊息。密鑰和權杖永遠不會被匯出。",
+      "templatesIntro": "儲存訊息，以便在此伺服器的歡迎訊息中重複使用。為每則訊息取名並填寫內容，然後在歡迎設定中選擇。",
       "stageSave": "儲存",
       "stageUse": "使用",
       "savedNote": "儲存了範本「歡迎套組」，訊息為「歡迎來到 {server}，{member}！」",
@@ -128,7 +128,7 @@
     },
     "ru": {
       "tabTemplates": "Шаблоны",
-      "templatesIntro": "Сохраните настройку, которую команда использует повторно: название, модули и необязательное сообщение по умолчанию. Секреты и токены никогда не экспортируются.",
+      "templatesIntro": "Сохраняйте сообщения, чтобы использовать их в приветствиях этого сервера. Дайте каждому название и текст, а затем выберите его в настройках приветствия.",
       "stageSave": "Сохранение",
       "stageUse": "Применение",
       "savedNote": "Сохранил шаблон «Набор приветствия» с сообщением «Добро пожаловать на {server}, {member}!»",
@@ -139,7 +139,7 @@
     },
     "ko": {
       "tabTemplates": "템플릿",
-      "templatesIntro": "팀이 다시 쓸 설정을 저장하세요. 이름, 포함할 모듈, 선택 사항인 기본 메시지를 담습니다. 비밀 값과 토큰은 절대 내보내지 않습니다.",
+      "templatesIntro": "이 서버의 환영 메시지에서 다시 쓸 메시지를 저장하세요. 각 메시지에 이름과 내용을 입력한 다음 환영 설정에서 선택하세요.",
       "stageSave": "저장",
       "stageUse": "사용",
       "savedNote": "“환영 키트” 템플릿을 “{server}에 오신 것을 환영해요, {member}!” 메시지와 함께 저장했습니다.",

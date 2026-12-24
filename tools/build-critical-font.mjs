@@ -12,6 +12,8 @@ const titleKeys = [
   'hero.title2',
   'helper.landing.heroTitle1',
   'helper.landing.heroTitle2',
+  'music.title1',
+  'music.title2',
   'finale.title',
   'finale.musicTitle',
   'finale.helperTitle',
@@ -22,7 +24,7 @@ const titleText = fs.readdirSync(sourceRoot)
     const messages = JSON.parse(fs.readFileSync(path.join(sourceRoot, name), 'utf8')).messages;
     return titleKeys.map((key) => messages[key] || '');
   })
-  .concat(['Vozen', 'Vozen TTS', 'Vozen Helper', 'Music for your calls.'])
+  .concat(['Vozen', 'Vozen TTS', 'Vozen Helper'])
   .join('\n');
 
 const subsets = [

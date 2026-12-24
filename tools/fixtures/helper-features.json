@@ -161,12 +161,64 @@
                 "label": "Announcement timezone",
                 "options": [
                   [
-                    "UTC",
-                    "UTC"
+                    "UTC-12:00",
+                    "UTC-12:00"
+                  ],
+                  [
+                    "UTC-11:00",
+                    "UTC-11:00"
+                  ],
+                  [
+                    "UTC-10:00",
+                    "UTC-10:00"
+                  ],
+                  [
+                    "UTC-09:30",
+                    "UTC-09:30"
+                  ],
+                  [
+                    "UTC-09:00",
+                    "UTC-09:00"
+                  ],
+                  [
+                    "UTC-08:00",
+                    "UTC-08:00"
+                  ],
+                  [
+                    "UTC-07:00",
+                    "UTC-07:00"
+                  ],
+                  [
+                    "UTC-06:00",
+                    "UTC-06:00"
                   ],
                   [
                     "UTC-05:00",
                     "UTC-05:00"
+                  ],
+                  [
+                    "UTC-04:00",
+                    "UTC-04:00"
+                  ],
+                  [
+                    "UTC-03:30",
+                    "UTC-03:30"
+                  ],
+                  [
+                    "UTC-03:00",
+                    "UTC-03:00"
+                  ],
+                  [
+                    "UTC-02:00",
+                    "UTC-02:00"
+                  ],
+                  [
+                    "UTC-01:00",
+                    "UTC-01:00"
+                  ],
+                  [
+                    "UTC",
+                    "UTC"
                   ],
                   [
                     "UTC+01:00",
@@ -177,12 +229,88 @@
                     "UTC+02:00"
                   ],
                   [
+                    "UTC+03:00",
+                    "UTC+03:00"
+                  ],
+                  [
+                    "UTC+03:30",
+                    "UTC+03:30"
+                  ],
+                  [
+                    "UTC+04:00",
+                    "UTC+04:00"
+                  ],
+                  [
+                    "UTC+04:30",
+                    "UTC+04:30"
+                  ],
+                  [
+                    "UTC+05:00",
+                    "UTC+05:00"
+                  ],
+                  [
                     "UTC+05:30",
                     "UTC+05:30"
                   ],
                   [
+                    "UTC+05:45",
+                    "UTC+05:45"
+                  ],
+                  [
+                    "UTC+06:00",
+                    "UTC+06:00"
+                  ],
+                  [
+                    "UTC+06:30",
+                    "UTC+06:30"
+                  ],
+                  [
+                    "UTC+07:00",
+                    "UTC+07:00"
+                  ],
+                  [
                     "UTC+08:00",
                     "UTC+08:00"
+                  ],
+                  [
+                    "UTC+08:45",
+                    "UTC+08:45"
+                  ],
+                  [
+                    "UTC+09:00",
+                    "UTC+09:00"
+                  ],
+                  [
+                    "UTC+09:30",
+                    "UTC+09:30"
+                  ],
+                  [
+                    "UTC+10:00",
+                    "UTC+10:00"
+                  ],
+                  [
+                    "UTC+10:30",
+                    "UTC+10:30"
+                  ],
+                  [
+                    "UTC+11:00",
+                    "UTC+11:00"
+                  ],
+                  [
+                    "UTC+12:00",
+                    "UTC+12:00"
+                  ],
+                  [
+                    "UTC+12:45",
+                    "UTC+12:45"
+                  ],
+                  [
+                    "UTC+13:00",
+                    "UTC+13:00"
+                  ],
+                  [
+                    "UTC+14:00",
+                    "UTC+14:00"
                   ]
                 ]
               }
@@ -824,7 +952,7 @@
                 "key": "emoji",
                 "kind": "text",
                 "label": "Reaction emoji",
-                "max": 32,
+                "max": 64,
                 "min": 1
               },
               {
@@ -1677,17 +1805,17 @@
       "schema": {
         "sections": [
           {
-            "description": "Save and transfer validated server configuration without copying secrets.",
+            "description": "Save messages and reuse them in Welcome on this server.",
             "fields": [],
-            "title": "Portable templates"
+            "title": "Message templates"
           }
         ],
         "source": "templates_adapter_v1",
         "version": 1
       },
       "schemaVersion": 1,
-      "summary": "Reuse configurations with a visible diff and resource mapping.",
-      "title": "Templates and import",
+      "summary": "Save messages and reuse them in Welcome on this server.",
+      "title": "Message templates",
       "slug": "manage/templates",
       "taskGroup": "manage",
       "audience": "server-managers",
@@ -3603,12 +3731,64 @@
                 "label": "Reminder timezone",
                 "options": [
                   [
-                    "UTC",
-                    "UTC"
+                    "UTC-12:00",
+                    "UTC-12:00"
+                  ],
+                  [
+                    "UTC-11:00",
+                    "UTC-11:00"
+                  ],
+                  [
+                    "UTC-10:00",
+                    "UTC-10:00"
+                  ],
+                  [
+                    "UTC-09:30",
+                    "UTC-09:30"
+                  ],
+                  [
+                    "UTC-09:00",
+                    "UTC-09:00"
+                  ],
+                  [
+                    "UTC-08:00",
+                    "UTC-08:00"
+                  ],
+                  [
+                    "UTC-07:00",
+                    "UTC-07:00"
+                  ],
+                  [
+                    "UTC-06:00",
+                    "UTC-06:00"
                   ],
                   [
                     "UTC-05:00",
                     "UTC-05:00"
+                  ],
+                  [
+                    "UTC-04:00",
+                    "UTC-04:00"
+                  ],
+                  [
+                    "UTC-03:30",
+                    "UTC-03:30"
+                  ],
+                  [
+                    "UTC-03:00",
+                    "UTC-03:00"
+                  ],
+                  [
+                    "UTC-02:00",
+                    "UTC-02:00"
+                  ],
+                  [
+                    "UTC-01:00",
+                    "UTC-01:00"
+                  ],
+                  [
+                    "UTC",
+                    "UTC"
                   ],
                   [
                     "UTC+01:00",
@@ -3619,12 +3799,88 @@
                     "UTC+02:00"
                   ],
                   [
+                    "UTC+03:00",
+                    "UTC+03:00"
+                  ],
+                  [
+                    "UTC+03:30",
+                    "UTC+03:30"
+                  ],
+                  [
+                    "UTC+04:00",
+                    "UTC+04:00"
+                  ],
+                  [
+                    "UTC+04:30",
+                    "UTC+04:30"
+                  ],
+                  [
+                    "UTC+05:00",
+                    "UTC+05:00"
+                  ],
+                  [
                     "UTC+05:30",
                     "UTC+05:30"
                   ],
                   [
+                    "UTC+05:45",
+                    "UTC+05:45"
+                  ],
+                  [
+                    "UTC+06:00",
+                    "UTC+06:00"
+                  ],
+                  [
+                    "UTC+06:30",
+                    "UTC+06:30"
+                  ],
+                  [
+                    "UTC+07:00",
+                    "UTC+07:00"
+                  ],
+                  [
                     "UTC+08:00",
                     "UTC+08:00"
+                  ],
+                  [
+                    "UTC+08:45",
+                    "UTC+08:45"
+                  ],
+                  [
+                    "UTC+09:00",
+                    "UTC+09:00"
+                  ],
+                  [
+                    "UTC+09:30",
+                    "UTC+09:30"
+                  ],
+                  [
+                    "UTC+10:00",
+                    "UTC+10:00"
+                  ],
+                  [
+                    "UTC+10:30",
+                    "UTC+10:30"
+                  ],
+                  [
+                    "UTC+11:00",
+                    "UTC+11:00"
+                  ],
+                  [
+                    "UTC+12:00",
+                    "UTC+12:00"
+                  ],
+                  [
+                    "UTC+12:45",
+                    "UTC+12:45"
+                  ],
+                  [
+                    "UTC+13:00",
+                    "UTC+13:00"
+                  ],
+                  [
+                    "UTC+14:00",
+                    "UTC+14:00"
                   ]
                 ]
               },
@@ -4336,12 +4592,64 @@
                 "label": "Announcement timezone",
                 "options": [
                   [
-                    "UTC",
-                    "UTC"
+                    "UTC-12:00",
+                    "UTC-12:00"
+                  ],
+                  [
+                    "UTC-11:00",
+                    "UTC-11:00"
+                  ],
+                  [
+                    "UTC-10:00",
+                    "UTC-10:00"
+                  ],
+                  [
+                    "UTC-09:30",
+                    "UTC-09:30"
+                  ],
+                  [
+                    "UTC-09:00",
+                    "UTC-09:00"
+                  ],
+                  [
+                    "UTC-08:00",
+                    "UTC-08:00"
+                  ],
+                  [
+                    "UTC-07:00",
+                    "UTC-07:00"
+                  ],
+                  [
+                    "UTC-06:00",
+                    "UTC-06:00"
                   ],
                   [
                     "UTC-05:00",
                     "UTC-05:00"
+                  ],
+                  [
+                    "UTC-04:00",
+                    "UTC-04:00"
+                  ],
+                  [
+                    "UTC-03:30",
+                    "UTC-03:30"
+                  ],
+                  [
+                    "UTC-03:00",
+                    "UTC-03:00"
+                  ],
+                  [
+                    "UTC-02:00",
+                    "UTC-02:00"
+                  ],
+                  [
+                    "UTC-01:00",
+                    "UTC-01:00"
+                  ],
+                  [
+                    "UTC",
+                    "UTC"
                   ],
                   [
                     "UTC+01:00",
@@ -4352,12 +4660,88 @@
                     "UTC+02:00"
                   ],
                   [
+                    "UTC+03:00",
+                    "UTC+03:00"
+                  ],
+                  [
+                    "UTC+03:30",
+                    "UTC+03:30"
+                  ],
+                  [
+                    "UTC+04:00",
+                    "UTC+04:00"
+                  ],
+                  [
+                    "UTC+04:30",
+                    "UTC+04:30"
+                  ],
+                  [
+                    "UTC+05:00",
+                    "UTC+05:00"
+                  ],
+                  [
                     "UTC+05:30",
                     "UTC+05:30"
                   ],
                   [
+                    "UTC+05:45",
+                    "UTC+05:45"
+                  ],
+                  [
+                    "UTC+06:00",
+                    "UTC+06:00"
+                  ],
+                  [
+                    "UTC+06:30",
+                    "UTC+06:30"
+                  ],
+                  [
+                    "UTC+07:00",
+                    "UTC+07:00"
+                  ],
+                  [
                     "UTC+08:00",
                     "UTC+08:00"
+                  ],
+                  [
+                    "UTC+08:45",
+                    "UTC+08:45"
+                  ],
+                  [
+                    "UTC+09:00",
+                    "UTC+09:00"
+                  ],
+                  [
+                    "UTC+09:30",
+                    "UTC+09:30"
+                  ],
+                  [
+                    "UTC+10:00",
+                    "UTC+10:00"
+                  ],
+                  [
+                    "UTC+10:30",
+                    "UTC+10:30"
+                  ],
+                  [
+                    "UTC+11:00",
+                    "UTC+11:00"
+                  ],
+                  [
+                    "UTC+12:00",
+                    "UTC+12:00"
+                  ],
+                  [
+                    "UTC+12:45",
+                    "UTC+12:45"
+                  ],
+                  [
+                    "UTC+13:00",
+                    "UTC+13:00"
+                  ],
+                  [
+                    "UTC+14:00",
+                    "UTC+14:00"
                   ]
                 ]
               }
@@ -4999,7 +5383,7 @@
                 "key": "emoji",
                 "kind": "text",
                 "label": "Reaction emoji",
-                "max": 32,
+                "max": 64,
                 "min": 1
               },
               {
@@ -5852,17 +6236,17 @@
       "schema": {
         "sections": [
           {
-            "description": "Save and transfer validated server configuration without copying secrets.",
+            "description": "Save messages and reuse them in Welcome on this server.",
             "fields": [],
-            "title": "Portable templates"
+            "title": "Message templates"
           }
         ],
         "source": "templates_adapter_v1",
         "version": 1
       },
       "schemaVersion": 1,
-      "summary": "Reuse configurations with a visible diff and resource mapping.",
-      "title": "Templates and import",
+      "summary": "Save messages and reuse them in Welcome on this server.",
+      "title": "Message templates",
       "slug": "manage/templates",
       "taskGroup": "manage",
       "audience": "server-managers",
@@ -7778,12 +8162,64 @@
                 "label": "Reminder timezone",
                 "options": [
                   [
-                    "UTC",
-                    "UTC"
+                    "UTC-12:00",
+                    "UTC-12:00"
+                  ],
+                  [
+                    "UTC-11:00",
+                    "UTC-11:00"
+                  ],
+                  [
+                    "UTC-10:00",
+                    "UTC-10:00"
+                  ],
+                  [
+                    "UTC-09:30",
+                    "UTC-09:30"
+                  ],
+                  [
+                    "UTC-09:00",
+                    "UTC-09:00"
+                  ],
+                  [
+                    "UTC-08:00",
+                    "UTC-08:00"
+                  ],
+                  [
+                    "UTC-07:00",
+                    "UTC-07:00"
+                  ],
+                  [
+                    "UTC-06:00",
+                    "UTC-06:00"
                   ],
                   [
                     "UTC-05:00",
                     "UTC-05:00"
+                  ],
+                  [
+                    "UTC-04:00",
+                    "UTC-04:00"
+                  ],
+                  [
+                    "UTC-03:30",
+                    "UTC-03:30"
+                  ],
+                  [
+                    "UTC-03:00",
+                    "UTC-03:00"
+                  ],
+                  [
+                    "UTC-02:00",
+                    "UTC-02:00"
+                  ],
+                  [
+                    "UTC-01:00",
+                    "UTC-01:00"
+                  ],
+                  [
+                    "UTC",
+                    "UTC"
                   ],
                   [
                     "UTC+01:00",
@@ -7794,12 +8230,88 @@
                     "UTC+02:00"
                   ],
                   [
+                    "UTC+03:00",
+                    "UTC+03:00"
+                  ],
+                  [
+                    "UTC+03:30",
+                    "UTC+03:30"
+                  ],
+                  [
+                    "UTC+04:00",
+                    "UTC+04:00"
+                  ],
+                  [
+                    "UTC+04:30",
+                    "UTC+04:30"
+                  ],
+                  [
+                    "UTC+05:00",
+                    "UTC+05:00"
+                  ],
+                  [
                     "UTC+05:30",
                     "UTC+05:30"
                   ],
                   [
+                    "UTC+05:45",
+                    "UTC+05:45"
+                  ],
+                  [
+                    "UTC+06:00",
+                    "UTC+06:00"
+                  ],
+                  [
+                    "UTC+06:30",
+                    "UTC+06:30"
+                  ],
+                  [
+                    "UTC+07:00",
+                    "UTC+07:00"
+                  ],
+                  [
                     "UTC+08:00",
                     "UTC+08:00"
+                  ],
+                  [
+                    "UTC+08:45",
+                    "UTC+08:45"
+                  ],
+                  [
+                    "UTC+09:00",
+                    "UTC+09:00"
+                  ],
+                  [
+                    "UTC+09:30",
+                    "UTC+09:30"
+                  ],
+                  [
+                    "UTC+10:00",
+                    "UTC+10:00"
+                  ],
+                  [
+                    "UTC+10:30",
+                    "UTC+10:30"
+                  ],
+                  [
+                    "UTC+11:00",
+                    "UTC+11:00"
+                  ],
+                  [
+                    "UTC+12:00",
+                    "UTC+12:00"
+                  ],
+                  [
+                    "UTC+12:45",
+                    "UTC+12:45"
+                  ],
+                  [
+                    "UTC+13:00",
+                    "UTC+13:00"
+                  ],
+                  [
+                    "UTC+14:00",
+                    "UTC+14:00"
                   ]
                 ]
               },
@@ -8772,12 +9284,64 @@
                     "label": "Announcement timezone",
                     "options": [
                       [
-                        "UTC",
-                        "UTC"
+                        "UTC-12:00",
+                        "UTC-12:00"
+                      ],
+                      [
+                        "UTC-11:00",
+                        "UTC-11:00"
+                      ],
+                      [
+                        "UTC-10:00",
+                        "UTC-10:00"
+                      ],
+                      [
+                        "UTC-09:30",
+                        "UTC-09:30"
+                      ],
+                      [
+                        "UTC-09:00",
+                        "UTC-09:00"
+                      ],
+                      [
+                        "UTC-08:00",
+                        "UTC-08:00"
+                      ],
+                      [
+                        "UTC-07:00",
+                        "UTC-07:00"
+                      ],
+                      [
+                        "UTC-06:00",
+                        "UTC-06:00"
                       ],
                       [
                         "UTC-05:00",
                         "UTC-05:00"
+                      ],
+                      [
+                        "UTC-04:00",
+                        "UTC-04:00"
+                      ],
+                      [
+                        "UTC-03:30",
+                        "UTC-03:30"
+                      ],
+                      [
+                        "UTC-03:00",
+                        "UTC-03:00"
+                      ],
+                      [
+                        "UTC-02:00",
+                        "UTC-02:00"
+                      ],
+                      [
+                        "UTC-01:00",
+                        "UTC-01:00"
+                      ],
+                      [
+                        "UTC",
+                        "UTC"
                       ],
                       [
                         "UTC+01:00",
@@ -8788,12 +9352,88 @@
                         "UTC+02:00"
                       ],
                       [
+                        "UTC+03:00",
+                        "UTC+03:00"
+                      ],
+                      [
+                        "UTC+03:30",
+                        "UTC+03:30"
+                      ],
+                      [
+                        "UTC+04:00",
+                        "UTC+04:00"
+                      ],
+                      [
+                        "UTC+04:30",
+                        "UTC+04:30"
+                      ],
+                      [
+                        "UTC+05:00",
+                        "UTC+05:00"
+                      ],
+                      [
                         "UTC+05:30",
                         "UTC+05:30"
                       ],
                       [
+                        "UTC+05:45",
+                        "UTC+05:45"
+                      ],
+                      [
+                        "UTC+06:00",
+                        "UTC+06:00"
+                      ],
+                      [
+                        "UTC+06:30",
+                        "UTC+06:30"
+                      ],
+                      [
+                        "UTC+07:00",
+                        "UTC+07:00"
+                      ],
+                      [
                         "UTC+08:00",
                         "UTC+08:00"
+                      ],
+                      [
+                        "UTC+08:45",
+                        "UTC+08:45"
+                      ],
+                      [
+                        "UTC+09:00",
+                        "UTC+09:00"
+                      ],
+                      [
+                        "UTC+09:30",
+                        "UTC+09:30"
+                      ],
+                      [
+                        "UTC+10:00",
+                        "UTC+10:00"
+                      ],
+                      [
+                        "UTC+10:30",
+                        "UTC+10:30"
+                      ],
+                      [
+                        "UTC+11:00",
+                        "UTC+11:00"
+                      ],
+                      [
+                        "UTC+12:00",
+                        "UTC+12:00"
+                      ],
+                      [
+                        "UTC+12:45",
+                        "UTC+12:45"
+                      ],
+                      [
+                        "UTC+13:00",
+                        "UTC+13:00"
+                      ],
+                      [
+                        "UTC+14:00",
+                        "UTC+14:00"
                       ]
                     ]
                   }
@@ -9476,7 +10116,7 @@
                     "key": "emoji",
                     "kind": "text",
                     "label": "Reaction emoji",
-                    "max": 32,
+                    "max": 64,
                     "min": 1
                   },
                   {
@@ -10297,17 +10937,17 @@
           "schema": {
             "sections": [
               {
-                "description": "Save and transfer validated server configuration without copying secrets.",
+                "description": "Save messages and reuse them in Welcome on this server.",
                 "fields": [],
-                "title": "Portable templates"
+                "title": "Message templates"
               }
             ],
             "source": "templates_adapter_v1",
             "version": 1
           },
           "schemaVersion": 1,
-          "summary": "Reuse configurations with a visible diff and resource mapping.",
-          "title": "Templates and import",
+          "summary": "Save messages and reuse them in Welcome on this server.",
+          "title": "Message templates",
           "slug": "manage/templates",
           "taskGroup": "manage",
           "audience": "server-managers",

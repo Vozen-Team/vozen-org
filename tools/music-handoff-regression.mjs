@@ -7,7 +7,7 @@ const start = main.indexOf('  let musicBridgeController = null;');
 const end = main.indexOf('  // The account page is the single sign-in surface', start);
 assert.ok(start >= 0 && end > start);
 
-async function scenario({ ok = true, logout = false, tokenPresent = true, resume = false } = {}) {
+async function scenario({ ok = true, logout = false, tokenPresent = true, resume = false, lang = 'en' } = {}) {
   let token = tokenPresent ? 'fixture-account-token-not-a-real-secret' : null;
   let resolveBridge, handler;
   const calls = [], navigations = [], messages = [];
@@ -19,7 +19,7 @@ async function scenario({ ok = true, logout = false, tokenPresent = true, resume
     removeAttribute() {}
   }
   const context = vm.createContext({
-    Element, AbortController, URLSearchParams, PREMIUM_API_BASE: 'https://api.vozen.org',
+    Element, AbortController, URL, URLSearchParams, lang, DEFAULT_LANG: 'en', PREMIUM_API_BASE: 'https://api.vozen.org',
     storedToken: () => token, showHelperHandoffError: () => messages.push('error'),
     fetch: (url, options) => { calls.push({ url, options }); return url.endsWith('/logout') ? Promise.resolve({ ok: true }) : bridge; },
     document: { addEventListener: (_name, fn) => { handler = fn; }, querySelector: () => ({click: () => handler({target: new Element(), button: 0, defaultPrevented: false, preventDefault() {}})}) },
@@ -41,6 +41,9 @@ assert.equal(success.calls[0].url, 'https://api.vozen.org/music/auth/vozen');
 assert.equal(success.calls[0].options.credentials, 'include');
 assert.equal(success.navigations.length, 1);
 assert.ok(!success.navigations[0].includes('token'));
+assert.equal(success.navigations[0], 'https://api.vozen.org/music/dashboard');
+const portuguese = await scenario({ lang: 'pt' });
+assert.deepEqual(portuguese.navigations, ['https://api.vozen.org/music/dashboard?lang=pt']);
 const failed = await scenario({ ok: false });
 assert.equal(failed.navigations.length, 0);
 assert.equal(failed.messages.length, 1);

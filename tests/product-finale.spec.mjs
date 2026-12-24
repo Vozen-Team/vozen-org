@@ -1,6 +1,11 @@
 import {test,expect} from '@playwright/test';
 
 test('each product ends with the same compact invite card and its official icon',async({page})=>{
+  // The fonts are optional: a slow machine may skip them for the visit. This test is about their letters.
+  await page.route('**/css/*.css*', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/font-display:\s*optional/g, 'font-display:block') });
+  });
   await page.emulateMedia({reducedMotion:'reduce'});
   const fonts=await page.context().newCDPSession(page);
   await fonts.send('DOM.enable');

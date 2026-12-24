@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { untranslatedSentences } from './build-localized-pages.mjs';
 
 const root = path.resolve('site');
 const locales = [
@@ -49,6 +50,11 @@ for (const [locale, htmlLang] of locales) {
     assert.match(html, /i18n-public-loader-v1\.js/, `${relative} does not load its isolated locale`);
     if (locale === 'ar') assert.match(html, /<html\b[^>]*\bdir=["']rtl["']/i, `${relative} is not RTL`);
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${relative} is missing from sitemap.xml`);
+
+    if (locale !== 'en') {
+      const source = fs.readFileSync(path.join(root, ...`${slug}index.html`.split('/')), 'utf8');
+      assert.deepEqual(untranslatedSentences(source, html), [], `${relative} keeps English sentences`);
+    }
 
     if (page === 'helper' && locale !== 'en') {
       const messages = catalog(locale).messages;

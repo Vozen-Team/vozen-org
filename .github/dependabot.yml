@@ -1,0 +1,11 @@
+# Keeps the pinned commits of the GitHub Actions up to date, one reviewable pull request each.
+# npm security updates are switched on in the repository settings and do not depend on this file.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    open-pull-requests-limit: 5

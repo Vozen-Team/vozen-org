@@ -10,12 +10,12 @@ const originalId = category ? '40' : '20';
 const resource = category ? 'category' : 'channel';
 const browser = await chromium.launch();
 try {
-  for (const scenario of ['create','pt','mobile','future-fields','no-permissions','collision','permission-error','uncertain','reused','wrong-guild','disabled-feature','save-failure','route-change','guild-switch',...(category ? ['wrong-type','both'] : [])]) {
+  for (const scenario of ['create','pt','mobile','future-fields','no-permissions','collision','permission-error','uncertain','reused','wrong-guild','disabled-feature','save-failure','route-change','guild-switch',...(category ? ['wrong-type','both'] : ['publish-refused'])]) {
     if (process.env.TICKET_CHANNEL_SCENARIO && process.env.TICKET_CHANNEL_SCENARIO !== scenario) continue;
     const page = await browser.newPage(scenario === 'mobile' ? {viewport:{width:390,height:844}} : {});
     const pt = scenario === 'pt';
     if (pt) await page.addInitScript(() => localStorage.setItem('vozen.lang', 'pt'));
-    let guild = '10', creates = 0, writes = 0, revision = 1;
+    let guild = '10', creates = 0, writes = 0, repairs = 0, revision = 1;
     let saved = {panelChannel:'20',categoryId:category ? '40' : '',staffRole:'',maxOpen:1,transcriptChannel:'',closeAfterHours:1,panelTitle:'Need support?',panelDescription:'Open a private ticket.'};
     if (scenario === 'future-fields') saved.futureOption = 'keep this';
     const enabled = scenario !== 'disabled-feature';
@@ -55,6 +55,11 @@ try {
           saved = body.config; revision++;
         }
         value = {...feature,guildId:guild,config:saved,defaults:{},revision,schema:{sections:[{title:'Support workflow',fields:[{key:'panelChannel',label:'Ticket panel channel',kind:'channel'},{key:'categoryId',label:'Ticket category',kind:'category'},{key:'staffRole',label:'Staff role to notify',kind:'role'},{key:'maxOpen',label:'Open tickets per member',kind:'number'},{key:'transcriptChannel',label:'Transcript channel',kind:'channel'},{key:'closeAfterHours',label:'Close after inactivity (hours)',kind:'number'},{key:'panelTitle',label:'Panel title',kind:'text'},{key:'panelDescription',label:'Panel description',kind:'textarea'},...(scenario === 'future-fields' ? [{key:'futureOption',label:'Saved option',kind:'text'}] : [])]}]}};
+        if (scenario === 'publish-refused' && request.method() === 'PUT') value.discordApply = {applied:false,code:'ticket_panel_publish_failed'};
+      } else if (path === '/api/config/features/support.tickets/repair') {
+        assert.equal(scenario,'publish-refused','only a refused publication is repaired');
+        repairs++; revision++;
+        value = {...feature,guildId:guild,config:saved,revision,repaired:true,discordApply:repairs === 1 ? {applied:false,code:'ticket_panel_publish_failed'} : {applied:true,channelId:'30',messageId:'70'}};
       } else if (path.endsWith('/preflight')) value = {guildId:guild,ok:true,issues:[]};
       else if (path === '/api/quotas') value = {plan:'Free',limits:{},usage:{}};
       else if (path === '/api/stats') value = {guildId:guild,totalCases:0};
@@ -117,6 +122,18 @@ try {
         assert.ok(writes > 0,'selection must auto-save');
         assert.equal(saved[selectedKey],scenario === 'save-failure' ? originalId : resourceId);
         assert.equal(await setup.getByRole('button').count(),0,'hide creation after success');
+        if (scenario === 'publish-refused') {
+          const repair = page.getByRole('button',{name:'Repair publication',exact:true});
+          const toast = page.locator('.panel-toast');
+          await toast.filter({hasText:'could not be updated'}).waitFor();
+          await repair.click();
+          await page.waitForTimeout(500);
+          assert.equal(repairs,1);
+          assert.match(await toast.innerText(),/could not be updated/,'a refused repair must not be reported as done');
+          await repair.click();
+          await toast.filter({hasText:'The publication was repaired'}).waitFor();
+          assert.equal(await repair.count(),0,'nothing is left to repair');
+        }
         if (['create','mobile','pt'].includes(scenario)) {
           await mkdir('output/playwright',{recursive:true});
           await page.screenshot({path:`output/playwright/ticket-${resource}-${scenario}.png`,fullPage:true});
@@ -134,7 +151,7 @@ try {
       }
       assert.equal(creates,scenario === 'both' ? 2 : 1,'one deliberate click sends only one creation request');
     }
-    assert.ok(mutations.every(path => ['/api/tickets/channel','/api/tickets/category','/api/session/switch','/api/config/features/support.tickets','/api/config/features/support.tickets/preflight'].includes(path)), 'no unexpected mutations');
+    assert.ok(mutations.every(path => ['/api/tickets/channel','/api/tickets/category','/api/session/switch','/api/config/features/support.tickets','/api/config/features/support.tickets/preflight',...(scenario === 'publish-refused' ? ['/api/config/features/support.tickets/repair'] : [])].includes(path)), 'no unexpected mutations');
     console.log(`PASS ticket-${resource}-${scenario}`);
     await page.close();
   }

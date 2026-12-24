@@ -15,6 +15,7 @@ const documentNodes = file => {
   visit(parse5.parse(read(file)));
   return found;
 };
+const checkoutClosed = /Payments (?:are )?temporarily disabled|Checkout will return|Payments are not available|temporarily unavailable|temporariamente indispon/i;
 const attrs = node => Object.fromEntries((node.attrs || []).map(({name, value}) => [name, value]));
 
 test('Premium selection announces billing totals and keeps seat selection independent', () => {
@@ -70,9 +71,61 @@ test('paid plans can start checkout while product pages still link to their pric
     assert.ok(links.length >= 2, file);
     const pricing = nodes.find(node => ['premium', 'plans'].includes(attrs(node).id));
     assert.ok(pricing, `${file}: pricing section`);
-    assert.doesNotMatch(parse5.serialize(pricing), /Payments (?:are )?temporarily disabled|Checkout will return/);
+    assert.doesNotMatch(parse5.serialize(pricing), checkoutClosed);
   }
   assert.doesNotMatch(read('site/js/global-nav-v1.js'), /<span[^>]+premium-disabled/);
+});
+
+test('the Music page and the guides never say that checkout is closed', () => {
+  const guides = ['', 'pt/'].flatMap(locale => ['vozen-vs-generic-discord-tts', 'helper-moderation-tickets-roles']
+    .map(guide => `site/${locale}guides/${guide}/index.html`));
+  for (const file of ['site/music/index.html', ...guides]) {
+    const main = documentNodes(file).find(node => node.tagName === 'main');
+    assert.ok(main, file);
+    assert.doesNotMatch(parse5.serialize(main), checkoutClosed, file);
+  }
+  for (const file of guides) assert.doesNotMatch(read(file), /private panel|painel privado/i, file);
+  const plans = documentNodes('site/music/index.html').find(node => attrs(node).id === 'plans');
+  const intro = plans.childNodes.find(node => node.tagName === 'header');
+  assert.match(parse5.serialize(intro), /<a href="\/premium#plans">/);
+});
+
+test('the terms describe the paid subscription while payments are enabled', () => {
+  assert.match(script, /const PAYMENTS_ENABLED = true;/);
+  const main = documentNodes('site/terms.html').find(node => node.tagName === 'main');
+  const terms = parse5.serialize(main).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  assert.doesNotMatch(terms, /temporarily unavailable|not an offer|reintroduced|checkout is disabled/i);
+  for (const fact of [
+    /Stripe processes the payment/,
+    /price is the one shown at checkout/,
+    /renew automatically every month or every year/,
+    /cancel at any time in your Account, under Manage subscription/,
+    /If you only cancel, or if a refund was refused, this stops the next renewal and you keep access until the end of the period you already paid for/,
+    /Payments already made are not returned in that case/,
+    /smaller plan starts at the end of the current paid period/,
+    /ask for a refund on the support server as long as the plan has not been used/,
+    /counts as used once you activate it on a server or use a paid function after buying it/,
+    /After that, the payment is not refunded/,
+    /If we accept the refund, we return the payment and remove the subscription at once: your access ends and nothing renews/,
+    /Rights that the law does not allow us to remove still apply, such as a remedy for a faulty service/,
+    /the 14-day right of withdrawal where the legal conditions for it are met/,
+    /Nothing in these terms limits mandatory consumer rights/,
+  ]) assert.match(terms, fact);
+  // The box at checkout asks for that consent. The terms must not say that everyone has already lost the right.
+  assert.doesNotMatch(terms, /withdrawal[^.]*\blost\b|non-refundable|no refunds/i);
+});
+
+test('the Helper page says that Plus upgrades both TTS and Music in every language', () => {
+  const context = vm.createContext({window: {dispatchEvent() {}}, CustomEvent: function () {}});
+  vm.runInContext(read('site/js/i18n-v41.js'), context);
+  vm.runInContext(read('site/js/i18n-v42.js'), context);
+  for (const locale of ['en', 'pt', 'fr', 'es', 'de', 'tr', 'ar', 'zh', 'ru', 'ko']) {
+    const note = JSON.parse(read(`tools/i18n-marketing-src/${locale}.json`)).messages['premium.plusHelperNote'];
+    assert.match(note, /Plus.*TTS.*Music/, locale);
+    assert.equal(context.window.VOZEN_I18N[locale]['premium.plusHelperNote'], note, locale);
+  }
+  const english = JSON.parse(read('tools/i18n-marketing-src/en.json')).messages['premium.plusHelperNote'];
+  for (const file of ['site/helper.html', 'site/helper/index.html']) assert.ok(read(file).includes(english), file);
 });
 
 test('paused checkout entry points make no requests or provider calls', () => {
@@ -98,12 +151,12 @@ test('checkout labels agree in public and account locale catalogues', () => {
   }
 });
 
-test('all six checkout selections send only the intended plan and interval', () => {
+test('all six checkout selections send only the intended plan, interval, site language and consent', () => {
   const source = script.slice(script.indexOf('  function checkoutRequestBody()'), script.indexOf('  async function continueHostedBillingCheckout()'));
   for (const interval of ['monthly', 'yearly']) {
     for (const [plan, seats, expected] of [['plus', 1, 'plus'], ['premium', 2, 'premium'], ['premium', 5, 'max']]) {
-      const body = vm.runInContext(`const billingRequest = ${JSON.stringify({plan, seats, interval})}; ${source}; JSON.stringify(checkoutRequestBody())`, vm.createContext({}));
-      assert.deepEqual(JSON.parse(body), {plan: expected, interval});
+      const body = vm.runInContext(`const lang = 'zh'; const billingRequest = ${JSON.stringify({plan, seats, interval, startConsent: true})}; ${source}; JSON.stringify(checkoutRequestBody())`, vm.createContext({}));
+      assert.deepEqual(JSON.parse(body), {plan: expected, interval, locale: 'zh', start_consent: {accepted: true, version: '2026-12-23'}});
     }
   }
 });

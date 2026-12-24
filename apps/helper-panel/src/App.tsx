@@ -1,4 +1,4 @@
-import { navigatePanel, normalizePanelRoute, panelRoute, PANEL_ROUTE_EVENT } from './panel-route';
+import { navigatePanel, normalizePanelRoute, panelPath, panelRoute, PANEL_ROUTE_EVENT, rememberPanelReturn } from './panel-route';
 import {EconomyShop} from './economy-shop';
 import {AchievementSettings} from './achievement-settings';
 import { overviewText } from './overview-i18n';
@@ -29,11 +29,15 @@ import './welcome-settings.css';
 import { ProtectionSettings, ProtectionSettingsSkeleton, protectionRestorePrompt } from './antispam-settings';
 import { LevelsSettings } from './levels-settings-panel';
 import { levelSettingCopy } from './levels-settings';
-import { guildStorage, preferredGuild, rememberGuild } from './last-guild';
+import { addedGuild, guildStorage, preferredGuild, rememberGuild } from './last-guild';
+import { clearInstallReturn, installReturnPending } from './install-return';
 import {
   api,
   ApiError,
+  NoHelperServersError,
   restoreOAuthReturnHash,
+  setExpectedGuild,
+  setGuildChangedText,
   type CustomCommand,
   type Feature,
   type FeatureConfig,
@@ -60,12 +64,22 @@ import {
 } from './api';
 import { bundledFeatureSchema } from './feature-contract-fallback';
 import { ticketStaffField, ticketStaffRoleOptions } from './ticket-staff';
-import { createLoadGuard, isAbortError } from './load-lifecycle';
+import { createLoadGuard, isAbortError, type LoadGuard } from './load-lifecycle';
+import { loadParts } from './server-data';
 import { loadGuildResources } from './guild-resources';
 import { readWorkspaceGuilds, requireWorkspaceGuild } from './workspace';
 import { isRoleResourceOptionDisabled, roleResourceLabel, roleRequiresAssignment } from './role-resource';
 import { ResourceMultiSelect } from './resource-multi-select';
 import { createAutosave, type AutosaveState } from './autosave';
+import { saveFailureKind, type SaveFailure } from './api-errors';
+import { levelsPublishConfig, rankCardUnlocked } from './levels-publish';
+import { PLAN_UNAVAILABLE, planUnknown } from './premium-plan';
+import { NEW_ROLE_PANEL, rolePanelTarget } from './role-panel-target';
+import { rssSubscriptionFor } from './rss-subscription';
+import { UTC_OFFSETS } from './utc-offsets';
+import { errorText, SettingsIssuesError, settingsIssuesText, type SettingsNames } from './settings-error';
+import { publicationNeedsRepair, publicationText, rolePanelCanBeSentAgain } from './publication';
+import { onlyAntiSpamSaved, protectionProfileConfigs, roleStepLocked, startingPointRoleNames, stepDefaultsStatus, withDraftPatches, type RoleStartingPoint } from './quick-setup';
 import {
   helperLocale,
   helperText,
@@ -383,7 +397,7 @@ const additionalFeatures: Feature[] = [
   {
     key: 'management.privacy',
     label: 'Privacy & data',
-    description: 'View, export, and safely delete your server data.',
+    description: 'Control how members view and erase their own data.',
     category: 'management',
     capability: 'core',
     available: true,
@@ -391,8 +405,8 @@ const additionalFeatures: Feature[] = [
   },
   {
     key: 'management.templates',
-    label: 'Templates & import',
-    description: 'Save the configuration and reuse it on another server.',
+    label: 'Message templates',
+    description: 'Save messages and reuse them in Welcome on this server.',
     category: 'management',
     capability: 'core',
     available: true,
@@ -1014,18 +1028,12 @@ const additionalSpecs: Record<string, SectionSpec[]> = {
   ],
   'management.privacy': [
     {
-      title: 'Retention',
-      description: 'Defines how long optional data is retained.',
-      fields: [
-        { key: 'allowMemberErase', label: 'Allow member erasure', kind: 'toggle' },
-        { key: 'maxExportBytes', label: 'Maximum export size', kind: 'number', min: 65536, max: 10000000 },
-      ],
-    },
-    {
-      title: 'Data requests',
-      description: 'Keeps privacy requests clear.',
+      title: 'Member data controls',
+      description: 'Choose which self-service privacy requests members can make.',
       fields: [
         { key: 'allowMemberExport', label: 'Allow member exports', kind: 'toggle' },
+        { key: 'allowMemberErase', label: 'Allow member erasure', kind: 'toggle' },
+        { key: 'maxExportBytes', label: 'Maximum export size', kind: 'number', min: 65536, max: 10000000 },
       ],
     },
   ],
@@ -1194,7 +1202,7 @@ const additionalSpecs: Record<string, SectionSpec[]> = {
           key: 'timezone',
           label: 'Reminder timezone',
           kind: 'select',
-          options: [['UTC', 'UTC'], ['UTC-05:00', 'UTC-05:00'], ['UTC+01:00', 'UTC+01:00'], ['UTC+02:00', 'UTC+02:00'], ['UTC+05:30', 'UTC+05:30'], ['UTC+08:00', 'UTC+08:00']],
+          options: UTC_OFFSETS.map(offset => [offset, offset] as [string, string]),
         },
         { key: 'notifyUser', label: 'Mention the member when it fires', kind: 'toggle' },
         { key: 'allowRecurring', label: 'Allow recurring reminders', kind: 'toggle' },
@@ -1360,7 +1368,7 @@ const spec = (key: string): SectionSpec[] => {
         title: 'Highlights',
         description: 'Choose when the message deserves to appear in the special channel.',
         fields: [
-          { key: 'emoji', label: 'Highlight emoji', kind: 'text' },
+          { key: 'emoji', label: 'Highlight emoji', kind: 'text', maxLength: 64 },
           { key: 'threshold', label: 'Required reactions', kind: 'number', min: 1, max: 100 },
           { key: 'channel', label: 'Starboard channel', kind: 'channel' },
         ],
@@ -1444,7 +1452,7 @@ const spec = (key: string): SectionSpec[] => {
         title: 'Support',
         description: 'Prepare the space for your team to answer members.',
         fields: [
-          { key: 'panelChannel', label: 'Ticket panel channel', kind: 'channel', help: 'The public channel for the Open ticket button. Saving publishes or updates the panel in this channel; private tickets are created in the category below. Existing panels in other channels are kept.' },
+          { key: 'panelChannel', label: 'Ticket panel channel', kind: 'channel', help: 'The public channel for the Open ticket button. Saving publishes or updates the panel in this channel; private tickets are created in the category below. Panels in other channels are kept when the plan allows several; with a limit of one, the panel moves to this channel.' },
           { key: 'categoryId', label: 'Ticket category', kind: 'category' },
           ticketStaffField,
           { key: 'transcriptChannel', label: 'Transcript channel', kind: 'channel' },
@@ -1818,11 +1826,11 @@ function parseRoute(hash: string): Route {
   return { page: 'overview' };
 }
 
-const quickSetupSteps: Array<{ key: QuickSetupStepKey; label: string; description: string }> = [
-  { key: 'welcome', label: 'Welcome newcomers', description: 'Message, channel, and initial role.' },
-  { key: 'roles', label: 'Let members choose roles', description: 'Role dashboard with buttons.' },
-  { key: 'moderation', label: 'Basic moderation', description: 'Consistent records and actions.' },
-  { key: 'protection', label: 'Automated protection', description: 'Anti-spam and anti-raid profiles.' },
+const quickSetupSteps: Array<{ key: QuickSetupStepKey; feature: string; label: string; description: string }> = [
+  { key: 'welcome', feature: 'support.welcome', label: 'Welcome newcomers', description: 'Message, channel, and initial role.' },
+  { key: 'roles', feature: 'community.role_panels', label: 'Let members choose roles', description: 'Role dashboard with buttons.' },
+  { key: 'moderation', feature: 'management.moderation', label: 'Basic moderation', description: 'Consistent records and actions.' },
+  { key: 'protection', feature: 'protection.antispam', label: 'Automated protection', description: 'Anti-spam and anti-raid profiles.' },
 ];
 function quickStepLabel(step: (typeof quickSetupSteps)[number]): string {
   return helperText(step.label);
@@ -1879,7 +1887,7 @@ function quickSetupDraft(
       ...api('roles'),
       template: 'notifications',
       createChannel: true,
-      roleNames: 'Announcements, Events, News',
+      roleNames: startingPointRoleNames('notifications'),
     },
     moderation: { ...legacy('management.moderation'), ...api('moderation') },
     protection: { profile: 'balanced', logChannel: '', createChannel: true },
@@ -1956,6 +1964,12 @@ function WorkspaceSkeleton({picker = true}: {picker?: boolean}) {
   );
 }
 
+// Set by the check before saving: Anti-raid is saved, but it has no role to hold anybody with.
+const NOBODY_HELD = 'quarantine_role_missing';
+type SavedFeature = Awaited<ReturnType<typeof api.saveFeature>> & { warning?: string };
+type ServerData = { [K in 'features' | 'stats' | 'quotas' | 'rankCard']: Awaited<ReturnType<(typeof api)[K]>> };
+const serverDataParts: Array<keyof ServerData> = ['features', 'stats', 'quotas', 'rankCard'];
+
 function App() {
   const locale = useHelperLocale();
   const [youtubeSubscriptions, setYoutubeSubscriptions] = useState<YouTubeSubscription[]>([]);
@@ -1978,41 +1992,63 @@ function App() {
   const needsGuildContext = route.page !== 'servers';
   const [quickSetup, setQuickSetup] = useState<QuickSetupState | null>(null);
   const [quickSetupDefaults, setQuickSetupDefaults] = useState<QuickSetupFeatureDefaults>({});
+  const [quickSetupLoad, setQuickSetupLoad] = useState<{ loading: boolean; failed: Array<keyof QuickSetupFeatureDefaults>; revisions: Partial<Record<keyof QuickSetupFeatureDefaults, number>> }>({ loading: true, failed: [], revisions: {} });
+  const [quickSetupError, setQuickSetupError] = useState(false);
+  const [quickSetupRetry, setQuickSetupRetry] = useState(0);
+  // Servers whose introduction was shown on this page: browser storage can be blocked.
+  const quickSetupIntroShown = useRef(new Set<string>());
   const [features, setFeatures] = useState<Feature[]>(() =>
     localPreviewMode ? demoFeatures.concat(additionalFeatures).map(presentFeature) : [],
   );
+  // False until the API answered: an empty list and a failed request look alike in `features`.
+  const [featuresKnown, setFeaturesKnown] = useState(localPreviewMode);
   const featuresRef = useRef(features);
   featuresRef.current = features;
-  const [stats, setStats] = useState({ totalCases: 0 });
-  const [quota, setQuota] = useState({
-    plan: 'Free',
-    limits: {} as Record<string, number>,
-    usage: {} as Record<string, number>,
-  });
+  // Null until the API answered: a guess would look like a real number or plan.
+  const [stats, setStats] = useState<{ totalCases: number } | null>(localPreviewMode ? { totalCases: 0 } : null);
+  const [quota, setQuota] = useState<ServerData['quotas'] | null>(localPreviewMode ? { plan: 'Free', limits: {}, usage: {} } : null);
+  const [missingData, setMissingData] = useState<Array<keyof ServerData>>([]);
+  const dataLoad = useRef<LoadGuard | null>(null);
   const [rankConfig, setRankConfig] = useState(defaultRankCard);
   const [savedRankConfig, setSavedRankConfig] = useState(defaultRankCard);
+  const rankLoadedRef = useRef(localPreviewMode);
+  const [rankLoadFailed, setRankLoadFailed] = useState(false);
   const [detailConfig, setDetailConfig] = useState<FeatureConfig>({});
   const [detailDefaults, setDetailDefaults] = useState<FeatureConfig | null>(null);
   const [savedDetailConfig, setSavedDetailConfig] = useState<FeatureConfig>({});
   const [detailSchema, setDetailSchema] = useState<FeatureSchema | null>(null);
   const [detailEnabled, setDetailEnabled] = useState(false);
   const [detailRevision, setDetailRevision] = useState(0);
-  type SettingsDraft = { config: FeatureConfig; enabled: boolean; rank: RankCardConfig };
-  const detailDraftRef = useRef<SettingsDraft>({ config: detailConfig, enabled: detailEnabled, rank: rankConfig });
-  detailDraftRef.current = { config: detailConfig, enabled: detailEnabled, rank: rankConfig };
-  const autosaveRef = useRef<ReturnType<typeof createAutosave<SettingsDraft, Awaited<ReturnType<typeof api.saveFeature>>>> | null>(null);
+  // The level card can arrive after an edit: a draft made without it must never publish the default card.
+  type SettingsDraft = { config: FeatureConfig; enabled: boolean; rank: RankCardConfig; rankLoaded: boolean };
+  const detailDraftRef = useRef<SettingsDraft>({ config: detailConfig, enabled: detailEnabled, rank: rankConfig, rankLoaded: rankLoadedRef.current });
+  detailDraftRef.current = { config: detailConfig, enabled: detailEnabled, rank: rankConfig, rankLoaded: rankLoadedRef.current };
+  const autosaveRef = useRef<ReturnType<typeof createAutosave<SettingsDraft, SavedFeature>> | null>(null);
   const autosaveOwner = useRef('');
+  const rolePanelMessage = useRef<string | null>(null);
+  const rolePanelPublishRequested = useRef(false);
+  const rolePanelUnpublished = useRef(false);
   const formOwner = `${me?.id}:${me?.guildId}:${route.page}:${route.key}`;
   const formOwnerRef = useRef(formOwner);
   formOwnerRef.current = formOwner;
   const [autosaveState, setAutosaveState] = useState<AutosaveState | null>(null);
+  const [saveFailure, setSaveFailure] = useState<SaveFailure | null>(null);
+  const [signInOpened, setSignInOpened] = useState(false);
+  const blockedNavigation = useRef<(() => void) | null>(null);
+  const saveErrorCard = useRef<HTMLDivElement>(null);
   const [providerHealth, setProviderHealth] = useState<ProviderSubscriptionHealth | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'auth' | 'saving'>(
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'auth' | 'no_servers' | 'saving'>(
     'loading',
   );
   const [message, setMessage] = useState<HelperMessage>('');
+  const [switchError, setSwitchError] = useState<HelperMessage>('');
+  useEffect(() => { setSwitchError(''); }, [route.page]);
   const [simulation, setSimulation] = useState<SimulationDraft | null>(null);
+  const testingRef = useRef(false);
+  const [testing, setTesting] = useState(false);
   useEffect(() => { setSimulation(null); }, [route.page, route.key, me?.guildId]);
+  useEffect(() => { setExpectedGuild(localPreviewMode ? null : me?.guildId ?? null); }, [me?.guildId]);
+  useEffect(() => { setGuildChangedText(helperText('The configuration changed in another session. Reload before editing again; your draft is still here.')); }, [locale]);
   const [sectionsOpen, setSectionsOpen] = useState(false);
   const sectionsTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => { const close = (event: KeyboardEvent) => { if(event.key === 'Escape' && sectionsOpen) { setSectionsOpen(false); sectionsTrigger.current?.focus(); } }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, [sectionsOpen]);
@@ -2033,7 +2069,7 @@ function App() {
   const navigate = (path: string) => {
     setSectionsOpen(false);
     void (async () => {
-      if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+      if (autosaveRef.current && !(await autosaveRef.current.flush())) { blockedNavigation.current = () => navigate(path); saveErrorCard.current?.focus(); return; }
       const next = parseRoute(path);
       if (panelRoute() === path) setRoute(next);
       else navigatePanel(path);
@@ -2044,7 +2080,7 @@ function App() {
     const onRoute = async () => {
       const next = panelRoute();
       if (autosaveRef.current && !(await autosaveRef.current.flush())) {
-        window.history.replaceState(null, '', activeUrl);
+        window.history.pushState(null, '', activeUrl); blockedNavigation.current = () => { navigatePanel(next); };
         return;
       }
       if (next !== panelRoute()) return;
@@ -2070,6 +2106,9 @@ function App() {
   useEffect(() => {
     autosaveRef.current = null;
     autosaveOwner.current = '';
+    rolePanelMessage.current = null;
+    rolePanelPublishRequested.current = false;
+    rolePanelUnpublished.current = false;
     setAutosaveState(null);
   }, [formOwner]);
   useEffect(() => {
@@ -2101,7 +2140,8 @@ function App() {
         const nextGuilds = { guilds: readWorkspaceGuilds(await api.guilds({ signal: load.signal })) };
         if (!load.isCurrent()) return;
 
-        const selectedGuild = preferredGuild(guildStorage(), nextMe.id, nextMe.guildId, nextGuilds.guilds);
+        const added = addedGuild(installReturnPending(), nextMe.guildId, nextGuilds.guilds);
+        const selectedGuild = added?.id ?? preferredGuild(guildStorage(), nextMe.id, nextMe.guildId, nextGuilds.guilds);
         if (selectedGuild !== nextMe.guildId) {
           await api.switchGuild(selectedGuild);
           if (!load.isCurrent()) return;
@@ -2115,53 +2155,29 @@ function App() {
         setGuilds(nextGuilds.guilds);
         restoreOAuthReturnHash();
         setStatus('ready');
+        clearInstallReturn();
+        if (added) setMessage(() => () => helperText('Helper was added to {server}.', { server: added.name }));
 
         if (parseRoute(panelRoute()).page === 'servers') return;
-
-        const [nextFeatures, nextStats, nextQuota, nextRank] =
-          await Promise.all([
-            api.features({ signal: load.signal }).catch((cause) => {
-              if (isAbortError(cause) || !load.isCurrent()) throw cause;
-              // Do not present stale/demo state as the real guild catalogue. Keep
-              // the topics discoverable, but make every state explicitly blocked
-              // so a failed API request cannot lead to a misleading publish action.
-              setMessage(() => () => (helperText('Feature state is unavailable until the Rust API reconnects.')));
-              return { guildId: '', features: unavailableFeatureCatalogue() };
-            }),
-            api.stats({ signal: load.signal }).catch((cause) => {
-              if (isAbortError(cause)) throw cause;
-              return { totalCases: 0, guildId: '' };
-            }),
-            api.quotas({ signal: load.signal }).catch((cause) => {
-              if (isAbortError(cause)) throw cause;
-              return { plan: 'Free', limits: {}, usage: {} };
-            }),
-            api.rankCard({ signal: load.signal }).catch((cause) => {
-              if (isAbortError(cause)) throw cause;
-              return { guildId: '', config: defaultRankCard };
-            }),
-          ]);
-        if (!load.isCurrent()) return;
-
-        setFeatures(visibleWelcomeFeatures(nextFeatures.features).map(presentFeature));
-        setStats(nextStats);
-        setQuota(nextQuota);
-        setRankConfig(nextRank.config);
-        setSavedRankConfig(nextRank.config);
+        void loadServerData(nextMe.guildId);
       } catch (cause) {
         if (!load.isCurrent() || isAbortError(cause)) return;
-        setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not load the dashboard.')));
+        setMessage(() => () => (errorText(cause, helperText('Could not load the dashboard.'))));
         if (cause instanceof ApiError && cause.status === 401) {
           setMe(null);
           setGuilds([]);
           setStatus('auth');
+        } else if (cause instanceof NoHelperServersError) {
+          setMe(null);
+          setGuilds([]);
+          setStatus('no_servers');
         } else {
           setWorkspaceError(true);
           setStatus('error');
         }
       }
     })();
-    return () => load.dispose();
+    return () => { load.dispose(); dataLoad.current?.dispose(); };
   }, [workspaceAttempt]);
   useEffect(() => {
     if (!me || route.page === 'servers') return;
@@ -2195,16 +2211,21 @@ function App() {
         antiRaid: defaults['protection.anti_raid'],
         antiSpam: defaults['protection.antispam'],
       });
+      setQuickSetupLoad({ loading: false, failed: [], revisions: {} });
       return;
     }
+    setQuickSetupError(false);
+    setQuickSetupLoad({ loading: true, failed: [], revisions: {} });
     const load = createLoadGuard();
     void api
       .quickSetup({ signal: load.signal })
       .then((result) => {
-        if (load.isCurrent()) setQuickSetup(result);
+        if (!load.isCurrent()) return;
+        if (result.guildId !== guildId) throw new Error('guild_changed');
+        setQuickSetup(result);
       })
       .catch((cause) => {
-        if (load.isCurrent() && !isAbortError(cause)) setQuickSetup(defaultQuickSetupState(guildId));
+        if (load.isCurrent() && !isAbortError(cause)) setQuickSetupError(true);
       });
     // Quick Setup is a composition of real feature adapters.  Fetch their
     // defaults from Rust instead of reconstructing a second schema in React.
@@ -2218,18 +2239,24 @@ function App() {
       ].map(async ([name, key]) => {
         try {
           const detail = await api.feature(key, { signal: load.signal });
-          return [name, { ...(detail.defaults ?? {}), ...detail.config }] as const;
+          if (detail.guildId !== guildId) throw new Error('guild_changed');
+          // While the plan is unknown the answer has only the defaults, and applying them would replace the saved settings.
+          if (detail.health?.issues?.some((issue) => issue.code === PLAN_UNAVAILABLE)) throw new Error(PLAN_UNAVAILABLE);
+          return [name, { ...(detail.defaults ?? {}), ...detail.config }, detail.revision ?? 0, true] as const;
         } catch {
-          return [name, {}] as const;
+          return [name, {}, 0, false] as const;
         }
       }),
     ).then((entries) => {
       if (load.isCurrent()) {
-        setQuickSetupDefaults(Object.fromEntries(entries) as QuickSetupFeatureDefaults);
+        setQuickSetupDefaults(Object.fromEntries(entries.map(([name, config]) => [name, config])) as QuickSetupFeatureDefaults);
+        setQuickSetupLoad({ loading: false,
+          failed: entries.filter(([, , , ok]) => !ok).map(([name]) => name as keyof QuickSetupFeatureDefaults),
+          revisions: Object.fromEntries(entries.filter(([, , , ok]) => ok).map(([name, , revision]) => [name, revision])) });
       }
     });
     return () => load.dispose();
-  }, [me?.guildId, guilds, route.page]);
+  }, [me?.guildId, guilds, route.page, quickSetupRetry]);
   useEffect(() => {
     if (localPreviewMode || !me || !needsGuildContext) return;
     const load = createLoadGuard();
@@ -2249,6 +2276,8 @@ function App() {
   }, [me?.guildId, needsGuildContext, guildContextRetry]);
   useEffect(() => {
     if (route.page !== 'overview' || !quickSetup || quickSetup.status !== 'not_started') return;
+    if (quickSetupIntroShown.current.has(quickSetup.guildId)) return;
+    quickSetupIntroShown.current.add(quickSetup.guildId);
     const key = `vh_quick_setup_intro_${quickSetup.guildId}`;
     try {
       if (sessionStorage.getItem(key)) return;
@@ -2261,23 +2290,24 @@ function App() {
   useEffect(() => {
     if (!localPreviewMode && me && route.page !== 'servers') {
       const load = createLoadGuard();
+      const fromThisServer = (result: { guildId: string }) => load.isCurrent() && result.guildId === me.guildId;
       void api
         .youtubeSubscriptions({ signal: load.signal })
-        .then((result) => { if (load.isCurrent()) setYoutubeSubscriptions(result.subscriptions); })
+        .then((result) => { if (fromThisServer(result)) setYoutubeSubscriptions(result.subscriptions); })
         .catch(() => undefined);
       void api
         .rssSubscriptions({ signal: load.signal })
-        .then((result) => { if (load.isCurrent()) setRssSubscriptions(result.subscriptions); })
+        .then((result) => { if (fromThisServer(result)) setRssSubscriptions(result.subscriptions); })
         .catch(() => undefined);
       void api
         .twitchSubscriptions({ signal: load.signal })
-        .then((result) => { if (load.isCurrent()) setTwitchSubscriptions(result.subscriptions); })
+        .then((result) => { if (fromThisServer(result)) setTwitchSubscriptions(result.subscriptions); })
         .catch(() => undefined);
       (['tiktok', 'instagram', 'kick', 'bluesky'] as ExternalProvider[]).forEach((provider) => {
         void api
           .externalSubscriptions(provider, { signal: load.signal })
           .then((result) => {
-            if (load.isCurrent()) {
+            if (fromThisServer(result)) {
               setExternalSubscriptions((current) => ({ ...current, [provider]: result.subscriptions }));
             }
           })
@@ -2312,6 +2342,7 @@ function App() {
       .feature(featureKey, { signal: load.signal })
       .then((result) => {
         if (!load.isCurrent()) return;
+        if (result.guildId !== me?.guildId) throw new Error('guild_changed');
         const resolvedSchema = result.schema ?? recoverySchema;
         if (!resolvedSchema) throw new Error('feature_contract_unavailable');
         setDetailSchema(resolvedSchema);
@@ -2337,11 +2368,16 @@ function App() {
           const current = items.find((item) => item.key === featureKey);
           const premiumRequired = result.premiumRequired ?? current?.premium_required;
           const premiumUnlocked = result.premiumUnlocked ?? current?.premium_unlocked;
+          const runningWithoutPremium = result.runningWithoutPremium ?? false;
+          const planIssues = (result.health?.issues ?? []).filter((issue) => issue.code === PLAN_UNAVAILABLE);
+          const planChanged = planUnknown(current) !== planIssues.length > 0;
           if (
             !current ||
             (current.enabled === result.enabled &&
               current.premium_required === premiumRequired &&
-              current.premium_unlocked === premiumUnlocked)
+              current.premium_unlocked === premiumUnlocked &&
+              Boolean(current.running_without_premium) === runningWithoutPremium &&
+              !planChanged)
           ) {
             return items;
           }
@@ -2352,6 +2388,11 @@ function App() {
                   enabled: result.enabled,
                   premium_required: premiumRequired,
                   premium_unlocked: premiumUnlocked,
+                  running_without_premium: runningWithoutPremium,
+                  ...(planChanged ? {
+                    health: result.health ?? item.health,
+                    issues: [...(item.issues ?? []).filter((issue) => issue.code !== PLAN_UNAVAILABLE), ...planIssues],
+                  } : {}),
                 }
               : item,
           );
@@ -2418,7 +2459,7 @@ function App() {
   useEffect(() => {
     const subscription =
       route.key === 'social.rss' || route.key === 'social.podcasts'
-        ? rssSubscriptions[0]
+        ? rssSubscriptionFor(route.key, rssSubscriptions)
         : undefined;
     if (
       route.page === 'detail' &&
@@ -2471,13 +2512,11 @@ function App() {
     const loadProviderHealth = async () => {
       try {
         let health: ProviderSubscriptionHealth | null = null;
+        const feed = rssSubscriptionFor(route.key, rssSubscriptions);
         if (route.key === 'social.youtube' && youtubeSubscriptions[0]) {
           health = await api.youtubeHealth(youtubeSubscriptions[0].id, { signal: load.signal });
-        } else if (
-          (route.key === 'social.rss' || route.key === 'social.podcasts') &&
-          rssSubscriptions[0]
-        ) {
-          health = await api.rssHealth(rssSubscriptions[0].id, { signal: load.signal });
+        } else if (feed) {
+          health = await api.rssHealth(feed.id, { signal: load.signal });
         } else if (route.key === 'social.twitch' && twitchSubscriptions[0]) {
           health = await api.twitchHealth(twitchSubscriptions[0].id, { signal: load.signal });
         }
@@ -2521,7 +2560,7 @@ function App() {
   premiumGuildRef.current = me?.guildId;
   const premiumGuildId = me?.guildId;
   const needsPremiumAction = (route.page === 'features' || route.page === 'detail')
-    && features.some(feature => feature.premium_required && !feature.premium_unlocked);
+    && features.some(feature => feature.premium_required && !feature.premium_unlocked && !planUnknown(feature));
   const [serverPremium, setServerPremium] = useState<{ guildId: string; status: PremiumSeatStatus | null } | null>(null);
   useEffect(() => {
     if (!needsPremiumAction || !premiumGuildId || localPreviewMode) return;
@@ -2538,6 +2577,25 @@ function App() {
       throw new Error('guild_changed');
     }
     setFeatures(visibleWelcomeFeatures(updated.features).map(presentFeature));
+    setFeaturesKnown(true);
+  }
+  async function recheckPlan() {
+    // A page locked by the missing answer has no settings yet: read it again too.
+    if (planUnknown(currentFeature)) setDetailRetry(value => value + 1);
+    try {
+      await refreshPremiumFeatures();
+      if (route.page === 'quick-setup') setQuickSetupRetry(value => value + 1);
+    } catch (cause) {
+      setMessage(() => () => errorText(cause));
+    }
+  }
+  // Only the switch is sent: a locked page has no settings, and saving it would replace the stored ones.
+  async function turnOffLockedFeature(key: string) {
+    const result = await api.updateFeature(key, false);
+    if (result.guildId !== premiumGuildId || premiumGuildRef.current !== premiumGuildId) throw new Error('guild_changed');
+    setFeatures(items => items.map(item => item.key === key ? { ...item, enabled: false, running_without_premium: false } : item));
+    const feature = featuresRef.current.find(item => item.key === key);
+    setMessage(() => () => helperText('{feature} was turned off.', { feature: feature ? localizedFeature(feature).label : helperText('Feature') }));
   }
   const seatStatus = serverPremium?.guildId === premiumGuildId ? serverPremium?.status : null;
   const premiumAction = premiumGuildId && seatStatus && (seatStatus.pass_active || seatStatus.guild_premium) ? (
@@ -2576,9 +2634,43 @@ function App() {
       },
     );
   }, [features, filter, search, locale]);
+  async function loadServerData(guildId: string, parts = serverDataParts) {
+    dataLoad.current?.dispose();
+    const load = createLoadGuard();
+    dataLoad.current = load;
+    setMissingData([]);
+    const options = { signal: load.signal };
+    // Another tab may have moved the shared session: an answer about another server counts as missing.
+    const ofThisServer = <T extends { guildId: string }>(answer: T): T => {
+      if (answer.guildId !== guildId) throw new Error('guild_changed');
+      return answer;
+    };
+    await loadParts<ServerData>(parts, {
+      features: async () => ofThisServer(await api.features(options)),
+      stats: async () => ofThisServer(await api.stats(options)),
+      quotas: () => api.quotas(options),
+      rankCard: async () => ofThisServer(await api.rankCard(options)),
+    }, load, (loaded, missing, retrying) => {
+      if (loaded.features) {
+        setFeatures(visibleWelcomeFeatures(loaded.features.features).map(presentFeature));
+        setFeaturesKnown(true);
+      } else if (missing.includes('features')) {
+        // Do not present stale/demo state as the real guild catalogue. Keep
+        // the topics discoverable, but make every state explicitly blocked
+        // so a failed API request cannot lead to a misleading publish action.
+        setFeatures(visibleWelcomeFeatures(unavailableFeatureCatalogue()).map(presentFeature));
+        setFeaturesKnown(false);
+      }
+      if (loaded.stats) setStats(loaded.stats);
+      if (loaded.quotas) setQuota(loaded.quotas);
+      if (loaded.rankCard) { setRankConfig(loaded.rankCard.config); setSavedRankConfig(loaded.rankCard.config); rankLoadedRef.current = true; setRankLoadFailed(false); }
+      else if (missing.includes('rankCard')) { rankLoadedRef.current = false; setRankLoadFailed(true); }
+      if (!retrying) setMissingData(missing);
+    });
+  }
   async function switchGuild(guildId: string, nextPath?: string) {
     if (switchingGuild.current || status === 'saving') return;
-    if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+    if (autosaveRef.current && !(await autosaveRef.current.flush())) { blockedNavigation.current = () => void switchGuild(guildId, nextPath); saveErrorCard.current?.focus(); return; }
     if (localPreviewMode) {
       setMe((current) => (current ? { ...current, guildId } : current));
       if (nextPath) navigate(nextPath);
@@ -2588,22 +2680,51 @@ function App() {
       switchingGuild.current = true;
       setStatus('loading');
       await api.switchGuild(guildId);
+      if (me) rememberGuild(guildStorage(), me.id, guildId);
+      if (nextPath) navigatePanel(nextPath);
+      window.location.reload();
     } catch (cause) {
-      // The session may have moved even when the response did not arrive.
-      // Resume only from a server confirmed for the same account.
-      const actual = await api.me().catch(() => null);
-      const confirmedGuild = me && actual?.id === me.id ? actual.guildId : undefined;
-      if (confirmedGuild !== guildId) {
-        switchingGuild.current = false;
-        if (confirmedGuild && confirmedGuild === me?.guildId) setStatus('ready');
-        else { setMe(null); setStatus('error'); }
-        setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not switch server.')));
+      switchingGuild.current = false;
+      // A lost response may still have rotated the shared cookie: ask the server which guild is active now.
+      let actual: Me | null = null;
+      let meError: unknown = null;
+      try { actual = await api.me(); } catch (error) { meError = error; }
+      if (!actual) {
+        setMe(null);
+        if (meError instanceof ApiError && meError.status === 401) setStatus('auth');
+        else { setWorkspaceError(true); setStatus('error'); }
         return;
       }
+      if (actual.id === me?.id && actual.guildId === guildId) {
+        rememberGuild(guildStorage(), actual.id, actual.guildId);
+        if (nextPath) navigatePanel(nextPath);
+        window.location.reload();
+        return;
+      }
+      if (actual.id === me?.id && actual.guildId === me?.guildId) {
+        setStatus('ready');
+        const reason = () => `${helperText('Could not switch server.')} ${errorText(cause)}`;
+        if (route.page === 'servers') setSwitchError(() => reason);
+        else setMessage(() => reason);
+        return;
+      }
+      setMe(null);
+      // Another account owns the session now: the account page decides what happens next.
+      if (actual.id !== me?.id) setStatus('auth');
+      else { setWorkspaceError(true); setStatus('error'); }
     }
-    if (me) rememberGuild(guildStorage(), me.id, guildId);
-    if (nextPath) navigatePanel(nextPath);
-    window.location.reload();
+  }
+  function settingsNames(key: string): SettingsNames {
+    return {
+      field: name => {
+        const field = key === route.key ? detailSchema?.sections.flatMap(section => section.fields).find(item => item.key === name) : undefined;
+        return field && { ...field, label: shownFieldLabel(field as FieldSpec, key) };
+      },
+      feature: name => {
+        const feature = featuresRef.current.find(item => item.key === name);
+        return feature && localizedFeature(feature).label;
+      },
+    };
   }
   function editSettings(next: Partial<SettingsDraft>, delay = 0) {
     if (!route.key || detailLoading || detailError || repairingDetail.current) return;
@@ -2611,7 +2732,7 @@ function App() {
     detailDraftRef.current = draft;
     setDetailConfig(draft.config);
     setDetailEnabled(draft.enabled);
-    setRankConfig(draft.rank);
+    if (next.rank) setRankConfig(next.rank);
     if (!autosaveRef.current || autosaveOwner.current !== formOwner) {
       const key = route.key;
       const owner = formOwner;
@@ -2621,14 +2742,16 @@ function App() {
         revision: detailRevision,
         write: async (sent, revision) => {
           if (formOwnerRef.current !== owner || switchingGuild.current) throw new Error('guild_changed');
-          return publishSettings(key, guildId, sent, revision);
+          const publishPanel = key === 'community.role_panels' && rolePanelPublishRequested.current;
+          rolePanelPublishRequested.current = false;
+          return publishSettings(key, guildId, sent, revision, publishPanel);
         },
         saved: (result, sent, latest) => {
           if (formOwnerRef.current !== owner) return;
-          setFeatures(items => items.map(item => item.key === key ? { ...item, enabled: result.enabled } : item));
+          setFeatures(items => items.map(item => item.key === key ? { ...item, enabled: result.enabled, discordApply: result.discordApply } : item));
           setSavedDetailConfig(result.config);
           setDetailRevision(result.revision ?? detailRevision);
-          if (key === 'community.levels') setSavedRankConfig(sent.rank);
+          if (key === 'community.levels' && sent.rankLoaded && 'rankCard' in result.config) setSavedRankConfig(sent.rank);
           // An earlier response acknowledges only its own snapshot. It must
           // not reset fields that were edited while that request was running.
           if (latest) {
@@ -2636,25 +2759,31 @@ function App() {
             setDetailEnabled(result.enabled);
             detailDraftRef.current = { ...sent, config: result.config, enabled: result.enabled };
           }
-          if (result.discordApply?.applied === false) setMessage(() => () => (helperText('Settings saved, but the Discord publication could not be updated. Check the channel and Helper permissions before repairing the publication.')));
+          if (publicationText(result.discordApply)) setMessage(() => () => (publicationText(result.discordApply) ?? ''));
+          else if (result.warning) setMessage(() => () => (errorText(result.warning)));
         },
         state: (state, error) => {
           if (formOwnerRef.current !== owner) return;
           setAutosaveState(state);
           setStatus(state === 'saving' ? 'saving' : 'ready');
           if (state === 'saving') setMessage('');
+          if (state !== 'error') { setSaveFailure(null); blockedNavigation.current = null; }
           if (state === 'error') {
-            const code = error instanceof Error ? error.message : '';
-            const reason = code === 'feature_revision_conflict'
-              ? 'The configuration changed in another session. Reload before editing again; your draft is still here.'
-              : code === 'unauthenticated'
-              ? 'Your session expired. Sign in again.'
-              : code;
-            setMessage(() => () => (`${helperText('Changes not saved.')} ${helperText(reason)}`));
+            const kind = saveFailureKind(error);
+            setSaveFailure(kind);
+            const reason = () => kind === 'conflict'
+              ? helperText('The configuration changed in another session. Reload before editing again; your draft is still here.')
+              : kind === 'auth'
+              ? helperText('Your session expired. Sign in again.')
+              : error instanceof SettingsIssuesError
+              ? settingsIssuesText(error.issues, settingsNames(key))
+              : errorText(error);
+            setMessage(() => () => (`${helperText('Changes not saved.')} ${reason()}`));
           }
         },
       });
     }
+    if (route.key === 'community.role_panels') { rolePanelUnpublished.current = true; if (delay === 0) rolePanelPublishRequested.current = true; }
     autosaveRef.current.enqueue(draft, delay);
   }
   function editField(key: string, value: unknown) {
@@ -2662,31 +2791,29 @@ function App() {
     const discrete = ['toggle', 'select', 'channel', 'channels', 'role', 'roles', 'category'].includes(field?.kind ?? '');
     editSettings({ config: { ...detailDraftRef.current.config, [key]: value } }, discrete || typeof value === 'boolean' ? 0 : 400);
   }
-  async function publishSettings(key: string, guildId: string | undefined, sent: SettingsDraft, revision: number): Promise<Awaited<ReturnType<typeof api.saveFeature>>> {
-      const publishConfig = { ...sent.config };
-      if (key === 'community.levels') {
-        publishConfig.bannerEnabled = true;
-        delete publishConfig.rankCard;
-        if (features.some(item => item.key === 'studio.rank_card' && item.premium_unlocked)) {
-          publishConfig.rankCard = sent.rank;
-        }
-      }
+  async function publishSettings(key: string, guildId: string | undefined, sent: SettingsDraft, revision: number, publishPanel: boolean): Promise<SavedFeature> {
+      const publishConfig = key === 'community.levels'
+        ? levelsPublishConfig(sent.config, sent.rank, { premium: rankCardUnlocked(featuresRef.current), loaded: sent.rankLoaded })
+        : { ...sent.config };
+      let warning: string | undefined;
       if (!localPreviewMode) {
         const preflight = await api.featurePreflight(key, publishConfig, sent.enabled);
         if (preflight.guildId !== guildId) throw new Error('guild_changed');
-        if (!preflight.ok) {
-          throw new Error(preflight.issues.map((issue) => issue.message).join(' '));
-        }
+        if (!preflight.ok) throw new SettingsIssuesError(preflight.issues);
+        warning = preflight.issues.find(issue => issue.code === NOBODY_HELD)?.code;
       }
-      const result = localPreviewMode
+      const result: SavedFeature = localPreviewMode
         ? { key, guildId: guildId ?? 'demo', enabled: sent.enabled, config: publishConfig, revision }
-        : await api.saveFeature(key, sent.enabled, publishConfig, revision);
+        : { ...await api.saveFeature(key, sent.enabled, publishConfig, revision), warning };
       if (result.guildId !== guildId) throw new Error('guild_changed');
+      return publishPanel ? publishRolePanel(guildId, sent, result) : result;
+  }
+  // Publishes stored role panel settings in Discord. `result` is the answer that stored them.
+  async function publishRolePanel(guildId: string | undefined, sent: Pick<SettingsDraft, 'config' | 'enabled'>, result: SavedFeature): Promise<SavedFeature> {
       if (
         !localPreviewMode &&
-        key === 'community.role_panels' &&
         sent.enabled &&
-        typeof sent.config.channel === 'string' &&
+        typeof sent.config.channel === 'string' && sent.config.channel !== '' &&
         Array.isArray(sent.config.roleIds) &&
         sent.config.roleIds.length > 0
       ) {
@@ -2700,27 +2827,134 @@ function App() {
           selectionMode: sent.config.selectionMode === 'unique' ? ('unique' as const) : ('multiple' as const),
           removeOnUnselect: sent.config.removeOnUnselect !== false,
         };
-        if (existingPanels.panels[0]) {
-          await api.updateRolePanel(existingPanels.panels[0].message_id, panelPayload);
-        } else {
-          await api.createRolePanel(panelPayload);
-        }
-        } catch {
+        if (existingPanels.guildId !== guildId) throw new Error('guild_changed');
+        const target = rolePanelTarget(existingPanels.panels, rolePanelMessage.current, panelPayload);
+        // Told once per edit: without this, every blur would save again and repeat the message.
+        if (target.action === 'ambiguous') { rolePanelUnpublished.current = false; return { ...result, discordApply: { applied: false, code: 'role_panel_ambiguous' } }; }
+        // Known from here on, even if Discord refuses it: the next edits can make the form look like another panel.
+        if (target.action === 'update') rolePanelMessage.current = target.messageId;
+        const published = target.action === 'update'
+          ? await api.updateRolePanel(target.messageId, panelPayload)
+          : await api.createRolePanel(panelPayload);
+        rolePanelMessage.current = published.messageId;
+        rolePanelUnpublished.current = false;
+        // The API republishes the feature config when it publishes a panel, which bumps the revision.
+        if (typeof published.revision === 'number') return { ...result, revision: published.revision };
+        const fresh = await api.feature(result.key).catch(() => null);
+        if (fresh && fresh.guildId === guildId && typeof fresh.revision === 'number') return { ...result, revision: fresh.revision };
+        } catch (cause) {
           // The configuration write already succeeded. Preserve its revision
           // even if publishing the Discord message failed, instead of retrying
           // the whole write with an obsolete revision or creating duplicates.
-          return { ...result, discordApply: { applied: false, code: 'role_panel_publish_failed' } };
+          const plan = cause instanceof ApiError && (cause.code === 'role_panel_quota_exceeded' || cause.code === PLAN_UNAVAILABLE);
+          return { ...result, discordApply: { applied: false, code: plan ? cause.code : 'role_panel_publish_failed', messageId: rolePanelMessage.current ?? undefined } };
         }
+      } else {
+        // Nothing to publish (disabled, no channel or no roles): leaving a field must not save again.
+        rolePanelUnpublished.current = false;
       }
       return result;
+  }
+  // Puts a published panel, or an empty new one, in the form. Nothing is saved until the next edit.
+  async function chooseRolePanel(panel: RolePanelRecord | null): Promise<boolean> {
+    const owner = formOwner;
+    await flushDetail();
+    if (formOwnerRef.current !== owner || repairingDetail.current || autosaveRef.current?.hasUnsaved()) return false;
+    rolePanelMessage.current = panel ? panel.message_id : NEW_ROLE_PANEL;
+    rolePanelUnpublished.current = false;
+    const config = { ...detailDraftRef.current.config, ...(panel ? {
+      channel: panel.channel_id ?? '', roleIds: panel.role_ids ?? [],
+      panelTitle: panel.title ?? '', panelDescription: panel.description ?? '',
+      selectionMode: panel.selection_mode === 'unique' ? 'unique' : 'multiple', removeOnUnselect: panel.remove_on_unselect !== false,
+    } : {
+      // The API refuses an empty list of roles, so a new panel starts without one, like the default settings.
+      channel: '', roleIds: undefined,
+      panelTitle: detailDefaults?.panelTitle, panelDescription: detailDefaults?.panelDescription,
+      selectionMode: detailDefaults?.selectionMode, removeOnUnselect: detailDefaults?.removeOnUnselect,
+    }) };
+    detailDraftRef.current = { ...detailDraftRef.current, config };
+    setDetailConfig(config);
+    setAutosaveState(null); setMessage('');
+    return true;
+  }
+  // A repaired panel has a new message; without the deleted one, the form describes a panel that is not published yet.
+  function replaceRolePanel(messageId: string, next: string | null) {
+    if (rolePanelMessage.current === messageId) rolePanelMessage.current = next ?? NEW_ROLE_PANEL;
+    // The deleted panel may be the one in the form: while it is remembered, the form cannot replace the one that is left.
+    else if (next === null && rolePanelMessage.current === null) rolePanelMessage.current = messageId;
+    // A refused publication remembers its panel as well.
+    setFeatures(items => items.map(item => item.key === 'community.role_panels' && item.discordApply?.messageId === messageId
+      ? { ...item, discordApply: { ...item.discordApply, messageId: next ?? NEW_ROLE_PANEL } } : item));
+  }
+  async function retrySave() {
+    const writer = autosaveRef.current;
+    // Signing in started a session on the first server of the account; bring it back to this one first.
+    if (saveFailure === 'auth') await api.renewSession();
+    if (autosaveRef.current !== writer) return;
+    // The save that failed already used up the request to publish the role panel.
+    if (rolePanelUnpublished.current) rolePanelPublishRequested.current = true;
+    await writer?.retry();
+  }
+  function dropDraft(resume: boolean) {
+    autosaveRef.current?.discard();
+    autosaveRef.current = null; autosaveOwner.current = '';
+    rolePanelMessage.current = null;
+    setAutosaveState(null); setSaveFailure(null); setMessage('');
+    setRankConfig(savedRankConfig);
+    setDetailRetry(value => value + 1);
+    const next = blockedNavigation.current; blockedNavigation.current = null;
+    if (resume) next?.();
+  }
+  async function flushDetail() {
+    const writer = autosaveRef.current;
+    if (!writer || !(await writer.flush())) return;
+    // Text is saved while typing but published to Discord once, when the field loses focus.
+    if (route.key !== 'community.role_panels' || !rolePanelUnpublished.current || autosaveRef.current !== writer) return;
+    rolePanelPublishRequested.current = true;
+    writer.enqueue(detailDraftRef.current, 0);
+    await writer.flush();
+  }
+  // Repairing the feature does not reach the role panels in Discord. One that could not be published is sent
+  // again from the stored settings; otherwise the published panel is repaired as it is.
+  async function repairRolePanel(result: SavedFeature): Promise<SavedFeature> {
+    const failed = featuresRef.current.find(item => item.key === result.key)?.discordApply;
+    if (rolePanelCanBeSentAgain(failed)) {
+      rolePanelMessage.current = failed?.messageId ?? null;
+      return publishRolePanel(me?.guildId, result, result);
+    }
+    const chosen = rolePanelMessage.current;
+    rolePanelMessage.current = null;
+    if (!result.enabled) return result;
+    try {
+      const { guildId, panels } = await api.rolePanels();
+      if (guildId !== me?.guildId) throw new Error('guild_changed');
+      // The published panel is repaired as it is, so the only one needs no check against the form.
+      const target = rolePanelTarget(panels, panels.length === 1 ? null : chosen);
+      if (target.action === 'ambiguous') return { ...result, discordApply: { applied: false, code: 'role_panel_ambiguous' } };
+      if (target.action === 'update') await api.repairRolePanel(target.messageId);
+      return result;
+    } catch {
+      return { ...result, discordApply: { applied: false, code: 'role_panel_repair_failed' } };
+    }
   }
   async function repairDetail() {
     if (!route.key || localPreviewMode) return;
     if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+    const owner = formOwner;
     repairingDetail.current = true;
     setStatus('saving');
     try {
-      const result = await api.repairFeature(route.key);
+      const repaired = await api.repairFeature(route.key);
+      const result = route.key === 'community.role_panels' ? await repairRolePanel(repaired) : repaired;
+      setFeatures((items) =>
+        items.map((item) =>
+          item.key === route.key
+            ? { ...item, enabled: result.enabled, health: result.health, maturity: result.maturity, discordApply: result.discordApply }
+            : item,
+        ),
+      );
+      setStatus('ready');
+      if (formOwnerRef.current !== owner) return;
       setDetailConfig(result.config);
       setSavedDetailConfig(result.config);
       setDetailEnabled(result.enabled);
@@ -2728,21 +2962,19 @@ function App() {
       autosaveRef.current = null;
       autosaveOwner.current = '';
       setAutosaveState(null);
-      setFeatures((items) =>
-        items.map((item) =>
-          item.key === route.key
-            ? { ...item, enabled: result.enabled, health: result.health, maturity: result.maturity }
-            : item,
-        ),
-      );
-      setStatus('ready');
-      setMessage(() => () => (helperText('The publication was repaired and the new revision was created.')));
+      setMessage(() => () => (publicationText(result.discordApply) ?? helperText('The publication was repaired and the new revision was created.')));
     } catch (cause) {
       setStatus('error');
-      setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not repair the publication.')));
+      setMessage(() => () => (errorText(cause, helperText('Could not repair the publication.'))));
     } finally {
       repairingDetail.current = false;
     }
+  }
+  async function latestSubscription<T>(load: () => Promise<{ guildId: string; subscriptions: T[] }>, pick = (rows: T[]): T | undefined => rows[0]): Promise<T | undefined> {
+    // Read for this test only: storing it would trigger the effects that copy subscriptions into the form.
+    const result = await load();
+    if (result.guildId !== me?.guildId) throw new Error('guild_changed');
+    return pick(result.subscriptions);
   }
   async function testDetail(visualDemo = false) {
     if (!route.key) return;
@@ -2752,11 +2984,12 @@ function App() {
       const feature = features.find(item => item.key === key);
       setSimulation({ guildId: me.guildId, key,
         get label() { return feature ? localizedFeature(feature).label : helperText('Feature'); },
-        config: structuredClone(detailConfig), enabled: detailEnabled, visualDemo });
+        config: structuredClone(detailConfig), enabled: detailEnabled, visualDemo: visualDemo === true, names: settingsNames(key) });
     };
     // The visual demonstration is local only; it must never reach the real
     // send-a-test paths below (social feeds post to Discord).
     if (visualDemo) { openSimulation(route.key); return; }
+    if (testingRef.current) return; testingRef.current = true; setTesting(true);
     try {
       if (route.key === 'social.youtube') {
         const sourceChannelId = String(detailConfig.sourceChannelId ?? '').trim();
@@ -2768,7 +3001,8 @@ function App() {
           setMessage(() => () => (helperText('YouTube channel validation is available when the dashboard is connected to the API.')));
           return;
         }
-        const subscription = youtubeSubscriptions[0];
+        if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+        const subscription = youtubeSubscriptions[0] ?? await latestSubscription(() => api.youtubeSubscriptions());
         if (!subscription) {
           setMessage(() => () => (helperText('Save the subscription first so the test can be sent to Discord.')));
           return;
@@ -2802,9 +3036,11 @@ function App() {
           setMessage(() => () => (helperText('Feed validation is available when the dashboard is connected to the API.')));
           return;
         }
-        const subscription = rssSubscriptions[0];
+        if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+        const own = (rows: RssSubscription[]) => rssSubscriptionFor(route.key, rows);
+        const subscription = own(rssSubscriptions) ?? await latestSubscription(() => api.rssSubscriptions(), own);
         if (!subscription) {
-          setMessage('Save the subscription first so the test can be sent to Discord.');
+          setMessage(() => () => (helperText('Save the subscription first so the test can be sent to Discord.')));
           return;
         }
         const result = await api.testRssDelivery(subscription.id, {
@@ -2836,9 +3072,10 @@ function App() {
           setMessage(() => () => (helperText('Twitch channel validation is available when the dashboard is connected to the API.')));
           return;
         }
-        const subscription = twitchSubscriptions[0];
+        if (autosaveRef.current && !(await autosaveRef.current.flush())) return;
+        const subscription = twitchSubscriptions[0] ?? await latestSubscription(() => api.twitchSubscriptions());
         if (!subscription) {
-          setMessage('Save the subscription first so the test can be sent to Discord.');
+          setMessage(() => () => (helperText('Save the subscription first so the test can be sent to Discord.')));
           return;
         }
         const result = await api.testTwitchDelivery(subscription.id, {
@@ -2858,119 +3095,50 @@ function App() {
         return;
       }
       openSimulation(route.key);
-    } catch {
+    } catch (cause) {
       setMessage(
         () => () => (route.key === 'social.rss' || route.key === 'social.podcasts'
-          ? helperText('Could not read this feed. Check the URL and try again.')
+          ? errorText(cause, helperText('Could not read this feed. Check the URL and try again.'))
           : route.key === 'social.twitch'
             ? helperText('Could not validate the Twitch channel. Check the name and the server credentials.')
+            : route.key === 'social.youtube' ? helperText('Could not send the YouTube test. Check the channel ID and the server credentials.')
             : helperText('Simulation is available when the API is connected.')),
       );
-    }
+    } finally { testingRef.current = false; setTesting(false); }
   }
   async function applyQuickSetupStep(
     step: QuickSetupStepKey,
     config: FeatureConfig,
     enabled = true,
-  ): Promise<boolean> {
+  ): Promise<'applied' | 'failed' | 'use_existing_channel'> {
     setStatus('saving');
+    const guildId = me?.guildId;
+    const revisions = { ...quickSetupLoad.revisions };
+    const written: string[] = [];
     try {
-      const writes: Array<{ key: string; config: FeatureConfig; enabled: boolean }> = [];
+      const writes: Array<{ key: string; name?: keyof QuickSetupFeatureDefaults; config: FeatureConfig; enabled: boolean }> = [];
       if (step === 'welcome') writes.push({ key: 'support.welcome', config, enabled });
       if (step === 'roles') writes.push({ key: 'community.role_panels', config, enabled });
-      if (step === 'moderation') writes.push({ key: 'management.moderation', config, enabled });
+      if (step === 'moderation') writes.push({ key: 'management.moderation', name: 'moderation', config, enabled });
       if (step === 'protection') {
-        const profile = String(config.profile ?? 'balanced');
-        const profiles: Record<string, { antispam: FeatureConfig; antiRaid: FeatureConfig }> = {
-          monitor: {
-            antispam: {
-              ...quickSetupDefaults.antiSpam,
-              floodCount: 8,
-              windowSeconds: 10,
-              duplicateLimit: 4,
-              maxLinks: 8,
-              deleteMessage: false,
-              timeoutSeconds: 0,
-              mentionLimit: 8,
-              ignoredChannels: [],
-              ignoredRoles: [],
-              alertOnly: true,
-              logChannel: config.logChannel ?? '',
-            },
-            antiRaid: {
-              ...quickSetupDefaults.antiRaid,
-              joinThreshold: 12,
-              windowSeconds: 20,
-              incidentMinutes: 10,
-              verification: 'high',
-              pauseInvites: true,
-              alertOnly: true,
-              alertChannel: config.logChannel ?? '',
-            },
-          },
-          balanced: {
-            antispam: {
-              ...quickSetupDefaults.antiSpam,
-              floodCount: 6,
-              windowSeconds: 10,
-              duplicateLimit: 3,
-              maxLinks: 5,
-              deleteMessage: false,
-              timeoutSeconds: 60,
-              mentionLimit: 5,
-              ignoredChannels: [],
-              ignoredRoles: [],
-              alertOnly: false,
-              logChannel: config.logChannel ?? '',
-            },
-            antiRaid: {
-              ...quickSetupDefaults.antiRaid,
-              joinThreshold: 10,
-              windowSeconds: 20,
-              incidentMinutes: 10,
-              verification: 'high',
-              pauseInvites: true,
-              alertOnly: true,
-              alertChannel: config.logChannel ?? '',
-            },
-          },
-          strict: {
-            antispam: {
-              ...quickSetupDefaults.antiSpam,
-              floodCount: 5,
-              windowSeconds: 10,
-              duplicateLimit: 2,
-              maxLinks: 3,
-              deleteMessage: true,
-              timeoutSeconds: 300,
-              mentionLimit: 4,
-              ignoredChannels: [],
-              ignoredRoles: [],
-              alertOnly: false,
-              logChannel: config.logChannel ?? '',
-            },
-            antiRaid: {
-              ...quickSetupDefaults.antiRaid,
-              joinThreshold: 8,
-              windowSeconds: 20,
-              incidentMinutes: 10,
-              verification: 'high',
-              pauseInvites: true,
-              alertOnly: false,
-              alertChannel: config.logChannel ?? '',
-            },
-          },
-        };
-        const selected = profiles[profile] ?? profiles.balanced;
-        writes.push({ key: 'protection.antispam', config: selected.antispam, enabled });
-        writes.push({ key: 'protection.anti_raid', config: selected.antiRaid, enabled });
+        const selected = protectionProfileConfigs(config.profile, config.logChannel, { antiSpam: quickSetupDefaults.antiSpam ?? {}, antiRaid: quickSetupDefaults.antiRaid ?? {} });
+        writes.push({ key: 'protection.antispam', name: 'antiSpam', config: selected.antispam, enabled });
+        writes.push({ key: 'protection.anti_raid', name: 'antiRaid', config: selected.antiRaid, enabled });
       }
+      // Only the named writes go through the feature endpoint; welcome and roles are saved by the step call.
+      const featureWrites = writes.flatMap((write) => (write.name ? [{ ...write, name: write.name }] : []));
       // Welcome and role-panel publication is handled atomically by the
       // Quick Setup endpoint. Protection/moderation still use the regular
       // feature endpoint because their profile expands into multiple policies
       // and must preserve the existing projections.
+      // 1) Feature writes first, each with the revision read when the Quick Setup loaded.
       if (!localPreviewMode && (step === 'protection' || step === 'moderation'))
-        for (const write of writes) await api.saveFeature(write.key, write.enabled, write.config);
+        for (const write of featureWrites) {
+          const saved = await api.saveFeature(write.key, write.enabled, write.config, revisions[write.name]);
+          if (saved.guildId !== guildId) throw new Error('guild_changed');
+          revisions[write.name] = saved.revision ?? revisions[write.name];
+          written.push(write.name);
+        }
       const previous = quickSetup ?? defaultQuickSetupState(me?.guildId ?? 'demo');
       const next = localPreviewMode
         ? {
@@ -2987,24 +3155,8 @@ function App() {
             enabled,
             expectedRevision: previous.revision,
           });
-      if (!localPreviewMode && next.draft && step === 'protection') {
-        const normalizedConfig = next.draft as FeatureConfig;
-        const channelId = String(normalizedConfig.logChannel ?? '').trim();
-        if (channelId) {
-          const antispam = writes.find((write) => write.key === 'protection.antispam');
-          const antiRaid = writes.find((write) => write.key === 'protection.anti_raid');
-          if (antispam)
-            await api.saveFeature(antispam.key, antispam.enabled, {
-              ...antispam.config,
-              logChannel: channelId,
-            });
-          if (antiRaid)
-            await api.saveFeature(antiRaid.key, antiRaid.enabled, {
-              ...antiRaid.config,
-              alertChannel: channelId,
-            });
-        }
-      }
+      if (!localPreviewMode && next.guildId !== guildId) throw new Error('guild_changed');
+      // 2) The step is recorded: update the Quick Setup state now, even if the next round fails.
       const normalized = next.steps.every((item) => item.status !== 'pending')
         ? { ...next, status: 'completed' as const, currentStep: null }
         : next;
@@ -3016,15 +3168,41 @@ function App() {
           writes.some((write) => write.key === item.key) ? { ...item, enabled } : item,
         ),
       );
+      setQuickSetupLoad(current => ({ ...current, revisions: { ...revisions } }));
+      setQuickSetupDefaults(current => ({ ...current, ...Object.fromEntries(featureWrites.map(write => [write.name, write.config])) }));
+      // 3) The step may have created #vozen-alertas; only then write that channel to both protection features.
+      const created = step === 'protection' && !localPreviewMode ? String((next.draft as FeatureConfig | undefined)?.logChannel ?? '').trim() : '';
+      let channelWarning = false;
+      if (created && created !== String(config.logChannel ?? '').trim()) {
+        try {
+          for (const write of featureWrites) {
+            const channel = write.name === 'antiSpam' ? { logChannel: created } : { alertChannel: created };
+            const saved = await api.saveFeature(write.key, write.enabled, { ...write.config, ...channel }, revisions[write.name]);
+            if (saved.guildId !== guildId) throw new Error('guild_changed');
+            revisions[write.name] = saved.revision ?? revisions[write.name];
+          }
+        } catch { channelWarning = true; }
+        // Keep the revisions of the writes that did go through, even when one failed.
+        setQuickSetupLoad(current => ({ ...current, revisions: { ...revisions } }));
+      }
+      // The step is already saved: a check that fails only means there is no warning to show.
+      const raid = localPreviewMode ? undefined : featureWrites.find(write => write.name === 'antiRaid' && write.enabled && write.config.alertOnly === false);
+      const nobodyHeld = raid && (await api.featurePreflight(raid.key, raid.config).catch(() => null))?.issues.some(issue => issue.code === NOBODY_HELD);
       setStatus('ready');
       setMessage(
-        () => () => (helperText('{step} applied.', { step: quickStepLabel(quickSetupSteps.find((item) => item.key === step) ?? quickSetupSteps[0]) })),
+        () => () => (`${channelWarning ? helperText('The step was saved, but the alert channel could not be set. Choose it in each protection feature.') : helperText('{step} applied.', { step: quickStepLabel(quickSetupSteps.find((item) => item.key === step) ?? quickSetupSteps[0]) })}${nobodyHeld ? ` ${errorText(NOBODY_HELD)}` : ''}`),
       );
-      return true;
+      return 'applied';
     } catch (cause) {
+      // Keep the revisions of the writes that already ran: a retry must not send stale ones.
+      setQuickSetupLoad(current => ({ ...current, revisions: { ...revisions } }));
+      const code = cause instanceof ApiError ? cause.code : '';
       setStatus('error');
-      setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not apply this step.')));
-      return false;
+      setMessage(() => () => (code === 'premium_required' ? helperText('Unlock Vozen Premium for this server to configure it.')
+        : code === 'quick_setup_manage_channels_required' ? helperText('You need the Manage Channels permission to create a channel here. Choose an existing channel instead.')
+        : onlyAntiSpamSaved(written) ? `${helperText('Anti-spam was saved, but anti-raid was not.')} ${errorText(cause, helperText('Try again to finish.'))}`
+        : errorText(cause, helperText('Could not apply this step.'))));
+      return code === 'quick_setup_manage_channels_required' ? 'use_existing_channel' : 'failed';
     }
   }
   async function skipQuickSetupStep(step: QuickSetupStepKey): Promise<boolean> {
@@ -3048,11 +3226,12 @@ function App() {
         localStorage.setItem(`vh_quick_setup_${me?.guildId ?? 'demo'}`, JSON.stringify(next));
       return true;
     } catch (cause) {
-      setMessage(() => () => (cause instanceof Error ? cause.message : helperText('Could not skip this step.')));
+      setMessage(() => () => (errorText(cause, helperText('Could not skip this step.'))));
       return false;
     }
   }
   async function dismissQuickSetup() {
+    if (quickSetup) quickSetupIntroShown.current.add(quickSetup.guildId);
     try {
       const next = localPreviewMode
         ? {
@@ -3064,8 +3243,11 @@ function App() {
       if (localPreviewMode)
         localStorage.setItem(`vh_quick_setup_${me?.guildId ?? 'demo'}`, JSON.stringify(next));
     } catch {
-      setMessage(() => () => (helperText('Guided setup remains available in the sidebar.')));
+      // The setup can be opened again later, so leaving works even when the choice was not saved.
     }
+    setMessage(() => () => (helperText('Guided setup remains available in the sidebar.')));
+    // A slow answer must not pull back somebody who already opened another page.
+    if (parseRoute(panelRoute()).page === 'quick-setup') navigate('#/');
   }
   if (status === 'loading') return <WorkspaceSkeleton picker={!me || route.page === 'servers'} />;
   if (workspaceError && !me)
@@ -3088,14 +3270,18 @@ function App() {
     );
   if ((status === 'auth' || status === 'error') && !me)
     return <AuthScreen />;
+  if (status === 'no_servers') return <ServerPicker guilds={[]} onSelect={() => undefined} />;
   if (route.page === 'servers')
     return (
       <ServerPicker
         guilds={guilds}
         selectedGuildId={me?.guildId}
+        error={switchError && localizedMessage(switchError)}
         onSelect={(guildId) => void switchGuild(guildId, '#/')}
       />
     );
+  // Only what this page shows: a missing plan does not matter outside the overview.
+  const missingHere = missingData.filter(part => part === 'features' || (part === 'rankCard' ? route.key === 'community.levels' : route.page === 'overview'));
   const title =
     route.page === 'detail'
       ? (currentFeature ? localizedFeature(currentFeature).label : helperText('Configuration'))
@@ -3130,7 +3316,7 @@ function App() {
             decoding="async"
           />
           <div>
-            <select className="settings-product-switch" aria-label="Product" value="helper" onChange={event => { const target=event.target.value==='tts'?'/dashboard':'/account/?music=1'; void (async()=>{if(autosaveRef.current && !(await autosaveRef.current.flush()))return;window.location.assign(target);})(); }}><option value="tts">Vozen TTS</option><option value="music">Vozen Music</option><option value="helper">Vozen Helper</option></select>
+            <select className="settings-product-switch" aria-label={helperText('Product')} value="helper" onChange={event => { const target=event.target.value==='tts'?'/dashboard':'/account/?music=1'; void (async()=>{if(autosaveRef.current && !(await autosaveRef.current.flush())){blockedNavigation.current=()=>window.location.assign(target);return;}window.location.assign(target);})(); }}><option value="tts">Vozen TTS</option><option value="music">Vozen Music</option><option value="helper">Vozen Helper</option></select>
             <small>{helperText('SERVER TOOLKIT')}</small>
           </div>
         </div>
@@ -3238,9 +3424,22 @@ function App() {
           </div>
         )}
         {autosaveState === 'error' && (
-          <div className="card resource-status" role="alert">
+          <div className="card resource-status" role="alert" ref={saveErrorCard} tabIndex={-1}>
             <span>{helperText('Could not save. Your changes are still in this form.')}</span>
-            <button type="button" className="secondary" onClick={() => void autosaveRef.current?.retry()}>{helperText('Try again')}</button>
+            {saveFailure === 'auth' && <a className="secondary" href="/account/" target="_blank" rel="noopener" onClick={() => setSignInOpened(true)}>{helperText('Sign in again')}</a>}
+            {(saveFailure === 'transient' || saveFailure === 'other' || (saveFailure === 'auth' && signInOpened)) && <button type="button" className="secondary" onClick={() => void retrySave()}>{helperText('Try again')}</button>}
+            {saveFailure === 'conflict' && <button type="button" className="secondary" onClick={() => dropDraft(false)}>{helperText('Reload latest settings')}</button>}
+            {saveFailure === 'server'
+              ? <button type="button" className="secondary" onClick={() => { autosaveRef.current?.discard(); window.location.reload(); }}>{helperText('Reload page')}</button>
+              : <button type="button" className="secondary" onClick={() => dropDraft(true)}>{helperText('Discard my changes')}</button>}
+          </div>
+        )}
+        {me && missingHere.length > 0 && (
+          <div className="card resource-status" role="status">
+            <span>{missingHere.includes('features')
+              ? helperText('Feature state is unavailable until the Rust API reconnects.')
+              : helperText('Some information about this server could not be loaded.')}</span>
+            <button className="secondary" type="button" onClick={() => void loadServerData(me.guildId, missingData)}>{helperText('Try again')}</button>
           </div>
         )}
         {!localPreviewMode && needsGuildContext &&
@@ -3267,31 +3466,44 @@ function App() {
           <Overview
             key={me?.guildId}
             features={features}
-            stats={stats}
-            plan={quota.plan}
+            activeModules={featuresKnown ? features.filter(feature => feature.enabled && feature.available !== false).length : undefined}
+            totalCases={stats?.totalCases}
+            plan={quota ? quotaPlanLabel(quota.plan) : missingData.includes('quotas') ? overviewText('Unavailable') : '—'}
             guildId={localPreviewMode ? undefined : me?.guildId}
             guildIcon={currentGuild?.iconUrl}
             guildName={currentGuild?.name ?? helperText('your server')}
             onOpen={navigate}
           />
         )}
-        {route.page === 'quick-setup' && (
+        {route.page === 'quick-setup' && (quickSetup ? (
           <QuickSetup
-            state={quickSetup ?? defaultQuickSetupState(currentGuild?.id ?? 'demo')}
+            state={quickSetup}
             context={guildContext}
             featureDefaults={quickSetupDefaults}
             localCompatibilityDefaults={localPreviewMode}
+            defaultsLoad={quickSetupLoad}
+            onRetryDefaults={() => setQuickSetupRetry(value => value + 1)}
+            rolesPremiumLocked={roleStepLocked(features)}
+            rolesPlanUnknown={planUnknown(features.find(item => item.key === 'community.role_panels'))}
+            onRecheckPlan={recheckPlan}
+            premiumOffer={features.length > 0 && !rankCardUnlocked(features) && !features.some(planUnknown)}
             onApply={applyQuickSetupStep}
             onSkip={skipQuickSetupStep}
-            onDismiss={() => void dismissQuickSetup()}
+            onDismiss={dismissQuickSetup}
             onOpen={navigate}
           />
-        )}
+        ) : quickSetupError ? (
+          <section className="card" role="alert"><h2>{helperText('Could not load the guided setup')}</h2><p>{helperText('Your settings have not been changed. Check your connection and try again.')}</p><button type="button" className="button primary" onClick={() => setQuickSetupRetry(value => value + 1)}>{helperText('Try again')}</button></section>
+        ) : (
+          <div className="loading-card card"><div className="loader" /><span>{helperText('Loading configuration…')}</span></div>
+        ))}
         {route.page === 'features' && (
           <FeatureCatalogue
             features={filteredFeatures}
             catalogue={features}
             premiumAction={premiumAction}
+            onTurnOff={turnOffLockedFeature}
+            onRecheckPlan={recheckPlan}
             filter={filter}
             setFilter={value=>{const url=new URL(location.href);url.searchParams.set('category',value);history.replaceState(history.state,'',url);setFilter(value);}}
             search={search}
@@ -3330,11 +3542,14 @@ function App() {
               revision={detailRevision}
               onEnabled={enabled => editSettings({ enabled })}
               onChange={editField}
-              onFlush={() => void autosaveRef.current?.flush()}
+              onFlush={() => void flushDetail()}
+              onRolePanel={chooseRolePanel}
+              onRolePanelReplaced={replaceRolePanel}
               onRepair={() => void repairDetail()}
               onTest={visualDemo => void testDetail(visualDemo)}
+              testing={testing}
               onRestore={detailDefaults ? () => {
-                const prompt = isProtectionDetail ? protectionRestorePrompt() : 'Restore default settings for this feature?';
+                const prompt = isProtectionDetail ? protectionRestorePrompt() : helperText('Restore default settings for this feature?');
                 if (window.confirm(prompt)) editSettings({ config: { ...detailDefaults } });
               } : undefined}
               templates={studioTemplates}
@@ -3343,11 +3558,14 @@ function App() {
               saving={status === 'saving'}
               onBack={() => navigate('#/features')}
               premiumAction={premiumAction}
+              onTurnOff={turnOffLockedFeature}
+              onRecheckPlan={recheckPlan}
               bannerPremium={features.some(item => item.key === 'studio.rank_card' && item.premium_unlocked)}
+              bannerPlanUnknown={planUnknown(features.find(item => item.key === 'studio.rank_card'))}
               premiumGuildId={me?.guildId ?? ''}
               premiumGuildName={currentGuild?.name ?? ''}
               onPremiumActivated={refreshPremiumFeatures}
-              bannerEditor={<RankCardEditor config={rankConfig} patch={next => editSettings({ rank: { ...detailDraftRef.current.rank, ...next } }, 400)} onReset={() => editSettings({ rank: defaultRankCard })} />}
+              bannerEditor={rankLoadFailed ? <p className="tip feature-requirement" role="alert">{helperText('Could not load the level card. Reload the page before changing the card.')}</p> : <RankCardEditor config={rankConfig} patch={next => editSettings({ rank: { ...detailDraftRef.current.rank, ...next } }, 400)} onReset={() => editSettings({ rank: defaultRankCard })} />}
             />
           ))}
       </main>
@@ -3364,6 +3582,12 @@ function QuickSetup({
   context,
   featureDefaults,
   localCompatibilityDefaults,
+  defaultsLoad,
+  onRetryDefaults,
+  rolesPremiumLocked,
+  rolesPlanUnknown,
+  onRecheckPlan,
+  premiumOffer,
   onApply,
   onSkip,
   onDismiss,
@@ -3373,9 +3597,15 @@ function QuickSetup({
   context: GuildContext | null;
   featureDefaults: QuickSetupFeatureDefaults;
   localCompatibilityDefaults: boolean;
-  onApply: (step: QuickSetupStepKey, config: FeatureConfig, enabled?: boolean) => Promise<boolean>;
+  defaultsLoad: { loading: boolean; failed: readonly string[] };
+  onRetryDefaults: () => void;
+  rolesPremiumLocked: boolean;
+  rolesPlanUnknown: boolean;
+  onRecheckPlan: () => Promise<void>;
+  premiumOffer: boolean;
+  onApply: (step: QuickSetupStepKey, config: FeatureConfig, enabled?: boolean) => Promise<'applied' | 'failed' | 'use_existing_channel'>;
   onSkip: (step: QuickSetupStepKey) => Promise<boolean>;
-  onDismiss: () => void;
+  onDismiss: () => Promise<void>;
   onOpen: (path: string) => void;
 }) {
   const [started, setStarted] = useState(
@@ -3388,40 +3618,45 @@ function QuickSetup({
     ),
   );
   const [applying, setApplying] = useState(false);
-  const [draft, setDraft] = useState<Record<QuickSetupStepKey, FeatureConfig>>(() =>
-    quickSetupDraft(featureDefaults, localCompatibilityDefaults),
-  );
-  useEffect(() => {
-    setDraft(quickSetupDraft(featureDefaults, localCompatibilityDefaults));
-  }, [featureDefaults, localCompatibilityDefaults]);
+  const [dismissing, setDismissing] = useState(false);
+  const [patches, setPatches] = useState<Partial<Record<QuickSetupStepKey, FeatureConfig>>>({});
+  // Defaults arriving later must not erase what the user already typed.
+  const draft = useMemo(() => withDraftPatches(quickSetupDraft(featureDefaults, localCompatibilityDefaults), patches), [featureDefaults, localCompatibilityDefaults, patches]);
   useEffect(() => {
     setStarted(state.status === 'in_progress' || state.status === 'completed');
     const next = quickSetupSteps.findIndex((item) => item.key === state.currentStep);
     if (next >= 0) setIndex(next);
   }, [state.status, state.currentStep]);
   const current = quickSetupSteps[index] ?? quickSetupSteps[0];
+  const defaultsStatus = stepDefaultsStatus(current.key, defaultsLoad);
   const completed =
     state.status === 'completed' || state.steps.every((item) => item.status !== 'pending');
+  const anyApplied = state.steps.some((item) => item.status === 'applied');
   const patch = (key: string, value: unknown) =>
-    setDraft((currentDraft) => ({
-      ...currentDraft,
-      [current.key]: { ...currentDraft[current.key], [key]: value },
-    }));
+    setPatches((previous) => ({ ...previous, [current.key]: { ...previous[current.key], [key]: value } }));
+  const applyBlocked = applying || defaultsStatus !== 'ready' || (current.key === 'roles' && rolesPremiumLocked);
   const apply = async () => {
     setApplying(true);
-    const ok = await onApply(
+    const result = await onApply(
       current.key,
       draft[current.key],
       current.key !== 'welcome' || draft[current.key].mode !== 'off',
     );
     setApplying(false);
-    if (ok && index < quickSetupSteps.length - 1) setIndex((value) => value + 1);
+    // Without Manage Channels the step can still use a channel that already exists.
+    if (result === 'use_existing_channel') setPatches((previous) => ({ ...previous, [current.key]: { ...previous[current.key], createChannel: false } }));
+    if (result === 'applied' && index < quickSetupSteps.length - 1) setIndex((value) => value + 1);
   };
   const skip = async () => {
     setApplying(true);
     const ok = await onSkip(current.key);
     setApplying(false);
     if (ok && index < quickSetupSteps.length - 1) setIndex((value) => value + 1);
+  };
+  const dismiss = async () => {
+    setDismissing(true);
+    await onDismiss();
+    setDismissing(false);
   };
   if (!started && !completed)
     return (
@@ -3444,7 +3679,7 @@ function QuickSetup({
             </span>
           </div>
           <div className="actions">
-            <button type="button" className="secondary" onClick={onDismiss}>
+            <button type="button" className="secondary" onClick={() => void dismiss()} disabled={dismissing}>
               {helperText('Not now')}
             </button>
             <button type="button" className="primary" onClick={() => setStarted(true)}>
@@ -3458,11 +3693,13 @@ function QuickSetup({
     return (
       <section className="quick-setup-page">
         <div className="quick-setup-complete card">
-          <span className="success-mark">✓</span>
-          <small className="eyebrow">{helperText('SERVER READY')}</small>
-          <h2>{helperText('You’re all set.')}</h2>
+          <span className="success-mark">{anyApplied ? '✓' : '–'}</span>
+          {anyApplied && <small className="eyebrow">{helperText('SERVER READY')}</small>}
+          <h2>{anyApplied ? helperText('You’re all set.') : helperText('Setup skipped.')}</h2>
           <p>
-            {helperText('Your Quick Setup choices were saved. You can return here whenever you want to review the essentials.')}
+            {anyApplied
+              ? helperText('Your Quick Setup choices were saved. You can return here whenever you want to review the essentials.')
+              : helperText('You can configure each area from here.')}
           </p>
           <div className="setup-summary">
             {state.steps.map((step) => (
@@ -3474,7 +3711,21 @@ function QuickSetup({
                   <b>
                     {(() => {
                       const item = quickSetupSteps.find((candidate) => candidate.key === step.key);
-                      return item ? quickStepLabel(item) : step.key;
+                      if (!item) return step.key;
+                      const route = `#/config/${item.feature}`;
+                      return (
+                        <a
+                          className="link-button"
+                          href={panelPath(route) ?? route}
+                          onClick={(event) => {
+                            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                            event.preventDefault();
+                            onOpen(route);
+                          }}
+                        >
+                          {quickStepLabel(item)}
+                        </a>
+                      );
                     })()}
                   </b>
                   <small>
@@ -3486,35 +3737,35 @@ function QuickSetup({
               </div>
             ))}
           </div>
-          <div className="premium-panel">
+          {premiumOffer && <div className="premium-panel">
             <small className="eyebrow">{helperText('GO FURTHER')}</small>
             <h3>{helperText('Premium features for the next step')}</h3>
             <div className="premium-grid">
               <PremiumCard
                 icon="↗"
-                title={helperText('Levels & XP')}
-                text={helperText('Rewards, level announcements, and XP cards.')}
+                title={helperText('Custom XP cards')}
+                text={helperText('Create the level card with your server identity.')}
               />
               <PremiumCard
                 icon="□"
                 title={helperText('Tickets advanced')}
-                text={helperText('Teams, transcripts, and SLAs for support.')}
+                text={helperText('Up to 10 ticket panels.')}
               />
               <PremiumCard
                 icon="⌁"
                 title={helperText('Automations')}
-                text={helperText('Connect server events to custom actions.')}
+                text={helperText('Up to 25 automations.')}
               />
             </div>
             <button type="button" className="secondary" onClick={() => onOpen('#/features')}>
               {helperText('View all features')}
             </button>
-          </div>
+          </div>}
         </div>
       </section>
     );
   const currentConfig = draft[current.key];
-  const channels = context?.channels ?? [];
+  const channels = (context?.channels ?? []).filter((channel) => channel.type !== 'category');
   const roles = context?.roles ?? [];
   const resourceName =
     current.key === 'welcome'
@@ -3532,7 +3783,7 @@ function QuickSetup({
           <h2>{helperText('Configure the essentials for your server.')}</h2>
           <p>{helperText('We apply one step at a time. Going back does not undo published changes.')}</p>
         </div>
-          <button type="button" className="link-button" onClick={onDismiss}>
+          <button type="button" className="link-button" onClick={() => void dismiss()} disabled={dismissing}>
           {helperText('Exit for now')}
         </button>
       </div>
@@ -3564,6 +3815,12 @@ function QuickSetup({
           <small className="eyebrow">{helperText('STEP {n}', { n: index + 1 })}</small>
           <h3>{quickStepLabel(current)}</h3>
           <p className="setup-description">{quickStepDescription(current)}</p>
+          {current.key === 'roles' && rolesPlanUnknown && (
+            <><p className="tip" role="status">{errorText(PLAN_UNAVAILABLE)}</p><RetryPlan onRetry={onRecheckPlan} /></>
+          )}
+          {current.key === 'roles' && rolesPremiumLocked && !rolesPlanUnknown && (
+            <p className="tip detail-premium-lock__message"><span aria-hidden="true">🔒</span>{' '}{helperText('Unlock Vozen Premium for this server to configure it.')}{' '}<a className="link-button" href="/premium#plans">{helperText('View Premium')}</a></p>
+          )}
           {current.key === 'welcome' && (
             <>
               <div className="choice-grid">
@@ -3628,16 +3885,19 @@ function QuickSetup({
               <div className="template-row">
                 <b>{helperText('Choose a starting point')}</b>
                 <div>
-                  {[
+                  {([
                     ['notifications', helperText('Notifications')],
                     ['interests', helperText('Interests')],
                     ['languages', helperText('Languages')],
-                  ].map(([id, label]) => (
+                  ] as Array<[RoleStartingPoint, string]>).map(([id, label]) => (
                     <button
                       type="button"
                       key={id}
                       className={currentConfig.template === id ? 'template selected' : 'template'}
-                      onClick={() => patch('template', id)}
+                      onClick={() => {
+                        patch('template', id);
+                        patch('roleNames', startingPointRoleNames(id, String(currentConfig.roleNames ?? '')));
+                      }}
                     >
                       {label}
                     </button>
@@ -3692,12 +3952,11 @@ function QuickSetup({
                   <b>{helperText('Cleanup limit per action')}</b>
                   <small>{helperText('Protects against accidental purges and respects Discord limits.')}</small>
                 </span>
-                <input
-                  type="number"
+                <NumberInput
                   min={1}
                   max={100}
                   value={Number(currentConfig.maxPurge ?? 100)}
-                  onChange={(event) => patch('maxPurge', Number(event.target.value))}
+                  onValue={(value) => patch('maxPurge', value)}
                 />
               </label>
               <div className="notice">
@@ -3793,11 +4052,13 @@ function QuickSetup({
               {helperText('{n} roles available to reuse.', { n: roles.length })}
             </small>
           )}
+          {defaultsStatus === 'loading' && <small className="muted-note" role="status">{helperText('Loading the current settings…')}</small>}
+          {defaultsStatus === 'error' && !(current.key === 'roles' && rolesPlanUnknown) && <p className="tip feature-requirement" role="alert">{helperText('Could not load the current settings. Nothing was changed.')} <button type="button" className="link-button" onClick={onRetryDefaults}>{helperText('Try again')}</button></p>}
           <div className="sticky-actions">
             <button type="button" className="secondary" onClick={() => void skip()} disabled={applying}>
               {helperText('skip')}
             </button>
-            <button type="button" className="primary" onClick={() => void apply()} disabled={applying}>
+            <button type="button" className="primary" onClick={() => void apply()} disabled={applyBlocked}>
               {applying
                 ? helperText('Applying…')
                 : helperText('Confirm and apply')}
@@ -3911,13 +4172,15 @@ function HelperGuildAvatar({ guild, compact = false }: { guild: Guild; compact?:
   );
 }
 
-function ServerPicker({
+export function ServerPicker({
   guilds,
   selectedGuildId,
+  error,
   onSelect,
 }: {
   guilds: Guild[];
   selectedGuildId?: string;
+  error?: string;
   onSelect: (guildId: string) => void;
 }) {
   const manageableGuilds = guilds.filter((guild) => guild.canManage);
@@ -3935,6 +4198,7 @@ function ServerPicker({
           <p className="vp-sr">
             {helperText("Servers where you're an admin and Vozen Helper is added")}
           </p>
+          {error && <p className="card resource-status" role="alert">{error}</p>}
           {manageableGuilds.length ? (
             <div className="dash-picker__list vp-list">
               {manageableGuilds.map((guild) => (
@@ -3952,8 +4216,8 @@ function ServerPicker({
             </div>
           ) : (
             <section className="helper-server-picker__empty" aria-live="polite">
-              <h2>{helperText('No manageable servers found')}</h2>
-              <p>{helperText('Return to your account, refresh the Discord connection, then try again.')}</p>
+              <h2>{helperText('Helper is not in any server you manage yet')}</h2>
+              <p>{helperText('Add Helper to a server, then open its settings here.')}</p>
               <a href="/account/">{helperText('Return to account')}</a>
             </section>
           )}
@@ -3969,6 +4233,7 @@ function ServerPicker({
 function AuthScreen() {
   useEffect(() => {
     if (!window.location.pathname.startsWith('/account')) {
+      rememberPanelReturn(window.location.pathname);
       window.location.replace('/account/');
     }
   }, []);
@@ -3980,9 +4245,10 @@ function AuthScreen() {
 
 const overviewActivityLimit = 10;
 
-function Overview({ features, stats, plan, guildId, guildName, guildIcon, onOpen }: {
+function Overview({ features, activeModules, totalCases, plan, guildId, guildName, guildIcon, onOpen }: {
   features: Feature[];
-  stats: { totalCases: number };
+  activeModules?: number;
+  totalCases?: number;
   plan: string;
   guildId?: string;
   guildName: string;
@@ -4038,9 +4304,9 @@ function Overview({ features, stats, plan, guildId, guildName, guildIcon, onOpen
             </div>
           </div>
           <dl className="vozen-overview__metrics">
-            <div><dt>{helperText('Active modules')}</dt><dd>{features.filter(feature => feature.enabled && feature.available !== false).length}</dd></div>
-            <div><dt>{helperText('Moderation cases')}</dt><dd>{stats.totalCases}</dd></div>
-            <div><dt>{helperText('Current plan')}</dt><dd>{quotaPlanLabel(plan)}</dd></div>
+            <div><dt>{helperText('Active modules')}</dt><dd>{activeModules ?? '—'}</dd></div>
+            <div><dt>{helperText('Moderation cases')}</dt><dd>{totalCases ?? '—'}</dd></div>
+            <div><dt>{helperText('Current plan')}</dt><dd>{plan}</dd></div>
           </dl>
           <div className="vozen-overview__actions">
             <button type="button" className="vozen-overview__features" onClick={() => onOpen('#/features')}>
@@ -4123,11 +4389,43 @@ function quotaPlanLabel(value: unknown): string {
     }
   }
 
-  return helperText('Free');
+  return overviewText('Unavailable');
+}
+
+function RetryPlan({ onRetry }: { onRetry: () => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  return <button type="button" className="secondary full" disabled={busy}
+    onClick={() => { setBusy(true); void onRetry().finally(() => setBusy(false)); }}>{helperText('Try again')}</button>;
+}
+
+/** A feature that was on when Premium ended keeps running, but its settings are locked: this is its off switch. */
+function StillRunning({ featureKey, onTurnOff }: { featureKey: string; onTurnOff: (key: string) => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<HelperMessage>('');
+  async function turnOff() {
+    setBusy(true);
+    setError('');
+    try {
+      await onTurnOff(featureKey);
+    } catch (cause) {
+      setError(() => () => (errorText(cause, helperText('Could not turn this feature off. Try again.'))));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="still-running">
+      <p className="tip"><b>{helperText('Still running')}</b> <span>{helperText('This feature keeps working here without Premium. You can turn it off and its settings stay saved, but turning it on again needs Premium.')}</span></p>
+      <button type="button" className="secondary full" disabled={busy} onClick={() => void turnOff()}>{helperText('Turn off')}</button>
+      {error && <p className="tip" role="alert">{localizedMessage(error)}</p>}
+    </div>
+  );
 }
 
 function FeatureCatalogue({
   premiumAction,
+  onTurnOff,
+  onRecheckPlan,
   features,
   catalogue,
   filter,
@@ -4139,6 +4437,8 @@ function FeatureCatalogue({
   features: Feature[];
   catalogue: Feature[];
   premiumAction: ReactNode;
+  onTurnOff: (key: string) => Promise<void>;
+  onRecheckPlan: () => Promise<void>;
   filter: Category;
   setFilter: (value: Category) => void;
   search: string;
@@ -4215,7 +4515,7 @@ function FeatureCatalogue({
             aria-pressed={filter === category.id}
             onClick={() => {setCategoryChosen(true);setFilter(category.id);}}
           >
-            {category.id==='all'?'All features':helperText(category.label)} · {visibleWelcomeFeatures(catalogue).filter(feature=>category.id==='all'||feature.category===category.id).length}
+            {category.id==='all'?helperText('All features'):helperText(category.label)} · {visibleWelcomeFeatures(catalogue).filter(feature=>category.id==='all'||feature.category===category.id).length}
           </button>
         ))}
       </div>
@@ -4225,6 +4525,7 @@ function FeatureCatalogue({
           const maturity = feature.maturity ?? (feature.available ? 'operational' : 'planned');
           const configurable = feature.configurable ?? feature.available;
           const premiumLocked = Boolean(feature.premium_required && !feature.premium_unlocked);
+          const planMissing = planUnknown(feature);
           // A blocked feature may expose a contract so the user can inspect
           // its requirements, but it must never look publishable until its
           // external dependency/approval is ready.
@@ -4232,7 +4533,9 @@ function FeatureCatalogue({
           const healthStatus = feature.health?.status;
           const dependencies = feature.health?.dependencies ?? [];
           const label =
-            premiumLocked
+            planMissing
+              ? helperText('Unavailable')
+              : premiumLocked
               ? helperText('Premium required')
               : healthStatus === 'misconfigured'
               ? helperText('Check configuration')
@@ -4265,20 +4568,22 @@ function FeatureCatalogue({
                   className={
                     feature.enabled && maturity === 'operational'
                       ? 'pill on'
-                      : premiumLocked
+                      : premiumLocked && !planMissing
                         ? 'pill premium-lock'
-                      : maturity === 'blocked'
+                      : maturity === 'blocked' || planMissing
                         ? 'pill muted'
                         : 'pill'
                   }
                 >
-                  {premiumLocked && <span className="premium-lock-icon" aria-hidden="true">🔒</span>}
+                  {premiumLocked && !planMissing && <span className="premium-lock-icon" aria-hidden="true">🔒</span>}
                   {label}
                 </span>
               </div>
               <h3>{translatedFeature.label}</h3>
               <p className={premiumLocked ? 'feature-premium-description' : undefined}>
-                {premiumLocked
+                {planMissing
+                  ? errorText(PLAN_UNAVAILABLE)
+                  : premiumLocked
                   ? helperText('Unlock Vozen Premium for this server to configure it.')
                   : translatedFeature.description}
               </p>
@@ -4295,7 +4600,8 @@ function FeatureCatalogue({
                   </ul>
                 </details>
               )}
-              {premiumLocked ? premiumAction : (
+              {premiumLocked && feature.running_without_premium && <StillRunning featureKey={feature.key} onTurnOff={onTurnOff} />}
+              {planMissing ? <RetryPlan onRetry={onRecheckPlan} /> : premiumLocked ? premiumAction : (
                 <button
                   type="button"
                   className="secondary full"
@@ -4324,10 +4630,13 @@ function FeatureCatalogue({
 
 function FeatureDetail({
   premiumAction,
+  onTurnOff,
+  onRecheckPlan,
   premiumGuildId,
   premiumGuildName,
   onPremiumActivated,
   bannerPremium,
+  bannerPlanUnknown,
   bannerEditor,
   feature,
   schema,
@@ -4338,8 +4647,11 @@ function FeatureDetail({
   onEnabled,
   onChange,
   onFlush,
+  onRolePanel,
+  onRolePanelReplaced,
   onRepair,
   onTest,
+  testing,
   onRestore,
   templates,
   onTemplatesChange,
@@ -4348,7 +4660,10 @@ function FeatureDetail({
   onBack,
 }: {
   bannerPremium: boolean;
+  bannerPlanUnknown: boolean;
   premiumAction: ReactNode;
+  onTurnOff: (key: string) => Promise<void>;
+  onRecheckPlan: () => Promise<void>;
   premiumGuildId: string;
   premiumGuildName: string;
   onPremiumActivated: () => Promise<void>;
@@ -4362,8 +4677,11 @@ function FeatureDetail({
   onEnabled: (value: boolean) => void;
   onChange: (key: string, value: unknown) => void;
   onFlush: () => void;
+  onRolePanel: (panel: RolePanelRecord | null) => Promise<boolean>;
+  onRolePanelReplaced: (messageId: string, next: string | null) => void;
   onRepair: () => void;
   onTest: (visualDemo?: boolean) => void;
+  testing: boolean;
   onRestore?: () => void;
   templates: StudioTemplate[];
   onTemplatesChange: (templates: StudioTemplate[]) => void;
@@ -4411,12 +4729,13 @@ function FeatureDetail({
             <small className="eyebrow">{helperText('PREMIUM FEATURE')}</small>
             <h2>{translatedFeature?.label ?? helperText('Feature')}</h2>
             <p>{translatedFeature?.description ?? helperText('Adjust this feature for your server.')}</p>
-            <p className="tip detail-premium-lock__message">
+            {planUnknown(feature) ? <p className="tip" role="status">{errorText(PLAN_UNAVAILABLE)}</p> : <p className="tip detail-premium-lock__message">
               <span aria-hidden="true">🔒</span>{' '}
               {helperText('Premium is required on this server. When a Premium seat is assigned to it, this feature unlocks automatically.')}
-            </p>
+            </p>}
+            {feature?.running_without_premium && <StillRunning featureKey={feature.key} onTurnOff={onTurnOff} />}
           </div>
-          {premiumAction}
+          {planUnknown(feature) ? <RetryPlan onRetry={onRecheckPlan} /> : premiumAction}
         </div>
       </section>
     );
@@ -4478,8 +4797,8 @@ function FeatureDetail({
   // Existing feature components keep their behaviour inside the shared layout.
   const layoutSlots = (key: string): Record<string, ReactNode> => ({
     'management.templates': { manager: <TemplateManager templates={templates} onChange={onTemplatesChange} localPreviewMode={localPreviewMode} /> },
-    'management.custom_commands': { manager: <CustomCommandManager localPreviewMode={localPreviewMode} /> },
-    'management.workflows': { manager: <WorkflowManager enabled={enabled} localPreviewMode={localPreviewMode} /> },
+    'management.custom_commands': { manager: <CustomCommandManager enabled={Boolean(feature?.enabled)} revision={revision} localPreviewMode={localPreviewMode} /> },
+    'management.workflows': { manager: <WorkflowManager enabled={enabled} revision={revision} localPreviewMode={localPreviewMode} /> },
     'utility.reminders': { manager: <RemindersManager enabled={enabled} localPreviewMode={localPreviewMode} /> },
     'community.economy': { shop: <EconomyShop key={context?.guildId} context={context} localPreviewMode={localPreviewMode} /> },
     'community.leaderboard': { preview: <LeaderboardPreview enabled={enabled} localPreviewMode={localPreviewMode} revision={revision} /> },
@@ -4499,7 +4818,7 @@ function FeatureDetail({
   if (layoutPanel || roles || tickets || welcome || audit || moderation || join || raid || scam || feature?.key === 'protection.antispam') {
     const fields = sections.flatMap(section => section.fields);
     const canSimulate = layoutPanel || roles || tickets || welcome || audit || moderation || join || raid || scam;
-    const needsRepair = canSimulate && !localPreviewMode && feature?.health?.status && feature.health.status !== 'ready' && revision > 0;
+    const needsRepair = canSimulate && !localPreviewMode && revision > 0 && publicationNeedsRepair(feature?.discordApply, feature?.health?.status);
     return (
       <section className="detail-page antispam-page" onBlur={onFlush}>
         <div className="spam-navigation">
@@ -4511,7 +4830,7 @@ function FeatureDetail({
           onRestore={onRestore} onRepair={needsRepair ? onRepair : undefined}
           slots={layoutSlots(feature.key)}
           actions={['social.youtube', 'social.twitch', 'social.rss', 'social.podcasts'].includes(feature.key)
-            ? <button type="button" className="secondary" onClick={() => onTest()}>{helperText('Send a test to Discord')}</button> : undefined}
+            ? <button type="button" className="secondary" disabled={testing} onClick={() => onTest()}>{helperText('Send a test to Discord')}</button> : undefined}
           renderField={key => {
             const field = fields.find(field => field.key === key);
             if (!field) return null;
@@ -4529,7 +4848,8 @@ function FeatureDetail({
           }} /> : roles ?<RolePanelSettings key={feature.key + ':' + premiumGuildId} keys={fields.map(field => field.key)}
           config={config} context={resourceContext} enabled={enabled} saving={saving}
           onEnabled={onEnabled} onTest={() => onTest(true)} onRestore={onRestore} onRepair={needsRepair ? onRepair : undefined}
-          manager={<RolePanelManager key={premiumGuildId} context={resourceContext} localPreviewMode={localPreviewMode} revision={revision} />}
+          manager={openForm => <RolePanelManager key={premiumGuildId} context={resourceContext} localPreviewMode={localPreviewMode} revision={revision}
+            onChoose={async panel => { if (await onRolePanel(panel)) openForm(); }} onReplaced={onRolePanelReplaced} />}
           renderField={key => {
             const field = fields.find(field => field.key === key);
             if (!field) return null;
@@ -4604,7 +4924,7 @@ function FeatureDetail({
                 return field ? <FieldControl key={key} field={localizedField({...field,...levelSettingCopy(key,'en'),...(key === 'announceTemplate' ? {kind:'textarea' as const} : {})}, 'community.levels')}
                   value={config[key]} context={resourceContext} onChange={onChange} /> : null;
               }}
-              customization={bannerPremium ? bannerEditor : <PremiumBannerSwitch key={premiumGuildId} guildId={premiumGuildId} guildName={premiumGuildName} onActivated={onPremiumActivated} />} />
+              customization={bannerPremium ? bannerEditor : bannerPlanUnknown ? <><p className="tip" role="status">{errorText(PLAN_UNAVAILABLE)}</p><RetryPlan onRetry={onRecheckPlan} /></> : <PremiumBannerSwitch key={premiumGuildId} guildId={premiumGuildId} guildName={premiumGuildName} onActivated={onPremiumActivated} />} />
           )}
           {feature?.key === 'management.templates' && (
             <TemplateManager
@@ -4614,10 +4934,10 @@ function FeatureDetail({
             />
           )}
           {feature?.key === 'management.custom_commands' && (
-            <CustomCommandManager localPreviewMode={localPreviewMode} />
+            <CustomCommandManager enabled={Boolean(feature.enabled)} revision={revision} localPreviewMode={localPreviewMode} />
           )}
           {feature?.key === 'management.workflows' && (
-            <WorkflowManager enabled={enabled} localPreviewMode={localPreviewMode} />
+            <WorkflowManager enabled={enabled} revision={revision} localPreviewMode={localPreviewMode} />
           )}
           {feature?.key === 'utility.reminders' && (
             <RemindersManager enabled={enabled} localPreviewMode={localPreviewMode} />
@@ -4683,7 +5003,7 @@ function FeatureDetail({
               {helperText('Use the simulation to see what would happen. It never deletes messages or punishes members.')}
             </p>
           </div>
-          <button type="button" className="secondary full" onClick={() => onTest()}>
+          <button type="button" className="secondary full" disabled={testing} onClick={() => onTest()}>
             {feature?.key === 'social.youtube' ||
             feature?.key === 'social.twitch' ||
             feature?.key === 'social.rss' ||
@@ -4691,7 +5011,7 @@ function FeatureDetail({
               ? helperText('Send a test to Discord')
               : helperText('Simulate configuration')}
           </button>
-          <button type="button" className="secondary full" disabled={!onRestore || saving} onClick={onRestore}>Restore defaults</button>
+          <button type="button" className="secondary full" disabled={!onRestore || saving} onClick={onRestore}>{helperText('Restore defaults')}</button>
           {providerHealth && <ProviderHealthPanel health={providerHealth} />}
           {!localPreviewMode &&
             feature?.health?.status &&
@@ -4812,12 +5132,12 @@ function ProviderHealthPanel({ health }: { health: ProviderSubscriptionHealth })
       </p>
       {source && <small>{helperText('Latest source: {source}', { source })}</small>}
       {health.failureCount > 0 && <small>{helperText('Consecutive failures: {count}', { count: health.failureCount })}</small>}
-      {health.lastError && <small className="provider-health-error">{helperText('Latest error: {error}', { error: helperText(health.lastError) })}</small>}
+      {health.lastError && <small className="provider-health-error">{helperText('Latest error: {error}', { error: errorText(health.lastError) })}</small>}
     </div>
   );
 }
 
-function TemplateManager({
+export function TemplateManager({
   templates,
   onChange,
   localPreviewMode,
@@ -4829,19 +5149,8 @@ function TemplateManager({
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [content, setContent] = useState('');
-  const [modules, setModules] = useState<string[]>(['core', 'security', 'support']);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<HelperMessage>('');
-  const moduleOptions = [
-    ['core', helperText('Core')],
-    ['security', helperText('Protection')],
-    ['support', helperText('Support')],
-    ['events', helperText('Events')],
-    ['community', helperText('Community')],
-    ['automate', helperText('Automation')],
-    ['insights', helperText('Insights')],
-    ['studio', helperText('Studio')],
-  ] as const;
   async function createTemplate() {
     if (localPreviewMode || !name.trim() || busy) return;
     setBusy(true);
@@ -4850,7 +5159,7 @@ function TemplateManager({
       const result = await api.createStudioTemplate({
         name: name.trim(),
         description: description.trim(),
-        modules,
+        modules: [],
         config: { content: content.trim() },
       });
       onChange([...templates, result.template]);
@@ -4858,7 +5167,7 @@ function TemplateManager({
       setDescription('');
       setContent('');
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not save the template.')));
+      setError(() => () => (errorText(cause, helperText('Could not save the template.'))));
     } finally {
       setBusy(false);
     }
@@ -4871,7 +5180,7 @@ function TemplateManager({
       await api.deleteStudioTemplate(id);
       onChange(templates.filter((template) => template.id !== id));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not delete the template.')));
+      setError(() => () => (errorText(cause, helperText('Could not delete the template.'))));
     } finally {
       setBusy(false);
     }
@@ -4881,11 +5190,11 @@ function TemplateManager({
       <div className="section-heading">
         <div>
           <small className="eyebrow">{helperText('REAL SERVER TEMPLATES')}</small>
-          <h3>{helperText('Save a reusable server setup')}</h3>
+          <h3>{helperText('Save a message template')}</h3>
           <p>
             {localPreviewMode
               ? helperText('Connect the panel to a Helper API to create templates for a real guild.')
-              : helperText('Templates are stored for this guild only. Secrets and tokens are never exported.')}
+              : helperText('Templates are stored for this server only.')}
           </p>
         </div>
       </div>
@@ -4899,21 +5208,9 @@ function TemplateManager({
           <input value={description} maxLength={500} onChange={(event) => setDescription(event.target.value)} />
         </label>
         <label className="field">
-          <span><b>{helperText('Default message')}</b><small>{helperText('Optional content used by welcome, goodbye and guided-channel templates. Supports {member} and {server}.')}</small></span>
+          <span><b>{helperText('Default message')}</b><small>{helperText('Optional content used by welcome and guided-channel templates. Supports {member} and {server}.')}</small></span>
           <textarea value={content} maxLength={2000} rows={3} onChange={(event) => setContent(event.target.value)} />
         </label>
-      </div>
-      <div className="template-module-grid" aria-label={helperText('Template modules')}>
-        {moduleOptions.map(([value, label]) => (
-          <label className="toggle-field" key={value}>
-            <span><b>{label}</b></span>
-            <input
-              type="checkbox"
-              checked={modules.includes(value)}
-              onChange={(event) => setModules((current) => event.target.checked ? [...new Set([...current, value])] : current.filter((item) => item !== value))}
-            />
-          </label>
-        ))}
       </div>
       <button
         type="button"
@@ -4945,14 +5242,14 @@ function TemplateManager({
   );
 }
 
-function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean }) {
+// `enabled` is the saved value: the API refuses a new command until the switch is stored.
+export function CustomCommandManager({ enabled, revision, localPreviewMode }: { enabled: boolean; revision: number; localPreviewMode: boolean }) {
   const [commands, setCommands] = useState<CustomCommand[]>([]);
   const [name, setName] = useState('');
   const [content, setContent] = useState('');
   const [editingName, setEditingName] = useState<string | null>(null);
   const [limit, setLimit] = useState(100);
   const [maxResponseLength, setMaxResponseLength] = useState(1000);
-  const [enabled, setEnabled] = useState(true);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(!localPreviewMode);
   const [error, setError] = useState<HelperMessage>('');
@@ -4960,22 +5257,22 @@ function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean 
   useEffect(() => {
     if (localPreviewMode) return;
     let cancelled = false;
+    setError('');
     void api.customCommands()
       .then((result) => {
         if (cancelled) return;
         setCommands(result.commands);
         setLimit(result.limit);
         setMaxResponseLength(result.maxResponseLength);
-        setEnabled(result.enabled);
       })
       .catch((cause) => {
-        if (!cancelled) setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not load custom commands.')));
+        if (!cancelled) setError(() => () => (errorText(cause, helperText('Could not load custom commands.'))));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [localPreviewMode]);
+  }, [localPreviewMode, revision]);
 
   function resetForm() {
     setName('');
@@ -4993,6 +5290,10 @@ function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean 
   async function saveCommand() {
     const normalizedName = name.trim().toLowerCase();
     if (localPreviewMode || busy || !normalizedName || !content.trim()) return;
+    if (!editingName && commands.some((command) => command.name === normalizedName)) {
+      setError(() => () => (errorText('custom_command_exists')));
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -5004,7 +5305,10 @@ function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean 
         : [...current, result.command].sort((a, b) => a.name.localeCompare(b.name)));
       resetForm();
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not save the custom command.')));
+      setError(() => () => (errorText(cause, helperText('Could not save the custom command.'))));
+      // Somebody else added it after this list was loaded: show it, so that it can be edited.
+      if (cause instanceof ApiError && cause.code === 'custom_command_exists')
+        await api.customCommands().then((result) => setCommands(result.commands)).catch(() => {});
     } finally {
       setBusy(false);
     }
@@ -5019,7 +5323,7 @@ function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean 
       setCommands((current) => current.filter((command) => command.name !== commandName));
       if (editingName === commandName) resetForm();
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not delete the custom command.')));
+      setError(() => () => (errorText(cause, helperText('Could not delete the custom command.'))));
     } finally {
       setBusy(false);
     }
@@ -5041,7 +5345,7 @@ function CustomCommandManager({ localPreviewMode }: { localPreviewMode: boolean 
         <span>{helperText('{user}, {channel}, {server} and {args}. Global mentions are neutralized by the Helper.')}</span>
       </div>
       {!localPreviewMode && !loading && !enabled && (
-        <p className="tip" role="status">{helperText('Enable this feature and save the settings above to manage commands.')}</p>
+        <p className="tip" role="status">{helperText('Turn this feature on to add commands.')}</p>
       )}
       {loading && <p className="tip" role="status">{helperText('Loading commands for this server…')}</p>}
       <div className="field-grid">
@@ -5121,7 +5425,7 @@ function LeaderboardPreview({
         setIsPublic(result.public);
       })
       .catch((cause) => {
-        if (!cancelled) setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not load the leaderboard.')));
+        if (!cancelled) setError(() => () => (errorText(cause, helperText('Could not load the leaderboard.'))));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -5135,7 +5439,7 @@ function LeaderboardPreview({
         <div>
           <small className="eyebrow">{helperText('XP COMMUNITY')}</small>
           <h3>{helperText('Leaderboard preview')}</h3>
-          <p>{helperText('Preview the same opt-out-aware ranking that the Helper publishes with /leaderboard.')}</p>
+          <p>{helperText('Preview of the ranking that the Helper publishes with /leaderboard. It only lists members who chose to appear.')}</p>
         </div>
         <span className="status-pill">{isPublic ? helperText('Public') : helperText('Private')}</span>
       </div>
@@ -5145,7 +5449,7 @@ function LeaderboardPreview({
       {loading && <p className="tip" role="status">{helperText('Loading the latest XP ranking…')}</p>}
       {error && <p className="tip" role="alert">{localizedMessage(error)}</p>}
       {!loading && !error && enabled && entries.length === 0 && (
-        <p className="tip">{helperText('No eligible XP data yet. Members can opt out with /leaderboard-privacy.')}</p>
+        <p className="tip">{helperText('No members to show yet. Members appear only after they use /leaderboard-privacy show: True.')}</p>
       )}
       {!loading && !error && entries.length > 0 && (
         <div className="template-list" aria-label={helperText('Leaderboard preview')}>
@@ -5189,7 +5493,7 @@ function RemindersManager({
       })
       .catch((cause) => {
         if (!cancelled) {
-          setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not load reminders.')));
+          setError(() => () => (errorText(cause, helperText('Could not load reminders.'))));
         }
       })
       .finally(() => {
@@ -5206,7 +5510,7 @@ function RemindersManager({
       await api.cancelReminder(id);
       setReminders((current) => current.filter((reminder) => reminder.id !== id));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not cancel the reminder.')));
+      setError(() => () => (errorText(cause, helperText('Could not cancel the reminder.'))));
     } finally {
       setBusyAction(null);
     }
@@ -5224,7 +5528,7 @@ function RemindersManager({
           : reminder
       )));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not retry the reminder.')));
+      setError(() => () => (errorText(cause, helperText('Could not retry the reminder.'))));
     } finally {
       setBusyAction(null);
     }
@@ -5271,7 +5575,7 @@ function RemindersManager({
                   {reminder.status === 'dead' ? helperText('Failed — retry required') : helperT(`helper.reminderStatus.${reminder.status}`, reminder.status)}
                   {reminder.attempts > 0 ? ` · ${helperText('{n} attempt(s)', { n: reminder.attempts })}` : ''}
                 </span>
-                {reminder.lastError ? <small className="tip">{helperText(reminder.lastError)}</small> : null}
+                {reminder.lastError ? <small className="tip">{errorText(reminder.lastError)}</small> : null}
               </div>
               <div className="button-row">
                 {reminder.status === 'dead' && (
@@ -5317,9 +5621,11 @@ function isSafeWorkflowReaction(value: string): boolean {
 
 function WorkflowManager({
   enabled,
+  revision,
   localPreviewMode,
 }: {
   enabled: boolean;
+  revision: number;
   localPreviewMode: boolean;
 }) {
   const [workflows, setWorkflows] = useState<WorkflowRecord[]>([]);
@@ -5336,6 +5642,7 @@ function WorkflowManager({
   useEffect(() => {
     if (localPreviewMode) return;
     let cancelled = false;
+    setError('');
     void api.workflows()
       .then((result) => {
         if (cancelled) return;
@@ -5344,13 +5651,13 @@ function WorkflowManager({
         setMaxReplyLength(result.maxReplyLength);
       })
       .catch((cause) => {
-        if (!cancelled) setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not load workflows.')));
+        if (!cancelled) setError(() => () => (errorText(cause, helperText('Could not load workflows.'))));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [localPreviewMode]);
+  }, [localPreviewMode, revision]);
 
   async function create() {
     const trimmedName = name.trim();
@@ -5391,7 +5698,7 @@ function WorkflowManager({
       setCondition('');
       setPayload('');
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not create the workflow.')));
+      setError(() => () => (errorText(cause, helperText('Could not create the workflow.'))));
     } finally {
       setBusy(false);
     }
@@ -5407,7 +5714,7 @@ function WorkflowManager({
         item.id === workflow.id ? { ...item, enabled: !item.enabled } : item,
       ));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not update the workflow.')));
+      setError(() => () => (errorText(cause, helperText('Could not update the workflow.'))));
     } finally {
       setBusy(false);
     }
@@ -5421,7 +5728,7 @@ function WorkflowManager({
       await api.deleteWorkflow(workflow.id);
       setWorkflows((current) => current.filter((item) => item.id !== workflow.id));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not delete the workflow.')));
+      setError(() => () => (errorText(cause, helperText('Could not delete the workflow.'))));
     } finally {
       setBusy(false);
     }
@@ -5493,10 +5800,14 @@ function RolePanelManager({
   context,
   localPreviewMode,
   revision,
+  onChoose,
+  onReplaced,
 }: {
   context: GuildContext | null;
   localPreviewMode: boolean;
   revision: number;
+  onChoose: (panel: RolePanelRecord | null) => Promise<void>;
+  onReplaced: (messageId: string, next: string | null) => void;
 }) {
   const [panels, setPanels] = useState<RolePanelRecord[]>([]);
   const [busy, setBusy] = useState(false);
@@ -5515,7 +5826,7 @@ function RolePanelManager({
         if (!cancelled) setPanels(result.panels);
       })
       .catch((cause) => {
-        if (!cancelled) setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not load role panels.')));
+        if (!cancelled) setError(() => () => (errorText(cause, helperText('Could not load role panels.'))));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -5533,9 +5844,10 @@ function RolePanelManager({
     setError('');
     try {
       await api.deleteRolePanel(messageId);
+      onReplaced(messageId, null);
       setPanels((current) => current.filter((panel) => panel.message_id !== messageId));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not delete the role panel.')));
+      setError(() => () => (errorText(cause, helperText('Could not delete the role panel.'))));
     } finally {
       setBusy(false);
     }
@@ -5547,11 +5859,22 @@ function RolePanelManager({
     setError('');
     try {
       const result = await api.repairRolePanel(messageId);
+      onReplaced(messageId, result.messageId);
       setPanels((current) => current.map((panel) => panel.message_id === messageId
         ? { ...panel, message_id: result.messageId }
         : panel));
     } catch (cause) {
-      setError(() => () => (cause instanceof Error ? cause.message : helperText('Could not repair the role panel.')));
+      setError(() => () => (errorText(cause, helperText('Could not repair the role panel.'))));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function choose(panel: RolePanelRecord | null) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await onChoose(panel);
     } finally {
       setBusy(false);
     }
@@ -5563,6 +5886,9 @@ function RolePanelManager({
         <div>
           <h3>{copy.published}</h3><p className="role-panel-hint">{copy.manageHint}</p>
         </div>
+        {panels.length > 0 && <div className="inline-actions">
+          <button type="button" className="secondary" onClick={() => void choose(null)} disabled={busy || loading}>{copy.newPanel}</button>
+        </div>}
       </div>
       {loading && <div className="spam-settings-skeleton" role="status" aria-label={helperText('Loading panels for this server…')}>
         <span className="helper-skeleton__pulse spam-placeholder-input" />
@@ -5582,6 +5908,7 @@ function RolePanelManager({
                 </small>
               </div>
               <div className="inline-actions">
+                <button type="button" className="ghost" onClick={() => void choose(panel)} disabled={busy || loading}>{copy.edit}</button>
                 <button type="button" className="ghost" onClick={() => void repair(panel.message_id)} disabled={busy || loading}>{helperText('Repair')}</button>
                 <button type="button" className="ghost" onClick={() => void remove(panel.message_id)} disabled={busy || loading}>{helperText('Delete')}</button>
               </div>
@@ -5610,7 +5937,7 @@ const schemaEnglishSource: Record<string, string> = {
   "Mantém a deteção e auditoria, mas não aplica timeout.": "Keeps detection and auditing enabled without applying a timeout.",
   "Apenas alertar, sem aplicar castigo": "Alert only, without punishment",
   "Exceções e alertas": "Exceptions and alerts",
-  "Optional: choose a template created in Models and importação.": "Optional: choose a template created in Templates and import."
+  "Optional: choose a template created in Models and importação.": "Optional: choose a template created in Message templates."
 };
 
 const optionLabels: Record<string, string> = {
@@ -5646,6 +5973,14 @@ function localizedField(field: FieldSpec, featureKey = ''): FieldSpec {
     return [value, field.key === 'templateId' && value !== '' ? fallback : helperText(fallback)] as [string, string];
   });
   return { ...field, label, help, options, emptyLabel: field.emptyLabel ? helperText(field.emptyLabel) : undefined };
+}
+
+// Label the settings page shows for a field, used in messages about that field.
+function shownFieldLabel(field: FieldSpec, featureKey: string): string {
+  const source = featureKey === 'support.tickets' ? ticketSettingCopy(field, 'en')
+    : featureKey === 'support.welcome' ? welcomeSettingCopy(field, 'en')
+    : featureKey === 'community.levels' ? { ...field, ...levelSettingCopy(field.key, 'en') } : field;
+  return featureFieldCopy(featureKey, helperLocale(), field.key).label ?? localizedField(source, featureKey).label;
 }
 
 function localizedSection(section: SectionSpec, featureKey = ''): SectionSpec {
@@ -5760,7 +6095,32 @@ function ConfigSection({
     </section>
   );
 }
-function FieldControl({
+// Half-typed numbers stay in the box: only a value the field accepts is passed on. A refused one takes back
+// what was accepted on the way to it, such as the 200 of 2000.
+function NumberInput({ value, onValue, hint = true, ...input }: {
+  value: number; onValue: (value: number) => void; hint?: boolean;
+  min?: number; max?: number; step?: number; 'aria-label'?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const start = useRef(value);
+  const accepted = (text: string) => text !== '' && Number(text) >= (input.min ?? -Infinity) && Number(text) <= (input.max ?? Infinity);
+  const invalid = draft !== null && !accepted(draft);
+  return <>
+    <input {...input} type="number" value={draft ?? value} aria-invalid={invalid || undefined}
+      onBlur={() => setDraft(null)}
+      onChange={event => {
+        const text = event.target.value;
+        if (draft === null) start.current = value;
+        setDraft(text);
+        const next = accepted(text) ? Number(text) : start.current;
+        if (next !== value) onValue(next);
+      }} />
+    {hint && invalid && input.min !== undefined && input.max !== undefined &&
+      <small role="status">{helperText('Choose a value between {min} and {max}.', { min: input.min, max: input.max })}</small>}
+  </>;
+}
+
+export function FieldControl({
   field,
   value,
   context,
@@ -5822,6 +6182,8 @@ function FieldControl({
             : field.key === 'panelChannel'
               ? helperText('Choose the channel for the Open ticket button')
             : helperText('Choose a resource'))}</option>}
+          {context && normalized !== '' && !resourceOptions.some(option => option.id === String(normalized)) &&
+            <option value={String(normalized)}>{`${helperText('Unavailable resource')} (${String(normalized)})`}</option>}
           {resourceOptions.map((option) => {
             const roleOption = isRoleResource ? option : null;
             return (
@@ -5916,17 +6278,23 @@ function FieldControl({
         </select>
       </label>
     );
-  const input = <input
+  const input = field.kind === 'number' ? <NumberInput
+    aria-label={inline ? field.label : undefined}
+    hint={!inline}
+    min={field.min}
+    max={field.max}
+    step={field.step ?? 1}
+    value={Number(normalized)}
+    onValue={(next) => onChange(field.key, next)}
+  /> : <input
     aria-label={inline ? field.label : undefined}
     type={field.kind}
     min={field.min}
     max={field.max}
     maxLength={field.maxLength}
     step={field.step ?? 1}
-    value={field.kind === 'number' ? Number(normalized) : String(normalized)}
-    onChange={(event) =>
-      onChange(field.key, field.kind === 'number' ? Number(event.target.value) : event.target.value)
-    }
+    value={String(normalized)}
+    onChange={(event) => onChange(field.key, event.target.value)}
   />;
   return inline ? input : (
     <label className="field">

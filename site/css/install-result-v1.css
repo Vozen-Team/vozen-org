@@ -128,6 +128,7 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: 22px;
   background: linear-gradient(145deg, rgba(21, 24, 39, 0.96), rgba(16, 18, 31, 0.96));
+  overflow-wrap: break-word;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
 }
 
@@ -144,6 +145,10 @@ h1 {
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
+
+/* Spacing between letters breaks the joined Arabic script. */
+[dir="rtl"] .install-eyebrow,
+[dir="rtl"] h1 { letter-spacing: 0; }
 
 .install-lead,
 .install-help {

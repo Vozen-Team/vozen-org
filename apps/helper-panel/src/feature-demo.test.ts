@@ -54,7 +54,7 @@ describe('feature-specific demonstrations', () => {
     expect(featureDemo('community.achievements', 'pt')?.asset).toBe('achievements-pt');
     expect(featureDemo('community.achievements', 'fr')?.asset).toBe('achievements-en');
   });
-  it('explains leaderboard order, visibility and opt-out with sample data', () => {
+  it('explains leaderboard order, visibility and the choice to appear with sample data', () => {
     const demo = featureDemo('community.leaderboard', 'en');
     expect(demo?.asset).toBe('leaderboard-en');
     expect(demo?.example).toMatch(/sample data/i);
@@ -62,7 +62,7 @@ describe('feature-specific demonstrations', () => {
     expect(demo?.steps).toHaveLength(3);
     expect(demo?.steps.join(' ')).toMatch(/highest XP/i);
     expect(demo?.steps.join(' ')).toMatch(/public.*private/i);
-    expect(demo?.steps.join(' ')).toMatch(/\/leaderboard-privacy opt_out: true/);
+    expect(demo?.steps.join(' ')).toMatch(/appear only after they use \/leaderboard-privacy show: True/);
     expect(featureDemo('community.leaderboard', 'pt')?.asset).toBe('leaderboard-pt');
     expect(featureDemo('community.leaderboard', 'pt')?.steps.join(' ')).toMatch(/não apaga o XP/);
     expect(featureDemo('community.leaderboard', 'fr')?.asset).toBe('leaderboard-en');

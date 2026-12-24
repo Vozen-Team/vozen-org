@@ -65,13 +65,36 @@ for (const width of [390, 768, 1280]) {
 
     await chooseLanguage(page, 'fr');
     await expect(page.getByRole('button', { name: '5 serveurs' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#billingNote')).toHaveText('Showing monthly prices.');
-    await expect(page.getByText('Compare Free, Plus & Premium', { exact: true })).toBeVisible();
+    await expect(page.locator('#billingNote')).toHaveText('Prix mensuels affichés.');
+    await expect(page.getByText('Comparer Free, Plus et Premium', { exact: true })).toBeVisible();
     await chooseLanguage(page, 'en');
     await expect(page.getByRole('button', { name: 'Monthly' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('rowheader', { name: 'Shared player (/panel)' }).locator('code')).toHaveText('/panel');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(unsafeRequests).toEqual([]);
     expect(localErrors).toEqual([]);
+  });
+}
+
+for (const [language, direction] of [['ar', 'rtl'], ['en', 'ltr']]) {
+  test('The billing period highlight covers the selected period in ' + language, async ({ page }) => {
+    await page.goto('/premium.html');
+    if (language !== 'en') await chooseLanguage(page, language);
+    await expect(page.locator('html')).toHaveAttribute('dir', direction);
+    // Distance between the highlight and the selected button; it slides into place.
+    const distance = () => page.locator('.bill-toggle').evaluate(group => {
+      const highlight = getComputedStyle(group, '::before');
+      const box = group.getBoundingClientRect();
+      // The page is zoomed: computed styles are in unzoomed pixels, rectangles are not.
+      const zoom = box.width / group.offsetWidth;
+      const left = box.left + zoom * (group.clientLeft
+        + parseFloat(highlight.left) + new DOMMatrix(highlight.transform).m41);
+      return Math.round(Math.abs(left - group.querySelector('.is-active').getBoundingClientRect().left));
+    });
+    for (const period of ['year', 'month']) {
+      await page.locator('[data-bill="' + period + '"]').click();
+      await expect(page.locator('[data-bill="' + period + '"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(distance).toBeLessThanOrEqual(1);
+    }
   });
 }

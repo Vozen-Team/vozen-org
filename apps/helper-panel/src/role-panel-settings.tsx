@@ -8,7 +8,7 @@ import './role-panel-settings.css';
 export function RolePanelSettings({ keys, config, context, enabled, saving, onEnabled, onTest, onRestore, onRepair, renderField, manager }: {
   keys: string[]; config: FeatureConfig; context: GuildContext | null; enabled: boolean; saving: boolean;
   onEnabled: (value: boolean) => void; onTest: () => void; onRestore?: () => void; onRepair?: () => void;
-  renderField: (key: string) => ReactNode; manager: ReactNode;
+  renderField: (key: string) => ReactNode; manager: (openForm: () => void) => ReactNode;
 }) {
   const [tab, setTab] = useState(0);
   const id = useId();
@@ -38,7 +38,7 @@ export function RolePanelSettings({ keys, config, context, enabled, saving, onEn
     </div>
     {groups.map((group, index) => <div key={index} role="tabpanel" id={`${id}-panel-${index}`}
       aria-labelledby={`${id}-tab-${index}`} hidden={tab !== index} tabIndex={0}>
-      {index === 2 ? manager : <section className="spam-group">
+      {index === 2 ? manager(() => { setTab(0); document.getElementById(`${id}-tab-0`)?.focus(); }) : <section className="spam-group">
         <h3>{group.title}</h3><p className="role-panel-hint">{group.hint}</p>
         <div className={index === 0 ? 'role-panel-message-layout' : 'field-grid'}>
           {index === 0 ? <div className="role-panel-fields">{group.keys.filter(key => keys.includes(key)).map(key =>

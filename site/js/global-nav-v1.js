@@ -2,17 +2,10 @@
 (function () {
   "use strict";
 
-  // Public pages: every new visit starts in English. A language picked during the visit is
-  // kept for that tab only. Localized routes (/pt/, /fr/...) keep their own language. The
-  // same check runs in i18n-public-loader-v1.js, for pages where that script loads first.
-  try {
-    const routeLocale = location.pathname.split("/")[1];
-    const localized = ["pt", "fr", "es", "de", "tr", "ar", "zh", "ru", "ko"].includes(routeLocale);
-    if (document.querySelector('script[src*="i18n-public-loader-v1.js"]') && !sessionStorage.getItem("vozen.langVisit")) {
-      sessionStorage.setItem("vozen.langVisit", "1");
-      if (!localized) localStorage.setItem("vozen.lang", "en");
-    }
-  } catch (_) {}
+  // Every new visit to the public pages starts in English. The language of the visit is kept
+  // for that tab in sessionStorage; localStorage "vozen.lang" is the saved choice shared with
+  // the Helper panel and the dashboards, so an English page never overwrites it.
+  const VISIT_LANG_KEY = "vozen.visitLang";
 
   const tabTitle = document.createElement('script');
   tabTitle.src = new URL('tab-title-v1.js?v=2', document.currentScript.src).href;
@@ -34,8 +27,11 @@
   const OAUTH_CLIENT_ID = String(window.VOZEN_ECOSYSTEM_OAUTH?.clientId || "").trim();
   const navLocale = () => {
     try {
-      const routeLocale = document.documentElement.dataset.vozenLocale;
-      const value = routeLocale || localStorage.getItem("vozen.lang");
+      // Premium is a public page too, but it carries its own dictionary instead of the loader.
+      const followsVisit = document.querySelector('script[src*="i18n-public-loader-v1.js"]')
+        || document.body?.classList.contains("page-premium");
+      const value = document.documentElement.dataset.vozenLocale
+        || (followsVisit ? readSession(VISIT_LANG_KEY) : localStorage.getItem("vozen.lang"));
       return NAV_LANGUAGES.some(([code]) => code === value) ? value : "en";
     } catch (_) {
       return "en";
@@ -57,11 +53,13 @@
     ["ru", "ru", "Русский"],
     ["ko", "kr", "한국어"],
   ];
-  const flagMarkup = (flag, className = "docs-ecosystem-nav__language-flag") =>
-    `<img class="${className}" src="/assets/flags-v2/${flag}.svg" width="24" height="18" alt="" loading="lazy" decoding="async">`;
+  // Options stay lazy; the flag on the button is always visible, alone on narrow screens.
+  const flagMarkup = (flag, className = "docs-ecosystem-nav__language-flag", lazy = true) =>
+    `<img class="${className}" src="/assets/flags-v2/${flag}.svg" width="24" height="18" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">`;
   const HTML_LANGUAGES = { pt: "pt-PT", zh: "zh-Hant" };
   const setNavLocale = (value) => {
     const locale = NAV_LANGUAGES.some(([code]) => code === value) ? value : "en";
+    writeSession(VISIT_LANG_KEY, locale);
     try { localStorage.setItem("vozen.lang", locale); } catch (_) {}
     document.documentElement.lang = HTML_LANGUAGES[locale] || locale;
     document.documentElement.dataset.vozenLocale = locale;
@@ -69,7 +67,7 @@
     window.dispatchEvent(new CustomEvent("vozen:languagechange", { detail: { language: locale } }));
     if (typeof window.vozenLoadPublicLocale === 'function') {
       window.vozenLoadPublicLocale(locale).then(() => {
-        if (localStorage.getItem('vozen.lang') === locale) window.dispatchEvent(new CustomEvent('vozen:i18nready'));
+        if (navLocale() === locale) window.dispatchEvent(new CustomEvent('vozen:i18nready'));
       }).catch(() => {});
     }
   };
@@ -83,7 +81,7 @@
       const panel = menu.querySelector("[data-vozen-docs-language-panel]");
       const flag = button?.querySelector(".docs-ecosystem-nav__language-flag");
       const name = button?.querySelector(".docs-ecosystem-nav__language-name");
-      if (flag) flag.outerHTML = flagMarkup(selected[1], "docs-ecosystem-nav__language-flag");
+      if (flag) flag.outerHTML = flagMarkup(selected[1], "docs-ecosystem-nav__language-flag", false);
       if (name) name.textContent = selected[2];
       button?.setAttribute("aria-label", navText("ecosystem.siteLanguage", "Site language"));
       panel?.setAttribute("aria-label", navText("ecosystem.chooseLanguage", "Choose language"));
@@ -131,6 +129,8 @@
       else sessionStorage.setItem(key, value);
     } catch (_) {}
   };
+  // A visit that starts here keeps the language this page is showing.
+  if (!readSession(VISIT_LANG_KEY)) writeSession(VISIT_LANG_KEY, navLocale());
   const validToken = (value) => typeof value === "string" && /^[A-Za-z0-9._~-]{20,4096}$/.test(value);
   const clearPersistentAuth = () => {
     try { localStorage.removeItem(AUTH_STORE_KEY); } catch (_) {}
@@ -149,7 +149,11 @@
         && auth.expiresAt > Date.now()
         && auth.expiresAt <= Date.now() + AUTH_MAX_TTL_MS;
       if (!valid) {
-        clearPersistentAuth();
+        const expired = auth && auth.expiresAt <= Date.now();
+        // Told on /account by main-v51.js, which runs after this and no longer finds the login.
+        if (expired) writeSession("vozen.authReason", "account.sessionExpired");
+        // Without oauth-config.js this page cannot tell whose login it is, and every other page still needs it.
+        if (expired || OAUTH_CLIENT_ID) clearPersistentAuth();
         return null;
       }
       return auth;
@@ -159,7 +163,7 @@
     }
   };
   const persistAuth = (token, revision, expiresAt, nav) => {
-    if (!validToken(token) || !Number.isSafeInteger(revision) || revision <= 0) return;
+    if (!OAUTH_CLIENT_ID || !validToken(token) || !Number.isSafeInteger(revision) || revision <= 0) return;
     try {
       localStorage.setItem(AUTH_STORE_KEY, JSON.stringify({
         version: 2,
@@ -279,7 +283,7 @@
             <a class="docs-ecosystem-nav__github nav__gh" href="https://github.com/Rexy40407/vozen" target="_blank" rel="noopener noreferrer" aria-label="Vozen on GitHub" data-i18n-aria-label="ecosystem.githubAria">${githubIcon}</a>
             <div class="docs-ecosystem-nav__language lang" data-vozen-docs-language-menu>
               <button class="docs-ecosystem-nav__language-button lang__btn" type="button" data-vozen-docs-language-button aria-haspopup="listbox" aria-expanded="false" aria-label="Site language">
-                ${flagMarkup("gb")}<span class="docs-ecosystem-nav__language-name lang__name">English</span>
+                ${flagMarkup("gb", undefined, false)}<span class="docs-ecosystem-nav__language-name lang__name">English</span>
                 <svg class="docs-ecosystem-nav__language-chevron lang__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <ul class="docs-ecosystem-nav__language-panel lang__panel" data-vozen-docs-language-panel role="listbox" tabindex="-1" aria-label="Choose language">${renderDocsLanguageOptions()}</ul>
@@ -292,6 +296,10 @@
       return;
     }
 
+    // The linked repository holds only the TTS code, so the Helper page does not call it open source.
+    const githubLabel = current === "helper"
+      ? 'aria-label="Vozen on GitHub" data-i18n-aria-label="ecosystem.githubAria"'
+      : 'aria-label="Vozen on GitHub (open source)" data-i18n-aria-label="common.githubLabel" title="Open source on GitHub" data-i18n-title="common.githubTitle"';
     host.outerHTML = `<header class="nav vozen-global-nav" id="nav">
       <div class="wrap nav__inner">
         <a class="brand" href="${link('')}" aria-label="Vozen ecosystem home" data-i18n-aria-label="ecosystem.homeAria">
@@ -308,10 +316,10 @@
           <a class="${currentClass('premium').trim()}" href="${link('premium')}"${currentAria('premium')} data-i18n="nav.premium">Premium</a>
         </nav>
         <div class="nav__actions">
-          <a class="nav__gh" href="https://github.com/Rexy40407/vozen" target="_blank" rel="noopener" aria-label="Vozen on GitHub (open source)" data-i18n-aria-label="common.githubLabel" title="Open source on GitHub" data-i18n-title="common.githubTitle">${githubIcon}</a>
+          <a class="nav__gh" href="https://github.com/Rexy40407/vozen" target="_blank" rel="noopener" ${githubLabel}>${githubIcon}</a>
           <div class="lang" id="langMenu">
             <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Site language" data-i18n-aria-label="ecosystem.siteLanguage">
-              <span class="lang__flag" id="langBtnFlag">${flagMarkup("gb", "lang__flag-icon")}</span><span class="lang__name" id="langBtnName">English</span>
+              <span class="lang__flag" id="langBtnFlag">${flagMarkup("gb", "lang__flag-icon", false)}</span><span class="lang__name" id="langBtnName">English</span>
               <svg class="lang__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <ul class="lang__panel" id="langPanel" role="listbox" tabindex="-1" aria-label="Choose language" data-i18n-aria-label="ecosystem.chooseLanguage"></ul>
@@ -358,17 +366,54 @@
       if (event.matches) close();
     });
   });
-  document.querySelectorAll("[data-vozen-docs-language-menu]").forEach((menu) => {
+  document.querySelectorAll("[data-vozen-docs-language-menu]").forEach((menu, index) => {
     const button = menu.querySelector("[data-vozen-docs-language-button]");
     const panel = menu.querySelector("[data-vozen-docs-language-panel]");
+    if (!button || !panel) return;
+    const options = [...panel.querySelectorAll("[data-language]")];
+    if (!options.length) return;
+    panel.id ||= "vozen-language-panel-" + index;
+    button.setAttribute("aria-controls", panel.id);
+    for (const option of options) {
+      const item = option.closest("li");
+      item?.setAttribute("role", "presentation");
+      item?.removeAttribute("aria-selected");
+      option.setAttribute("role", "option");
+      option.tabIndex = -1;
+    }
     const close = () => {
       menu.classList.remove("is-open");
       button?.setAttribute("aria-expanded", "false");
     };
-    button?.addEventListener("click", () => {
-      const open = !menu.classList.contains("is-open");
-      menu.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", String(open));
+    const open = () => {
+      menu.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      (options.find(option => option.getAttribute("aria-selected") === "true") || options[0]).focus();
+    };
+    button.addEventListener("click", () => menu.classList.contains("is-open") ? close() : open());
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      open();
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) close();
+    });
+    panel.addEventListener("keydown", (event) => {
+      const index = options.indexOf(event.target);
+      if (index < 0) return;
+      const count = options.length;
+      let next;
+      switch (event.key) {
+        case "ArrowDown": next = (index + 1) % count; break;
+        case "ArrowUp": next = (index + count - 1) % count; break;
+        case "Home": next = 0; break;
+        case "End": next = count - 1; break;
+        case " ": event.preventDefault(); options[index].click(); return;
+        default: return;
+      }
+      event.preventDefault();
+      options[next].focus();
     });
     panel?.addEventListener("click", (event) => {
       const option = event.target.closest("[data-language]");

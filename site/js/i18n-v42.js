@@ -778,34 +778,34 @@
   };
   var managerCoreAdditions = {
     en: {
-      "helper.moduleCore": "Core", "helper.moduleProtection": "Protection", "helper.moduleSupport": "Support", "helper.moduleEvents": "Events", "helper.moduleCommunity": "Community", "helper.moduleAutomation": "Automation", "helper.moduleInsights": "Insights", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Could not save the template.", "helper.templateDeleteError": "Could not delete the template.", "helper.templatesEyebrow": "REAL SERVER TEMPLATES", "helper.templatesTitle": "Save a reusable server setup", "helper.templatesPreviewHint": "Connect the panel to a Helper API to create templates for a real guild.", "helper.templatesStoredHint": "Templates are stored for this guild only. Secrets and tokens are never exported.", "helper.templateName": "Template name", "helper.templateNameHint": "Use a clear name your team will recognise.", "helper.description": "Description", "helper.templateDescriptionHint": "Optional context for the next administrator.", "helper.defaultMessage": "Default message", "helper.defaultMessageHint": "Optional content used by welcome, goodbye and guided-channel templates. Supports {member} and {server}.", "helper.templateModules": "Template modules", "helper.commandsLoadError": "Could not load custom commands.", "helper.commandSaveError": "Could not save the custom command.", "helper.commandDeleteError": "Could not delete the custom command.", "helper.responsesEyebrow": "SERVER RESPONSES", "helper.customCommandsTitle": "Custom commands", "helper.customCommandsIntro": "Create simple responses for your server. The prefix and limits are configured above; here you manage the content the Helper actually publishes.", "helper.availableVariables": "Available variables", "helper.variablesHint": "{user}, {channel}, {server} and {args}. Global mentions are neutralized by the Helper.", "helper.enableCommandsHint": "Enable this feature and save the settings above to manage commands.", "helper.loadingCommands": "Loading commands for this server…", "helper.commandName": "Command name", "helper.newCommand": "New command", "helper.commandNameHint": "Use only letters, numbers, hyphens, or underscores. Maximum 32 characters.", "helper.response": "Response", "helper.responseHint": "Up to {n} characters. The configured prefix will be used in Discord.", "helper.responsePlaceholder": "View #rules to learn the server rules.", "helper.saveCommand": "Save command", "helper.addCommand": "Add command", "helper.cancelEdit": "Cancel edit", "helper.commandsUsed": "{used}/{limit} commands used", "helper.noCommands": "No commands yet. Add the first one above."
+      "helper.moduleCore": "Core", "helper.moduleProtection": "Protection", "helper.moduleSupport": "Support", "helper.moduleEvents": "Events", "helper.moduleCommunity": "Community", "helper.moduleAutomation": "Automation", "helper.moduleInsights": "Insights", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Could not save the template.", "helper.templateDeleteError": "Could not delete the template.", "helper.templatesEyebrow": "REAL SERVER TEMPLATES", "helper.templatesTitle": "Save a message template", "helper.templatesPreviewHint": "Connect the panel to a Helper API to create templates for a real guild.", "helper.templatesStoredHint": "Templates are stored for this server only.", "helper.templateName": "Template name", "helper.templateNameHint": "Use a clear name your team will recognise.", "helper.description": "Description", "helper.templateDescriptionHint": "Optional context for the next administrator.", "helper.defaultMessage": "Default message", "helper.defaultMessageHint": "Optional content used by welcome and guided-channel templates. Supports {member} and {server}.", "helper.commandsLoadError": "Could not load custom commands.", "helper.commandSaveError": "Could not save the custom command.", "helper.commandDeleteError": "Could not delete the custom command.", "helper.responsesEyebrow": "SERVER RESPONSES", "helper.customCommandsTitle": "Custom commands", "helper.customCommandsIntro": "Create simple responses for your server. The prefix and limits are configured above; here you manage the content the Helper actually publishes.", "helper.availableVariables": "Available variables", "helper.variablesHint": "{user}, {channel}, {server} and {args}. Global mentions are neutralized by the Helper.", "helper.enableCommandsHint": "Enable this feature and save the settings above to manage commands.", "helper.loadingCommands": "Loading commands for this server…", "helper.commandName": "Command name", "helper.newCommand": "New command", "helper.commandNameHint": "Use only letters, numbers, hyphens, or underscores. Maximum 32 characters.", "helper.response": "Response", "helper.responseHint": "Up to {n} characters. The configured prefix will be used in Discord.", "helper.responsePlaceholder": "View #rules to learn the server rules.", "helper.saveCommand": "Save command", "helper.addCommand": "Add command", "helper.cancelEdit": "Cancel edit", "helper.commandsUsed": "{used}/{limit} commands used", "helper.noCommands": "No commands yet. Add the first one above."
     },
     pt: {
-      "helper.moduleCore": "Núcleo", "helper.moduleProtection": "Proteção", "helper.moduleSupport": "Suporte", "helper.moduleEvents": "Eventos", "helper.moduleCommunity": "Comunidade", "helper.moduleAutomation": "Automação", "helper.moduleInsights": "Análises", "helper.moduleStudio": "Estúdio", "helper.templateSaveError": "Não foi possível guardar o modelo.", "helper.templateDeleteError": "Não foi possível eliminar o modelo.", "helper.templatesEyebrow": "MODELOS REAIS DO SERVIDOR", "helper.templatesTitle": "Guardar uma configuração reutilizável", "helper.templatesPreviewHint": "Liga o painel a uma API do Helper para criar modelos num servidor real.", "helper.templatesStoredHint": "Os modelos ficam guardados apenas neste servidor. Segredos e tokens nunca são exportados.", "helper.templateName": "Nome do modelo", "helper.templateNameHint": "Usa um nome claro que a tua equipa reconheça.", "helper.description": "Descrição", "helper.templateDescriptionHint": "Contexto opcional para o próximo administrador.", "helper.defaultMessage": "Mensagem predefinida", "helper.defaultMessageHint": "Conteúdo opcional para modelos de boas-vindas, despedidas e canais guiados. Suporta {member} e {server}.", "helper.templateModules": "Módulos do modelo", "helper.commandsLoadError": "Não foi possível carregar os comandos personalizados.", "helper.commandSaveError": "Não foi possível guardar o comando personalizado.", "helper.commandDeleteError": "Não foi possível eliminar o comando personalizado.", "helper.responsesEyebrow": "RESPOSTAS DO SERVIDOR", "helper.customCommandsTitle": "Comandos personalizados", "helper.customCommandsIntro": "Cria respostas simples para o teu servidor. O prefixo e os limites são configurados acima; aqui geres o conteúdo que o Helper publica.", "helper.availableVariables": "Variáveis disponíveis", "helper.variablesHint": "{user}, {channel}, {server} e {args}. As menções globais são neutralizadas pelo Helper.", "helper.enableCommandsHint": "Ativa esta funcionalidade e guarda as definições acima para gerir comandos.", "helper.loadingCommands": "A carregar comandos deste servidor…", "helper.commandName": "Nome do comando", "helper.newCommand": "Novo comando", "helper.commandNameHint": "Usa apenas letras, números, hífenes ou sublinhados. Máximo de 32 caracteres.", "helper.response": "Resposta", "helper.responseHint": "Até {n} caracteres. O prefixo configurado será usado no Discord.", "helper.responsePlaceholder": "Consulta #rules para aprender as regras do servidor.", "helper.saveCommand": "Guardar comando", "helper.addCommand": "Adicionar comando", "helper.cancelEdit": "Cancelar edição", "helper.commandsUsed": "{used}/{limit} comandos usados", "helper.noCommands": "Ainda não há comandos. Adiciona o primeiro acima."
+      "helper.moduleCore": "Núcleo", "helper.moduleProtection": "Proteção", "helper.moduleSupport": "Suporte", "helper.moduleEvents": "Eventos", "helper.moduleCommunity": "Comunidade", "helper.moduleAutomation": "Automação", "helper.moduleInsights": "Análises", "helper.moduleStudio": "Estúdio", "helper.templateSaveError": "Não foi possível guardar o modelo.", "helper.templateDeleteError": "Não foi possível eliminar o modelo.", "helper.templatesEyebrow": "MODELOS REAIS DO SERVIDOR", "helper.templatesTitle": "Guardar um modelo de mensagem", "helper.templatesPreviewHint": "Liga o painel a uma API do Helper para criar modelos num servidor real.", "helper.templatesStoredHint": "Os modelos ficam guardados apenas neste servidor.", "helper.templateName": "Nome do modelo", "helper.templateNameHint": "Usa um nome claro que a tua equipa reconheça.", "helper.description": "Descrição", "helper.templateDescriptionHint": "Contexto opcional para o próximo administrador.", "helper.defaultMessage": "Mensagem predefinida", "helper.defaultMessageHint": "Conteúdo opcional para modelos de boas-vindas e canais guiados. Suporta {member} e {server}.", "helper.commandsLoadError": "Não foi possível carregar os comandos personalizados.", "helper.commandSaveError": "Não foi possível guardar o comando personalizado.", "helper.commandDeleteError": "Não foi possível eliminar o comando personalizado.", "helper.responsesEyebrow": "RESPOSTAS DO SERVIDOR", "helper.customCommandsTitle": "Comandos personalizados", "helper.customCommandsIntro": "Cria respostas simples para o teu servidor. O prefixo e os limites são configurados acima; aqui geres o conteúdo que o Helper publica.", "helper.availableVariables": "Variáveis disponíveis", "helper.variablesHint": "{user}, {channel}, {server} e {args}. As menções globais são neutralizadas pelo Helper.", "helper.enableCommandsHint": "Ativa esta funcionalidade e guarda as definições acima para gerir comandos.", "helper.loadingCommands": "A carregar comandos deste servidor…", "helper.commandName": "Nome do comando", "helper.newCommand": "Novo comando", "helper.commandNameHint": "Usa apenas letras, números, hífenes ou sublinhados. Máximo de 32 caracteres.", "helper.response": "Resposta", "helper.responseHint": "Até {n} caracteres. O prefixo configurado será usado no Discord.", "helper.responsePlaceholder": "Consulta #rules para aprender as regras do servidor.", "helper.saveCommand": "Guardar comando", "helper.addCommand": "Adicionar comando", "helper.cancelEdit": "Cancelar edição", "helper.commandsUsed": "{used}/{limit} comandos usados", "helper.noCommands": "Ainda não há comandos. Adiciona o primeiro acima."
     },
     fr: {
-      "helper.moduleCore": "Noyau", "helper.moduleProtection": "Protection", "helper.moduleSupport": "Support", "helper.moduleEvents": "Événements", "helper.moduleCommunity": "Communauté", "helper.moduleAutomation": "Automatisation", "helper.moduleInsights": "Analyses", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Impossible d’enregistrer le modèle.", "helper.templateDeleteError": "Impossible de supprimer le modèle.", "helper.templatesEyebrow": "MODÈLES RÉELS DU SERVEUR", "helper.templatesTitle": "Enregistrer une configuration réutilisable", "helper.templatesPreviewHint": "Connectez le panneau à une API Helper pour créer des modèles sur un serveur réel.", "helper.templatesStoredHint": "Les modèles sont stockés uniquement pour ce serveur. Les secrets et jetons ne sont jamais exportés.", "helper.templateName": "Nom du modèle", "helper.templateNameHint": "Choisissez un nom clair que votre équipe reconnaîtra.", "helper.description": "Description", "helper.templateDescriptionHint": "Contexte facultatif pour le prochain administrateur.", "helper.defaultMessage": "Message par défaut", "helper.defaultMessageHint": "Contenu facultatif pour les modèles d’accueil, de départ et de salon guidé. Prend en charge {member} et {server}.", "helper.templateModules": "Modules du modèle", "helper.commandsLoadError": "Impossible de charger les commandes personnalisées.", "helper.commandSaveError": "Impossible d’enregistrer la commande personnalisée.", "helper.commandDeleteError": "Impossible de supprimer la commande personnalisée.", "helper.responsesEyebrow": "RÉPONSES DU SERVEUR", "helper.customCommandsTitle": "Commandes personnalisées", "helper.customCommandsIntro": "Créez des réponses simples pour votre serveur. Le préfixe et les limites sont configurés plus haut ; gérez ici le contenu publié par Helper.", "helper.availableVariables": "Variables disponibles", "helper.variablesHint": "{user}, {channel}, {server} et {args}. Les mentions globales sont neutralisées par Helper.", "helper.enableCommandsHint": "Activez cette fonctionnalité et enregistrez les paramètres ci-dessus pour gérer les commandes.", "helper.loadingCommands": "Chargement des commandes du serveur…", "helper.commandName": "Nom de la commande", "helper.newCommand": "Nouvelle commande", "helper.commandNameHint": "Utilisez uniquement des lettres, chiffres, tirets ou underscores. 32 caractères maximum.", "helper.response": "Réponse", "helper.responseHint": "Jusqu’à {n} caractères. Le préfixe configuré sera utilisé dans Discord.", "helper.responsePlaceholder": "Consultez #rules pour connaître les règles du serveur.", "helper.saveCommand": "Enregistrer la commande", "helper.addCommand": "Ajouter une commande", "helper.cancelEdit": "Annuler la modification", "helper.commandsUsed": "{used}/{limit} commandes utilisées", "helper.noCommands": "Aucune commande pour l’instant. Ajoutez la première ci-dessus."
+      "helper.moduleCore": "Noyau", "helper.moduleProtection": "Protection", "helper.moduleSupport": "Support", "helper.moduleEvents": "Événements", "helper.moduleCommunity": "Communauté", "helper.moduleAutomation": "Automatisation", "helper.moduleInsights": "Analyses", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Impossible d’enregistrer le modèle.", "helper.templateDeleteError": "Impossible de supprimer le modèle.", "helper.templatesEyebrow": "MODÈLES RÉELS DU SERVEUR", "helper.templatesTitle": "Enregistrer un modèle de message", "helper.templatesPreviewHint": "Connectez le panneau à une API Helper pour créer des modèles sur un serveur réel.", "helper.templatesStoredHint": "Les modèles sont stockés uniquement pour ce serveur.", "helper.templateName": "Nom du modèle", "helper.templateNameHint": "Choisissez un nom clair que votre équipe reconnaîtra.", "helper.description": "Description", "helper.templateDescriptionHint": "Contexte facultatif pour le prochain administrateur.", "helper.defaultMessage": "Message par défaut", "helper.defaultMessageHint": "Contenu facultatif pour les modèles d’accueil et de salon guidé. Prend en charge {member} et {server}.", "helper.commandsLoadError": "Impossible de charger les commandes personnalisées.", "helper.commandSaveError": "Impossible d’enregistrer la commande personnalisée.", "helper.commandDeleteError": "Impossible de supprimer la commande personnalisée.", "helper.responsesEyebrow": "RÉPONSES DU SERVEUR", "helper.customCommandsTitle": "Commandes personnalisées", "helper.customCommandsIntro": "Créez des réponses simples pour votre serveur. Le préfixe et les limites sont configurés plus haut ; gérez ici le contenu publié par Helper.", "helper.availableVariables": "Variables disponibles", "helper.variablesHint": "{user}, {channel}, {server} et {args}. Les mentions globales sont neutralisées par Helper.", "helper.enableCommandsHint": "Activez cette fonctionnalité et enregistrez les paramètres ci-dessus pour gérer les commandes.", "helper.loadingCommands": "Chargement des commandes du serveur…", "helper.commandName": "Nom de la commande", "helper.newCommand": "Nouvelle commande", "helper.commandNameHint": "Utilisez uniquement des lettres, chiffres, tirets ou underscores. 32 caractères maximum.", "helper.response": "Réponse", "helper.responseHint": "Jusqu’à {n} caractères. Le préfixe configuré sera utilisé dans Discord.", "helper.responsePlaceholder": "Consultez #rules pour connaître les règles du serveur.", "helper.saveCommand": "Enregistrer la commande", "helper.addCommand": "Ajouter une commande", "helper.cancelEdit": "Annuler la modification", "helper.commandsUsed": "{used}/{limit} commandes utilisées", "helper.noCommands": "Aucune commande pour l’instant. Ajoutez la première ci-dessus."
     },
     es: {
-      "helper.moduleCore": "Núcleo", "helper.moduleProtection": "Protección", "helper.moduleSupport": "Soporte", "helper.moduleEvents": "Eventos", "helper.moduleCommunity": "Comunidad", "helper.moduleAutomation": "Automatización", "helper.moduleInsights": "Análisis", "helper.moduleStudio": "Estudio", "helper.templateSaveError": "No se pudo guardar la plantilla.", "helper.templateDeleteError": "No se pudo eliminar la plantilla.", "helper.templatesEyebrow": "PLANTILLAS REALES DEL SERVIDOR", "helper.templatesTitle": "Guardar una configuración reutilizable", "helper.templatesPreviewHint": "Conecta el panel a una API de Helper para crear plantillas en un servidor real.", "helper.templatesStoredHint": "Las plantillas se guardan solo para este servidor. Los secretos y tokens nunca se exportan.", "helper.templateName": "Nombre de plantilla", "helper.templateNameHint": "Usa un nombre claro que tu equipo reconozca.", "helper.description": "Descripción", "helper.templateDescriptionHint": "Contexto opcional para el próximo administrador.", "helper.defaultMessage": "Mensaje predeterminado", "helper.defaultMessageHint": "Contenido opcional para plantillas de bienvenida, despedida y canales guiados. Admite {member} y {server}.", "helper.templateModules": "Módulos de plantilla", "helper.commandsLoadError": "No se pudieron cargar los comandos personalizados.", "helper.commandSaveError": "No se pudo guardar el comando personalizado.", "helper.commandDeleteError": "No se pudo eliminar el comando personalizado.", "helper.responsesEyebrow": "RESPUESTAS DEL SERVIDOR", "helper.customCommandsTitle": "Comandos personalizados", "helper.customCommandsIntro": "Crea respuestas sencillas para tu servidor. El prefijo y los límites se configuran arriba; aquí gestionas el contenido que publica Helper.", "helper.availableVariables": "Variables disponibles", "helper.variablesHint": "{user}, {channel}, {server} y {args}. Helper neutraliza las menciones globales.", "helper.enableCommandsHint": "Activa esta función y guarda los ajustes anteriores para gestionar comandos.", "helper.loadingCommands": "Cargando comandos del servidor…", "helper.commandName": "Nombre del comando", "helper.newCommand": "Nuevo comando", "helper.commandNameHint": "Usa solo letras, números, guiones o guiones bajos. Máximo 32 caracteres.", "helper.response": "Respuesta", "helper.responseHint": "Hasta {n} caracteres. El prefijo configurado se usará en Discord.", "helper.responsePlaceholder": "Consulta #rules para conocer las reglas del servidor.", "helper.saveCommand": "Guardar comando", "helper.addCommand": "Añadir comando", "helper.cancelEdit": "Cancelar edición", "helper.commandsUsed": "{used}/{limit} comandos usados", "helper.noCommands": "Aún no hay comandos. Añade el primero arriba."
+      "helper.moduleCore": "Núcleo", "helper.moduleProtection": "Protección", "helper.moduleSupport": "Soporte", "helper.moduleEvents": "Eventos", "helper.moduleCommunity": "Comunidad", "helper.moduleAutomation": "Automatización", "helper.moduleInsights": "Análisis", "helper.moduleStudio": "Estudio", "helper.templateSaveError": "No se pudo guardar la plantilla.", "helper.templateDeleteError": "No se pudo eliminar la plantilla.", "helper.templatesEyebrow": "PLANTILLAS REALES DEL SERVIDOR", "helper.templatesTitle": "Guardar una plantilla de mensaje", "helper.templatesPreviewHint": "Conecta el panel a una API de Helper para crear plantillas en un servidor real.", "helper.templatesStoredHint": "Las plantillas se guardan solo para este servidor.", "helper.templateName": "Nombre de plantilla", "helper.templateNameHint": "Usa un nombre claro que tu equipo reconozca.", "helper.description": "Descripción", "helper.templateDescriptionHint": "Contexto opcional para el próximo administrador.", "helper.defaultMessage": "Mensaje predeterminado", "helper.defaultMessageHint": "Contenido opcional para plantillas de bienvenida y canales guiados. Admite {member} y {server}.", "helper.commandsLoadError": "No se pudieron cargar los comandos personalizados.", "helper.commandSaveError": "No se pudo guardar el comando personalizado.", "helper.commandDeleteError": "No se pudo eliminar el comando personalizado.", "helper.responsesEyebrow": "RESPUESTAS DEL SERVIDOR", "helper.customCommandsTitle": "Comandos personalizados", "helper.customCommandsIntro": "Crea respuestas sencillas para tu servidor. El prefijo y los límites se configuran arriba; aquí gestionas el contenido que publica Helper.", "helper.availableVariables": "Variables disponibles", "helper.variablesHint": "{user}, {channel}, {server} y {args}. Helper neutraliza las menciones globales.", "helper.enableCommandsHint": "Activa esta función y guarda los ajustes anteriores para gestionar comandos.", "helper.loadingCommands": "Cargando comandos del servidor…", "helper.commandName": "Nombre del comando", "helper.newCommand": "Nuevo comando", "helper.commandNameHint": "Usa solo letras, números, guiones o guiones bajos. Máximo 32 caracteres.", "helper.response": "Respuesta", "helper.responseHint": "Hasta {n} caracteres. El prefijo configurado se usará en Discord.", "helper.responsePlaceholder": "Consulta #rules para conocer las reglas del servidor.", "helper.saveCommand": "Guardar comando", "helper.addCommand": "Añadir comando", "helper.cancelEdit": "Cancelar edición", "helper.commandsUsed": "{used}/{limit} comandos usados", "helper.noCommands": "Aún no hay comandos. Añade el primero arriba."
     },
     de: {
-      "helper.moduleCore": "Kern", "helper.moduleProtection": "Schutz", "helper.moduleSupport": "Support", "helper.moduleEvents": "Ereignisse", "helper.moduleCommunity": "Community", "helper.moduleAutomation": "Automatisierung", "helper.moduleInsights": "Einblicke", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Die Vorlage konnte nicht gespeichert werden.", "helper.templateDeleteError": "Die Vorlage konnte nicht gelöscht werden.", "helper.templatesEyebrow": "ECHTE SERVER-VORLAGEN", "helper.templatesTitle": "Eine wiederverwendbare Servereinrichtung speichern", "helper.templatesPreviewHint": "Verbinde das Panel mit einer Helper-API, um Vorlagen für einen echten Server zu erstellen.", "helper.templatesStoredHint": "Vorlagen werden nur für diesen Server gespeichert. Geheimnisse und Tokens werden nie exportiert.", "helper.templateName": "Vorlagenname", "helper.templateNameHint": "Verwende einen klaren Namen, den dein Team erkennt.", "helper.description": "Beschreibung", "helper.templateDescriptionHint": "Optionaler Kontext für den nächsten Administrator.", "helper.defaultMessage": "Standardnachricht", "helper.defaultMessageHint": "Optionaler Inhalt für Begrüßungs-, Abschieds- und geführte Kanalvorlagen. Unterstützt {member} und {server}.", "helper.templateModules": "Vorlagenmodule", "helper.commandsLoadError": "Benutzerdefinierte Befehle konnten nicht geladen werden.", "helper.commandSaveError": "Der benutzerdefinierte Befehl konnte nicht gespeichert werden.", "helper.commandDeleteError": "Der benutzerdefinierte Befehl konnte nicht gelöscht werden.", "helper.responsesEyebrow": "SERVER-ANTWORTEN", "helper.customCommandsTitle": "Benutzerdefinierte Befehle", "helper.customCommandsIntro": "Erstelle einfache Antworten für deinen Server. Präfix und Limits werden oben festgelegt; hier verwaltest du den vom Helper veröffentlichten Inhalt.", "helper.availableVariables": "Verfügbare Variablen", "helper.variablesHint": "{user}, {channel}, {server} und {args}. Globale Erwähnungen werden vom Helper neutralisiert.", "helper.enableCommandsHint": "Aktiviere diese Funktion und speichere die Einstellungen oben, um Befehle zu verwalten.", "helper.loadingCommands": "Serverbefehle werden geladen…", "helper.commandName": "Befehlsname", "helper.newCommand": "Neuer Befehl", "helper.commandNameHint": "Nur Buchstaben, Zahlen, Bindestriche oder Unterstriche. Maximal 32 Zeichen.", "helper.response": "Antwort", "helper.responseHint": "Bis zu {n} Zeichen. Das konfigurierte Präfix wird in Discord verwendet.", "helper.responsePlaceholder": "Sieh in #rules nach, um die Serverregeln zu lernen.", "helper.saveCommand": "Befehl speichern", "helper.addCommand": "Befehl hinzufügen", "helper.cancelEdit": "Bearbeitung abbrechen", "helper.commandsUsed": "{used}/{limit} Befehle verwendet", "helper.noCommands": "Noch keine Befehle. Füge oben den ersten hinzu."
+      "helper.moduleCore": "Kern", "helper.moduleProtection": "Schutz", "helper.moduleSupport": "Support", "helper.moduleEvents": "Ereignisse", "helper.moduleCommunity": "Community", "helper.moduleAutomation": "Automatisierung", "helper.moduleInsights": "Einblicke", "helper.moduleStudio": "Studio", "helper.templateSaveError": "Die Vorlage konnte nicht gespeichert werden.", "helper.templateDeleteError": "Die Vorlage konnte nicht gelöscht werden.", "helper.templatesEyebrow": "ECHTE SERVER-VORLAGEN", "helper.templatesTitle": "Eine Nachrichtenvorlage speichern", "helper.templatesPreviewHint": "Verbinde das Panel mit einer Helper-API, um Vorlagen für einen echten Server zu erstellen.", "helper.templatesStoredHint": "Vorlagen werden nur für diesen Server gespeichert.", "helper.templateName": "Vorlagenname", "helper.templateNameHint": "Verwende einen klaren Namen, den dein Team erkennt.", "helper.description": "Beschreibung", "helper.templateDescriptionHint": "Optionaler Kontext für den nächsten Administrator.", "helper.defaultMessage": "Standardnachricht", "helper.defaultMessageHint": "Optionaler Inhalt für Begrüßungs- und geführte Kanalvorlagen. Unterstützt {member} und {server}.", "helper.commandsLoadError": "Benutzerdefinierte Befehle konnten nicht geladen werden.", "helper.commandSaveError": "Der benutzerdefinierte Befehl konnte nicht gespeichert werden.", "helper.commandDeleteError": "Der benutzerdefinierte Befehl konnte nicht gelöscht werden.", "helper.responsesEyebrow": "SERVER-ANTWORTEN", "helper.customCommandsTitle": "Benutzerdefinierte Befehle", "helper.customCommandsIntro": "Erstelle einfache Antworten für deinen Server. Präfix und Limits werden oben festgelegt; hier verwaltest du den vom Helper veröffentlichten Inhalt.", "helper.availableVariables": "Verfügbare Variablen", "helper.variablesHint": "{user}, {channel}, {server} und {args}. Globale Erwähnungen werden vom Helper neutralisiert.", "helper.enableCommandsHint": "Aktiviere diese Funktion und speichere die Einstellungen oben, um Befehle zu verwalten.", "helper.loadingCommands": "Serverbefehle werden geladen…", "helper.commandName": "Befehlsname", "helper.newCommand": "Neuer Befehl", "helper.commandNameHint": "Nur Buchstaben, Zahlen, Bindestriche oder Unterstriche. Maximal 32 Zeichen.", "helper.response": "Antwort", "helper.responseHint": "Bis zu {n} Zeichen. Das konfigurierte Präfix wird in Discord verwendet.", "helper.responsePlaceholder": "Sieh in #rules nach, um die Serverregeln zu lernen.", "helper.saveCommand": "Befehl speichern", "helper.addCommand": "Befehl hinzufügen", "helper.cancelEdit": "Bearbeitung abbrechen", "helper.commandsUsed": "{used}/{limit} Befehle verwendet", "helper.noCommands": "Noch keine Befehle. Füge oben den ersten hinzu."
     },
     tr: {
-      "helper.moduleCore": "Çekirdek", "helper.moduleProtection": "Koruma", "helper.moduleSupport": "Destek", "helper.moduleEvents": "Etkinlikler", "helper.moduleCommunity": "Topluluk", "helper.moduleAutomation": "Otomasyon", "helper.moduleInsights": "İçgörüler", "helper.moduleStudio": "Stüdyo", "helper.templateSaveError": "Şablon kaydedilemedi.", "helper.templateDeleteError": "Şablon silinemedi.", "helper.templatesEyebrow": "GERÇEK SUNUCU ŞABLONLARI", "helper.templatesTitle": "Yeniden kullanılabilir sunucu ayarını kaydet", "helper.templatesPreviewHint": "Gerçek bir sunucuda şablon oluşturmak için paneli Helper API'ye bağlayın.", "helper.templatesStoredHint": "Şablonlar yalnızca bu sunucu için saklanır. Gizli bilgiler ve belirteçler dışa aktarılmaz.", "helper.templateName": "Şablon adı", "helper.templateNameHint": "Ekibinizin tanıyacağı net bir ad kullanın.", "helper.description": "Açıklama", "helper.templateDescriptionHint": "Sonraki yönetici için isteğe bağlı bağlam.", "helper.defaultMessage": "Varsayılan mesaj", "helper.defaultMessageHint": "Karşılama, ayrılma ve yönlendirmeli kanal şablonlarında kullanılan isteğe bağlı içerik. {member} ve {server} desteklenir.", "helper.templateModules": "Şablon modülleri", "helper.commandsLoadError": "Özel komutlar yüklenemedi.", "helper.commandSaveError": "Özel komut kaydedilemedi.", "helper.commandDeleteError": "Özel komut silinemedi.", "helper.responsesEyebrow": "SUNUCU YANITLARI", "helper.customCommandsTitle": "Özel komutlar", "helper.customCommandsIntro": "Sunucunuz için basit yanıtlar oluşturun. Önek ve sınırlar yukarıda yapılandırılır; Helper'ın yayınladığı içeriği burada yönetin.", "helper.availableVariables": "Kullanılabilir değişkenler", "helper.variablesHint": "{user}, {channel}, {server} ve {args}. Genel etiketler Helper tarafından etkisizleştirilir.", "helper.enableCommandsHint": "Komutları yönetmek için bu özelliği etkinleştirip yukarıdaki ayarları kaydedin.", "helper.loadingCommands": "Sunucu komutları yükleniyor…", "helper.commandName": "Komut adı", "helper.newCommand": "Yeni komut", "helper.commandNameHint": "Yalnızca harf, sayı, kısa çizgi veya alt çizgi kullanın. En fazla 32 karakter.", "helper.response": "Yanıt", "helper.responseHint": "En fazla {n} karakter. Yapılandırılan önek Discord'da kullanılır.", "helper.responsePlaceholder": "Sunucu kurallarını öğrenmek için #rules kanalına bakın.", "helper.saveCommand": "Komutu kaydet", "helper.addCommand": "Komut ekle", "helper.cancelEdit": "Düzenlemeyi iptal et", "helper.commandsUsed": "{used}/{limit} komut kullanıldı", "helper.noCommands": "Henüz komut yok. İlkini yukarıdan ekleyin."
+      "helper.moduleCore": "Çekirdek", "helper.moduleProtection": "Koruma", "helper.moduleSupport": "Destek", "helper.moduleEvents": "Etkinlikler", "helper.moduleCommunity": "Topluluk", "helper.moduleAutomation": "Otomasyon", "helper.moduleInsights": "İçgörüler", "helper.moduleStudio": "Stüdyo", "helper.templateSaveError": "Şablon kaydedilemedi.", "helper.templateDeleteError": "Şablon silinemedi.", "helper.templatesEyebrow": "GERÇEK SUNUCU ŞABLONLARI", "helper.templatesTitle": "Mesaj şablonu kaydet", "helper.templatesPreviewHint": "Gerçek bir sunucuda şablon oluşturmak için paneli Helper API'ye bağlayın.", "helper.templatesStoredHint": "Şablonlar yalnızca bu sunucu için saklanır.", "helper.templateName": "Şablon adı", "helper.templateNameHint": "Ekibinizin tanıyacağı net bir ad kullanın.", "helper.description": "Açıklama", "helper.templateDescriptionHint": "Sonraki yönetici için isteğe bağlı bağlam.", "helper.defaultMessage": "Varsayılan mesaj", "helper.defaultMessageHint": "Karşılama ve yönlendirmeli kanal şablonlarında kullanılan isteğe bağlı içerik. {member} ve {server} desteklenir.", "helper.commandsLoadError": "Özel komutlar yüklenemedi.", "helper.commandSaveError": "Özel komut kaydedilemedi.", "helper.commandDeleteError": "Özel komut silinemedi.", "helper.responsesEyebrow": "SUNUCU YANITLARI", "helper.customCommandsTitle": "Özel komutlar", "helper.customCommandsIntro": "Sunucunuz için basit yanıtlar oluşturun. Önek ve sınırlar yukarıda yapılandırılır; Helper'ın yayınladığı içeriği burada yönetin.", "helper.availableVariables": "Kullanılabilir değişkenler", "helper.variablesHint": "{user}, {channel}, {server} ve {args}. Genel etiketler Helper tarafından etkisizleştirilir.", "helper.enableCommandsHint": "Komutları yönetmek için bu özelliği etkinleştirip yukarıdaki ayarları kaydedin.", "helper.loadingCommands": "Sunucu komutları yükleniyor…", "helper.commandName": "Komut adı", "helper.newCommand": "Yeni komut", "helper.commandNameHint": "Yalnızca harf, sayı, kısa çizgi veya alt çizgi kullanın. En fazla 32 karakter.", "helper.response": "Yanıt", "helper.responseHint": "En fazla {n} karakter. Yapılandırılan önek Discord'da kullanılır.", "helper.responsePlaceholder": "Sunucu kurallarını öğrenmek için #rules kanalına bakın.", "helper.saveCommand": "Komutu kaydet", "helper.addCommand": "Komut ekle", "helper.cancelEdit": "Düzenlemeyi iptal et", "helper.commandsUsed": "{used}/{limit} komut kullanıldı", "helper.noCommands": "Henüz komut yok. İlkini yukarıdan ekleyin."
     },
     ar: {
-      "helper.moduleCore": "الأساسي", "helper.moduleProtection": "الحماية", "helper.moduleSupport": "الدعم", "helper.moduleEvents": "الأحداث", "helper.moduleCommunity": "المجتمع", "helper.moduleAutomation": "الأتمتة", "helper.moduleInsights": "الرؤى", "helper.moduleStudio": "الاستوديو", "helper.templateSaveError": "تعذر حفظ القالب.", "helper.templateDeleteError": "تعذر حذف القالب.", "helper.templatesEyebrow": "قوالب الخادم الحقيقية", "helper.templatesTitle": "حفظ إعداد خادم قابل لإعادة الاستخدام", "helper.templatesPreviewHint": "اربط اللوحة بواجهة Helper API لإنشاء قوالب لخادم حقيقي.", "helper.templatesStoredHint": "تُحفظ القوالب لهذا الخادم فقط. لا يتم تصدير الأسرار والرموز مطلقًا.", "helper.templateName": "اسم القالب", "helper.templateNameHint": "استخدم اسمًا واضحًا سيتعرف عليه فريقك.", "helper.description": "الوصف", "helper.templateDescriptionHint": "سياق اختياري للمسؤول التالي.", "helper.defaultMessage": "الرسالة الافتراضية", "helper.defaultMessageHint": "محتوى اختياري لقوالب الترحيب والمغادرة والقنوات الموجّهة. يدعم {member} و{server}.", "helper.templateModules": "وحدات القالب", "helper.commandsLoadError": "تعذر تحميل الأوامر المخصصة.", "helper.commandSaveError": "تعذر حفظ الأمر المخصص.", "helper.commandDeleteError": "تعذر حذف الأمر المخصص.", "helper.responsesEyebrow": "استجابات الخادم", "helper.customCommandsTitle": "أوامر مخصصة", "helper.customCommandsIntro": "أنشئ استجابات بسيطة لخادمك. تُضبط البادئة والحدود أعلاه؛ أدِر هنا المحتوى الذي ينشره Helper فعليًا.", "helper.availableVariables": "المتغيرات المتاحة", "helper.variablesHint": "{user} و{channel} و{server} و{args}. يعطّل Helper الإشارات العامة.", "helper.enableCommandsHint": "فعّل هذه الميزة واحفظ الإعدادات أعلاه لإدارة الأوامر.", "helper.loadingCommands": "جارٍ تحميل أوامر الخادم…", "helper.commandName": "اسم الأمر", "helper.newCommand": "أمر جديد", "helper.commandNameHint": "استخدم الأحرف والأرقام والشرطات والشرطات السفلية فقط. 32 حرفًا كحد أقصى.", "helper.response": "الاستجابة", "helper.responseHint": "حتى {n} حرفًا. ستُستخدم البادئة المعدة في Discord.", "helper.responsePlaceholder": "اطّلع على #rules لمعرفة قواعد الخادم.", "helper.saveCommand": "حفظ الأمر", "helper.addCommand": "إضافة أمر", "helper.cancelEdit": "إلغاء التعديل", "helper.commandsUsed": "تم استخدام {used}/{limit} من الأوامر", "helper.noCommands": "لا توجد أوامر بعد. أضف الأول أعلاه."
+      "helper.moduleCore": "الأساسي", "helper.moduleProtection": "الحماية", "helper.moduleSupport": "الدعم", "helper.moduleEvents": "الأحداث", "helper.moduleCommunity": "المجتمع", "helper.moduleAutomation": "الأتمتة", "helper.moduleInsights": "الرؤى", "helper.moduleStudio": "الاستوديو", "helper.templateSaveError": "تعذر حفظ القالب.", "helper.templateDeleteError": "تعذر حذف القالب.", "helper.templatesEyebrow": "قوالب الخادم الحقيقية", "helper.templatesTitle": "حفظ قالب رسالة", "helper.templatesPreviewHint": "اربط اللوحة بواجهة Helper API لإنشاء قوالب لخادم حقيقي.", "helper.templatesStoredHint": "تُحفظ القوالب لهذا الخادم فقط.", "helper.templateName": "اسم القالب", "helper.templateNameHint": "استخدم اسمًا واضحًا سيتعرف عليه فريقك.", "helper.description": "الوصف", "helper.templateDescriptionHint": "سياق اختياري للمسؤول التالي.", "helper.defaultMessage": "الرسالة الافتراضية", "helper.defaultMessageHint": "محتوى اختياري لقوالب الترحيب والقنوات الموجّهة. يدعم {member} و{server}.", "helper.commandsLoadError": "تعذر تحميل الأوامر المخصصة.", "helper.commandSaveError": "تعذر حفظ الأمر المخصص.", "helper.commandDeleteError": "تعذر حذف الأمر المخصص.", "helper.responsesEyebrow": "استجابات الخادم", "helper.customCommandsTitle": "أوامر مخصصة", "helper.customCommandsIntro": "أنشئ استجابات بسيطة لخادمك. تُضبط البادئة والحدود أعلاه؛ أدِر هنا المحتوى الذي ينشره Helper فعليًا.", "helper.availableVariables": "المتغيرات المتاحة", "helper.variablesHint": "{user} و{channel} و{server} و{args}. يعطّل Helper الإشارات العامة.", "helper.enableCommandsHint": "فعّل هذه الميزة واحفظ الإعدادات أعلاه لإدارة الأوامر.", "helper.loadingCommands": "جارٍ تحميل أوامر الخادم…", "helper.commandName": "اسم الأمر", "helper.newCommand": "أمر جديد", "helper.commandNameHint": "استخدم الأحرف والأرقام والشرطات والشرطات السفلية فقط. 32 حرفًا كحد أقصى.", "helper.response": "الاستجابة", "helper.responseHint": "حتى {n} حرفًا. ستُستخدم البادئة المعدة في Discord.", "helper.responsePlaceholder": "اطّلع على #rules لمعرفة قواعد الخادم.", "helper.saveCommand": "حفظ الأمر", "helper.addCommand": "إضافة أمر", "helper.cancelEdit": "إلغاء التعديل", "helper.commandsUsed": "تم استخدام {used}/{limit} من الأوامر", "helper.noCommands": "لا توجد أوامر بعد. أضف الأول أعلاه."
     },
     zh: {
-      "helper.moduleCore": "核心", "helper.moduleProtection": "防護", "helper.moduleSupport": "支援", "helper.moduleEvents": "事件", "helper.moduleCommunity": "社群", "helper.moduleAutomation": "自動化", "helper.moduleInsights": "洞察", "helper.moduleStudio": "工作室", "helper.templateSaveError": "無法儲存範本。", "helper.templateDeleteError": "無法刪除範本。", "helper.templatesEyebrow": "真實伺服器範本", "helper.templatesTitle": "儲存可重複使用的伺服器設定", "helper.templatesPreviewHint": "將面板連接到 Helper API，以便在真實伺服器建立範本。", "helper.templatesStoredHint": "範本只會儲存在此伺服器。絕不會匯出秘密與權杖。", "helper.templateName": "範本名稱", "helper.templateNameHint": "使用團隊能辨識的清楚名稱。", "helper.description": "描述", "helper.templateDescriptionHint": "給下一位管理員的選用背景資訊。", "helper.defaultMessage": "預設訊息", "helper.defaultMessageHint": "歡迎、離開與引導頻道範本的選用內容。支援 {member} 和 {server}。", "helper.templateModules": "範本模組", "helper.commandsLoadError": "無法載入自訂指令。", "helper.commandSaveError": "無法儲存自訂指令。", "helper.commandDeleteError": "無法刪除自訂指令。", "helper.responsesEyebrow": "伺服器回應", "helper.customCommandsTitle": "自訂指令", "helper.customCommandsIntro": "為伺服器建立簡單回應。前綴與限制已在上方設定；你可以在此管理 Helper 實際發佈的內容。", "helper.availableVariables": "可用變數", "helper.variablesHint": "{user}、{channel}、{server} 和 {args}。Helper 會中和全域提及。", "helper.enableCommandsHint": "啟用此功能並儲存上方設定，以管理指令。", "helper.loadingCommands": "正在載入此伺服器的指令…", "helper.commandName": "指令名稱", "helper.newCommand": "新指令", "helper.commandNameHint": "只能使用字母、數字、連字號或底線，最多 32 個字元。", "helper.response": "回應", "helper.responseHint": "最多 {n} 個字元。Discord 會使用已設定的前綴。", "helper.responsePlaceholder": "查看 #rules 以了解伺服器規則。", "helper.saveCommand": "儲存指令", "helper.addCommand": "新增指令", "helper.cancelEdit": "取消編輯", "helper.commandsUsed": "已使用 {used}/{limit} 個指令", "helper.noCommands": "尚無指令。請在上方新增第一個。"
+      "helper.moduleCore": "核心", "helper.moduleProtection": "防護", "helper.moduleSupport": "支援", "helper.moduleEvents": "事件", "helper.moduleCommunity": "社群", "helper.moduleAutomation": "自動化", "helper.moduleInsights": "洞察", "helper.moduleStudio": "工作室", "helper.templateSaveError": "無法儲存範本。", "helper.templateDeleteError": "無法刪除範本。", "helper.templatesEyebrow": "真實伺服器範本", "helper.templatesTitle": "儲存訊息範本", "helper.templatesPreviewHint": "將面板連接到 Helper API，以便在真實伺服器建立範本。", "helper.templatesStoredHint": "範本只會儲存在此伺服器。", "helper.templateName": "範本名稱", "helper.templateNameHint": "使用團隊能辨識的清楚名稱。", "helper.description": "描述", "helper.templateDescriptionHint": "給下一位管理員的選用背景資訊。", "helper.defaultMessage": "預設訊息", "helper.defaultMessageHint": "歡迎與引導頻道範本的選用內容。支援 {member} 和 {server}。", "helper.commandsLoadError": "無法載入自訂指令。", "helper.commandSaveError": "無法儲存自訂指令。", "helper.commandDeleteError": "無法刪除自訂指令。", "helper.responsesEyebrow": "伺服器回應", "helper.customCommandsTitle": "自訂指令", "helper.customCommandsIntro": "為伺服器建立簡單回應。前綴與限制已在上方設定；你可以在此管理 Helper 實際發佈的內容。", "helper.availableVariables": "可用變數", "helper.variablesHint": "{user}、{channel}、{server} 和 {args}。Helper 會中和全域提及。", "helper.enableCommandsHint": "啟用此功能並儲存上方設定，以管理指令。", "helper.loadingCommands": "正在載入此伺服器的指令…", "helper.commandName": "指令名稱", "helper.newCommand": "新指令", "helper.commandNameHint": "只能使用字母、數字、連字號或底線，最多 32 個字元。", "helper.response": "回應", "helper.responseHint": "最多 {n} 個字元。Discord 會使用已設定的前綴。", "helper.responsePlaceholder": "查看 #rules 以了解伺服器規則。", "helper.saveCommand": "儲存指令", "helper.addCommand": "新增指令", "helper.cancelEdit": "取消編輯", "helper.commandsUsed": "已使用 {used}/{limit} 個指令", "helper.noCommands": "尚無指令。請在上方新增第一個。"
     },
     ru: {
-      "helper.moduleCore": "Основное", "helper.moduleProtection": "Защита", "helper.moduleSupport": "Поддержка", "helper.moduleEvents": "События", "helper.moduleCommunity": "Сообщество", "helper.moduleAutomation": "Автоматизация", "helper.moduleInsights": "Аналитика", "helper.moduleStudio": "Студия", "helper.templateSaveError": "Не удалось сохранить шаблон.", "helper.templateDeleteError": "Не удалось удалить шаблон.", "helper.templatesEyebrow": "НАСТОЯЩИЕ ШАБЛОНЫ СЕРВЕРА", "helper.templatesTitle": "Сохранить повторно используемую настройку сервера", "helper.templatesPreviewHint": "Подключите панель к Helper API, чтобы создавать шаблоны для реального сервера.", "helper.templatesStoredHint": "Шаблоны хранятся только для этого сервера. Секреты и токены никогда не экспортируются.", "helper.templateName": "Название шаблона", "helper.templateNameHint": "Используйте понятное название для команды.", "helper.description": "Описание", "helper.templateDescriptionHint": "Необязательный контекст для следующего администратора.", "helper.defaultMessage": "Сообщение по умолчанию", "helper.defaultMessageHint": "Необязательный текст для шаблонов приветствия, прощания и направляемых каналов. Поддерживаются {member} и {server}.", "helper.templateModules": "Модули шаблона", "helper.commandsLoadError": "Не удалось загрузить пользовательские команды.", "helper.commandSaveError": "Не удалось сохранить пользовательскую команду.", "helper.commandDeleteError": "Не удалось удалить пользовательскую команду.", "helper.responsesEyebrow": "ОТВЕТЫ СЕРВЕРА", "helper.customCommandsTitle": "Пользовательские команды", "helper.customCommandsIntro": "Создавайте простые ответы для сервера. Префикс и лимиты задаются выше; здесь управляется содержимое, которое публикует Helper.", "helper.availableVariables": "Доступные переменные", "helper.variablesHint": "{user}, {channel}, {server} и {args}. Helper нейтрализует глобальные упоминания.", "helper.enableCommandsHint": "Включите функцию и сохраните настройки выше, чтобы управлять командами.", "helper.loadingCommands": "Загрузка команд сервера…", "helper.commandName": "Название команды", "helper.newCommand": "Новая команда", "helper.commandNameHint": "Используйте только буквы, цифры, дефисы и подчёркивания. Не более 32 символов.", "helper.response": "Ответ", "helper.responseHint": "До {n} символов. В Discord будет использоваться заданный префикс.", "helper.responsePlaceholder": "Откройте #rules, чтобы узнать правила сервера.", "helper.saveCommand": "Сохранить команду", "helper.addCommand": "Добавить команду", "helper.cancelEdit": "Отменить изменение", "helper.commandsUsed": "Использовано команд: {used}/{limit}", "helper.noCommands": "Команд пока нет. Добавьте первую выше."
+      "helper.moduleCore": "Основное", "helper.moduleProtection": "Защита", "helper.moduleSupport": "Поддержка", "helper.moduleEvents": "События", "helper.moduleCommunity": "Сообщество", "helper.moduleAutomation": "Автоматизация", "helper.moduleInsights": "Аналитика", "helper.moduleStudio": "Студия", "helper.templateSaveError": "Не удалось сохранить шаблон.", "helper.templateDeleteError": "Не удалось удалить шаблон.", "helper.templatesEyebrow": "НАСТОЯЩИЕ ШАБЛОНЫ СЕРВЕРА", "helper.templatesTitle": "Сохранить шаблон сообщения", "helper.templatesPreviewHint": "Подключите панель к Helper API, чтобы создавать шаблоны для реального сервера.", "helper.templatesStoredHint": "Шаблоны хранятся только для этого сервера.", "helper.templateName": "Название шаблона", "helper.templateNameHint": "Используйте понятное название для команды.", "helper.description": "Описание", "helper.templateDescriptionHint": "Необязательный контекст для следующего администратора.", "helper.defaultMessage": "Сообщение по умолчанию", "helper.defaultMessageHint": "Необязательный текст для шаблонов приветствия и направляемых каналов. Поддерживаются {member} и {server}.", "helper.commandsLoadError": "Не удалось загрузить пользовательские команды.", "helper.commandSaveError": "Не удалось сохранить пользовательскую команду.", "helper.commandDeleteError": "Не удалось удалить пользовательскую команду.", "helper.responsesEyebrow": "ОТВЕТЫ СЕРВЕРА", "helper.customCommandsTitle": "Пользовательские команды", "helper.customCommandsIntro": "Создавайте простые ответы для сервера. Префикс и лимиты задаются выше; здесь управляется содержимое, которое публикует Helper.", "helper.availableVariables": "Доступные переменные", "helper.variablesHint": "{user}, {channel}, {server} и {args}. Helper нейтрализует глобальные упоминания.", "helper.enableCommandsHint": "Включите функцию и сохраните настройки выше, чтобы управлять командами.", "helper.loadingCommands": "Загрузка команд сервера…", "helper.commandName": "Название команды", "helper.newCommand": "Новая команда", "helper.commandNameHint": "Используйте только буквы, цифры, дефисы и подчёркивания. Не более 32 символов.", "helper.response": "Ответ", "helper.responseHint": "До {n} символов. В Discord будет использоваться заданный префикс.", "helper.responsePlaceholder": "Откройте #rules, чтобы узнать правила сервера.", "helper.saveCommand": "Сохранить команду", "helper.addCommand": "Добавить команду", "helper.cancelEdit": "Отменить изменение", "helper.commandsUsed": "Использовано команд: {used}/{limit}", "helper.noCommands": "Команд пока нет. Добавьте первую выше."
     },
     ko: {
-      "helper.moduleCore": "핵심", "helper.moduleProtection": "보호", "helper.moduleSupport": "지원", "helper.moduleEvents": "이벤트", "helper.moduleCommunity": "커뮤니티", "helper.moduleAutomation": "자동화", "helper.moduleInsights": "인사이트", "helper.moduleStudio": "스튜디오", "helper.templateSaveError": "템플릿을 저장하지 못했습니다.", "helper.templateDeleteError": "템플릿을 삭제하지 못했습니다.", "helper.templatesEyebrow": "실제 서버 템플릿", "helper.templatesTitle": "재사용 가능한 서버 설정 저장", "helper.templatesPreviewHint": "실제 길드의 템플릿을 만들려면 패널을 Helper API에 연결하세요.", "helper.templatesStoredHint": "템플릿은 이 서버에만 저장됩니다. 비밀 정보와 토큰은 내보내지 않습니다.", "helper.templateName": "템플릿 이름", "helper.templateNameHint": "팀이 알아볼 수 있는 명확한 이름을 사용하세요.", "helper.description": "설명", "helper.templateDescriptionHint": "다음 관리자에게 전달할 선택적 설명입니다.", "helper.defaultMessage": "기본 메시지", "helper.defaultMessageHint": "환영, 작별 및 안내 채널 템플릿에 사용할 선택적 콘텐츠입니다. {member} 및 {server}를 지원합니다.", "helper.templateModules": "템플릿 모듈", "helper.commandsLoadError": "사용자 지정 명령을 불러오지 못했습니다.", "helper.commandSaveError": "사용자 지정 명령을 저장하지 못했습니다.", "helper.commandDeleteError": "사용자 지정 명령을 삭제하지 못했습니다.", "helper.responsesEyebrow": "서버 응답", "helper.customCommandsTitle": "사용자 지정 명령", "helper.customCommandsIntro": "서버에 간단한 응답을 만드세요. 접두사와 제한은 위에서 설정하며, 여기에서 Helper가 게시할 콘텐츠를 관리합니다.", "helper.availableVariables": "사용 가능한 변수", "helper.variablesHint": "{user}, {channel}, {server} 및 {args}입니다. Helper가 전체 멘션을 중화합니다.", "helper.enableCommandsHint": "명령을 관리하려면 이 기능을 켜고 위 설정을 저장하세요.", "helper.loadingCommands": "이 서버의 명령을 불러오는 중…", "helper.commandName": "명령 이름", "helper.newCommand": "새 명령", "helper.commandNameHint": "문자, 숫자, 하이픈 또는 밑줄만 사용하세요. 최대 32자입니다.", "helper.response": "응답", "helper.responseHint": "최대 {n}자입니다. 설정된 접두사가 Discord에서 사용됩니다.", "helper.responsePlaceholder": "서버 규칙을 알아보려면 #rules를 확인하세요.", "helper.saveCommand": "명령 저장", "helper.addCommand": "명령 추가", "helper.cancelEdit": "편집 취소", "helper.commandsUsed": "{used}/{limit}개 명령 사용", "helper.noCommands": "아직 명령이 없습니다. 위에서 첫 명령을 추가하세요."
+      "helper.moduleCore": "핵심", "helper.moduleProtection": "보호", "helper.moduleSupport": "지원", "helper.moduleEvents": "이벤트", "helper.moduleCommunity": "커뮤니티", "helper.moduleAutomation": "자동화", "helper.moduleInsights": "인사이트", "helper.moduleStudio": "스튜디오", "helper.templateSaveError": "템플릿을 저장하지 못했습니다.", "helper.templateDeleteError": "템플릿을 삭제하지 못했습니다.", "helper.templatesEyebrow": "실제 서버 템플릿", "helper.templatesTitle": "메시지 템플릿 저장", "helper.templatesPreviewHint": "실제 길드의 템플릿을 만들려면 패널을 Helper API에 연결하세요.", "helper.templatesStoredHint": "템플릿은 이 서버에만 저장됩니다.", "helper.templateName": "템플릿 이름", "helper.templateNameHint": "팀이 알아볼 수 있는 명확한 이름을 사용하세요.", "helper.description": "설명", "helper.templateDescriptionHint": "다음 관리자에게 전달할 선택적 설명입니다.", "helper.defaultMessage": "기본 메시지", "helper.defaultMessageHint": "환영 및 안내 채널 템플릿에 사용할 선택적 콘텐츠입니다. {member} 및 {server}를 지원합니다.", "helper.commandsLoadError": "사용자 지정 명령을 불러오지 못했습니다.", "helper.commandSaveError": "사용자 지정 명령을 저장하지 못했습니다.", "helper.commandDeleteError": "사용자 지정 명령을 삭제하지 못했습니다.", "helper.responsesEyebrow": "서버 응답", "helper.customCommandsTitle": "사용자 지정 명령", "helper.customCommandsIntro": "서버에 간단한 응답을 만드세요. 접두사와 제한은 위에서 설정하며, 여기에서 Helper가 게시할 콘텐츠를 관리합니다.", "helper.availableVariables": "사용 가능한 변수", "helper.variablesHint": "{user}, {channel}, {server} 및 {args}입니다. Helper가 전체 멘션을 중화합니다.", "helper.enableCommandsHint": "명령을 관리하려면 이 기능을 켜고 위 설정을 저장하세요.", "helper.loadingCommands": "이 서버의 명령을 불러오는 중…", "helper.commandName": "명령 이름", "helper.newCommand": "새 명령", "helper.commandNameHint": "문자, 숫자, 하이픈 또는 밑줄만 사용하세요. 최대 32자입니다.", "helper.response": "응답", "helper.responseHint": "최대 {n}자입니다. 설정된 접두사가 Discord에서 사용됩니다.", "helper.responsePlaceholder": "서버 규칙을 알아보려면 #rules를 확인하세요.", "helper.saveCommand": "명령 저장", "helper.addCommand": "명령 추가", "helper.cancelEdit": "편집 취소", "helper.commandsUsed": "{used}/{limit}개 명령 사용", "helper.noCommands": "아직 명령이 없습니다. 위에서 첫 명령을 추가하세요."
     }
   };
   Object.keys(managerCoreAdditions).forEach(function (locale) {
@@ -813,34 +813,34 @@
   });
   var managerDataAdditions = {
     en: {
-      "helper.leaderboardLoadError": "Could not load the leaderboard.", "helper.xpCommunityEyebrow": "XP COMMUNITY", "helper.leaderboardTitle": "Leaderboard preview", "helper.leaderboardIntro": "Preview the same opt-out-aware ranking that the Helper publishes with /leaderboard.", "helper.public": "Public", "helper.private": "Private", "helper.enableLeaderboardHint": "Enable the XP leaderboard and save the settings to publish it in Discord.", "helper.loadingLeaderboard": "Loading the latest XP ranking…", "helper.noXpData": "No eligible XP data yet. Members can opt out with /leaderboard-privacy.", "helper.included": "Included", "helper.hidden": "Hidden", "helper.remindersLoadError": "Could not load reminders.", "helper.reminderCancelError": "Could not cancel the reminder.", "helper.reminderRetryError": "Could not retry the reminder.", "helper.scheduledActionsEyebrow": "SCHEDULED ACTIONS", "helper.pendingReminders": "Pending reminders", "helper.remindersIntro": "See reminders created with /remind and cancel them before they are sent.", "helper.scheduledCount": "{n} scheduled", "helper.failedCount": "{n} failed", "helper.enableRemindersHint": "Enable reminders and save the policy before scheduling new messages.", "helper.loadingReminders": "Loading scheduled reminders…", "helper.noReminders": "No pending reminders. Members can create one with /remind in Discord.", "helper.reminder": "Reminder", "helper.repeats": "repeats {value}", "helper.leftCount": "{n} left", "helper.failedRetryRequired": "Failed — retry required", "helper.attemptCount": "{n} attempt(s)", "helper.retrying": "Retrying…", "helper.retryNow": "Retry now", "helper.cancelling": "Cancelling…", "helper.reminderStatus.pending": "Pending", "helper.reminderStatus.sent": "Sent", "helper.reminderStatus.cancelled": "Cancelled", "helper.reminderStatus.failed": "Failed", "helper.reminderStatus.dead": "Failed", "helper.workflowsLoadError": "Could not load workflows.", "helper.replyTooLong": "Reply must be {n} characters or fewer.", "helper.reactionInvalid": "Reactions use one Unicode emoji or a short safe token (maximum 16 characters).", "helper.workflowCreateError": "Could not create the workflow.", "helper.workflowUpdateError": "Could not update the workflow.", "helper.workflowDeleteError": "Could not delete the workflow.", "helper.realAutomationsEyebrow": "REAL AUTOMATIONS", "helper.workflowBuilder": "Workflow builder", "helper.workflowIntro": "Create safe message rules: when text contains a condition, the Helper replies or adds a reaction.", "helper.enableAutomationsHint": "Enable this feature and save the settings above to manage automations.", "helper.loadingAutomations": "Loading automations for this server…", "helper.workflowName": "Name", "helper.workflowNameHint": "A short name to find the rule.", "helper.whenMessageContains": "When the message contains", "helper.conditionHint": "Plain text, no executable code.", "helper.workflowAction": "Action", "helper.actionHint": "Actions are limited to prevent loops and spam.", "helper.replyToMessage": "Reply to the message", "helper.addReaction": "Add reaction", "helper.workflowResponse": "Response", "helper.emojiReaction": "Emoji/reaction", "helper.replyLengthHint": "Up to {n} characters.", "helper.emojiHint": "Unicode emoji, up to 16 characters; custom emojis remain blocked for security.", "helper.addAutomation": "Add automation", "helper.automationsUsed": "{used}/{limit} automations used", "helper.noAutomations": "No automations yet. Add the first one above.", "helper.whenContains": "when contains “{condition}”", "helper.anyText": "any text", "helper.reactsWith": "reacts with {value}", "helper.repliesWith": "replies: {value}", "helper.disableAction": "Disable", "helper.enableAction": "Enable", "helper.rolePanelsLoadError": "Could not load role panels.", "helper.rolePanelDeleteError": "Could not delete the role panel.", "helper.rolePanelRepairError": "Could not repair the role panel.", "helper.realDiscordPanels": "REAL DISCORD PANELS", "helper.rolePanelManager": "Role panel manager", "helper.rolePanelIntro": "Saving the configuration publishes a real panel. Here you can confirm where it is, repair a deleted message, or remove it without deleting roles.", "helper.loadingPanels": "Loading panels for this server…", "helper.noRolePanel": "No panel has been published yet. Choose a channel and roles above, then save.", "helper.rolePanelFallback": "Role panel", "helper.unknownChannel": "unknown channel", "helper.noRoles": "no roles", "helper.oneChoice": "one choice", "helper.multipleChoices": "multiple choices"
+      "helper.leaderboardLoadError": "Could not load the leaderboard.", "helper.xpCommunityEyebrow": "XP COMMUNITY", "helper.leaderboardTitle": "Leaderboard preview", "helper.leaderboardIntro": "Preview of the ranking that the Helper publishes with /leaderboard. It only lists members who chose to appear.", "helper.public": "Public", "helper.private": "Private", "helper.enableLeaderboardHint": "Enable the XP leaderboard and save the settings to publish it in Discord.", "helper.loadingLeaderboard": "Loading the latest XP ranking…", "helper.noXpData": "No members to show yet. Members appear only after they use /leaderboard-privacy show: True.", "helper.included": "Included", "helper.hidden": "Hidden", "helper.remindersLoadError": "Could not load reminders.", "helper.reminderCancelError": "Could not cancel the reminder.", "helper.reminderRetryError": "Could not retry the reminder.", "helper.scheduledActionsEyebrow": "SCHEDULED ACTIONS", "helper.pendingReminders": "Pending reminders", "helper.remindersIntro": "See reminders created with /remind and cancel them before they are sent.", "helper.scheduledCount": "{n} scheduled", "helper.failedCount": "{n} failed", "helper.enableRemindersHint": "Enable reminders and save the policy before scheduling new messages.", "helper.loadingReminders": "Loading scheduled reminders…", "helper.noReminders": "No pending reminders. Members can create one with /remind in Discord.", "helper.reminder": "Reminder", "helper.repeats": "repeats {value}", "helper.leftCount": "{n} left", "helper.failedRetryRequired": "Failed — retry required", "helper.attemptCount": "{n} attempt(s)", "helper.retrying": "Retrying…", "helper.retryNow": "Retry now", "helper.cancelling": "Cancelling…", "helper.reminderStatus.pending": "Pending", "helper.reminderStatus.sent": "Sent", "helper.reminderStatus.cancelled": "Cancelled", "helper.reminderStatus.failed": "Failed", "helper.reminderStatus.dead": "Failed", "helper.workflowsLoadError": "Could not load workflows.", "helper.replyTooLong": "Reply must be {n} characters or fewer.", "helper.reactionInvalid": "Reactions use one Unicode emoji or a short safe token (maximum 16 characters).", "helper.workflowCreateError": "Could not create the workflow.", "helper.workflowUpdateError": "Could not update the workflow.", "helper.workflowDeleteError": "Could not delete the workflow.", "helper.realAutomationsEyebrow": "REAL AUTOMATIONS", "helper.workflowBuilder": "Workflow builder", "helper.workflowIntro": "Create safe message rules: when text contains a condition, the Helper replies or adds a reaction.", "helper.enableAutomationsHint": "Enable this feature and save the settings above to manage automations.", "helper.loadingAutomations": "Loading automations for this server…", "helper.workflowName": "Name", "helper.workflowNameHint": "A short name to find the rule.", "helper.whenMessageContains": "When the message contains", "helper.conditionHint": "Plain text, no executable code.", "helper.workflowAction": "Action", "helper.actionHint": "Actions are limited to prevent loops and spam.", "helper.replyToMessage": "Reply to the message", "helper.addReaction": "Add reaction", "helper.workflowResponse": "Response", "helper.emojiReaction": "Emoji/reaction", "helper.replyLengthHint": "Up to {n} characters.", "helper.emojiHint": "Unicode emoji, up to 16 characters; custom emojis remain blocked for security.", "helper.addAutomation": "Add automation", "helper.automationsUsed": "{used}/{limit} automations used", "helper.noAutomations": "No automations yet. Add the first one above.", "helper.whenContains": "when contains “{condition}”", "helper.anyText": "any text", "helper.reactsWith": "reacts with {value}", "helper.repliesWith": "replies: {value}", "helper.disableAction": "Disable", "helper.enableAction": "Enable", "helper.rolePanelsLoadError": "Could not load role panels.", "helper.rolePanelDeleteError": "Could not delete the role panel.", "helper.rolePanelRepairError": "Could not repair the role panel.", "helper.realDiscordPanels": "REAL DISCORD PANELS", "helper.rolePanelManager": "Role panel manager", "helper.rolePanelIntro": "Saving the configuration publishes a real panel. Here you can confirm where it is, repair a deleted message, or remove it without deleting roles.", "helper.loadingPanels": "Loading panels for this server…", "helper.noRolePanel": "No panel has been published yet. Choose a channel and roles above, then save.", "helper.rolePanelFallback": "Role panel", "helper.unknownChannel": "unknown channel", "helper.noRoles": "no roles", "helper.oneChoice": "one choice", "helper.multipleChoices": "multiple choices"
     },
     pt: {
-      "helper.leaderboardLoadError": "Não foi possível carregar a tabela de classificação.", "helper.xpCommunityEyebrow": "COMUNIDADE XP", "helper.leaderboardTitle": "Pré-visualização da tabela", "helper.leaderboardIntro": "Vê a mesma classificação com opção de exclusão que o Helper publica com /leaderboard.", "helper.public": "Público", "helper.private": "Privado", "helper.enableLeaderboardHint": "Ativa a tabela XP e guarda as definições para a publicar no Discord.", "helper.loadingLeaderboard": "A carregar a classificação XP mais recente…", "helper.noXpData": "Ainda não há dados XP elegíveis. Os membros podem sair com /leaderboard-privacy.", "helper.included": "Incluído", "helper.hidden": "Oculto", "helper.remindersLoadError": "Não foi possível carregar os lembretes.", "helper.reminderCancelError": "Não foi possível cancelar o lembrete.", "helper.reminderRetryError": "Não foi possível repetir o lembrete.", "helper.scheduledActionsEyebrow": "AÇÕES AGENDADAS", "helper.pendingReminders": "Lembretes pendentes", "helper.remindersIntro": "Consulta os lembretes criados com /remind e cancela-os antes de serem enviados.", "helper.scheduledCount": "{n} agendados", "helper.failedCount": "{n} falhados", "helper.enableRemindersHint": "Ativa os lembretes e guarda a política antes de agendares novas mensagens.", "helper.loadingReminders": "A carregar lembretes agendados…", "helper.noReminders": "Não há lembretes pendentes. Os membros podem criar um com /remind no Discord.", "helper.reminder": "Lembrete", "helper.repeats": "repete {value}", "helper.leftCount": "faltam {n}", "helper.failedRetryRequired": "Falhou — é necessário repetir", "helper.attemptCount": "{n} tentativa(s)", "helper.retrying": "A repetir…", "helper.retryNow": "Repetir agora", "helper.cancelling": "A cancelar…", "helper.reminderStatus.pending": "Pendente", "helper.reminderStatus.sent": "Enviado", "helper.reminderStatus.cancelled": "Cancelado", "helper.reminderStatus.failed": "Falhou", "helper.reminderStatus.dead": "Falhou", "helper.workflowsLoadError": "Não foi possível carregar os fluxos.", "helper.replyTooLong": "A resposta deve ter no máximo {n} caracteres.", "helper.reactionInvalid": "As reações usam um emoji Unicode ou um token curto e seguro, com no máximo 16 caracteres.", "helper.workflowCreateError": "Não foi possível criar o fluxo.", "helper.workflowUpdateError": "Não foi possível atualizar o fluxo.", "helper.workflowDeleteError": "Não foi possível eliminar o fluxo.", "helper.realAutomationsEyebrow": "AUTOMAÇÕES REAIS", "helper.workflowBuilder": "Construtor de fluxos", "helper.workflowIntro": "Cria regras seguras: quando uma mensagem contém uma condição, o Helper responde ou adiciona uma reação.", "helper.enableAutomationsHint": "Ativa esta funcionalidade e guarda as definições acima para gerir automações.", "helper.loadingAutomations": "A carregar automações deste servidor…", "helper.workflowName": "Nome", "helper.workflowNameHint": "Um nome curto para encontrares a regra.", "helper.whenMessageContains": "Quando a mensagem contém", "helper.conditionHint": "Texto simples, sem código executável.", "helper.workflowAction": "Ação", "helper.actionHint": "As ações são limitadas para evitar ciclos e spam.", "helper.replyToMessage": "Responder à mensagem", "helper.addReaction": "Adicionar reação", "helper.workflowResponse": "Resposta", "helper.emojiReaction": "Emoji/reação", "helper.replyLengthHint": "Até {n} caracteres.", "helper.emojiHint": "Emoji Unicode até 16 caracteres; emojis personalizados continuam bloqueados por segurança.", "helper.addAutomation": "Adicionar automação", "helper.automationsUsed": "{used}/{limit} automações usadas", "helper.noAutomations": "Ainda não há automações. Adiciona a primeira acima.", "helper.whenContains": "quando contém “{condition}”", "helper.anyText": "qualquer texto", "helper.reactsWith": "reage com {value}", "helper.repliesWith": "responde: {value}", "helper.disableAction": "Desativar", "helper.enableAction": "Ativar", "helper.rolePanelsLoadError": "Não foi possível carregar os painéis de cargos.", "helper.rolePanelDeleteError": "Não foi possível eliminar o painel de cargos.", "helper.rolePanelRepairError": "Não foi possível corrigir o painel de cargos.", "helper.realDiscordPanels": "PAINÉIS REAIS DO DISCORD", "helper.rolePanelManager": "Gestor de painéis de cargos", "helper.rolePanelIntro": "Guardar a configuração publica um painel real. Aqui podes confirmar onde está, corrigir uma mensagem eliminada ou removê-lo sem eliminar cargos.", "helper.loadingPanels": "A carregar painéis deste servidor…", "helper.noRolePanel": "Ainda não foi publicado nenhum painel. Escolhe um canal e cargos acima e guarda.", "helper.rolePanelFallback": "Painel de cargos", "helper.unknownChannel": "canal desconhecido", "helper.noRoles": "sem cargos", "helper.oneChoice": "uma escolha", "helper.multipleChoices": "várias escolhas"
+      "helper.leaderboardLoadError": "Não foi possível carregar a tabela de classificação.", "helper.xpCommunityEyebrow": "COMUNIDADE XP", "helper.leaderboardTitle": "Pré-visualização da tabela", "helper.leaderboardIntro": "Pré-visualização da classificação que o Helper publica com /leaderboard. Só mostra os membros que escolheram aparecer.", "helper.public": "Público", "helper.private": "Privado", "helper.enableLeaderboardHint": "Ativa a tabela XP e guarda as definições para a publicar no Discord.", "helper.loadingLeaderboard": "A carregar a classificação XP mais recente…", "helper.noXpData": "Ainda não há membros para mostrar. Os membros só aparecem depois de usarem /leaderboard-privacy show: True.", "helper.included": "Incluído", "helper.hidden": "Oculto", "helper.remindersLoadError": "Não foi possível carregar os lembretes.", "helper.reminderCancelError": "Não foi possível cancelar o lembrete.", "helper.reminderRetryError": "Não foi possível repetir o lembrete.", "helper.scheduledActionsEyebrow": "AÇÕES AGENDADAS", "helper.pendingReminders": "Lembretes pendentes", "helper.remindersIntro": "Consulta os lembretes criados com /remind e cancela-os antes de serem enviados.", "helper.scheduledCount": "{n} agendados", "helper.failedCount": "{n} falhados", "helper.enableRemindersHint": "Ativa os lembretes e guarda a política antes de agendares novas mensagens.", "helper.loadingReminders": "A carregar lembretes agendados…", "helper.noReminders": "Não há lembretes pendentes. Os membros podem criar um com /remind no Discord.", "helper.reminder": "Lembrete", "helper.repeats": "repete {value}", "helper.leftCount": "faltam {n}", "helper.failedRetryRequired": "Falhou — é necessário repetir", "helper.attemptCount": "{n} tentativa(s)", "helper.retrying": "A repetir…", "helper.retryNow": "Repetir agora", "helper.cancelling": "A cancelar…", "helper.reminderStatus.pending": "Pendente", "helper.reminderStatus.sent": "Enviado", "helper.reminderStatus.cancelled": "Cancelado", "helper.reminderStatus.failed": "Falhou", "helper.reminderStatus.dead": "Falhou", "helper.workflowsLoadError": "Não foi possível carregar os fluxos.", "helper.replyTooLong": "A resposta deve ter no máximo {n} caracteres.", "helper.reactionInvalid": "As reações usam um emoji Unicode ou um token curto e seguro, com no máximo 16 caracteres.", "helper.workflowCreateError": "Não foi possível criar o fluxo.", "helper.workflowUpdateError": "Não foi possível atualizar o fluxo.", "helper.workflowDeleteError": "Não foi possível eliminar o fluxo.", "helper.realAutomationsEyebrow": "AUTOMAÇÕES REAIS", "helper.workflowBuilder": "Construtor de fluxos", "helper.workflowIntro": "Cria regras seguras: quando uma mensagem contém uma condição, o Helper responde ou adiciona uma reação.", "helper.enableAutomationsHint": "Ativa esta funcionalidade e guarda as definições acima para gerir automações.", "helper.loadingAutomations": "A carregar automações deste servidor…", "helper.workflowName": "Nome", "helper.workflowNameHint": "Um nome curto para encontrares a regra.", "helper.whenMessageContains": "Quando a mensagem contém", "helper.conditionHint": "Texto simples, sem código executável.", "helper.workflowAction": "Ação", "helper.actionHint": "As ações são limitadas para evitar ciclos e spam.", "helper.replyToMessage": "Responder à mensagem", "helper.addReaction": "Adicionar reação", "helper.workflowResponse": "Resposta", "helper.emojiReaction": "Emoji/reação", "helper.replyLengthHint": "Até {n} caracteres.", "helper.emojiHint": "Emoji Unicode até 16 caracteres; emojis personalizados continuam bloqueados por segurança.", "helper.addAutomation": "Adicionar automação", "helper.automationsUsed": "{used}/{limit} automações usadas", "helper.noAutomations": "Ainda não há automações. Adiciona a primeira acima.", "helper.whenContains": "quando contém “{condition}”", "helper.anyText": "qualquer texto", "helper.reactsWith": "reage com {value}", "helper.repliesWith": "responde: {value}", "helper.disableAction": "Desativar", "helper.enableAction": "Ativar", "helper.rolePanelsLoadError": "Não foi possível carregar os painéis de cargos.", "helper.rolePanelDeleteError": "Não foi possível eliminar o painel de cargos.", "helper.rolePanelRepairError": "Não foi possível corrigir o painel de cargos.", "helper.realDiscordPanels": "PAINÉIS REAIS DO DISCORD", "helper.rolePanelManager": "Gestor de painéis de cargos", "helper.rolePanelIntro": "Guardar a configuração publica um painel real. Aqui podes confirmar onde está, corrigir uma mensagem eliminada ou removê-lo sem eliminar cargos.", "helper.loadingPanels": "A carregar painéis deste servidor…", "helper.noRolePanel": "Ainda não foi publicado nenhum painel. Escolhe um canal e cargos acima e guarda.", "helper.rolePanelFallback": "Painel de cargos", "helper.unknownChannel": "canal desconhecido", "helper.noRoles": "sem cargos", "helper.oneChoice": "uma escolha", "helper.multipleChoices": "várias escolhas"
     },
     fr: {
-      "helper.leaderboardLoadError": "Impossible de charger le classement.", "helper.xpCommunityEyebrow": "COMMUNAUTÉ XP", "helper.leaderboardTitle": "Aperçu du classement", "helper.leaderboardIntro": "Prévisualisez le classement avec retrait volontaire que Helper publie avec /leaderboard.", "helper.public": "Public", "helper.private": "Privé", "helper.enableLeaderboardHint": "Activez le classement XP et enregistrez les paramètres pour le publier dans Discord.", "helper.loadingLeaderboard": "Chargement du classement XP récent…", "helper.noXpData": "Aucune donnée XP éligible pour l’instant. Les membres peuvent se retirer avec /leaderboard-privacy.", "helper.included": "Inclus", "helper.hidden": "Masqué", "helper.remindersLoadError": "Impossible de charger les rappels.", "helper.reminderCancelError": "Impossible d’annuler le rappel.", "helper.reminderRetryError": "Impossible de relancer le rappel.", "helper.scheduledActionsEyebrow": "ACTIONS PLANIFIÉES", "helper.pendingReminders": "Rappels en attente", "helper.remindersIntro": "Consultez les rappels créés avec /remind et annulez-les avant leur envoi.", "helper.scheduledCount": "{n} planifiés", "helper.failedCount": "{n} échecs", "helper.enableRemindersHint": "Activez les rappels et enregistrez la règle avant de planifier de nouveaux messages.", "helper.loadingReminders": "Chargement des rappels planifiés…", "helper.noReminders": "Aucun rappel en attente. Les membres peuvent en créer un avec /remind dans Discord.", "helper.reminder": "Rappel", "helper.repeats": "répète {value}", "helper.leftCount": "{n} restant(s)", "helper.failedRetryRequired": "Échec — nouvelle tentative requise", "helper.attemptCount": "{n} tentative(s)", "helper.retrying": "Nouvelle tentative…", "helper.retryNow": "Réessayer maintenant", "helper.cancelling": "Annulation…", "helper.reminderStatus.pending": "En attente", "helper.reminderStatus.sent": "Envoyé", "helper.reminderStatus.cancelled": "Annulé", "helper.reminderStatus.failed": "Échec", "helper.reminderStatus.dead": "Échec", "helper.workflowsLoadError": "Impossible de charger les flux.", "helper.replyTooLong": "La réponse doit contenir au plus {n} caractères.", "helper.reactionInvalid": "Les réactions utilisent un emoji Unicode ou un jeton court et sûr de 16 caractères maximum.", "helper.workflowCreateError": "Impossible de créer le flux.", "helper.workflowUpdateError": "Impossible de mettre à jour le flux.", "helper.workflowDeleteError": "Impossible de supprimer le flux.", "helper.realAutomationsEyebrow": "AUTOMATISATIONS RÉELLES", "helper.workflowBuilder": "Créateur de flux", "helper.workflowIntro": "Créez des règles sûres : si un message contient une condition, Helper répond ou ajoute une réaction.", "helper.enableAutomationsHint": "Activez cette fonctionnalité et enregistrez les paramètres pour gérer les automatisations.", "helper.loadingAutomations": "Chargement des automatisations du serveur…", "helper.workflowName": "Nom", "helper.workflowNameHint": "Un nom court pour retrouver la règle.", "helper.whenMessageContains": "Quand le message contient", "helper.conditionHint": "Texte simple, sans code exécutable.", "helper.workflowAction": "Action", "helper.actionHint": "Les actions sont limitées pour éviter les boucles et le spam.", "helper.replyToMessage": "Répondre au message", "helper.addReaction": "Ajouter une réaction", "helper.workflowResponse": "Réponse", "helper.emojiReaction": "Emoji/réaction", "helper.replyLengthHint": "Jusqu’à {n} caractères.", "helper.emojiHint": "Emoji Unicode de 16 caractères maximum ; les emojis personnalisés restent bloqués pour la sécurité.", "helper.addAutomation": "Ajouter une automatisation", "helper.automationsUsed": "{used}/{limit} automatisations utilisées", "helper.noAutomations": "Aucune automatisation pour l’instant. Ajoutez la première ci-dessus.", "helper.whenContains": "si contient « {condition} »", "helper.anyText": "n’importe quel texte", "helper.reactsWith": "réagit avec {value}", "helper.repliesWith": "répond : {value}", "helper.disableAction": "Désactiver", "helper.enableAction": "Activer", "helper.rolePanelsLoadError": "Impossible de charger les panneaux de rôles.", "helper.rolePanelDeleteError": "Impossible de supprimer le panneau de rôles.", "helper.rolePanelRepairError": "Impossible de réparer le panneau de rôles.", "helper.realDiscordPanels": "VRAIS PANNEAUX DISCORD", "helper.rolePanelManager": "Gestionnaire de panneaux de rôles", "helper.rolePanelIntro": "L’enregistrement publie un vrai panneau. Confirmez son emplacement, réparez un message supprimé ou retirez-le sans supprimer les rôles.", "helper.loadingPanels": "Chargement des panneaux du serveur…", "helper.noRolePanel": "Aucun panneau n’est encore publié. Choisissez un salon et des rôles, puis enregistrez.", "helper.rolePanelFallback": "Panneau de rôles", "helper.unknownChannel": "salon inconnu", "helper.noRoles": "aucun rôle", "helper.oneChoice": "un choix", "helper.multipleChoices": "plusieurs choix"
+      "helper.leaderboardLoadError": "Impossible de charger le classement.", "helper.xpCommunityEyebrow": "COMMUNAUTÉ XP", "helper.leaderboardTitle": "Aperçu du classement", "helper.leaderboardIntro": "Aperçu du classement que Helper publie avec /leaderboard. Il n’affiche que les membres qui ont choisi d’y apparaître.", "helper.public": "Public", "helper.private": "Privé", "helper.enableLeaderboardHint": "Activez le classement XP et enregistrez les paramètres pour le publier dans Discord.", "helper.loadingLeaderboard": "Chargement du classement XP récent…", "helper.noXpData": "Aucun membre à afficher pour l’instant. Les membres n’apparaissent qu’après avoir utilisé /leaderboard-privacy show: True.", "helper.included": "Inclus", "helper.hidden": "Masqué", "helper.remindersLoadError": "Impossible de charger les rappels.", "helper.reminderCancelError": "Impossible d’annuler le rappel.", "helper.reminderRetryError": "Impossible de relancer le rappel.", "helper.scheduledActionsEyebrow": "ACTIONS PLANIFIÉES", "helper.pendingReminders": "Rappels en attente", "helper.remindersIntro": "Consultez les rappels créés avec /remind et annulez-les avant leur envoi.", "helper.scheduledCount": "{n} planifiés", "helper.failedCount": "{n} échecs", "helper.enableRemindersHint": "Activez les rappels et enregistrez la règle avant de planifier de nouveaux messages.", "helper.loadingReminders": "Chargement des rappels planifiés…", "helper.noReminders": "Aucun rappel en attente. Les membres peuvent en créer un avec /remind dans Discord.", "helper.reminder": "Rappel", "helper.repeats": "répète {value}", "helper.leftCount": "{n} restant(s)", "helper.failedRetryRequired": "Échec — nouvelle tentative requise", "helper.attemptCount": "{n} tentative(s)", "helper.retrying": "Nouvelle tentative…", "helper.retryNow": "Réessayer maintenant", "helper.cancelling": "Annulation…", "helper.reminderStatus.pending": "En attente", "helper.reminderStatus.sent": "Envoyé", "helper.reminderStatus.cancelled": "Annulé", "helper.reminderStatus.failed": "Échec", "helper.reminderStatus.dead": "Échec", "helper.workflowsLoadError": "Impossible de charger les flux.", "helper.replyTooLong": "La réponse doit contenir au plus {n} caractères.", "helper.reactionInvalid": "Les réactions utilisent un emoji Unicode ou un jeton court et sûr de 16 caractères maximum.", "helper.workflowCreateError": "Impossible de créer le flux.", "helper.workflowUpdateError": "Impossible de mettre à jour le flux.", "helper.workflowDeleteError": "Impossible de supprimer le flux.", "helper.realAutomationsEyebrow": "AUTOMATISATIONS RÉELLES", "helper.workflowBuilder": "Créateur de flux", "helper.workflowIntro": "Créez des règles sûres : si un message contient une condition, Helper répond ou ajoute une réaction.", "helper.enableAutomationsHint": "Activez cette fonctionnalité et enregistrez les paramètres pour gérer les automatisations.", "helper.loadingAutomations": "Chargement des automatisations du serveur…", "helper.workflowName": "Nom", "helper.workflowNameHint": "Un nom court pour retrouver la règle.", "helper.whenMessageContains": "Quand le message contient", "helper.conditionHint": "Texte simple, sans code exécutable.", "helper.workflowAction": "Action", "helper.actionHint": "Les actions sont limitées pour éviter les boucles et le spam.", "helper.replyToMessage": "Répondre au message", "helper.addReaction": "Ajouter une réaction", "helper.workflowResponse": "Réponse", "helper.emojiReaction": "Emoji/réaction", "helper.replyLengthHint": "Jusqu’à {n} caractères.", "helper.emojiHint": "Emoji Unicode de 16 caractères maximum ; les emojis personnalisés restent bloqués pour la sécurité.", "helper.addAutomation": "Ajouter une automatisation", "helper.automationsUsed": "{used}/{limit} automatisations utilisées", "helper.noAutomations": "Aucune automatisation pour l’instant. Ajoutez la première ci-dessus.", "helper.whenContains": "si contient « {condition} »", "helper.anyText": "n’importe quel texte", "helper.reactsWith": "réagit avec {value}", "helper.repliesWith": "répond : {value}", "helper.disableAction": "Désactiver", "helper.enableAction": "Activer", "helper.rolePanelsLoadError": "Impossible de charger les panneaux de rôles.", "helper.rolePanelDeleteError": "Impossible de supprimer le panneau de rôles.", "helper.rolePanelRepairError": "Impossible de réparer le panneau de rôles.", "helper.realDiscordPanels": "VRAIS PANNEAUX DISCORD", "helper.rolePanelManager": "Gestionnaire de panneaux de rôles", "helper.rolePanelIntro": "L’enregistrement publie un vrai panneau. Confirmez son emplacement, réparez un message supprimé ou retirez-le sans supprimer les rôles.", "helper.loadingPanels": "Chargement des panneaux du serveur…", "helper.noRolePanel": "Aucun panneau n’est encore publié. Choisissez un salon et des rôles, puis enregistrez.", "helper.rolePanelFallback": "Panneau de rôles", "helper.unknownChannel": "salon inconnu", "helper.noRoles": "aucun rôle", "helper.oneChoice": "un choix", "helper.multipleChoices": "plusieurs choix"
     },
     es: {
-      "helper.leaderboardLoadError": "No se pudo cargar la clasificación.", "helper.xpCommunityEyebrow": "COMUNIDAD XP", "helper.leaderboardTitle": "Vista previa de la clasificación", "helper.leaderboardIntro": "Previsualiza la misma clasificación con exclusión voluntaria que Helper publica con /leaderboard.", "helper.public": "Público", "helper.private": "Privado", "helper.enableLeaderboardHint": "Activa la clasificación XP y guarda los ajustes para publicarla en Discord.", "helper.loadingLeaderboard": "Cargando la clasificación XP más reciente…", "helper.noXpData": "Aún no hay datos XP elegibles. Los miembros pueden excluirse con /leaderboard-privacy.", "helper.included": "Incluido", "helper.hidden": "Oculto", "helper.remindersLoadError": "No se pudieron cargar los recordatorios.", "helper.reminderCancelError": "No se pudo cancelar el recordatorio.", "helper.reminderRetryError": "No se pudo reintentar el recordatorio.", "helper.scheduledActionsEyebrow": "ACCIONES PROGRAMADAS", "helper.pendingReminders": "Recordatorios pendientes", "helper.remindersIntro": "Consulta los recordatorios creados con /remind y cancélalos antes de enviarlos.", "helper.scheduledCount": "{n} programados", "helper.failedCount": "{n} fallidos", "helper.enableRemindersHint": "Activa los recordatorios y guarda la política antes de programar nuevos mensajes.", "helper.loadingReminders": "Cargando recordatorios programados…", "helper.noReminders": "No hay recordatorios pendientes. Los miembros pueden crear uno con /remind en Discord.", "helper.reminder": "Recordatorio", "helper.repeats": "repite {value}", "helper.leftCount": "quedan {n}", "helper.failedRetryRequired": "Fallido — requiere reintento", "helper.attemptCount": "{n} intento(s)", "helper.retrying": "Reintentando…", "helper.retryNow": "Reintentar ahora", "helper.cancelling": "Cancelando…", "helper.reminderStatus.pending": "Pendiente", "helper.reminderStatus.sent": "Enviado", "helper.reminderStatus.cancelled": "Cancelado", "helper.reminderStatus.failed": "Fallido", "helper.reminderStatus.dead": "Fallido", "helper.workflowsLoadError": "No se pudieron cargar los flujos.", "helper.replyTooLong": "La respuesta debe tener {n} caracteres o menos.", "helper.reactionInvalid": "Las reacciones usan un emoji Unicode o un token seguro de hasta 16 caracteres.", "helper.workflowCreateError": "No se pudo crear el flujo.", "helper.workflowUpdateError": "No se pudo actualizar el flujo.", "helper.workflowDeleteError": "No se pudo eliminar el flujo.", "helper.realAutomationsEyebrow": "AUTOMATIZACIONES REALES", "helper.workflowBuilder": "Constructor de flujos", "helper.workflowIntro": "Crea reglas seguras: cuando un mensaje contiene una condición, Helper responde o añade una reacción.", "helper.enableAutomationsHint": "Activa esta función y guarda los ajustes anteriores para gestionar automatizaciones.", "helper.loadingAutomations": "Cargando automatizaciones del servidor…", "helper.workflowName": "Nombre", "helper.workflowNameHint": "Un nombre corto para encontrar la regla.", "helper.whenMessageContains": "Cuando el mensaje contiene", "helper.conditionHint": "Texto plano, sin código ejecutable.", "helper.workflowAction": "Acción", "helper.actionHint": "Las acciones están limitadas para evitar bucles y spam.", "helper.replyToMessage": "Responder al mensaje", "helper.addReaction": "Añadir reacción", "helper.workflowResponse": "Respuesta", "helper.emojiReaction": "Emoji/reacción", "helper.replyLengthHint": "Hasta {n} caracteres.", "helper.emojiHint": "Emoji Unicode de hasta 16 caracteres; los emojis personalizados siguen bloqueados por seguridad.", "helper.addAutomation": "Añadir automatización", "helper.automationsUsed": "{used}/{limit} automatizaciones usadas", "helper.noAutomations": "Aún no hay automatizaciones. Añade la primera arriba.", "helper.whenContains": "cuando contiene “{condition}”", "helper.anyText": "cualquier texto", "helper.reactsWith": "reacciona con {value}", "helper.repliesWith": "responde: {value}", "helper.disableAction": "Desactivar", "helper.enableAction": "Activar", "helper.rolePanelsLoadError": "No se pudieron cargar los paneles de roles.", "helper.rolePanelDeleteError": "No se pudo eliminar el panel de roles.", "helper.rolePanelRepairError": "No se pudo reparar el panel de roles.", "helper.realDiscordPanels": "PANELES REALES DE DISCORD", "helper.rolePanelManager": "Gestor de paneles de roles", "helper.rolePanelIntro": "Guardar la configuración publica un panel real. Aquí puedes confirmar dónde está, reparar un mensaje eliminado o quitarlo sin eliminar roles.", "helper.loadingPanels": "Cargando paneles del servidor…", "helper.noRolePanel": "Aún no se ha publicado ningún panel. Elige un canal y roles arriba y guarda.", "helper.rolePanelFallback": "Panel de roles", "helper.unknownChannel": "canal desconocido", "helper.noRoles": "sin roles", "helper.oneChoice": "una opción", "helper.multipleChoices": "varias opciones"
+      "helper.leaderboardLoadError": "No se pudo cargar la clasificación.", "helper.xpCommunityEyebrow": "COMUNIDAD XP", "helper.leaderboardTitle": "Vista previa de la clasificación", "helper.leaderboardIntro": "Vista previa de la clasificación que Helper publica con /leaderboard. Solo muestra a los miembros que eligieron aparecer.", "helper.public": "Público", "helper.private": "Privado", "helper.enableLeaderboardHint": "Activa la clasificación XP y guarda los ajustes para publicarla en Discord.", "helper.loadingLeaderboard": "Cargando la clasificación XP más reciente…", "helper.noXpData": "Aún no hay miembros que mostrar. Los miembros solo aparecen después de usar /leaderboard-privacy show: True.", "helper.included": "Incluido", "helper.hidden": "Oculto", "helper.remindersLoadError": "No se pudieron cargar los recordatorios.", "helper.reminderCancelError": "No se pudo cancelar el recordatorio.", "helper.reminderRetryError": "No se pudo reintentar el recordatorio.", "helper.scheduledActionsEyebrow": "ACCIONES PROGRAMADAS", "helper.pendingReminders": "Recordatorios pendientes", "helper.remindersIntro": "Consulta los recordatorios creados con /remind y cancélalos antes de enviarlos.", "helper.scheduledCount": "{n} programados", "helper.failedCount": "{n} fallidos", "helper.enableRemindersHint": "Activa los recordatorios y guarda la política antes de programar nuevos mensajes.", "helper.loadingReminders": "Cargando recordatorios programados…", "helper.noReminders": "No hay recordatorios pendientes. Los miembros pueden crear uno con /remind en Discord.", "helper.reminder": "Recordatorio", "helper.repeats": "repite {value}", "helper.leftCount": "quedan {n}", "helper.failedRetryRequired": "Fallido — requiere reintento", "helper.attemptCount": "{n} intento(s)", "helper.retrying": "Reintentando…", "helper.retryNow": "Reintentar ahora", "helper.cancelling": "Cancelando…", "helper.reminderStatus.pending": "Pendiente", "helper.reminderStatus.sent": "Enviado", "helper.reminderStatus.cancelled": "Cancelado", "helper.reminderStatus.failed": "Fallido", "helper.reminderStatus.dead": "Fallido", "helper.workflowsLoadError": "No se pudieron cargar los flujos.", "helper.replyTooLong": "La respuesta debe tener {n} caracteres o menos.", "helper.reactionInvalid": "Las reacciones usan un emoji Unicode o un token seguro de hasta 16 caracteres.", "helper.workflowCreateError": "No se pudo crear el flujo.", "helper.workflowUpdateError": "No se pudo actualizar el flujo.", "helper.workflowDeleteError": "No se pudo eliminar el flujo.", "helper.realAutomationsEyebrow": "AUTOMATIZACIONES REALES", "helper.workflowBuilder": "Constructor de flujos", "helper.workflowIntro": "Crea reglas seguras: cuando un mensaje contiene una condición, Helper responde o añade una reacción.", "helper.enableAutomationsHint": "Activa esta función y guarda los ajustes anteriores para gestionar automatizaciones.", "helper.loadingAutomations": "Cargando automatizaciones del servidor…", "helper.workflowName": "Nombre", "helper.workflowNameHint": "Un nombre corto para encontrar la regla.", "helper.whenMessageContains": "Cuando el mensaje contiene", "helper.conditionHint": "Texto plano, sin código ejecutable.", "helper.workflowAction": "Acción", "helper.actionHint": "Las acciones están limitadas para evitar bucles y spam.", "helper.replyToMessage": "Responder al mensaje", "helper.addReaction": "Añadir reacción", "helper.workflowResponse": "Respuesta", "helper.emojiReaction": "Emoji/reacción", "helper.replyLengthHint": "Hasta {n} caracteres.", "helper.emojiHint": "Emoji Unicode de hasta 16 caracteres; los emojis personalizados siguen bloqueados por seguridad.", "helper.addAutomation": "Añadir automatización", "helper.automationsUsed": "{used}/{limit} automatizaciones usadas", "helper.noAutomations": "Aún no hay automatizaciones. Añade la primera arriba.", "helper.whenContains": "cuando contiene “{condition}”", "helper.anyText": "cualquier texto", "helper.reactsWith": "reacciona con {value}", "helper.repliesWith": "responde: {value}", "helper.disableAction": "Desactivar", "helper.enableAction": "Activar", "helper.rolePanelsLoadError": "No se pudieron cargar los paneles de roles.", "helper.rolePanelDeleteError": "No se pudo eliminar el panel de roles.", "helper.rolePanelRepairError": "No se pudo reparar el panel de roles.", "helper.realDiscordPanels": "PANELES REALES DE DISCORD", "helper.rolePanelManager": "Gestor de paneles de roles", "helper.rolePanelIntro": "Guardar la configuración publica un panel real. Aquí puedes confirmar dónde está, reparar un mensaje eliminado o quitarlo sin eliminar roles.", "helper.loadingPanels": "Cargando paneles del servidor…", "helper.noRolePanel": "Aún no se ha publicado ningún panel. Elige un canal y roles arriba y guarda.", "helper.rolePanelFallback": "Panel de roles", "helper.unknownChannel": "canal desconocido", "helper.noRoles": "sin roles", "helper.oneChoice": "una opción", "helper.multipleChoices": "varias opciones"
     },
     de: {
-      "helper.leaderboardLoadError": "Die Rangliste konnte nicht geladen werden.", "helper.xpCommunityEyebrow": "XP-COMMUNITY", "helper.leaderboardTitle": "Ranglisten-Vorschau", "helper.leaderboardIntro": "Zeige die Opt-out-fähige Rangliste, die der Helper mit /leaderboard veröffentlicht.", "helper.public": "Öffentlich", "helper.private": "Privat", "helper.enableLeaderboardHint": "Aktiviere die XP-Rangliste und speichere die Einstellungen, um sie in Discord zu veröffentlichen.", "helper.loadingLeaderboard": "Aktuelle XP-Rangliste wird geladen…", "helper.noXpData": "Noch keine geeigneten XP-Daten. Mitglieder können sich mit /leaderboard-privacy abmelden.", "helper.included": "Enthalten", "helper.hidden": "Ausgeblendet", "helper.remindersLoadError": "Erinnerungen konnten nicht geladen werden.", "helper.reminderCancelError": "Die Erinnerung konnte nicht abgebrochen werden.", "helper.reminderRetryError": "Die Erinnerung konnte nicht wiederholt werden.", "helper.scheduledActionsEyebrow": "GEPLANTE AKTIONEN", "helper.pendingReminders": "Ausstehende Erinnerungen", "helper.remindersIntro": "Sieh Erinnerungen aus /remind und brich sie vor dem Versand ab.", "helper.scheduledCount": "{n} geplant", "helper.failedCount": "{n} fehlgeschlagen", "helper.enableRemindersHint": "Aktiviere Erinnerungen und speichere die Richtlinie, bevor du neue Nachrichten planst.", "helper.loadingReminders": "Geplante Erinnerungen werden geladen…", "helper.noReminders": "Keine ausstehenden Erinnerungen. Mitglieder können mit /remind eine erstellen.", "helper.reminder": "Erinnerung", "helper.repeats": "wiederholt {value}", "helper.leftCount": "{n} übrig", "helper.failedRetryRequired": "Fehlgeschlagen — Wiederholung erforderlich", "helper.attemptCount": "{n} Versuch(e)", "helper.retrying": "Wird wiederholt…", "helper.retryNow": "Jetzt wiederholen", "helper.cancelling": "Wird abgebrochen…", "helper.reminderStatus.pending": "Ausstehend", "helper.reminderStatus.sent": "Gesendet", "helper.reminderStatus.cancelled": "Abgebrochen", "helper.reminderStatus.failed": "Fehlgeschlagen", "helper.reminderStatus.dead": "Fehlgeschlagen", "helper.workflowsLoadError": "Workflows konnten nicht geladen werden.", "helper.replyTooLong": "Die Antwort darf höchstens {n} Zeichen enthalten.", "helper.reactionInvalid": "Reaktionen verwenden ein Unicode-Emoji oder ein kurzes sicheres Token mit höchstens 16 Zeichen.", "helper.workflowCreateError": "Der Workflow konnte nicht erstellt werden.", "helper.workflowUpdateError": "Der Workflow konnte nicht aktualisiert werden.", "helper.workflowDeleteError": "Der Workflow konnte nicht gelöscht werden.", "helper.realAutomationsEyebrow": "ECHTE AUTOMATISIERUNGEN", "helper.workflowBuilder": "Workflow-Builder", "helper.workflowIntro": "Erstelle sichere Nachrichtenregeln: Wenn Text eine Bedingung enthält, antwortet der Helper oder fügt eine Reaktion hinzu.", "helper.enableAutomationsHint": "Aktiviere diese Funktion und speichere die Einstellungen oben, um Automatisierungen zu verwalten.", "helper.loadingAutomations": "Automatisierungen für diesen Server werden geladen…", "helper.workflowName": "Name", "helper.workflowNameHint": "Ein kurzer Name, um die Regel zu finden.", "helper.whenMessageContains": "Wenn die Nachricht enthält", "helper.conditionHint": "Klartext, kein ausführbarer Code.", "helper.workflowAction": "Aktion", "helper.actionHint": "Aktionen sind begrenzt, um Schleifen und Spam zu verhindern.", "helper.replyToMessage": "Auf die Nachricht antworten", "helper.addReaction": "Reaktion hinzufügen", "helper.workflowResponse": "Antwort", "helper.emojiReaction": "Emoji/Reaktion", "helper.replyLengthHint": "Bis zu {n} Zeichen.", "helper.emojiHint": "Unicode-Emoji mit bis zu 16 Zeichen; benutzerdefinierte Emojis bleiben aus Sicherheitsgründen gesperrt.", "helper.addAutomation": "Automatisierung hinzufügen", "helper.automationsUsed": "{used}/{limit} Automatisierungen verwendet", "helper.noAutomations": "Noch keine Automatisierungen. Füge oben die erste hinzu.", "helper.whenContains": "wenn „{condition}“ enthalten ist", "helper.anyText": "jeder Text", "helper.reactsWith": "reagiert mit {value}", "helper.repliesWith": "antwortet: {value}", "helper.disableAction": "Deaktivieren", "helper.enableAction": "Aktivieren", "helper.rolePanelsLoadError": "Rollenpanels konnten nicht geladen werden.", "helper.rolePanelDeleteError": "Das Rollenpanel konnte nicht gelöscht werden.", "helper.rolePanelRepairError": "Das Rollenpanel konnte nicht repariert werden.", "helper.realDiscordPanels": "ECHTE DISCORD-PANELS", "helper.rolePanelManager": "Rollenpanel-Verwaltung", "helper.rolePanelIntro": "Beim Speichern wird ein echtes Panel veröffentlicht. Bestätige den Ort, repariere eine gelöschte Nachricht oder entferne es ohne Rollen zu löschen.", "helper.loadingPanels": "Panels für diesen Server werden geladen…", "helper.noRolePanel": "Noch kein Panel veröffentlicht. Wähle oben einen Kanal und Rollen und speichere.", "helper.rolePanelFallback": "Rollenpanel", "helper.unknownChannel": "unbekannter Kanal", "helper.noRoles": "keine Rollen", "helper.oneChoice": "eine Auswahl", "helper.multipleChoices": "mehrere Auswahlen"
+      "helper.leaderboardLoadError": "Die Rangliste konnte nicht geladen werden.", "helper.xpCommunityEyebrow": "XP-COMMUNITY", "helper.leaderboardTitle": "Ranglisten-Vorschau", "helper.leaderboardIntro": "Vorschau der Rangliste, die der Helper mit /leaderboard veröffentlicht. Sie zeigt nur Mitglieder, die sich dafür entschieden haben.", "helper.public": "Öffentlich", "helper.private": "Privat", "helper.enableLeaderboardHint": "Aktiviere die XP-Rangliste und speichere die Einstellungen, um sie in Discord zu veröffentlichen.", "helper.loadingLeaderboard": "Aktuelle XP-Rangliste wird geladen…", "helper.noXpData": "Noch keine Mitglieder zum Anzeigen. Mitglieder erscheinen erst, nachdem sie /leaderboard-privacy show: True verwendet haben.", "helper.included": "Enthalten", "helper.hidden": "Ausgeblendet", "helper.remindersLoadError": "Erinnerungen konnten nicht geladen werden.", "helper.reminderCancelError": "Die Erinnerung konnte nicht abgebrochen werden.", "helper.reminderRetryError": "Die Erinnerung konnte nicht wiederholt werden.", "helper.scheduledActionsEyebrow": "GEPLANTE AKTIONEN", "helper.pendingReminders": "Ausstehende Erinnerungen", "helper.remindersIntro": "Sieh Erinnerungen aus /remind und brich sie vor dem Versand ab.", "helper.scheduledCount": "{n} geplant", "helper.failedCount": "{n} fehlgeschlagen", "helper.enableRemindersHint": "Aktiviere Erinnerungen und speichere die Richtlinie, bevor du neue Nachrichten planst.", "helper.loadingReminders": "Geplante Erinnerungen werden geladen…", "helper.noReminders": "Keine ausstehenden Erinnerungen. Mitglieder können mit /remind eine erstellen.", "helper.reminder": "Erinnerung", "helper.repeats": "wiederholt {value}", "helper.leftCount": "{n} übrig", "helper.failedRetryRequired": "Fehlgeschlagen — Wiederholung erforderlich", "helper.attemptCount": "{n} Versuch(e)", "helper.retrying": "Wird wiederholt…", "helper.retryNow": "Jetzt wiederholen", "helper.cancelling": "Wird abgebrochen…", "helper.reminderStatus.pending": "Ausstehend", "helper.reminderStatus.sent": "Gesendet", "helper.reminderStatus.cancelled": "Abgebrochen", "helper.reminderStatus.failed": "Fehlgeschlagen", "helper.reminderStatus.dead": "Fehlgeschlagen", "helper.workflowsLoadError": "Workflows konnten nicht geladen werden.", "helper.replyTooLong": "Die Antwort darf höchstens {n} Zeichen enthalten.", "helper.reactionInvalid": "Reaktionen verwenden ein Unicode-Emoji oder ein kurzes sicheres Token mit höchstens 16 Zeichen.", "helper.workflowCreateError": "Der Workflow konnte nicht erstellt werden.", "helper.workflowUpdateError": "Der Workflow konnte nicht aktualisiert werden.", "helper.workflowDeleteError": "Der Workflow konnte nicht gelöscht werden.", "helper.realAutomationsEyebrow": "ECHTE AUTOMATISIERUNGEN", "helper.workflowBuilder": "Workflow-Builder", "helper.workflowIntro": "Erstelle sichere Nachrichtenregeln: Wenn Text eine Bedingung enthält, antwortet der Helper oder fügt eine Reaktion hinzu.", "helper.enableAutomationsHint": "Aktiviere diese Funktion und speichere die Einstellungen oben, um Automatisierungen zu verwalten.", "helper.loadingAutomations": "Automatisierungen für diesen Server werden geladen…", "helper.workflowName": "Name", "helper.workflowNameHint": "Ein kurzer Name, um die Regel zu finden.", "helper.whenMessageContains": "Wenn die Nachricht enthält", "helper.conditionHint": "Klartext, kein ausführbarer Code.", "helper.workflowAction": "Aktion", "helper.actionHint": "Aktionen sind begrenzt, um Schleifen und Spam zu verhindern.", "helper.replyToMessage": "Auf die Nachricht antworten", "helper.addReaction": "Reaktion hinzufügen", "helper.workflowResponse": "Antwort", "helper.emojiReaction": "Emoji/Reaktion", "helper.replyLengthHint": "Bis zu {n} Zeichen.", "helper.emojiHint": "Unicode-Emoji mit bis zu 16 Zeichen; benutzerdefinierte Emojis bleiben aus Sicherheitsgründen gesperrt.", "helper.addAutomation": "Automatisierung hinzufügen", "helper.automationsUsed": "{used}/{limit} Automatisierungen verwendet", "helper.noAutomations": "Noch keine Automatisierungen. Füge oben die erste hinzu.", "helper.whenContains": "wenn „{condition}“ enthalten ist", "helper.anyText": "jeder Text", "helper.reactsWith": "reagiert mit {value}", "helper.repliesWith": "antwortet: {value}", "helper.disableAction": "Deaktivieren", "helper.enableAction": "Aktivieren", "helper.rolePanelsLoadError": "Rollenpanels konnten nicht geladen werden.", "helper.rolePanelDeleteError": "Das Rollenpanel konnte nicht gelöscht werden.", "helper.rolePanelRepairError": "Das Rollenpanel konnte nicht repariert werden.", "helper.realDiscordPanels": "ECHTE DISCORD-PANELS", "helper.rolePanelManager": "Rollenpanel-Verwaltung", "helper.rolePanelIntro": "Beim Speichern wird ein echtes Panel veröffentlicht. Bestätige den Ort, repariere eine gelöschte Nachricht oder entferne es ohne Rollen zu löschen.", "helper.loadingPanels": "Panels für diesen Server werden geladen…", "helper.noRolePanel": "Noch kein Panel veröffentlicht. Wähle oben einen Kanal und Rollen und speichere.", "helper.rolePanelFallback": "Rollenpanel", "helper.unknownChannel": "unbekannter Kanal", "helper.noRoles": "keine Rollen", "helper.oneChoice": "eine Auswahl", "helper.multipleChoices": "mehrere Auswahlen"
     },
     tr: {
-      "helper.leaderboardLoadError": "Liderlik tablosu yüklenemedi.", "helper.xpCommunityEyebrow": "XP TOPLULUĞU", "helper.leaderboardTitle": "Liderlik tablosu önizlemesi", "helper.leaderboardIntro": "Helper'ın /leaderboard ile yayınladığı, çıkış seçeneğine duyarlı sıralamayı önizleyin.", "helper.public": "Herkese açık", "helper.private": "Özel", "helper.enableLeaderboardHint": "XP liderlik tablosunu etkinleştirip Discord'da yayınlamak için ayarları kaydedin.", "helper.loadingLeaderboard": "En yeni XP sıralaması yükleniyor…", "helper.noXpData": "Henüz uygun XP verisi yok. Üyeler /leaderboard-privacy ile çıkabilir.", "helper.included": "Dahil", "helper.hidden": "Gizli", "helper.remindersLoadError": "Hatırlatıcılar yüklenemedi.", "helper.reminderCancelError": "Hatırlatıcı iptal edilemedi.", "helper.reminderRetryError": "Hatırlatıcı yeniden denenemedi.", "helper.scheduledActionsEyebrow": "ZAMANLANMIŞ İŞLEMLER", "helper.pendingReminders": "Bekleyen hatırlatıcılar", "helper.remindersIntro": "/remind ile oluşturulan hatırlatıcıları görün ve gönderilmeden önce iptal edin.", "helper.scheduledCount": "{n} zamanlandı", "helper.failedCount": "{n} başarısız", "helper.enableRemindersHint": "Yeni mesajları zamanlamadan önce hatırlatıcıları etkinleştirip politikayı kaydedin.", "helper.loadingReminders": "Zamanlanmış hatırlatıcılar yükleniyor…", "helper.noReminders": "Bekleyen hatırlatıcı yok. Üyeler Discord'da /remind ile oluşturabilir.", "helper.reminder": "Hatırlatıcı", "helper.repeats": "{value} tekrarlanır", "helper.leftCount": "{n} kaldı", "helper.failedRetryRequired": "Başarısız — yeniden deneme gerekli", "helper.attemptCount": "{n} deneme", "helper.retrying": "Yeniden deneniyor…", "helper.retryNow": "Şimdi yeniden dene", "helper.cancelling": "İptal ediliyor…", "helper.reminderStatus.pending": "Bekliyor", "helper.reminderStatus.sent": "Gönderildi", "helper.reminderStatus.cancelled": "İptal edildi", "helper.reminderStatus.failed": "Başarısız", "helper.reminderStatus.dead": "Başarısız", "helper.workflowsLoadError": "İş akışları yüklenemedi.", "helper.replyTooLong": "Yanıt en fazla {n} karakter olmalıdır.", "helper.reactionInvalid": "Tepkiler tek bir Unicode emojisi veya en fazla 16 karakterlik güvenli bir simge kullanır.", "helper.workflowCreateError": "İş akışı oluşturulamadı.", "helper.workflowUpdateError": "İş akışı güncellenemedi.", "helper.workflowDeleteError": "İş akışı silinemedi.", "helper.realAutomationsEyebrow": "GERÇEK OTOMASYONLAR", "helper.workflowBuilder": "İş akışı oluşturucu", "helper.workflowIntro": "Güvenli mesaj kuralları oluşturun: metin bir koşul içerdiğinde Helper yanıt verir veya tepki ekler.", "helper.enableAutomationsHint": "Otomasyonları yönetmek için bu özelliği etkinleştirip yukarıdaki ayarları kaydedin.", "helper.loadingAutomations": "Bu sunucunun otomasyonları yükleniyor…", "helper.workflowName": "Ad", "helper.workflowNameHint": "Kuralı bulmak için kısa bir ad.", "helper.whenMessageContains": "Mesaj şunu içerdiğinde", "helper.conditionHint": "Düz metin, çalıştırılabilir kod yok.", "helper.workflowAction": "İşlem", "helper.actionHint": "Döngüleri ve spam'i önlemek için işlemler sınırlıdır.", "helper.replyToMessage": "Mesaja yanıt ver", "helper.addReaction": "Tepki ekle", "helper.workflowResponse": "Yanıt", "helper.emojiReaction": "Emoji/tepki", "helper.replyLengthHint": "En fazla {n} karakter.", "helper.emojiHint": "16 karaktere kadar Unicode emojisi; özel emojiler güvenlik nedeniyle engellenmeye devam eder.", "helper.addAutomation": "Otomasyon ekle", "helper.automationsUsed": "{used}/{limit} otomasyon kullanıldı", "helper.noAutomations": "Henüz otomasyon yok. İlkini yukarıdan ekleyin.", "helper.whenContains": "“{condition}” içerdiğinde", "helper.anyText": "herhangi bir metin", "helper.reactsWith": "{value} ile tepki verir", "helper.repliesWith": "yanıtlar: {value}", "helper.disableAction": "Devre dışı bırak", "helper.enableAction": "Etkinleştir", "helper.rolePanelsLoadError": "Rol panelleri yüklenemedi.", "helper.rolePanelDeleteError": "Rol paneli silinemedi.", "helper.rolePanelRepairError": "Rol paneli düzeltilemedi.", "helper.realDiscordPanels": "GERÇEK DISCORD PANELLERİ", "helper.rolePanelManager": "Rol paneli yöneticisi", "helper.rolePanelIntro": "Yapılandırmayı kaydetmek gerçek bir panel yayınlar. Konumunu doğrulayabilir, silinen mesajı onarabilir veya rolleri silmeden kaldırabilirsiniz.", "helper.loadingPanels": "Bu sunucunun panelleri yükleniyor…", "helper.noRolePanel": "Henüz panel yayınlanmadı. Yukarıdan kanal ve rol seçip kaydedin.", "helper.rolePanelFallback": "Rol paneli", "helper.unknownChannel": "bilinmeyen kanal", "helper.noRoles": "rol yok", "helper.oneChoice": "tek seçim", "helper.multipleChoices": "birden çok seçim"
+      "helper.leaderboardLoadError": "Liderlik tablosu yüklenemedi.", "helper.xpCommunityEyebrow": "XP TOPLULUĞU", "helper.leaderboardTitle": "Liderlik tablosu önizlemesi", "helper.leaderboardIntro": "Helper'ın /leaderboard ile yayınladığı sıralamanın önizlemesi. Yalnızca görünmeyi seçen üyeler listelenir.", "helper.public": "Herkese açık", "helper.private": "Özel", "helper.enableLeaderboardHint": "XP liderlik tablosunu etkinleştirip Discord'da yayınlamak için ayarları kaydedin.", "helper.loadingLeaderboard": "En yeni XP sıralaması yükleniyor…", "helper.noXpData": "Henüz gösterilecek üye yok. Üyeler yalnızca /leaderboard-privacy show: True kullandıktan sonra görünür.", "helper.included": "Dahil", "helper.hidden": "Gizli", "helper.remindersLoadError": "Hatırlatıcılar yüklenemedi.", "helper.reminderCancelError": "Hatırlatıcı iptal edilemedi.", "helper.reminderRetryError": "Hatırlatıcı yeniden denenemedi.", "helper.scheduledActionsEyebrow": "ZAMANLANMIŞ İŞLEMLER", "helper.pendingReminders": "Bekleyen hatırlatıcılar", "helper.remindersIntro": "/remind ile oluşturulan hatırlatıcıları görün ve gönderilmeden önce iptal edin.", "helper.scheduledCount": "{n} zamanlandı", "helper.failedCount": "{n} başarısız", "helper.enableRemindersHint": "Yeni mesajları zamanlamadan önce hatırlatıcıları etkinleştirip politikayı kaydedin.", "helper.loadingReminders": "Zamanlanmış hatırlatıcılar yükleniyor…", "helper.noReminders": "Bekleyen hatırlatıcı yok. Üyeler Discord'da /remind ile oluşturabilir.", "helper.reminder": "Hatırlatıcı", "helper.repeats": "{value} tekrarlanır", "helper.leftCount": "{n} kaldı", "helper.failedRetryRequired": "Başarısız — yeniden deneme gerekli", "helper.attemptCount": "{n} deneme", "helper.retrying": "Yeniden deneniyor…", "helper.retryNow": "Şimdi yeniden dene", "helper.cancelling": "İptal ediliyor…", "helper.reminderStatus.pending": "Bekliyor", "helper.reminderStatus.sent": "Gönderildi", "helper.reminderStatus.cancelled": "İptal edildi", "helper.reminderStatus.failed": "Başarısız", "helper.reminderStatus.dead": "Başarısız", "helper.workflowsLoadError": "İş akışları yüklenemedi.", "helper.replyTooLong": "Yanıt en fazla {n} karakter olmalıdır.", "helper.reactionInvalid": "Tepkiler tek bir Unicode emojisi veya en fazla 16 karakterlik güvenli bir simge kullanır.", "helper.workflowCreateError": "İş akışı oluşturulamadı.", "helper.workflowUpdateError": "İş akışı güncellenemedi.", "helper.workflowDeleteError": "İş akışı silinemedi.", "helper.realAutomationsEyebrow": "GERÇEK OTOMASYONLAR", "helper.workflowBuilder": "İş akışı oluşturucu", "helper.workflowIntro": "Güvenli mesaj kuralları oluşturun: metin bir koşul içerdiğinde Helper yanıt verir veya tepki ekler.", "helper.enableAutomationsHint": "Otomasyonları yönetmek için bu özelliği etkinleştirip yukarıdaki ayarları kaydedin.", "helper.loadingAutomations": "Bu sunucunun otomasyonları yükleniyor…", "helper.workflowName": "Ad", "helper.workflowNameHint": "Kuralı bulmak için kısa bir ad.", "helper.whenMessageContains": "Mesaj şunu içerdiğinde", "helper.conditionHint": "Düz metin, çalıştırılabilir kod yok.", "helper.workflowAction": "İşlem", "helper.actionHint": "Döngüleri ve spam'i önlemek için işlemler sınırlıdır.", "helper.replyToMessage": "Mesaja yanıt ver", "helper.addReaction": "Tepki ekle", "helper.workflowResponse": "Yanıt", "helper.emojiReaction": "Emoji/tepki", "helper.replyLengthHint": "En fazla {n} karakter.", "helper.emojiHint": "16 karaktere kadar Unicode emojisi; özel emojiler güvenlik nedeniyle engellenmeye devam eder.", "helper.addAutomation": "Otomasyon ekle", "helper.automationsUsed": "{used}/{limit} otomasyon kullanıldı", "helper.noAutomations": "Henüz otomasyon yok. İlkini yukarıdan ekleyin.", "helper.whenContains": "“{condition}” içerdiğinde", "helper.anyText": "herhangi bir metin", "helper.reactsWith": "{value} ile tepki verir", "helper.repliesWith": "yanıtlar: {value}", "helper.disableAction": "Devre dışı bırak", "helper.enableAction": "Etkinleştir", "helper.rolePanelsLoadError": "Rol panelleri yüklenemedi.", "helper.rolePanelDeleteError": "Rol paneli silinemedi.", "helper.rolePanelRepairError": "Rol paneli düzeltilemedi.", "helper.realDiscordPanels": "GERÇEK DISCORD PANELLERİ", "helper.rolePanelManager": "Rol paneli yöneticisi", "helper.rolePanelIntro": "Yapılandırmayı kaydetmek gerçek bir panel yayınlar. Konumunu doğrulayabilir, silinen mesajı onarabilir veya rolleri silmeden kaldırabilirsiniz.", "helper.loadingPanels": "Bu sunucunun panelleri yükleniyor…", "helper.noRolePanel": "Henüz panel yayınlanmadı. Yukarıdan kanal ve rol seçip kaydedin.", "helper.rolePanelFallback": "Rol paneli", "helper.unknownChannel": "bilinmeyen kanal", "helper.noRoles": "rol yok", "helper.oneChoice": "tek seçim", "helper.multipleChoices": "birden çok seçim"
     },
     ar: {
-      "helper.leaderboardLoadError": "تعذر تحميل لوحة الصدارة.", "helper.xpCommunityEyebrow": "مجتمع XP", "helper.leaderboardTitle": "معاينة لوحة الصدارة", "helper.leaderboardIntro": "عاين الترتيب الذي يتيح الانسحاب وينشره Helper باستخدام /leaderboard.", "helper.public": "عام", "helper.private": "خاص", "helper.enableLeaderboardHint": "فعّل لوحة صدارة XP واحفظ الإعدادات لنشرها في Discord.", "helper.loadingLeaderboard": "جارٍ تحميل أحدث ترتيب XP…", "helper.noXpData": "لا توجد بيانات XP مؤهلة بعد. يمكن للأعضاء الانسحاب باستخدام /leaderboard-privacy.", "helper.included": "مضمّن", "helper.hidden": "مخفي", "helper.remindersLoadError": "تعذر تحميل التذكيرات.", "helper.reminderCancelError": "تعذر إلغاء التذكير.", "helper.reminderRetryError": "تعذر إعادة محاولة التذكير.", "helper.scheduledActionsEyebrow": "إجراءات مجدولة", "helper.pendingReminders": "تذكيرات معلقة", "helper.remindersIntro": "اعرض التذكيرات التي أُنشئت باستخدام /remind وألغها قبل إرسالها.", "helper.scheduledCount": "{n} مجدولة", "helper.failedCount": "{n} فاشلة", "helper.enableRemindersHint": "فعّل التذكيرات واحفظ السياسة قبل جدولة رسائل جديدة.", "helper.loadingReminders": "جارٍ تحميل التذكيرات المجدولة…", "helper.noReminders": "لا توجد تذكيرات معلقة. يمكن للأعضاء إنشاء واحدة باستخدام /remind في Discord.", "helper.reminder": "تذكير", "helper.repeats": "يتكرر {value}", "helper.leftCount": "متبقٍ {n}", "helper.failedRetryRequired": "فشل — إعادة المحاولة مطلوبة", "helper.attemptCount": "{n} محاولة", "helper.retrying": "جارٍ إعادة المحاولة…", "helper.retryNow": "إعادة المحاولة الآن", "helper.cancelling": "جارٍ الإلغاء…", "helper.reminderStatus.pending": "معلق", "helper.reminderStatus.sent": "مُرسل", "helper.reminderStatus.cancelled": "ملغى", "helper.reminderStatus.failed": "فشل", "helper.reminderStatus.dead": "فشل", "helper.workflowsLoadError": "تعذر تحميل التدفقات.", "helper.replyTooLong": "يجب ألا تتجاوز الاستجابة {n} حرفًا.", "helper.reactionInvalid": "تستخدم التفاعلات رمز Unicode واحدًا أو رمزًا آمنًا قصيرًا بحد أقصى 16 حرفًا.", "helper.workflowCreateError": "تعذر إنشاء التدفق.", "helper.workflowUpdateError": "تعذر تحديث التدفق.", "helper.workflowDeleteError": "تعذر حذف التدفق.", "helper.realAutomationsEyebrow": "أتمتة حقيقية", "helper.workflowBuilder": "منشئ التدفقات", "helper.workflowIntro": "أنشئ قواعد رسائل آمنة: عندما يحتوي النص على شرط، يرد Helper أو يضيف تفاعلًا.", "helper.enableAutomationsHint": "فعّل هذه الميزة واحفظ الإعدادات أعلاه لإدارة الأتمتة.", "helper.loadingAutomations": "جارٍ تحميل أتمتة هذا الخادم…", "helper.workflowName": "الاسم", "helper.workflowNameHint": "اسم قصير للعثور على القاعدة.", "helper.whenMessageContains": "عندما تحتوي الرسالة على", "helper.conditionHint": "نص عادي، بلا تعليمات قابلة للتنفيذ.", "helper.workflowAction": "الإجراء", "helper.actionHint": "الإجراءات محدودة لمنع الحلقات والرسائل المزعجة.", "helper.replyToMessage": "الرد على الرسالة", "helper.addReaction": "إضافة تفاعل", "helper.workflowResponse": "الاستجابة", "helper.emojiReaction": "رمز/تفاعل", "helper.replyLengthHint": "حتى {n} حرفًا.", "helper.emojiHint": "رمز Unicode حتى 16 حرفًا؛ تبقى الرموز المخصصة محظورة للأمان.", "helper.addAutomation": "إضافة أتمتة", "helper.automationsUsed": "تم استخدام {used}/{limit} من الأتمتة", "helper.noAutomations": "لا توجد أتمتة بعد. أضف الأولى أعلاه.", "helper.whenContains": "عند احتواء “{condition}”", "helper.anyText": "أي نص", "helper.reactsWith": "يتفاعل باستخدام {value}", "helper.repliesWith": "يرد: {value}", "helper.disableAction": "تعطيل", "helper.enableAction": "تفعيل", "helper.rolePanelsLoadError": "تعذر تحميل لوحات الأدوار.", "helper.rolePanelDeleteError": "تعذر حذف لوحة الأدوار.", "helper.rolePanelRepairError": "تعذر إصلاح لوحة الأدوار.", "helper.realDiscordPanels": "لوحات Discord حقيقية", "helper.rolePanelManager": "مدير لوحات الأدوار", "helper.rolePanelIntro": "ينشر حفظ الإعداد لوحة حقيقية. يمكنك تأكيد مكانها أو إصلاح رسالة محذوفة أو إزالتها دون حذف الأدوار.", "helper.loadingPanels": "جارٍ تحميل لوحات هذا الخادم…", "helper.noRolePanel": "لم تُنشر أي لوحة بعد. اختر قناة وأدوارًا أعلاه ثم احفظ.", "helper.rolePanelFallback": "لوحة أدوار", "helper.unknownChannel": "قناة غير معروفة", "helper.noRoles": "لا توجد أدوار", "helper.oneChoice": "اختيار واحد", "helper.multipleChoices": "اختيارات متعددة"
+      "helper.leaderboardLoadError": "تعذر تحميل لوحة الصدارة.", "helper.xpCommunityEyebrow": "مجتمع XP", "helper.leaderboardTitle": "معاينة لوحة الصدارة", "helper.leaderboardIntro": "معاينة للترتيب الذي ينشره Helper باستخدام /leaderboard. لا يعرض إلا الأعضاء الذين اختاروا الظهور.", "helper.public": "عام", "helper.private": "خاص", "helper.enableLeaderboardHint": "فعّل لوحة صدارة XP واحفظ الإعدادات لنشرها في Discord.", "helper.loadingLeaderboard": "جارٍ تحميل أحدث ترتيب XP…", "helper.noXpData": "لا يوجد أعضاء لعرضهم بعد. لا يظهر الأعضاء إلا بعد استخدام /leaderboard-privacy show: True.", "helper.included": "مضمّن", "helper.hidden": "مخفي", "helper.remindersLoadError": "تعذر تحميل التذكيرات.", "helper.reminderCancelError": "تعذر إلغاء التذكير.", "helper.reminderRetryError": "تعذر إعادة محاولة التذكير.", "helper.scheduledActionsEyebrow": "إجراءات مجدولة", "helper.pendingReminders": "تذكيرات معلقة", "helper.remindersIntro": "اعرض التذكيرات التي أُنشئت باستخدام /remind وألغها قبل إرسالها.", "helper.scheduledCount": "{n} مجدولة", "helper.failedCount": "{n} فاشلة", "helper.enableRemindersHint": "فعّل التذكيرات واحفظ السياسة قبل جدولة رسائل جديدة.", "helper.loadingReminders": "جارٍ تحميل التذكيرات المجدولة…", "helper.noReminders": "لا توجد تذكيرات معلقة. يمكن للأعضاء إنشاء واحدة باستخدام /remind في Discord.", "helper.reminder": "تذكير", "helper.repeats": "يتكرر {value}", "helper.leftCount": "متبقٍ {n}", "helper.failedRetryRequired": "فشل — إعادة المحاولة مطلوبة", "helper.attemptCount": "{n} محاولة", "helper.retrying": "جارٍ إعادة المحاولة…", "helper.retryNow": "إعادة المحاولة الآن", "helper.cancelling": "جارٍ الإلغاء…", "helper.reminderStatus.pending": "معلق", "helper.reminderStatus.sent": "مُرسل", "helper.reminderStatus.cancelled": "ملغى", "helper.reminderStatus.failed": "فشل", "helper.reminderStatus.dead": "فشل", "helper.workflowsLoadError": "تعذر تحميل التدفقات.", "helper.replyTooLong": "يجب ألا تتجاوز الاستجابة {n} حرفًا.", "helper.reactionInvalid": "تستخدم التفاعلات رمز Unicode واحدًا أو رمزًا آمنًا قصيرًا بحد أقصى 16 حرفًا.", "helper.workflowCreateError": "تعذر إنشاء التدفق.", "helper.workflowUpdateError": "تعذر تحديث التدفق.", "helper.workflowDeleteError": "تعذر حذف التدفق.", "helper.realAutomationsEyebrow": "أتمتة حقيقية", "helper.workflowBuilder": "منشئ التدفقات", "helper.workflowIntro": "أنشئ قواعد رسائل آمنة: عندما يحتوي النص على شرط، يرد Helper أو يضيف تفاعلًا.", "helper.enableAutomationsHint": "فعّل هذه الميزة واحفظ الإعدادات أعلاه لإدارة الأتمتة.", "helper.loadingAutomations": "جارٍ تحميل أتمتة هذا الخادم…", "helper.workflowName": "الاسم", "helper.workflowNameHint": "اسم قصير للعثور على القاعدة.", "helper.whenMessageContains": "عندما تحتوي الرسالة على", "helper.conditionHint": "نص عادي، بلا تعليمات قابلة للتنفيذ.", "helper.workflowAction": "الإجراء", "helper.actionHint": "الإجراءات محدودة لمنع الحلقات والرسائل المزعجة.", "helper.replyToMessage": "الرد على الرسالة", "helper.addReaction": "إضافة تفاعل", "helper.workflowResponse": "الاستجابة", "helper.emojiReaction": "رمز/تفاعل", "helper.replyLengthHint": "حتى {n} حرفًا.", "helper.emojiHint": "رمز Unicode حتى 16 حرفًا؛ تبقى الرموز المخصصة محظورة للأمان.", "helper.addAutomation": "إضافة أتمتة", "helper.automationsUsed": "تم استخدام {used}/{limit} من الأتمتة", "helper.noAutomations": "لا توجد أتمتة بعد. أضف الأولى أعلاه.", "helper.whenContains": "عند احتواء “{condition}”", "helper.anyText": "أي نص", "helper.reactsWith": "يتفاعل باستخدام {value}", "helper.repliesWith": "يرد: {value}", "helper.disableAction": "تعطيل", "helper.enableAction": "تفعيل", "helper.rolePanelsLoadError": "تعذر تحميل لوحات الأدوار.", "helper.rolePanelDeleteError": "تعذر حذف لوحة الأدوار.", "helper.rolePanelRepairError": "تعذر إصلاح لوحة الأدوار.", "helper.realDiscordPanels": "لوحات Discord حقيقية", "helper.rolePanelManager": "مدير لوحات الأدوار", "helper.rolePanelIntro": "ينشر حفظ الإعداد لوحة حقيقية. يمكنك تأكيد مكانها أو إصلاح رسالة محذوفة أو إزالتها دون حذف الأدوار.", "helper.loadingPanels": "جارٍ تحميل لوحات هذا الخادم…", "helper.noRolePanel": "لم تُنشر أي لوحة بعد. اختر قناة وأدوارًا أعلاه ثم احفظ.", "helper.rolePanelFallback": "لوحة أدوار", "helper.unknownChannel": "قناة غير معروفة", "helper.noRoles": "لا توجد أدوار", "helper.oneChoice": "اختيار واحد", "helper.multipleChoices": "اختيارات متعددة"
     },
     zh: {
-      "helper.leaderboardLoadError": "無法載入排行榜。", "helper.xpCommunityEyebrow": "XP 社群", "helper.leaderboardTitle": "排行榜預覽", "helper.leaderboardIntro": "預覽 Helper 透過 /leaderboard 發佈的可選擇退出排行榜。", "helper.public": "公開", "helper.private": "私人", "helper.enableLeaderboardHint": "啟用 XP 排行榜並儲存設定，即可在 Discord 發佈。", "helper.loadingLeaderboard": "正在載入最新 XP 排名…", "helper.noXpData": "尚無符合條件的 XP 資料。成員可以使用 /leaderboard-privacy 退出。", "helper.included": "已包含", "helper.hidden": "已隱藏", "helper.remindersLoadError": "無法載入提醒。", "helper.reminderCancelError": "無法取消提醒。", "helper.reminderRetryError": "無法重試提醒。", "helper.scheduledActionsEyebrow": "排程操作", "helper.pendingReminders": "待處理提醒", "helper.remindersIntro": "查看使用 /remind 建立的提醒，並在傳送前取消。", "helper.scheduledCount": "已排程 {n} 個", "helper.failedCount": "{n} 個失敗", "helper.enableRemindersHint": "啟用提醒並儲存政策後，才能排程新訊息。", "helper.loadingReminders": "正在載入排程提醒…", "helper.noReminders": "沒有待處理提醒。成員可以在 Discord 使用 /remind 建立提醒。", "helper.reminder": "提醒", "helper.repeats": "重複 {value}", "helper.leftCount": "剩餘 {n}", "helper.failedRetryRequired": "失敗 — 需要重試", "helper.attemptCount": "嘗試 {n} 次", "helper.retrying": "正在重試…", "helper.retryNow": "立即重試", "helper.cancelling": "正在取消…", "helper.reminderStatus.pending": "待處理", "helper.reminderStatus.sent": "已傳送", "helper.reminderStatus.cancelled": "已取消", "helper.reminderStatus.failed": "失敗", "helper.reminderStatus.dead": "失敗", "helper.workflowsLoadError": "無法載入工作流程。", "helper.replyTooLong": "回應不得超過 {n} 個字元。", "helper.reactionInvalid": "反應只能使用一個 Unicode 表情符號或最多 16 個字元的安全短代碼。", "helper.workflowCreateError": "無法建立工作流程。", "helper.workflowUpdateError": "無法更新工作流程。", "helper.workflowDeleteError": "無法刪除工作流程。", "helper.realAutomationsEyebrow": "真實自動化", "helper.workflowBuilder": "工作流程建立器", "helper.workflowIntro": "建立安全的訊息規則：當文字包含條件時，Helper 會回覆或新增反應。", "helper.enableAutomationsHint": "啟用此功能並儲存上方設定，以管理自動化。", "helper.loadingAutomations": "正在載入此伺服器的自動化…", "helper.workflowName": "名稱", "helper.workflowNameHint": "用來尋找規則的簡短名稱。", "helper.whenMessageContains": "當訊息包含", "helper.conditionHint": "純文字，不含可執行程式碼。", "helper.workflowAction": "操作", "helper.actionHint": "操作受到限制，以防止迴圈與垃圾訊息。", "helper.replyToMessage": "回覆訊息", "helper.addReaction": "新增反應", "helper.workflowResponse": "回應", "helper.emojiReaction": "表情符號/反應", "helper.replyLengthHint": "最多 {n} 個字元。", "helper.emojiHint": "最多 16 個字元的 Unicode 表情符號；基於安全性，自訂表情符號仍會被封鎖。", "helper.addAutomation": "新增自動化", "helper.automationsUsed": "已使用 {used}/{limit} 個自動化", "helper.noAutomations": "尚無自動化。請在上方新增第一個。", "helper.whenContains": "當包含「{condition}」", "helper.anyText": "任何文字", "helper.reactsWith": "以 {value} 回應", "helper.repliesWith": "回覆：{value}", "helper.disableAction": "停用", "helper.enableAction": "啟用", "helper.rolePanelsLoadError": "無法載入身分組面板。", "helper.rolePanelDeleteError": "無法刪除身分組面板。", "helper.rolePanelRepairError": "無法修復身分組面板。", "helper.realDiscordPanels": "真實 DISCORD 面板", "helper.rolePanelManager": "身分組面板管理員", "helper.rolePanelIntro": "儲存設定會發佈真實面板。你可以確認位置、修復已刪除的訊息，或移除面板而不刪除身分組。", "helper.loadingPanels": "正在載入此伺服器的面板…", "helper.noRolePanel": "尚未發佈面板。請在上方選擇頻道與身分組後儲存。", "helper.rolePanelFallback": "身分組面板", "helper.unknownChannel": "未知頻道", "helper.noRoles": "沒有身分組", "helper.oneChoice": "單選", "helper.multipleChoices": "多選"
+      "helper.leaderboardLoadError": "無法載入排行榜。", "helper.xpCommunityEyebrow": "XP 社群", "helper.leaderboardTitle": "排行榜預覽", "helper.leaderboardIntro": "預覽 Helper 透過 /leaderboard 發佈的排行榜。只會列出選擇顯示的成員。", "helper.public": "公開", "helper.private": "私人", "helper.enableLeaderboardHint": "啟用 XP 排行榜並儲存設定，即可在 Discord 發佈。", "helper.loadingLeaderboard": "正在載入最新 XP 排名…", "helper.noXpData": "目前沒有可顯示的成員。成員使用 /leaderboard-privacy show: True 後才會出現。", "helper.included": "已包含", "helper.hidden": "已隱藏", "helper.remindersLoadError": "無法載入提醒。", "helper.reminderCancelError": "無法取消提醒。", "helper.reminderRetryError": "無法重試提醒。", "helper.scheduledActionsEyebrow": "排程操作", "helper.pendingReminders": "待處理提醒", "helper.remindersIntro": "查看使用 /remind 建立的提醒，並在傳送前取消。", "helper.scheduledCount": "已排程 {n} 個", "helper.failedCount": "{n} 個失敗", "helper.enableRemindersHint": "啟用提醒並儲存政策後，才能排程新訊息。", "helper.loadingReminders": "正在載入排程提醒…", "helper.noReminders": "沒有待處理提醒。成員可以在 Discord 使用 /remind 建立提醒。", "helper.reminder": "提醒", "helper.repeats": "重複 {value}", "helper.leftCount": "剩餘 {n}", "helper.failedRetryRequired": "失敗 — 需要重試", "helper.attemptCount": "嘗試 {n} 次", "helper.retrying": "正在重試…", "helper.retryNow": "立即重試", "helper.cancelling": "正在取消…", "helper.reminderStatus.pending": "待處理", "helper.reminderStatus.sent": "已傳送", "helper.reminderStatus.cancelled": "已取消", "helper.reminderStatus.failed": "失敗", "helper.reminderStatus.dead": "失敗", "helper.workflowsLoadError": "無法載入工作流程。", "helper.replyTooLong": "回應不得超過 {n} 個字元。", "helper.reactionInvalid": "反應只能使用一個 Unicode 表情符號或最多 16 個字元的安全短代碼。", "helper.workflowCreateError": "無法建立工作流程。", "helper.workflowUpdateError": "無法更新工作流程。", "helper.workflowDeleteError": "無法刪除工作流程。", "helper.realAutomationsEyebrow": "真實自動化", "helper.workflowBuilder": "工作流程建立器", "helper.workflowIntro": "建立安全的訊息規則：當文字包含條件時，Helper 會回覆或新增反應。", "helper.enableAutomationsHint": "啟用此功能並儲存上方設定，以管理自動化。", "helper.loadingAutomations": "正在載入此伺服器的自動化…", "helper.workflowName": "名稱", "helper.workflowNameHint": "用來尋找規則的簡短名稱。", "helper.whenMessageContains": "當訊息包含", "helper.conditionHint": "純文字，不含可執行程式碼。", "helper.workflowAction": "操作", "helper.actionHint": "操作受到限制，以防止迴圈與垃圾訊息。", "helper.replyToMessage": "回覆訊息", "helper.addReaction": "新增反應", "helper.workflowResponse": "回應", "helper.emojiReaction": "表情符號/反應", "helper.replyLengthHint": "最多 {n} 個字元。", "helper.emojiHint": "最多 16 個字元的 Unicode 表情符號；基於安全性，自訂表情符號仍會被封鎖。", "helper.addAutomation": "新增自動化", "helper.automationsUsed": "已使用 {used}/{limit} 個自動化", "helper.noAutomations": "尚無自動化。請在上方新增第一個。", "helper.whenContains": "當包含「{condition}」", "helper.anyText": "任何文字", "helper.reactsWith": "以 {value} 回應", "helper.repliesWith": "回覆：{value}", "helper.disableAction": "停用", "helper.enableAction": "啟用", "helper.rolePanelsLoadError": "無法載入身分組面板。", "helper.rolePanelDeleteError": "無法刪除身分組面板。", "helper.rolePanelRepairError": "無法修復身分組面板。", "helper.realDiscordPanels": "真實 DISCORD 面板", "helper.rolePanelManager": "身分組面板管理員", "helper.rolePanelIntro": "儲存設定會發佈真實面板。你可以確認位置、修復已刪除的訊息，或移除面板而不刪除身分組。", "helper.loadingPanels": "正在載入此伺服器的面板…", "helper.noRolePanel": "尚未發佈面板。請在上方選擇頻道與身分組後儲存。", "helper.rolePanelFallback": "身分組面板", "helper.unknownChannel": "未知頻道", "helper.noRoles": "沒有身分組", "helper.oneChoice": "單選", "helper.multipleChoices": "多選"
     },
     ru: {
-      "helper.leaderboardLoadError": "Не удалось загрузить таблицу лидеров.", "helper.xpCommunityEyebrow": "XP-СООБЩЕСТВО", "helper.leaderboardTitle": "Предпросмотр таблицы лидеров", "helper.leaderboardIntro": "Предпросмотр рейтинга с возможностью отказа, который Helper публикует через /leaderboard.", "helper.public": "Публичный", "helper.private": "Приватный", "helper.enableLeaderboardHint": "Включите XP-рейтинг и сохраните настройки, чтобы опубликовать его в Discord.", "helper.loadingLeaderboard": "Загрузка последнего XP-рейтинга…", "helper.noXpData": "Подходящих XP-данных пока нет. Участники могут отказаться через /leaderboard-privacy.", "helper.included": "Включён", "helper.hidden": "Скрыт", "helper.remindersLoadError": "Не удалось загрузить напоминания.", "helper.reminderCancelError": "Не удалось отменить напоминание.", "helper.reminderRetryError": "Не удалось повторить напоминание.", "helper.scheduledActionsEyebrow": "ЗАПЛАНИРОВАННЫЕ ДЕЙСТВИЯ", "helper.pendingReminders": "Ожидающие напоминания", "helper.remindersIntro": "Просматривайте напоминания из /remind и отменяйте их до отправки.", "helper.scheduledCount": "Запланировано: {n}", "helper.failedCount": "Ошибок: {n}", "helper.enableRemindersHint": "Включите напоминания и сохраните правило перед планированием новых сообщений.", "helper.loadingReminders": "Загрузка запланированных напоминаний…", "helper.noReminders": "Ожидающих напоминаний нет. Участники могут создать их через /remind в Discord.", "helper.reminder": "Напоминание", "helper.repeats": "повтор: {value}", "helper.leftCount": "осталось: {n}", "helper.failedRetryRequired": "Ошибка — требуется повтор", "helper.attemptCount": "попыток: {n}", "helper.retrying": "Повтор…", "helper.retryNow": "Повторить сейчас", "helper.cancelling": "Отмена…", "helper.reminderStatus.pending": "Ожидает", "helper.reminderStatus.sent": "Отправлено", "helper.reminderStatus.cancelled": "Отменено", "helper.reminderStatus.failed": "Ошибка", "helper.reminderStatus.dead": "Ошибка", "helper.workflowsLoadError": "Не удалось загрузить процессы.", "helper.replyTooLong": "Ответ должен содержать не более {n} символов.", "helper.reactionInvalid": "Реакция должна быть одним Unicode-эмодзи или безопасным токеном длиной до 16 символов.", "helper.workflowCreateError": "Не удалось создать процесс.", "helper.workflowUpdateError": "Не удалось обновить процесс.", "helper.workflowDeleteError": "Не удалось удалить процесс.", "helper.realAutomationsEyebrow": "РЕАЛЬНАЯ АВТОМАТИЗАЦИЯ", "helper.workflowBuilder": "Конструктор процессов", "helper.workflowIntro": "Создавайте безопасные правила: если текст содержит условие, Helper отвечает или добавляет реакцию.", "helper.enableAutomationsHint": "Включите функцию и сохраните настройки выше, чтобы управлять автоматизацией.", "helper.loadingAutomations": "Загрузка автоматизации сервера…", "helper.workflowName": "Название", "helper.workflowNameHint": "Короткое имя для поиска правила.", "helper.whenMessageContains": "Когда сообщение содержит", "helper.conditionHint": "Обычный текст, без исполняемого кода.", "helper.workflowAction": "Действие", "helper.actionHint": "Действия ограничены для защиты от циклов и спама.", "helper.replyToMessage": "Ответить на сообщение", "helper.addReaction": "Добавить реакцию", "helper.workflowResponse": "Ответ", "helper.emojiReaction": "Эмодзи/реакция", "helper.replyLengthHint": "До {n} символов.", "helper.emojiHint": "Unicode-эмодзи до 16 символов; пользовательские эмодзи заблокированы из соображений безопасности.", "helper.addAutomation": "Добавить автоматизацию", "helper.automationsUsed": "Использовано автоматизаций: {used}/{limit}", "helper.noAutomations": "Автоматизации пока нет. Добавьте первую выше.", "helper.whenContains": "если содержит «{condition}»", "helper.anyText": "любой текст", "helper.reactsWith": "реагирует: {value}", "helper.repliesWith": "отвечает: {value}", "helper.disableAction": "Отключить", "helper.enableAction": "Включить", "helper.rolePanelsLoadError": "Не удалось загрузить панели ролей.", "helper.rolePanelDeleteError": "Не удалось удалить панель ролей.", "helper.rolePanelRepairError": "Не удалось восстановить панель ролей.", "helper.realDiscordPanels": "НАСТОЯЩИЕ ПАНЕЛИ DISCORD", "helper.rolePanelManager": "Управление панелями ролей", "helper.rolePanelIntro": "Сохранение публикует настоящую панель. Подтвердите её расположение, восстановите удалённое сообщение или удалите панель без удаления ролей.", "helper.loadingPanels": "Загрузка панелей сервера…", "helper.noRolePanel": "Панель ещё не опубликована. Выберите канал и роли выше и сохраните.", "helper.rolePanelFallback": "Панель ролей", "helper.unknownChannel": "неизвестный канал", "helper.noRoles": "нет ролей", "helper.oneChoice": "один выбор", "helper.multipleChoices": "несколько вариантов"
+      "helper.leaderboardLoadError": "Не удалось загрузить таблицу лидеров.", "helper.xpCommunityEyebrow": "XP-СООБЩЕСТВО", "helper.leaderboardTitle": "Предпросмотр таблицы лидеров", "helper.leaderboardIntro": "Предпросмотр рейтинга, который Helper публикует через /leaderboard. Показаны только те, кто решил в нём появиться.", "helper.public": "Публичный", "helper.private": "Приватный", "helper.enableLeaderboardHint": "Включите XP-рейтинг и сохраните настройки, чтобы опубликовать его в Discord.", "helper.loadingLeaderboard": "Загрузка последнего XP-рейтинга…", "helper.noXpData": "Пока некого показать. Участники появляются только после команды /leaderboard-privacy show: True.", "helper.included": "Включён", "helper.hidden": "Скрыт", "helper.remindersLoadError": "Не удалось загрузить напоминания.", "helper.reminderCancelError": "Не удалось отменить напоминание.", "helper.reminderRetryError": "Не удалось повторить напоминание.", "helper.scheduledActionsEyebrow": "ЗАПЛАНИРОВАННЫЕ ДЕЙСТВИЯ", "helper.pendingReminders": "Ожидающие напоминания", "helper.remindersIntro": "Просматривайте напоминания из /remind и отменяйте их до отправки.", "helper.scheduledCount": "Запланировано: {n}", "helper.failedCount": "Ошибок: {n}", "helper.enableRemindersHint": "Включите напоминания и сохраните правило перед планированием новых сообщений.", "helper.loadingReminders": "Загрузка запланированных напоминаний…", "helper.noReminders": "Ожидающих напоминаний нет. Участники могут создать их через /remind в Discord.", "helper.reminder": "Напоминание", "helper.repeats": "повтор: {value}", "helper.leftCount": "осталось: {n}", "helper.failedRetryRequired": "Ошибка — требуется повтор", "helper.attemptCount": "попыток: {n}", "helper.retrying": "Повтор…", "helper.retryNow": "Повторить сейчас", "helper.cancelling": "Отмена…", "helper.reminderStatus.pending": "Ожидает", "helper.reminderStatus.sent": "Отправлено", "helper.reminderStatus.cancelled": "Отменено", "helper.reminderStatus.failed": "Ошибка", "helper.reminderStatus.dead": "Ошибка", "helper.workflowsLoadError": "Не удалось загрузить процессы.", "helper.replyTooLong": "Ответ должен содержать не более {n} символов.", "helper.reactionInvalid": "Реакция должна быть одним Unicode-эмодзи или безопасным токеном длиной до 16 символов.", "helper.workflowCreateError": "Не удалось создать процесс.", "helper.workflowUpdateError": "Не удалось обновить процесс.", "helper.workflowDeleteError": "Не удалось удалить процесс.", "helper.realAutomationsEyebrow": "РЕАЛЬНАЯ АВТОМАТИЗАЦИЯ", "helper.workflowBuilder": "Конструктор процессов", "helper.workflowIntro": "Создавайте безопасные правила: если текст содержит условие, Helper отвечает или добавляет реакцию.", "helper.enableAutomationsHint": "Включите функцию и сохраните настройки выше, чтобы управлять автоматизацией.", "helper.loadingAutomations": "Загрузка автоматизации сервера…", "helper.workflowName": "Название", "helper.workflowNameHint": "Короткое имя для поиска правила.", "helper.whenMessageContains": "Когда сообщение содержит", "helper.conditionHint": "Обычный текст, без исполняемого кода.", "helper.workflowAction": "Действие", "helper.actionHint": "Действия ограничены для защиты от циклов и спама.", "helper.replyToMessage": "Ответить на сообщение", "helper.addReaction": "Добавить реакцию", "helper.workflowResponse": "Ответ", "helper.emojiReaction": "Эмодзи/реакция", "helper.replyLengthHint": "До {n} символов.", "helper.emojiHint": "Unicode-эмодзи до 16 символов; пользовательские эмодзи заблокированы из соображений безопасности.", "helper.addAutomation": "Добавить автоматизацию", "helper.automationsUsed": "Использовано автоматизаций: {used}/{limit}", "helper.noAutomations": "Автоматизации пока нет. Добавьте первую выше.", "helper.whenContains": "если содержит «{condition}»", "helper.anyText": "любой текст", "helper.reactsWith": "реагирует: {value}", "helper.repliesWith": "отвечает: {value}", "helper.disableAction": "Отключить", "helper.enableAction": "Включить", "helper.rolePanelsLoadError": "Не удалось загрузить панели ролей.", "helper.rolePanelDeleteError": "Не удалось удалить панель ролей.", "helper.rolePanelRepairError": "Не удалось восстановить панель ролей.", "helper.realDiscordPanels": "НАСТОЯЩИЕ ПАНЕЛИ DISCORD", "helper.rolePanelManager": "Управление панелями ролей", "helper.rolePanelIntro": "Сохранение публикует настоящую панель. Подтвердите её расположение, восстановите удалённое сообщение или удалите панель без удаления ролей.", "helper.loadingPanels": "Загрузка панелей сервера…", "helper.noRolePanel": "Панель ещё не опубликована. Выберите канал и роли выше и сохраните.", "helper.rolePanelFallback": "Панель ролей", "helper.unknownChannel": "неизвестный канал", "helper.noRoles": "нет ролей", "helper.oneChoice": "один выбор", "helper.multipleChoices": "несколько вариантов"
     },
     ko: {
-      "helper.leaderboardLoadError": "리더보드를 불러오지 못했습니다.", "helper.xpCommunityEyebrow": "XP 커뮤니티", "helper.leaderboardTitle": "리더보드 미리보기", "helper.leaderboardIntro": "Helper가 /leaderboard로 게시하는 옵트아웃 지원 순위를 미리 봅니다.", "helper.public": "공개", "helper.private": "비공개", "helper.enableLeaderboardHint": "XP 리더보드를 켜고 설정을 저장하여 Discord에 게시하세요.", "helper.loadingLeaderboard": "최신 XP 순위를 불러오는 중…", "helper.noXpData": "아직 적합한 XP 데이터가 없습니다. 멤버는 /leaderboard-privacy로 제외할 수 있습니다.", "helper.included": "포함됨", "helper.hidden": "숨김", "helper.remindersLoadError": "알림을 불러오지 못했습니다.", "helper.reminderCancelError": "알림을 취소하지 못했습니다.", "helper.reminderRetryError": "알림을 다시 시도하지 못했습니다.", "helper.scheduledActionsEyebrow": "예약된 작업", "helper.pendingReminders": "대기 중인 알림", "helper.remindersIntro": "/remind로 만든 알림을 보고 전송 전에 취소하세요.", "helper.scheduledCount": "{n}개 예약됨", "helper.failedCount": "{n}개 실패", "helper.enableRemindersHint": "새 메시지를 예약하기 전에 알림을 켜고 정책을 저장하세요.", "helper.loadingReminders": "예약된 알림을 불러오는 중…", "helper.noReminders": "대기 중인 알림이 없습니다. 멤버는 Discord에서 /remind로 만들 수 있습니다.", "helper.reminder": "알림", "helper.repeats": "{value} 반복", "helper.leftCount": "{n}개 남음", "helper.failedRetryRequired": "실패 — 다시 시도해야 합니다", "helper.attemptCount": "{n}회 시도", "helper.retrying": "다시 시도하는 중…", "helper.retryNow": "지금 다시 시도", "helper.cancelling": "취소하는 중…", "helper.reminderStatus.pending": "대기 중", "helper.reminderStatus.sent": "전송됨", "helper.reminderStatus.cancelled": "취소됨", "helper.reminderStatus.failed": "실패", "helper.reminderStatus.dead": "실패", "helper.workflowsLoadError": "워크플로를 불러오지 못했습니다.", "helper.replyTooLong": "응답은 {n}자 이하여야 합니다.", "helper.reactionInvalid": "반응은 하나의 유니코드 이모지 또는 16자 이하의 안전한 토큰이어야 합니다.", "helper.workflowCreateError": "워크플로를 만들지 못했습니다.", "helper.workflowUpdateError": "워크플로를 업데이트하지 못했습니다.", "helper.workflowDeleteError": "워크플로를 삭제하지 못했습니다.", "helper.realAutomationsEyebrow": "실제 자동화", "helper.workflowBuilder": "워크플로 빌더", "helper.workflowIntro": "안전한 메시지 규칙을 만드세요. 텍스트에 조건이 포함되면 Helper가 답장하거나 반응을 추가합니다.", "helper.enableAutomationsHint": "자동화를 관리하려면 이 기능을 켜고 위 설정을 저장하세요.", "helper.loadingAutomations": "이 서버의 자동화를 불러오는 중…", "helper.workflowName": "이름", "helper.workflowNameHint": "규칙을 찾기 위한 짧은 이름입니다.", "helper.whenMessageContains": "메시지에 포함될 때", "helper.conditionHint": "실행 가능한 코드가 아닌 일반 텍스트입니다.", "helper.workflowAction": "작업", "helper.actionHint": "반복과 스팸을 막기 위해 작업이 제한됩니다.", "helper.replyToMessage": "메시지에 답장", "helper.addReaction": "반응 추가", "helper.workflowResponse": "응답", "helper.emojiReaction": "이모지/반응", "helper.replyLengthHint": "최대 {n}자입니다.", "helper.emojiHint": "최대 16자의 유니코드 이모지입니다. 보안을 위해 사용자 지정 이모지는 차단됩니다.", "helper.addAutomation": "자동화 추가", "helper.automationsUsed": "{used}/{limit}개 자동화 사용", "helper.noAutomations": "아직 자동화가 없습니다. 위에서 첫 항목을 추가하세요.", "helper.whenContains": "“{condition}”을 포함할 때", "helper.anyText": "모든 텍스트", "helper.reactsWith": "{value}로 반응", "helper.repliesWith": "답장: {value}", "helper.disableAction": "사용 안 함", "helper.enableAction": "사용", "helper.rolePanelsLoadError": "역할 패널을 불러오지 못했습니다.", "helper.rolePanelDeleteError": "역할 패널을 삭제하지 못했습니다.", "helper.rolePanelRepairError": "역할 패널을 복구하지 못했습니다.", "helper.realDiscordPanels": "실제 DISCORD 패널", "helper.rolePanelManager": "역할 패널 관리자", "helper.rolePanelIntro": "설정을 저장하면 실제 패널이 게시됩니다. 위치를 확인하고 삭제된 메시지를 복구하거나 역할을 삭제하지 않고 패널을 제거할 수 있습니다.", "helper.loadingPanels": "이 서버의 패널을 불러오는 중…", "helper.noRolePanel": "아직 게시된 패널이 없습니다. 위에서 채널과 역할을 선택한 후 저장하세요.", "helper.rolePanelFallback": "역할 패널", "helper.unknownChannel": "알 수 없는 채널", "helper.noRoles": "역할 없음", "helper.oneChoice": "하나 선택", "helper.multipleChoices": "여러 선택"
+      "helper.leaderboardLoadError": "리더보드를 불러오지 못했습니다.", "helper.xpCommunityEyebrow": "XP 커뮤니티", "helper.leaderboardTitle": "리더보드 미리보기", "helper.leaderboardIntro": "Helper가 /leaderboard로 게시하는 순위를 미리 봅니다. 표시되기로 선택한 멤버만 나옵니다.", "helper.public": "공개", "helper.private": "비공개", "helper.enableLeaderboardHint": "XP 리더보드를 켜고 설정을 저장하여 Discord에 게시하세요.", "helper.loadingLeaderboard": "최신 XP 순위를 불러오는 중…", "helper.noXpData": "아직 표시할 멤버가 없습니다. 멤버는 /leaderboard-privacy show: True를 사용한 뒤에만 표시됩니다.", "helper.included": "포함됨", "helper.hidden": "숨김", "helper.remindersLoadError": "알림을 불러오지 못했습니다.", "helper.reminderCancelError": "알림을 취소하지 못했습니다.", "helper.reminderRetryError": "알림을 다시 시도하지 못했습니다.", "helper.scheduledActionsEyebrow": "예약된 작업", "helper.pendingReminders": "대기 중인 알림", "helper.remindersIntro": "/remind로 만든 알림을 보고 전송 전에 취소하세요.", "helper.scheduledCount": "{n}개 예약됨", "helper.failedCount": "{n}개 실패", "helper.enableRemindersHint": "새 메시지를 예약하기 전에 알림을 켜고 정책을 저장하세요.", "helper.loadingReminders": "예약된 알림을 불러오는 중…", "helper.noReminders": "대기 중인 알림이 없습니다. 멤버는 Discord에서 /remind로 만들 수 있습니다.", "helper.reminder": "알림", "helper.repeats": "{value} 반복", "helper.leftCount": "{n}개 남음", "helper.failedRetryRequired": "실패 — 다시 시도해야 합니다", "helper.attemptCount": "{n}회 시도", "helper.retrying": "다시 시도하는 중…", "helper.retryNow": "지금 다시 시도", "helper.cancelling": "취소하는 중…", "helper.reminderStatus.pending": "대기 중", "helper.reminderStatus.sent": "전송됨", "helper.reminderStatus.cancelled": "취소됨", "helper.reminderStatus.failed": "실패", "helper.reminderStatus.dead": "실패", "helper.workflowsLoadError": "워크플로를 불러오지 못했습니다.", "helper.replyTooLong": "응답은 {n}자 이하여야 합니다.", "helper.reactionInvalid": "반응은 하나의 유니코드 이모지 또는 16자 이하의 안전한 토큰이어야 합니다.", "helper.workflowCreateError": "워크플로를 만들지 못했습니다.", "helper.workflowUpdateError": "워크플로를 업데이트하지 못했습니다.", "helper.workflowDeleteError": "워크플로를 삭제하지 못했습니다.", "helper.realAutomationsEyebrow": "실제 자동화", "helper.workflowBuilder": "워크플로 빌더", "helper.workflowIntro": "안전한 메시지 규칙을 만드세요. 텍스트에 조건이 포함되면 Helper가 답장하거나 반응을 추가합니다.", "helper.enableAutomationsHint": "자동화를 관리하려면 이 기능을 켜고 위 설정을 저장하세요.", "helper.loadingAutomations": "이 서버의 자동화를 불러오는 중…", "helper.workflowName": "이름", "helper.workflowNameHint": "규칙을 찾기 위한 짧은 이름입니다.", "helper.whenMessageContains": "메시지에 포함될 때", "helper.conditionHint": "실행 가능한 코드가 아닌 일반 텍스트입니다.", "helper.workflowAction": "작업", "helper.actionHint": "반복과 스팸을 막기 위해 작업이 제한됩니다.", "helper.replyToMessage": "메시지에 답장", "helper.addReaction": "반응 추가", "helper.workflowResponse": "응답", "helper.emojiReaction": "이모지/반응", "helper.replyLengthHint": "최대 {n}자입니다.", "helper.emojiHint": "최대 16자의 유니코드 이모지입니다. 보안을 위해 사용자 지정 이모지는 차단됩니다.", "helper.addAutomation": "자동화 추가", "helper.automationsUsed": "{used}/{limit}개 자동화 사용", "helper.noAutomations": "아직 자동화가 없습니다. 위에서 첫 항목을 추가하세요.", "helper.whenContains": "“{condition}”을 포함할 때", "helper.anyText": "모든 텍스트", "helper.reactsWith": "{value}로 반응", "helper.repliesWith": "답장: {value}", "helper.disableAction": "사용 안 함", "helper.enableAction": "사용", "helper.rolePanelsLoadError": "역할 패널을 불러오지 못했습니다.", "helper.rolePanelDeleteError": "역할 패널을 삭제하지 못했습니다.", "helper.rolePanelRepairError": "역할 패널을 복구하지 못했습니다.", "helper.realDiscordPanels": "실제 DISCORD 패널", "helper.rolePanelManager": "역할 패널 관리자", "helper.rolePanelIntro": "설정을 저장하면 실제 패널이 게시됩니다. 위치를 확인하고 삭제된 메시지를 복구하거나 역할을 삭제하지 않고 패널을 제거할 수 있습니다.", "helper.loadingPanels": "이 서버의 패널을 불러오는 중…", "helper.noRolePanel": "아직 게시된 패널이 없습니다. 위에서 채널과 역할을 선택한 후 저장하세요.", "helper.rolePanelFallback": "역할 패널", "helper.unknownChannel": "알 수 없는 채널", "helper.noRoles": "역할 없음", "helper.oneChoice": "하나 선택", "helper.multipleChoices": "여러 선택"
     }
   };
   Object.keys(managerDataAdditions).forEach(function (locale) {
@@ -895,34 +895,34 @@
   };
   var featureAdditions = {
     en: {
-      "protection.antispam":"Spam protection", "protection.antiscam":"Scam protection", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Join protection", "community.levels":"Levels & XP", "community.leaderboard":"XP leaderboard", "community.starboard":"Starboard", "community.suggestions":"Suggestions", "community.giveaways":"Giveaways", "support.tickets":"Tickets", "support.welcome":"Welcome", "support.welcome_channel":"Welcome channel", "management.nickname":"Nickname", "management.workflows":"Automations", "management.polls":"Polls", "insights.stats":"Stats channels", "studio.rank_card":"XP card", "management.moderation":"Moderation", "management.custom_commands":"Custom commands", "management.audit":"Audit & permissions", "management.privacy":"Privacy & data", "management.templates":"Templates & import", "community.role_panels":"Role panels", "community.events":"Server events", "community.achievements":"Achievements", "management.invite_tracker":"Invite tracker", "utility.help":"Help", "utility.reminders":"Reminders", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Search", "utility.temp_channels":"Temporary channels", "social.twitch":"Twitch alerts", "social.youtube":"YouTube alerts", "social.instagram":"Instagram alerts", "social.tiktok":"TikTok alerts", "social.rss":"RSS Feeds", "social.podcasts":"Podcasts", "social.kick":"Kick alerts", "social.bluesky":"Bluesky alerts", "community.birthdays":"Birthdays", "community.economy":"Economy", "growth.monetization":"Monetization", "web3.crypto_stats":"Crypto statistics", "web3.crypto_queries":"Crypto queries", "web3.gas_tracker":"Gas tracker", "web3.gating":"Gating"
+      "protection.antispam":"Spam protection", "protection.antiscam":"Scam protection", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Join protection", "community.levels":"Levels & XP", "community.leaderboard":"XP leaderboard", "community.starboard":"Starboard", "community.suggestions":"Suggestions", "community.giveaways":"Giveaways", "support.tickets":"Tickets", "support.welcome":"Welcome", "support.welcome_channel":"Welcome channel", "management.nickname":"Nickname", "management.workflows":"Automations", "management.polls":"Polls", "insights.stats":"Stats channels", "studio.rank_card":"XP card", "management.moderation":"Moderation", "management.custom_commands":"Custom commands", "management.audit":"Audit & permissions", "management.privacy":"Privacy & data", "management.templates":"Message templates", "community.role_panels":"Role panels", "community.events":"Server events", "community.achievements":"Achievements", "management.invite_tracker":"Invite tracker", "utility.help":"Help", "utility.reminders":"Reminders", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Search", "utility.temp_channels":"Temporary channels", "social.twitch":"Twitch alerts", "social.youtube":"YouTube alerts", "social.instagram":"Instagram alerts", "social.tiktok":"TikTok alerts", "social.rss":"RSS Feeds", "social.podcasts":"Podcasts", "social.kick":"Kick alerts", "social.bluesky":"Bluesky alerts", "community.birthdays":"Birthdays", "community.economy":"Economy", "growth.monetization":"Monetization", "web3.crypto_stats":"Crypto statistics", "web3.crypto_queries":"Crypto queries", "web3.gas_tracker":"Gas tracker", "web3.gating":"Gating"
     },
     pt: {
-      "protection.antispam":"Proteção contra spam", "protection.antiscam":"Proteção contra burlas", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Proteção de entrada", "community.levels":"Níveis e XP", "community.leaderboard":"Classificação de XP", "community.starboard":"Mural de estrelas", "community.suggestions":"Sugestões", "community.giveaways":"Sorteios", "support.tickets":"Tickets", "support.welcome":"Boas-vindas", "support.welcome_channel":"Canal de boas-vindas", "management.nickname":"Alcunha", "management.workflows":"Automações", "management.polls":"Sondagens", "insights.stats":"Canais de estatísticas", "studio.rank_card":"Cartão de XP", "management.moderation":"Moderação", "management.custom_commands":"Comandos personalizados", "management.audit":"Auditoria e permissões", "management.privacy":"Privacidade e dados", "management.templates":"Modelos e importação", "community.role_panels":"Painéis de cargos", "community.events":"Eventos do servidor", "community.achievements":"Conquistas", "management.invite_tracker":"Rastreador de convites", "utility.help":"Ajuda", "utility.reminders":"Lembretes", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Pesquisa", "utility.temp_channels":"Canais temporários", "social.twitch":"Alertas Twitch", "social.youtube":"Alertas YouTube", "social.instagram":"Alertas Instagram", "social.tiktok":"Alertas TikTok", "social.rss":"Feeds RSS", "social.podcasts":"Podcasts", "social.kick":"Alertas Kick", "social.bluesky":"Alertas Bluesky", "community.birthdays":"Aniversários", "community.economy":"Economia", "growth.monetization":"Monetização", "web3.crypto_stats":"Estatísticas cripto", "web3.crypto_queries":"Consultas cripto", "web3.gas_tracker":"Rastreador de gas", "web3.gating":"Controlo de acesso"
+      "protection.antispam":"Proteção contra spam", "protection.antiscam":"Proteção contra burlas", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Proteção de entrada", "community.levels":"Níveis e XP", "community.leaderboard":"Classificação de XP", "community.starboard":"Mural de estrelas", "community.suggestions":"Sugestões", "community.giveaways":"Sorteios", "support.tickets":"Tickets", "support.welcome":"Boas-vindas", "support.welcome_channel":"Canal de boas-vindas", "management.nickname":"Alcunha", "management.workflows":"Automações", "management.polls":"Sondagens", "insights.stats":"Canais de estatísticas", "studio.rank_card":"Cartão de XP", "management.moderation":"Moderação", "management.custom_commands":"Comandos personalizados", "management.audit":"Auditoria e permissões", "management.privacy":"Privacidade e dados", "management.templates":"Modelos de mensagens", "community.role_panels":"Painéis de cargos", "community.events":"Eventos do servidor", "community.achievements":"Conquistas", "management.invite_tracker":"Rastreador de convites", "utility.help":"Ajuda", "utility.reminders":"Lembretes", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Pesquisa", "utility.temp_channels":"Canais temporários", "social.twitch":"Alertas Twitch", "social.youtube":"Alertas YouTube", "social.instagram":"Alertas Instagram", "social.tiktok":"Alertas TikTok", "social.rss":"Feeds RSS", "social.podcasts":"Podcasts", "social.kick":"Alertas Kick", "social.bluesky":"Alertas Bluesky", "community.birthdays":"Aniversários", "community.economy":"Economia", "growth.monetization":"Monetização", "web3.crypto_stats":"Estatísticas cripto", "web3.crypto_queries":"Consultas cripto", "web3.gas_tracker":"Rastreador de gas", "web3.gating":"Controlo de acesso"
     },
     fr: {
-      "protection.antispam":"Protection anti-spam", "protection.antiscam":"Protection anti-arnaque", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Protection à l’arrivée", "community.levels":"Niveaux et XP", "community.leaderboard":"Classement XP", "community.starboard":"Starboard", "community.suggestions":"Suggestions", "community.giveaways":"Concours", "support.tickets":"Tickets", "support.welcome":"Messages de bienvenue", "support.welcome_channel":"Salon de bienvenue", "management.nickname":"Surnom", "management.workflows":"Automatisations", "management.polls":"Sondages", "insights.stats":"Salons de statistiques", "studio.rank_card":"Carte XP", "management.moderation":"Modération", "management.custom_commands":"Commandes personnalisées", "management.audit":"Audit et permissions", "management.privacy":"Confidentialité et données", "management.templates":"Modèles et importation", "community.role_panels":"Panneaux de rôles", "community.events":"Événements du serveur", "community.achievements":"Succès", "management.invite_tracker":"Suivi des invitations", "utility.help":"Aide", "utility.reminders":"Rappels", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Recherche", "utility.temp_channels":"Salons temporaires", "social.twitch":"Alertes Twitch", "social.youtube":"Alertes YouTube", "social.instagram":"Alertes Instagram", "social.tiktok":"Alertes TikTok", "social.rss":"Flux RSS", "social.podcasts":"Podcasts", "social.kick":"Alertes Kick", "social.bluesky":"Alertes Bluesky", "community.birthdays":"Anniversaires", "community.economy":"Économie", "growth.monetization":"Monétisation", "web3.crypto_stats":"Statistiques crypto", "web3.crypto_queries":"Requêtes crypto", "web3.gas_tracker":"Suivi du gas", "web3.gating":"Contrôle d’accès"
+      "protection.antispam":"Protection anti-spam", "protection.antiscam":"Protection anti-arnaque", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Protection à l’arrivée", "community.levels":"Niveaux et XP", "community.leaderboard":"Classement XP", "community.starboard":"Starboard", "community.suggestions":"Suggestions", "community.giveaways":"Concours", "support.tickets":"Tickets", "support.welcome":"Messages de bienvenue", "support.welcome_channel":"Salon de bienvenue", "management.nickname":"Surnom", "management.workflows":"Automatisations", "management.polls":"Sondages", "insights.stats":"Salons de statistiques", "studio.rank_card":"Carte XP", "management.moderation":"Modération", "management.custom_commands":"Commandes personnalisées", "management.audit":"Audit et permissions", "management.privacy":"Confidentialité et données", "management.templates":"Modèles de messages", "community.role_panels":"Panneaux de rôles", "community.events":"Événements du serveur", "community.achievements":"Succès", "management.invite_tracker":"Suivi des invitations", "utility.help":"Aide", "utility.reminders":"Rappels", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Recherche", "utility.temp_channels":"Salons temporaires", "social.twitch":"Alertes Twitch", "social.youtube":"Alertes YouTube", "social.instagram":"Alertes Instagram", "social.tiktok":"Alertes TikTok", "social.rss":"Flux RSS", "social.podcasts":"Podcasts", "social.kick":"Alertes Kick", "social.bluesky":"Alertes Bluesky", "community.birthdays":"Anniversaires", "community.economy":"Économie", "growth.monetization":"Monétisation", "web3.crypto_stats":"Statistiques crypto", "web3.crypto_queries":"Requêtes crypto", "web3.gas_tracker":"Suivi du gas", "web3.gating":"Contrôle d’accès"
     },
     es: {
-      "protection.antispam":"Protección contra spam", "protection.antiscam":"Protección contra estafas", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Protección de entrada", "community.levels":"Niveles y XP", "community.leaderboard":"Clasificación de XP", "community.starboard":"Starboard", "community.suggestions":"Sugerencias", "community.giveaways":"Sorteos", "support.tickets":"Tickets", "support.welcome":"Mensajes de bienvenida", "support.welcome_channel":"Canal de bienvenida", "management.nickname":"Apodo", "management.workflows":"Automatizaciones", "management.polls":"Encuestas", "insights.stats":"Canales de estadísticas", "studio.rank_card":"Tarjeta de XP", "management.moderation":"Moderación", "management.custom_commands":"Comandos personalizados", "management.audit":"Auditoría y permisos", "management.privacy":"Privacidad y datos", "management.templates":"Plantillas e importación", "community.role_panels":"Paneles de roles", "community.events":"Eventos del servidor", "community.achievements":"Logros", "management.invite_tracker":"Seguimiento de invitaciones", "utility.help":"Ayuda", "utility.reminders":"Recordatorios", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Búsqueda", "utility.temp_channels":"Canales temporales", "social.twitch":"Alertas de Twitch", "social.youtube":"Alertas de YouTube", "social.instagram":"Alertas de Instagram", "social.tiktok":"Alertas de TikTok", "social.rss":"Fuentes RSS", "social.podcasts":"Podcasts", "social.kick":"Alertas de Kick", "social.bluesky":"Alertas de Bluesky", "community.birthdays":"Cumpleaños", "community.economy":"Economía", "growth.monetization":"Monetización", "web3.crypto_stats":"Estadísticas cripto", "web3.crypto_queries":"Consultas cripto", "web3.gas_tracker":"Rastreador de gas", "web3.gating":"Control de acceso"
+      "protection.antispam":"Protección contra spam", "protection.antiscam":"Protección contra estafas", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Protección de entrada", "community.levels":"Niveles y XP", "community.leaderboard":"Clasificación de XP", "community.starboard":"Starboard", "community.suggestions":"Sugerencias", "community.giveaways":"Sorteos", "support.tickets":"Tickets", "support.welcome":"Mensajes de bienvenida", "support.welcome_channel":"Canal de bienvenida", "management.nickname":"Apodo", "management.workflows":"Automatizaciones", "management.polls":"Encuestas", "insights.stats":"Canales de estadísticas", "studio.rank_card":"Tarjeta de XP", "management.moderation":"Moderación", "management.custom_commands":"Comandos personalizados", "management.audit":"Auditoría y permisos", "management.privacy":"Privacidad y datos", "management.templates":"Plantillas de mensajes", "community.role_panels":"Paneles de roles", "community.events":"Eventos del servidor", "community.achievements":"Logros", "management.invite_tracker":"Seguimiento de invitaciones", "utility.help":"Ayuda", "utility.reminders":"Recordatorios", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Búsqueda", "utility.temp_channels":"Canales temporales", "social.twitch":"Alertas de Twitch", "social.youtube":"Alertas de YouTube", "social.instagram":"Alertas de Instagram", "social.tiktok":"Alertas de TikTok", "social.rss":"Fuentes RSS", "social.podcasts":"Podcasts", "social.kick":"Alertas de Kick", "social.bluesky":"Alertas de Bluesky", "community.birthdays":"Cumpleaños", "community.economy":"Economía", "growth.monetization":"Monetización", "web3.crypto_stats":"Estadísticas cripto", "web3.crypto_queries":"Consultas cripto", "web3.gas_tracker":"Rastreador de gas", "web3.gating":"Control de acceso"
     },
     de: {
-      "protection.antispam":"Spamschutz", "protection.antiscam":"Betrugsschutz", "protection.anti_raid":"Anti-Raid", "protection.join_gate":"Beitrittsschutz", "community.levels":"Level und XP", "community.leaderboard":"XP-Rangliste", "community.starboard":"Starboard", "community.suggestions":"Vorschläge", "community.giveaways":"Gewinnspiele", "support.tickets":"Tickets", "support.welcome":"Willkommensnachrichten", "support.welcome_channel":"Willkommenskanal", "management.nickname":"Spitzname", "management.workflows":"Automatisierungen", "management.polls":"Umfragen", "insights.stats":"Statistikkanäle", "studio.rank_card":"XP-Karte", "management.moderation":"Moderation", "management.custom_commands":"Benutzerdefinierte Befehle", "management.audit":"Audit und Berechtigungen", "management.privacy":"Datenschutz und Daten", "management.templates":"Vorlagen und Import", "community.role_panels":"Rollenpanels", "community.events":"Serverereignisse", "community.achievements":"Erfolge", "management.invite_tracker":"Einladungs-Tracker", "utility.help":"Hilfe", "utility.reminders":"Erinnerungen", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Suche", "utility.temp_channels":"Temporäre Kanäle", "social.twitch":"Twitch-Benachrichtigungen", "social.youtube":"YouTube-Benachrichtigungen", "social.instagram":"Instagram-Benachrichtigungen", "social.tiktok":"TikTok-Benachrichtigungen", "social.rss":"RSS-Feeds", "social.podcasts":"Podcasts", "social.kick":"Kick-Benachrichtigungen", "social.bluesky":"Bluesky-Benachrichtigungen", "community.birthdays":"Geburtstage", "community.economy":"Wirtschaft", "growth.monetization":"Monetarisierung", "web3.crypto_stats":"Krypto-Statistiken", "web3.crypto_queries":"Krypto-Abfragen", "web3.gas_tracker":"Gas-Tracker", "web3.gating":"Zugangsregeln"
+      "protection.antispam":"Spamschutz", "protection.antiscam":"Betrugsschutz", "protection.anti_raid":"Anti-Raid", "protection.join_gate":"Beitrittsschutz", "community.levels":"Level und XP", "community.leaderboard":"XP-Rangliste", "community.starboard":"Starboard", "community.suggestions":"Vorschläge", "community.giveaways":"Gewinnspiele", "support.tickets":"Tickets", "support.welcome":"Willkommensnachrichten", "support.welcome_channel":"Willkommenskanal", "management.nickname":"Spitzname", "management.workflows":"Automatisierungen", "management.polls":"Umfragen", "insights.stats":"Statistikkanäle", "studio.rank_card":"XP-Karte", "management.moderation":"Moderation", "management.custom_commands":"Benutzerdefinierte Befehle", "management.audit":"Audit und Berechtigungen", "management.privacy":"Datenschutz und Daten", "management.templates":"Nachrichtenvorlagen", "community.role_panels":"Rollenpanels", "community.events":"Serverereignisse", "community.achievements":"Erfolge", "management.invite_tracker":"Einladungs-Tracker", "utility.help":"Hilfe", "utility.reminders":"Erinnerungen", "utility.emojis":"Emojis", "utility.embeds":"Embeds", "utility.search":"Suche", "utility.temp_channels":"Temporäre Kanäle", "social.twitch":"Twitch-Benachrichtigungen", "social.youtube":"YouTube-Benachrichtigungen", "social.instagram":"Instagram-Benachrichtigungen", "social.tiktok":"TikTok-Benachrichtigungen", "social.rss":"RSS-Feeds", "social.podcasts":"Podcasts", "social.kick":"Kick-Benachrichtigungen", "social.bluesky":"Bluesky-Benachrichtigungen", "community.birthdays":"Geburtstage", "community.economy":"Wirtschaft", "growth.monetization":"Monetarisierung", "web3.crypto_stats":"Krypto-Statistiken", "web3.crypto_queries":"Krypto-Abfragen", "web3.gas_tracker":"Gas-Tracker", "web3.gating":"Zugangsregeln"
     },
     tr: {
-      "protection.antispam":"Spam koruması", "protection.antiscam":"Dolandırıcılık koruması", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Katılım koruması", "community.levels":"Seviyeler ve XP", "community.leaderboard":"XP liderlik tablosu", "community.starboard":"Yıldız panosu", "community.suggestions":"Öneriler", "community.giveaways":"Çekilişler", "support.tickets":"Biletler", "support.welcome":"Hoş geldin mesajları", "support.welcome_channel":"Hoş geldin kanalı", "management.nickname":"Takma ad", "management.workflows":"Otomasyonlar", "management.polls":"Anketler", "insights.stats":"İstatistik kanalları", "studio.rank_card":"XP kartı", "management.moderation":"Moderasyon", "management.custom_commands":"Özel komutlar", "management.audit":"Denetim ve izinler", "management.privacy":"Gizlilik ve veriler", "management.templates":"Şablonlar ve içe aktarma", "community.role_panels":"Rol panelleri", "community.events":"Sunucu etkinlikleri", "community.achievements":"Başarılar", "management.invite_tracker":"Davet takipçisi", "utility.help":"Yardım", "utility.reminders":"Hatırlatıcılar", "utility.emojis":"Emojiler", "utility.embeds":"Embed'ler", "utility.search":"Arama", "utility.temp_channels":"Geçici kanallar", "social.twitch":"Twitch uyarıları", "social.youtube":"YouTube uyarıları", "social.instagram":"Instagram uyarıları", "social.tiktok":"TikTok uyarıları", "social.rss":"RSS akışları", "social.podcasts":"Podcast'ler", "social.kick":"Kick uyarıları", "social.bluesky":"Bluesky uyarıları", "community.birthdays":"Doğum günleri", "community.economy":"Ekonomi", "growth.monetization":"Para kazanma", "web3.crypto_stats":"Kripto istatistikleri", "web3.crypto_queries":"Kripto sorguları", "web3.gas_tracker":"Gas takipçisi", "web3.gating":"Erişim kontrolü"
+      "protection.antispam":"Spam koruması", "protection.antiscam":"Dolandırıcılık koruması", "protection.anti_raid":"Anti-raid", "protection.join_gate":"Katılım koruması", "community.levels":"Seviyeler ve XP", "community.leaderboard":"XP liderlik tablosu", "community.starboard":"Yıldız panosu", "community.suggestions":"Öneriler", "community.giveaways":"Çekilişler", "support.tickets":"Biletler", "support.welcome":"Hoş geldin mesajları", "support.welcome_channel":"Hoş geldin kanalı", "management.nickname":"Takma ad", "management.workflows":"Otomasyonlar", "management.polls":"Anketler", "insights.stats":"İstatistik kanalları", "studio.rank_card":"XP kartı", "management.moderation":"Moderasyon", "management.custom_commands":"Özel komutlar", "management.audit":"Denetim ve izinler", "management.privacy":"Gizlilik ve veriler", "management.templates":"Mesaj şablonları", "community.role_panels":"Rol panelleri", "community.events":"Sunucu etkinlikleri", "community.achievements":"Başarılar", "management.invite_tracker":"Davet takipçisi", "utility.help":"Yardım", "utility.reminders":"Hatırlatıcılar", "utility.emojis":"Emojiler", "utility.embeds":"Embed'ler", "utility.search":"Arama", "utility.temp_channels":"Geçici kanallar", "social.twitch":"Twitch uyarıları", "social.youtube":"YouTube uyarıları", "social.instagram":"Instagram uyarıları", "social.tiktok":"TikTok uyarıları", "social.rss":"RSS akışları", "social.podcasts":"Podcast'ler", "social.kick":"Kick uyarıları", "social.bluesky":"Bluesky uyarıları", "community.birthdays":"Doğum günleri", "community.economy":"Ekonomi", "growth.monetization":"Para kazanma", "web3.crypto_stats":"Kripto istatistikleri", "web3.crypto_queries":"Kripto sorguları", "web3.gas_tracker":"Gas takipçisi", "web3.gating":"Erişim kontrolü"
     },
     ar: {
-      "protection.antispam":"حماية من الرسائل المزعجة", "protection.antiscam":"حماية من الاحتيال", "protection.anti_raid":"مكافحة الغارات", "protection.join_gate":"حماية الانضمام", "community.levels":"المستويات وXP", "community.leaderboard":"لوحة XP", "community.starboard":"لوحة النجوم", "community.suggestions":"الاقتراحات", "community.giveaways":"الهدايا", "support.tickets":"التذاكر", "support.welcome":"رسائل الترحيب", "support.welcome_channel":"قناة الترحيب", "management.nickname":"الاسم المستعار", "management.workflows":"الأتمتة", "management.polls":"الاستطلاعات", "insights.stats":"قنوات الإحصاءات", "studio.rank_card":"بطاقة XP", "management.moderation":"الإشراف", "management.custom_commands":"أوامر مخصصة", "management.audit":"التدقيق والأذونات", "management.privacy":"الخصوصية والبيانات", "management.templates":"القوالب والاستيراد", "community.role_panels":"لوحات الأدوار", "community.events":"فعاليات الخادم", "community.achievements":"الإنجازات", "management.invite_tracker":"متتبع الدعوات", "utility.help":"المساعدة", "utility.reminders":"التذكيرات", "utility.emojis":"الرموز التعبيرية", "utility.embeds":"الرسائل المضمنة", "utility.search":"البحث", "utility.temp_channels":"قنوات مؤقتة", "social.twitch":"تنبيهات Twitch", "social.youtube":"تنبيهات YouTube", "social.instagram":"تنبيهات Instagram", "social.tiktok":"تنبيهات TikTok", "social.rss":"خلاصات RSS", "social.podcasts":"البودكاست", "social.kick":"تنبيهات Kick", "social.bluesky":"تنبيهات Bluesky", "community.birthdays":"أعياد الميلاد", "community.economy":"الاقتصاد", "growth.monetization":"تحقيق الدخل", "web3.crypto_stats":"إحصاءات العملات الرقمية", "web3.crypto_queries":"استعلامات العملات الرقمية", "web3.gas_tracker":"متتبع رسوم الغاز", "web3.gating":"التحكم في الوصول"
+      "protection.antispam":"حماية من الرسائل المزعجة", "protection.antiscam":"حماية من الاحتيال", "protection.anti_raid":"مكافحة الغارات", "protection.join_gate":"حماية الانضمام", "community.levels":"المستويات وXP", "community.leaderboard":"لوحة XP", "community.starboard":"لوحة النجوم", "community.suggestions":"الاقتراحات", "community.giveaways":"الهدايا", "support.tickets":"التذاكر", "support.welcome":"رسائل الترحيب", "support.welcome_channel":"قناة الترحيب", "management.nickname":"الاسم المستعار", "management.workflows":"الأتمتة", "management.polls":"الاستطلاعات", "insights.stats":"قنوات الإحصاءات", "studio.rank_card":"بطاقة XP", "management.moderation":"الإشراف", "management.custom_commands":"أوامر مخصصة", "management.audit":"التدقيق والأذونات", "management.privacy":"الخصوصية والبيانات", "management.templates":"قوالب الرسائل", "community.role_panels":"لوحات الأدوار", "community.events":"فعاليات الخادم", "community.achievements":"الإنجازات", "management.invite_tracker":"متتبع الدعوات", "utility.help":"المساعدة", "utility.reminders":"التذكيرات", "utility.emojis":"الرموز التعبيرية", "utility.embeds":"الرسائل المضمنة", "utility.search":"البحث", "utility.temp_channels":"قنوات مؤقتة", "social.twitch":"تنبيهات Twitch", "social.youtube":"تنبيهات YouTube", "social.instagram":"تنبيهات Instagram", "social.tiktok":"تنبيهات TikTok", "social.rss":"خلاصات RSS", "social.podcasts":"البودكاست", "social.kick":"تنبيهات Kick", "social.bluesky":"تنبيهات Bluesky", "community.birthdays":"أعياد الميلاد", "community.economy":"الاقتصاد", "growth.monetization":"تحقيق الدخل", "web3.crypto_stats":"إحصاءات العملات الرقمية", "web3.crypto_queries":"استعلامات العملات الرقمية", "web3.gas_tracker":"متتبع رسوم الغاز", "web3.gating":"التحكم في الوصول"
     },
     zh: {
-      "protection.antispam":"垃圾訊息防護", "protection.antiscam":"詐騙防護", "protection.anti_raid":"反突襲", "protection.join_gate":"加入防護", "community.levels":"等級與 XP", "community.leaderboard":"XP 排行榜", "community.starboard":"星標板", "community.suggestions":"建議", "community.giveaways":"抽獎", "support.tickets":"票券", "support.welcome":"歡迎訊息", "support.welcome_channel":"歡迎頻道", "management.nickname":"暱稱", "management.workflows":"自動化", "management.polls":"投票", "insights.stats":"統計頻道", "studio.rank_card":"XP 卡片", "management.moderation":"管理", "management.custom_commands":"自訂指令", "management.audit":"稽核與權限", "management.privacy":"隱私與資料", "management.templates":"範本與匯入", "community.role_panels":"身分組面板", "community.events":"伺服器活動", "community.achievements":"成就", "management.invite_tracker":"邀請追蹤器", "utility.help":"說明", "utility.reminders":"提醒", "utility.emojis":"表情符號", "utility.embeds":"嵌入訊息", "utility.search":"搜尋", "utility.temp_channels":"臨時頻道", "social.twitch":"Twitch 警示", "social.youtube":"YouTube 警示", "social.instagram":"Instagram 警示", "social.tiktok":"TikTok 警示", "social.rss":"RSS 摘要", "social.podcasts":"Podcast", "social.kick":"Kick 警示", "social.bluesky":"Bluesky 警示", "community.birthdays":"生日", "community.economy":"經濟", "growth.monetization":"營利", "web3.crypto_stats":"加密貨幣統計", "web3.crypto_queries":"加密貨幣查詢", "web3.gas_tracker":"Gas 追蹤器", "web3.gating":"存取控制"
+      "protection.antispam":"垃圾訊息防護", "protection.antiscam":"詐騙防護", "protection.anti_raid":"反突襲", "protection.join_gate":"加入防護", "community.levels":"等級與 XP", "community.leaderboard":"XP 排行榜", "community.starboard":"星標板", "community.suggestions":"建議", "community.giveaways":"抽獎", "support.tickets":"票券", "support.welcome":"歡迎訊息", "support.welcome_channel":"歡迎頻道", "management.nickname":"暱稱", "management.workflows":"自動化", "management.polls":"投票", "insights.stats":"統計頻道", "studio.rank_card":"XP 卡片", "management.moderation":"管理", "management.custom_commands":"自訂指令", "management.audit":"稽核與權限", "management.privacy":"隱私與資料", "management.templates":"訊息範本", "community.role_panels":"身分組面板", "community.events":"伺服器活動", "community.achievements":"成就", "management.invite_tracker":"邀請追蹤器", "utility.help":"說明", "utility.reminders":"提醒", "utility.emojis":"表情符號", "utility.embeds":"嵌入訊息", "utility.search":"搜尋", "utility.temp_channels":"臨時頻道", "social.twitch":"Twitch 警示", "social.youtube":"YouTube 警示", "social.instagram":"Instagram 警示", "social.tiktok":"TikTok 警示", "social.rss":"RSS 摘要", "social.podcasts":"Podcast", "social.kick":"Kick 警示", "social.bluesky":"Bluesky 警示", "community.birthdays":"生日", "community.economy":"經濟", "growth.monetization":"營利", "web3.crypto_stats":"加密貨幣統計", "web3.crypto_queries":"加密貨幣查詢", "web3.gas_tracker":"Gas 追蹤器", "web3.gating":"存取控制"
     },
     ru: {
-      "protection.antispam":"Защита от спама", "protection.antiscam":"Защита от мошенничества", "protection.anti_raid":"Анти-рейд", "protection.join_gate":"Защита входа", "community.levels":"Уровни и XP", "community.leaderboard":"Таблица XP", "community.starboard":"Звёздная доска", "community.suggestions":"Предложения", "community.giveaways":"Розыгрыши", "support.tickets":"Тикеты", "support.welcome":"Приветственные сообщения", "support.welcome_channel":"Канал приветствия", "management.nickname":"Никнейм", "management.workflows":"Автоматизация", "management.polls":"Опросы", "insights.stats":"Каналы статистики", "studio.rank_card":"XP-карта", "management.moderation":"Модерация", "management.custom_commands":"Пользовательские команды", "management.audit":"Аудит и разрешения", "management.privacy":"Приватность и данные", "management.templates":"Шаблоны и импорт", "community.role_panels":"Панели ролей", "community.events":"События сервера", "community.achievements":"Достижения", "management.invite_tracker":"Трекер приглашений", "utility.help":"Помощь", "utility.reminders":"Напоминания", "utility.emojis":"Эмодзи", "utility.embeds":"Вложения", "utility.search":"Поиск", "utility.temp_channels":"Временные каналы", "social.twitch":"Оповещения Twitch", "social.youtube":"Оповещения YouTube", "social.instagram":"Оповещения Instagram", "social.tiktok":"Оповещения TikTok", "social.rss":"RSS-ленты", "social.podcasts":"Подкасты", "social.kick":"Оповещения Kick", "social.bluesky":"Оповещения Bluesky", "community.birthdays":"Дни рождения", "community.economy":"Экономика", "growth.monetization":"Монетизация", "web3.crypto_stats":"Статистика криптовалют", "web3.crypto_queries":"Запросы криптовалют", "web3.gas_tracker":"Трекер газа", "web3.gating":"Контроль доступа"
+      "protection.antispam":"Защита от спама", "protection.antiscam":"Защита от мошенничества", "protection.anti_raid":"Анти-рейд", "protection.join_gate":"Защита входа", "community.levels":"Уровни и XP", "community.leaderboard":"Таблица XP", "community.starboard":"Звёздная доска", "community.suggestions":"Предложения", "community.giveaways":"Розыгрыши", "support.tickets":"Тикеты", "support.welcome":"Приветственные сообщения", "support.welcome_channel":"Канал приветствия", "management.nickname":"Никнейм", "management.workflows":"Автоматизация", "management.polls":"Опросы", "insights.stats":"Каналы статистики", "studio.rank_card":"XP-карта", "management.moderation":"Модерация", "management.custom_commands":"Пользовательские команды", "management.audit":"Аудит и разрешения", "management.privacy":"Приватность и данные", "management.templates":"Шаблоны сообщений", "community.role_panels":"Панели ролей", "community.events":"События сервера", "community.achievements":"Достижения", "management.invite_tracker":"Трекер приглашений", "utility.help":"Помощь", "utility.reminders":"Напоминания", "utility.emojis":"Эмодзи", "utility.embeds":"Вложения", "utility.search":"Поиск", "utility.temp_channels":"Временные каналы", "social.twitch":"Оповещения Twitch", "social.youtube":"Оповещения YouTube", "social.instagram":"Оповещения Instagram", "social.tiktok":"Оповещения TikTok", "social.rss":"RSS-ленты", "social.podcasts":"Подкасты", "social.kick":"Оповещения Kick", "social.bluesky":"Оповещения Bluesky", "community.birthdays":"Дни рождения", "community.economy":"Экономика", "growth.monetization":"Монетизация", "web3.crypto_stats":"Статистика криптовалют", "web3.crypto_queries":"Запросы криптовалют", "web3.gas_tracker":"Трекер газа", "web3.gating":"Контроль доступа"
     },
     ko: {
-      "protection.antispam":"스팸 방지", "protection.antiscam":"사기 방지", "protection.anti_raid":"레이드 방지", "protection.join_gate":"가입 보호", "community.levels":"레벨 및 XP", "community.leaderboard":"XP 리더보드", "community.starboard":"스타보드", "community.suggestions":"제안", "community.giveaways":"경품", "support.tickets":"티켓", "support.welcome":"환영 메시지", "support.welcome_channel":"환영 채널", "management.nickname":"닉네임", "management.workflows":"자동화", "management.polls":"투표", "insights.stats":"통계 채널", "studio.rank_card":"XP 카드", "management.moderation":"관리", "management.custom_commands":"사용자 지정 명령", "management.audit":"감사 및 권한", "management.privacy":"개인정보 및 데이터", "management.templates":"템플릿 및 가져오기", "community.role_panels":"역할 패널", "community.events":"서버 이벤트", "community.achievements":"업적", "management.invite_tracker":"초대 추적기", "utility.help":"도움말", "utility.reminders":"알림", "utility.emojis":"이모지", "utility.embeds":"임베드", "utility.search":"검색", "utility.temp_channels":"임시 채널", "social.twitch":"Twitch 알림", "social.youtube":"YouTube 알림", "social.instagram":"Instagram 알림", "social.tiktok":"TikTok 알림", "social.rss":"RSS 피드", "social.podcasts":"팟캐스트", "social.kick":"Kick 알림", "social.bluesky":"Bluesky 알림", "community.birthdays":"생일", "community.economy":"경제", "growth.monetization":"수익화", "web3.crypto_stats":"암호화폐 통계", "web3.crypto_queries":"암호화폐 조회", "web3.gas_tracker":"가스 추적기", "web3.gating":"접근 제어"
+      "protection.antispam":"스팸 방지", "protection.antiscam":"사기 방지", "protection.anti_raid":"레이드 방지", "protection.join_gate":"가입 보호", "community.levels":"레벨 및 XP", "community.leaderboard":"XP 리더보드", "community.starboard":"스타보드", "community.suggestions":"제안", "community.giveaways":"경품", "support.tickets":"티켓", "support.welcome":"환영 메시지", "support.welcome_channel":"환영 채널", "management.nickname":"닉네임", "management.workflows":"자동화", "management.polls":"투표", "insights.stats":"통계 채널", "studio.rank_card":"XP 카드", "management.moderation":"관리", "management.custom_commands":"사용자 지정 명령", "management.audit":"감사 및 권한", "management.privacy":"개인정보 및 데이터", "management.templates":"메시지 템플릿", "community.role_panels":"역할 패널", "community.events":"서버 이벤트", "community.achievements":"업적", "management.invite_tracker":"초대 추적기", "utility.help":"도움말", "utility.reminders":"알림", "utility.emojis":"이모지", "utility.embeds":"임베드", "utility.search":"검색", "utility.temp_channels":"임시 채널", "social.twitch":"Twitch 알림", "social.youtube":"YouTube 알림", "social.instagram":"Instagram 알림", "social.tiktok":"TikTok 알림", "social.rss":"RSS 피드", "social.podcasts":"팟캐스트", "social.kick":"Kick 알림", "social.bluesky":"Bluesky 알림", "community.birthdays":"생일", "community.economy":"경제", "growth.monetization":"수익화", "web3.crypto_stats":"암호화폐 통계", "web3.crypto_queries":"암호화폐 조회", "web3.gas_tracker":"가스 추적기", "web3.gating":"접근 제어"
     }
   };
   var featureCategoryDescriptions = {
@@ -1212,7 +1212,7 @@
     ["premium.coreNote", "Core features, free forever", "Funcionalidades essenciais, gratuitas para sempre", "Fonctions essentielles, gratuites pour toujours", "Funciones esenciales, gratis para siempre", "Kernfunktionen für immer kostenlos", "Temel özellikler sonsuza kadar ücretsiz", "الميزات الأساسية مجانية دائمًا", "核心功能永久免費", "Базовые функции навсегда бесплатны", "핵심 기능은 영원히 무료"],
     ["premium.freeIdNote", "All the essentials. No card, no trial.", "Tudo o essencial. Sem cartão, sem período experimental.", "L’essentiel. Sans carte, sans essai.", "Todo lo esencial. Sin tarjeta ni prueba.", "Alles Wichtige. Keine Karte, kein Testzeitraum.", "Tüm temel özellikler. Kart yok, deneme yok.", "كل الأساسيات. بلا بطاقة وبلا تجربة.", "完整基本功能。不需信用卡，也沒有試用期。", "Всё необходимое. Без карты и пробного периода.", "필수 기능을 모두 제공합니다. 카드도 체험판도 필요 없습니다."],
     ["premium.plusScope", "Goes with you to any server", "Acompanha-te em qualquer servidor", "Vous suit sur n’importe quel serveur", "Te acompaña a cualquier servidor", "Auf jedem Server dabei", "Her sunucuda sizinle", "يتبعك إلى أي خادم", "可在任何伺服器使用", "Работает с вами на любом сервере", "어떤 서버에서도 함께 사용"],
-    ["premium.plusHelperNote", "Helper stays on Free server limits. Plus upgrades TTS only.", "O Helper mantém os limites do servidor Free. O Plus melhora apenas o TTS.", "Helper reste soumis aux limites du serveur gratuit. Plus améliore uniquement le TTS.", "Helper mantiene los límites del servidor Free. Plus mejora solo TTS.", "Helper bleibt bei den kostenlosen Serverlimits. Plus erweitert nur TTS.", "Helper ücretsiz sunucu sınırlarında kalır. Plus yalnızca TTS'i yükseltir.", "يبقى Helper ضمن حدود الخادم المجانية. Plus يطوّر TTS فقط.", "Helper 仍使用免費伺服器限制。Plus 僅升級 TTS。", "Helper остаётся в рамках бесплатных лимитов сервера. Plus улучшает только TTS.", "Helper는 무료 서버 제한을 유지하며 Plus는 TTS만 업그레이드합니다."],
+    ["premium.plusHelperNote", "Helper stays on Free server limits. Plus upgrades TTS and Music.", "O Helper mantém os limites do servidor Free. O Plus melhora o TTS e o Music.", "Helper reste soumis aux limites du serveur gratuit. Plus améliore le TTS et Music.", "Helper mantiene los límites del servidor Free. Plus mejora TTS y Music.", "Helper bleibt bei den kostenlosen Serverlimits. Plus erweitert TTS und Music.", "Helper ücretsiz sunucu sınırlarında kalır. Plus, TTS ve Music'i yükseltir.", "يبقى Helper ضمن حدود الخادم المجانية. Plus يطوّر TTS وMusic.", "Helper 仍使用免費伺服器限制。Plus 升級 TTS 與 Music。", "Helper остаётся в рамках бесплатных лимитов сервера. Plus улучшает TTS и Music.", "Helper는 무료 서버 제한을 유지하며 Plus는 TTS와 Music을 업그레이드합니다."],
     ["premium.premiumPitch", "Premium TTS and Helper for everyone in each selected server.", "TTS e Helper Premium para todos em cada servidor selecionado.", "TTS et Helper Premium pour tous dans chaque serveur sélectionné.", "TTS y Helper Premium para todos en cada servidor seleccionado.", "Premium-TTS und Helper für alle in jedem ausgewählten Server.", "Seçili her sunucudaki herkes için Premium TTS ve Helper.", "TTS وHelper Premium للجميع في كل خادم تختاره.", "每個選取伺服器的所有成員都能使用 Premium TTS 與 Helper。", "Premium TTS и Helper для всех на каждом выбранном сервере.", "선택한 각 서버의 모든 멤버에게 Premium TTS와 Helper를 제공합니다."],
     ["premium.bundleAria", "Premium bundle", "Pacote Premium", "Pack Premium", "Paquete Premium", "Premium-Paket", "Premium paketi", "حزمة Premium", "Premium 套件", "Пакет Premium", "Premium 번들"],
     ["premium.bundleTitle", "Two bots. One subscription.", "Dois bots. Uma subscrição.", "Deux bots. Un abonnement.", "Dos bots. Una suscripción.", "Zwei Bots. Ein Abonnement.", "İki bot. Tek abonelik.", "روبوتان. اشتراك واحد.", "兩個機器人。一個訂閱。", "Два бота. Одна подписка.", "봇 두 개. 구독 하나."],
@@ -1227,7 +1227,6 @@
     ["premium.proFeature1", "Premium TTS voices and effects for everyone", "Vozes e efeitos TTS Premium para todos", "Voix et effets TTS Premium pour tous", "Voces y efectos TTS Premium para todos", "Premium-TTS-Stimmen und Effekte für alle", "Herkes için Premium TTS sesleri ve efektleri", "أصوات ومؤثرات TTS Premium للجميع", "所有人都能使用 Premium TTS 語音與特效", "Premium-голоса и эффекты TTS для всех", "모두를 위한 Premium TTS 음성 및 효과"],
     ["premium.proFeature2", "Helper Premium for every selected server", "Helper Premium em cada servidor selecionado", "Helper Premium sur chaque serveur sélectionné", "Helper Premium en cada servidor seleccionado", "Helper Premium für jeden ausgewählten Server", "Seçilen her sunucuda Helper Premium", "Helper Premium لكل خادم مختار", "每個選取伺服器都能使用 Helper Premium", "Helper Premium на каждом выбранном сервере", "선택한 각 서버의 Helper Premium"],
     ["premium.proFeature3", "More panels, workflows, feeds and templates", "Mais painéis, fluxos, feeds e modelos", "Plus de panneaux, workflows, flux et modèles", "Más paneles, flujos, feeds y plantillas", "Mehr Panels, Workflows, Feeds und Vorlagen", "Daha fazla panel, iş akışı, akış ve şablon", "مزيد من اللوحات وسير العمل والموجزات والقوالب", "更多面板、工作流程、摘要與範本", "Больше панелей, процессов, лент и шаблонов", "더 많은 패널, 워크플로, 피드 및 템플릿"],
-    ["premium.proFeature4", "Longer audit, analytics and transcript history", "Histórico mais longo de auditoria, análises e transcrições", "Historique plus long des audits, analyses et transcriptions", "Historial más largo de auditoría, análisis y transcripciones", "Längere Verlaufsdaten für Audit, Analysen und Transkripte", "Daha uzun denetim, analiz ve transkript geçmişi", "سجل أطول للتدقيق والتحليلات والنصوص", "更長的稽核、分析與轉錄記錄", "Расширенная история аудита, аналитики и транскриптов", "더 긴 감사, 분석 및 기록 내역"],
     ["premium.proFeature5", "Advanced roles, XP and automation options", "Opções avançadas de cargos, XP e automação", "Options avancées de rôles, XP et automatisation", "Opciones avanzadas de roles, XP y automatización", "Erweiterte Rollen-, XP- und Automatisierungsoptionen", "Gelişmiş rol, XP ve otomasyon seçenekleri", "خيارات متقدمة للأدوار وXP والأتمتة", "進階身分組、XP 與自動化選項", "Расширенные роли, XP и автоматизация", "고급 역할, XP 및 자동화 옵션"],
     ["premium.freeBadge", "forever", "para sempre", "pour toujours", "para siempre", "für immer", "sonsuza kadar", "إلى الأبد", "永久", "навсегда", "영구"],
     ["premium.plusBadge", "PERSONAL", "PESSOAL", "PERSONNEL", "PERSONAL", "PERSÖNLICH", "KİŞİSEL", "شخصي", "個人", "ЛИЧНЫЙ", "개인"],
@@ -1362,7 +1361,7 @@
     ["home.legal", "Legal", "Legal", "Mentions légales", "Legal", "Rechtliches", "Yasal", "قانوني", "法律", "Правовая информация", "법률"],
     ["ecosystem.label", "Ecosystem", "Ecossistema", "Écosystème", "Ecosistema", "Ökosystem", "Ekosistem", "المنظومة", "生態系統", "Экосистема", "생태계"],
     ["ecosystem.name", "Vozen ecosystem", "ecossistema Vozen", "écosystème Vozen", "ecosistema Vozen", "Vozen-Ökosystem", "Vozen ekosistemi", "منظومة Vozen", "Vozen 生態系統", "экосистема Vozen", "Vozen 생태계"],
-    ["tts.documentTitle", "Vozen TTS — 35 Languages, 38 Voices", "Vozen TTS — 35 línguas, 38 vozes", "Vozen TTS — 35 langues, 38 voix", "Vozen TTS — 35 idiomas, 38 voces", "Vozen TTS — 35 Sprachen, 38 Stimmen", "Vozen TTS — 35 dil, 38 ses", "Vozen TTS — 35 لغة و38 صوتًا", "Vozen TTS——35 種語言、38 種語音", "Vozen TTS — 35 языков, 38 голосов", "Vozen TTS — 35개 언어, 38개 음성"],
+    ["tts.documentTitle", "Vozen TTS — 65+ Languages, 50+ Voices", "Vozen TTS — mais de 65 línguas e 50 vozes", "Vozen TTS — plus de 65 langues et 50 voix", "Vozen TTS — más de 65 idiomas y 50 voces", "Vozen TTS — über 65 Sprachen und 50 Stimmen", "Vozen TTS — 65+ dil, 50+ ses", "Vozen TTS — أكثر من 65 لغة و50 صوتًا", "Vozen TTS——65 種以上語言、50 種以上語音", "Vozen TTS — более 65 языков и 50 голосов", "Vozen TTS — 65개 이상의 언어, 50개 이상의 음성"],
     ["tts.engineAria", "Voice engine", "Motor de voz", "Moteur vocal", "Motor de voz", "Sprach-Engine", "Ses motoru", "محرك الصوت", "語音引擎", "Голосовой движок", "음성 엔진"],
     ["tts.playSample", "Play sample", "Reproduzir amostra", "Lire un extrait", "Reproducir muestra", "Beispiel abspielen", "Örneği oynat", "تشغيل العينة", "播放範例", "Воспроизвести пример", "샘플 재생"],
     ["tts.chooseSample", "Choose a language sample", "Escolher uma amostra de língua", "Choisir un extrait de langue", "Elegir una muestra de idioma", "Sprachbeispiel auswählen", "Dil örneği seçin", "اختر عينة لغة", "選擇語言範例", "Выбрать языковой пример", "언어 샘플 선택"],
@@ -1588,16 +1587,16 @@
   });
 
   var legalAdditions = {
-    en: { "legal.privacyTitle":"Privacy Policy — Vozen", "legal.termsTitle":"Terms of Service — Vozen", "legal.privacyDescription":"What data the Vozen Discord TTS bot stores, why, and how to delete it.", "legal.termsDescription":"The terms for using the Vozen Discord TTS bot.", "legal.back":"← Back to Vozen", "legal.lastUpdated":"Last updated:", "legal.questions":"Questions? Join the", "legal.supportServer":"support server", "legal.termsOfService":"Terms of Service", "legal.privacyPolicy":"Privacy Policy" },
-    pt: { "legal.privacyTitle":"Política de privacidade — Vozen", "legal.termsTitle":"Termos de serviço — Vozen", "legal.privacyDescription":"Que dados o bot TTS do Discord Vozen guarda, porquê e como os apagar.", "legal.termsDescription":"Os termos para usar o bot TTS do Discord Vozen.", "legal.back":"← Voltar ao Vozen", "legal.lastUpdated":"Última atualização:", "legal.questions":"Dúvidas? Junta-te ao", "legal.supportServer":"servidor de suporte", "legal.termsOfService":"Termos de serviço", "legal.privacyPolicy":"Política de privacidade" },
-    fr: { "legal.privacyTitle":"Politique de confidentialité — Vozen", "legal.termsTitle":"Conditions d’utilisation — Vozen", "legal.privacyDescription":"Données stockées par le bot TTS Discord Vozen, raisons et suppression.", "legal.termsDescription":"Conditions d’utilisation du bot TTS Discord Vozen.", "legal.back":"← Retour à Vozen", "legal.lastUpdated":"Dernière mise à jour :", "legal.questions":"Une question ? Rejoignez le", "legal.supportServer":"serveur de support", "legal.termsOfService":"Conditions d’utilisation", "legal.privacyPolicy":"Politique de confidentialité" },
-    es: { "legal.privacyTitle":"Política de privacidad — Vozen", "legal.termsTitle":"Términos del servicio — Vozen", "legal.privacyDescription":"Qué datos guarda el bot TTS de Discord Vozen, por qué y cómo eliminarlos.", "legal.termsDescription":"Términos para usar el bot TTS de Discord Vozen.", "legal.back":"← Volver a Vozen", "legal.lastUpdated":"Última actualización:", "legal.questions":"¿Preguntas? Únete al", "legal.supportServer":"servidor de soporte", "legal.termsOfService":"Términos del servicio", "legal.privacyPolicy":"Política de privacidad" },
-    de: { "legal.privacyTitle":"Datenschutzerklärung — Vozen", "legal.termsTitle":"Nutzungsbedingungen — Vozen", "legal.privacyDescription":"Welche Daten der Vozen-Discord-TTS-Bot speichert, warum und wie sie gelöscht werden.", "legal.termsDescription":"Bedingungen für die Nutzung des Vozen-Discord-TTS-Bots.", "legal.back":"← Zurück zu Vozen", "legal.lastUpdated":"Letzte Aktualisierung:", "legal.questions":"Fragen? Besuche den", "legal.supportServer":"Support-Server", "legal.termsOfService":"Nutzungsbedingungen", "legal.privacyPolicy":"Datenschutzerklärung" },
-    tr: { "legal.privacyTitle":"Gizlilik politikası — Vozen", "legal.termsTitle":"Hizmet şartları — Vozen", "legal.privacyDescription":"Vozen Discord TTS botunun sakladığı veriler, nedenleri ve silme yöntemi.", "legal.termsDescription":"Vozen Discord TTS botunu kullanma şartları.", "legal.back":"← Vozen'e dön", "legal.lastUpdated":"Son güncelleme:", "legal.questions":"Sorularınız mı var?", "legal.supportServer":"destek sunucusuna katılın", "legal.termsOfService":"Hizmet şartları", "legal.privacyPolicy":"Gizlilik politikası" },
-    ar: { "legal.privacyTitle":"سياسة الخصوصية — Vozen", "legal.termsTitle":"شروط الخدمة — Vozen", "legal.privacyDescription":"البيانات التي يخزنها روبوت Vozen الصوتي في Discord وسبب ذلك وكيفية حذفها.", "legal.termsDescription":"شروط استخدام روبوت Vozen الصوتي في Discord.", "legal.back":"← العودة إلى Vozen", "legal.lastUpdated":"آخر تحديث:", "legal.questions":"هل لديك أسئلة؟ انضم إلى", "legal.supportServer":"خادم الدعم", "legal.termsOfService":"شروط الخدمة", "legal.privacyPolicy":"سياسة الخصوصية" },
-    zh: { "legal.privacyTitle":"隱私權政策——Vozen", "legal.termsTitle":"服務條款——Vozen", "legal.privacyDescription":"Vozen Discord TTS 機器人儲存哪些資料、原因及刪除方式。", "legal.termsDescription":"使用 Vozen Discord TTS 機器人的條款。", "legal.back":"← 返回 Vozen", "legal.lastUpdated":"最後更新：", "legal.questions":"有問題嗎？加入", "legal.supportServer":"支援伺服器", "legal.termsOfService":"服務條款", "legal.privacyPolicy":"隱私權政策" },
-    ru: { "legal.privacyTitle":"Политика конфиденциальности — Vozen", "legal.termsTitle":"Условия использования — Vozen", "legal.privacyDescription":"Какие данные хранит Discord TTS-бот Vozen, зачем и как их удалить.", "legal.termsDescription":"Условия использования Discord TTS-бота Vozen.", "legal.back":"← Вернуться в Vozen", "legal.lastUpdated":"Последнее обновление:", "legal.questions":"Есть вопросы? Вступите на", "legal.supportServer":"сервер поддержки", "legal.termsOfService":"Условия использования", "legal.privacyPolicy":"Политика конфиденциальности" },
-    ko: { "legal.privacyTitle":"개인정보 처리방침 — Vozen", "legal.termsTitle":"서비스 약관 — Vozen", "legal.privacyDescription":"Vozen Discord TTS 봇이 저장하는 데이터와 이유, 삭제 방법을 안내합니다.", "legal.termsDescription":"Vozen Discord TTS 봇 사용 약관입니다.", "legal.back":"← Vozen으로 돌아가기", "legal.lastUpdated":"마지막 업데이트:", "legal.questions":"질문이 있나요?", "legal.supportServer":"지원 서버에 참여하세요", "legal.termsOfService":"서비스 약관", "legal.privacyPolicy":"개인정보 처리방침" }
+    en: { "legal.privacyTitle":"Privacy Policy — Vozen", "legal.termsTitle":"Terms of Service — Vozen", "legal.privacyDescription":"What data the Vozen bots for Discord store, why, and how to delete it.", "legal.termsDescription":"The terms for using the Vozen Discord TTS bot.", "legal.back":"← Back to Vozen", "legal.lastUpdated":"Last updated:", "legal.questions":"Questions? Join the", "legal.supportServer":"support server", "legal.termsOfService":"Terms of Service", "legal.privacyPolicy":"Privacy Policy" },
+    pt: { "legal.privacyTitle":"Política de privacidade — Vozen", "legal.termsTitle":"Termos de serviço — Vozen", "legal.privacyDescription":"Que dados os bots Vozen para Discord guardam, porquê e como os apagar.", "legal.termsDescription":"Os termos para usar o bot TTS do Discord Vozen.", "legal.back":"← Voltar ao Vozen", "legal.lastUpdated":"Última atualização:", "legal.questions":"Dúvidas? Junta-te ao", "legal.supportServer":"servidor de suporte", "legal.termsOfService":"Termos de serviço", "legal.privacyPolicy":"Política de privacidade" },
+    fr: { "legal.privacyTitle":"Politique de confidentialité — Vozen", "legal.termsTitle":"Conditions d’utilisation — Vozen", "legal.privacyDescription":"Données stockées par les bots Discord Vozen, raisons et suppression.", "legal.termsDescription":"Conditions d’utilisation du bot TTS Discord Vozen.", "legal.back":"← Retour à Vozen", "legal.lastUpdated":"Dernière mise à jour :", "legal.questions":"Une question ? Rejoignez le", "legal.supportServer":"serveur de support", "legal.termsOfService":"Conditions d’utilisation", "legal.privacyPolicy":"Politique de confidentialité" },
+    es: { "legal.privacyTitle":"Política de privacidad — Vozen", "legal.termsTitle":"Términos del servicio — Vozen", "legal.privacyDescription":"Qué datos guardan los bots de Discord de Vozen, por qué y cómo eliminarlos.", "legal.termsDescription":"Términos para usar el bot TTS de Discord Vozen.", "legal.back":"← Volver a Vozen", "legal.lastUpdated":"Última actualización:", "legal.questions":"¿Preguntas? Únete al", "legal.supportServer":"servidor de soporte", "legal.termsOfService":"Términos del servicio", "legal.privacyPolicy":"Política de privacidad" },
+    de: { "legal.privacyTitle":"Datenschutzerklärung — Vozen", "legal.termsTitle":"Nutzungsbedingungen — Vozen", "legal.privacyDescription":"Welche Daten die Vozen-Discord-Bots speichern, warum und wie sie gelöscht werden.", "legal.termsDescription":"Bedingungen für die Nutzung des Vozen-Discord-TTS-Bots.", "legal.back":"← Zurück zu Vozen", "legal.lastUpdated":"Letzte Aktualisierung:", "legal.questions":"Fragen? Besuche den", "legal.supportServer":"Support-Server", "legal.termsOfService":"Nutzungsbedingungen", "legal.privacyPolicy":"Datenschutzerklärung" },
+    tr: { "legal.privacyTitle":"Gizlilik politikası — Vozen", "legal.termsTitle":"Hizmet şartları — Vozen", "legal.privacyDescription":"Vozen Discord botlarının sakladığı veriler, nedenleri ve silme yöntemi.", "legal.termsDescription":"Vozen Discord TTS botunu kullanma şartları.", "legal.back":"← Vozen'e dön", "legal.lastUpdated":"Son güncelleme:", "legal.questions":"Sorularınız mı var?", "legal.supportServer":"destek sunucusuna katılın", "legal.termsOfService":"Hizmet şartları", "legal.privacyPolicy":"Gizlilik politikası" },
+    ar: { "legal.privacyTitle":"سياسة الخصوصية — Vozen", "legal.termsTitle":"شروط الخدمة — Vozen", "legal.privacyDescription":"البيانات التي تخزنها روبوتات Vozen في Discord وسبب ذلك وكيفية حذفها.", "legal.termsDescription":"شروط استخدام روبوت Vozen الصوتي في Discord.", "legal.back":"← العودة إلى Vozen", "legal.lastUpdated":"آخر تحديث:", "legal.questions":"هل لديك أسئلة؟ انضم إلى", "legal.supportServer":"خادم الدعم", "legal.termsOfService":"شروط الخدمة", "legal.privacyPolicy":"سياسة الخصوصية" },
+    zh: { "legal.privacyTitle":"隱私權政策——Vozen", "legal.termsTitle":"服務條款——Vozen", "legal.privacyDescription":"Vozen Discord 機器人儲存哪些資料、原因及刪除方式。", "legal.termsDescription":"使用 Vozen Discord TTS 機器人的條款。", "legal.back":"← 返回 Vozen", "legal.lastUpdated":"最後更新：", "legal.questions":"有問題嗎？加入", "legal.supportServer":"支援伺服器", "legal.termsOfService":"服務條款", "legal.privacyPolicy":"隱私權政策" },
+    ru: { "legal.privacyTitle":"Политика конфиденциальности — Vozen", "legal.termsTitle":"Условия использования — Vozen", "legal.privacyDescription":"Какие данные хранят Discord-боты Vozen, зачем и как их удалить.", "legal.termsDescription":"Условия использования Discord TTS-бота Vozen.", "legal.back":"← Вернуться в Vozen", "legal.lastUpdated":"Последнее обновление:", "legal.questions":"Есть вопросы? Вступите на", "legal.supportServer":"сервер поддержки", "legal.termsOfService":"Условия использования", "legal.privacyPolicy":"Политика конфиденциальности" },
+    ko: { "legal.privacyTitle":"개인정보 처리방침 — Vozen", "legal.termsTitle":"서비스 약관 — Vozen", "legal.privacyDescription":"Vozen Discord 봇이 저장하는 데이터와 이유, 삭제 방법을 안내합니다.", "legal.termsDescription":"Vozen Discord TTS 봇 사용 약관입니다.", "legal.back":"← Vozen으로 돌아가기", "legal.lastUpdated":"마지막 업데이트:", "legal.questions":"질문이 있나요?", "legal.supportServer":"지원 서버에 참여하세요", "legal.termsOfService":"서비스 약관", "legal.privacyPolicy":"개인정보 처리방침" }
   };
   Object.keys(legalAdditions).forEach(function (locale) {
     extra[locale] = Object.assign({}, extra[locale] || {}, legalAdditions[locale]);
@@ -1655,7 +1654,6 @@
     "dashboard.messageLeaderboardHint": "The most messages queued for TTS in this server.",
     "dashboard.streakLeaderboardScope": "This server · Current streaks · Top 5",
     "dashboard.days": "Days",
-    "dashboard.leaderboardHint": "Your most active TTS members.",
     "dashboard.leaderboardScope": "This server · All time · Top 5",
     "dashboard.leaderboardEmpty": "No activity yet. Start a conversation in your TTS chat.",
     "dashboard.leaderboardUnavailable": "The server leaderboard is not available yet.",
@@ -1729,7 +1727,6 @@
     "dashboard.messageLeaderboardHint": "Mais mensagens aceites para leitura TTS neste servidor.",
     "dashboard.streakLeaderboardScope": "Este servidor · Streaks atuais · Top 5",
     "dashboard.days": "Dias",
-    "dashboard.leaderboardHint": "Os membros mais ativos no TTS.",
     "dashboard.leaderboardScope": "Este servidor · Desde o início · Top 5",
     "dashboard.leaderboardEmpty": "Ainda não há atividade. Começa uma conversa no chat TTS.",
     "dashboard.leaderboardUnavailable": "A leaderboard do servidor ainda não está disponível.",
@@ -1816,6 +1813,551 @@
     "dashboard.channelOverrides": "Definições por canal",
     "dashboard.profilesHint": "Deixa um campo em Herdar para usar a predefinição do servidor."
   });
+  var dashboardPages = {
+    "fr": {
+      "dashboard.botProfile": "Profil du bot",
+      "dashboard.botProfileServer": "Profil du serveur",
+      "dashboard.botProfileIntro": "Modifiez l’apparence de Vozen TTS sur ce serveur. Les changements arrivent sur Discord quand vous les appliquez.",
+      "dashboard.botProfileName": "Nom affiché",
+      "dashboard.botProfileCount": "{n}/32 caractères · Laissez vide pour utiliser le nom par défaut.",
+      "dashboard.botProfilePreview": "Profil du serveur · Aperçu",
+      "dashboard.botProfileImages": "Sélectionnez la bannière ou l’avatar pour les changer. PNG, JPEG ou WebP fixes, jusqu’à 2 Mo par image.",
+      "dashboard.botProfileAvatar": "Modifier l’avatar",
+      "dashboard.botProfileBanner": "Modifier la bannière",
+      "dashboard.botProfileUndoBanner": "Annuler le choix de la bannière",
+      "dashboard.botProfileUndoAvatar": "Annuler le choix de l’avatar",
+      "dashboard.botProfileApply": "Appliquer le profil",
+      "dashboard.botProfileReset": "Rétablir le profil Vozen",
+      "dashboard.botProfilePremium": "Changer l’avatar ou la bannière nécessite Vozen Premium sur ce serveur.",
+      "dashboard.botProfileResetName": "Rétablir le nom par défaut",
+      "dashboard.botProfileConfirmName": "Rétablir le nom par défaut de Vozen sur ce serveur ?",
+      "dashboard.botProfileConfirm": "Rétablir le nom, l’avatar et la bannière par défaut de Vozen sur ce serveur ?",
+      "dashboard.botProfileLoading": "Chargement du profil du serveur…",
+      "dashboard.botProfileSaved": "Discord a appliqué le profil à ce serveur.",
+      "dashboard.botProfileFailed": "Impossible de charger ou d’appliquer le profil. Réessayez.",
+      "dashboard.botProfileInvalidName": "Choisissez un nom valide de 32 caractères maximum.",
+      "dashboard.botProfileInvalidImage": "Choisissez une image fixe PNG, JPEG ou WebP valide, de 2 Mo et 4096 pixels par côté maximum.",
+      "dashboard.botProfilePermission": "Vérifiez que vous pouvez gérer ce serveur et que Vozen peut changer son pseudo.",
+      "dashboard.botProfileRate": "Trop de requêtes. Attendez un instant avant de réessayer.",
+      "dashboard.serverLeaderboard": "Classement du serveur",
+      "dashboard.streakLeaderboard": "Classement des séries",
+      "dashboard.streaks": "Séries",
+      "dashboard.messageLeaderboard": "Classement des messages",
+      "dashboard.streakLeaderboardHint": "Les plus longues séries en cours sur ce serveur.",
+      "dashboard.messageLeaderboardHint": "Le plus de messages envoyés à la lecture TTS sur ce serveur.",
+      "dashboard.streakLeaderboardScope": "Ce serveur · Séries en cours · Top 5",
+      "dashboard.days": "Jours",
+      "dashboard.leaderboardScope": "Ce serveur · Depuis le début · Top 5",
+      "dashboard.leaderboardEmpty": "Aucune activité pour l’instant. Lancez une conversation dans votre salon TTS.",
+      "dashboard.leaderboardUnavailable": "Le classement du serveur n’est pas encore disponible.",
+      "dashboard.rank": "Rang",
+      "dashboard.member": "Membre",
+      "dashboard.messages": "Messages",
+      "dashboard.streak": "Série",
+      "dashboard.sounds": "Sons",
+      "dashboard.previewData": "Données de démonstration",
+      "dashboard.yourChoices": "Vos choix",
+      "dashboard.edit": "Modifier",
+      "dashboard.editSection": "Modifier {section}",
+      "dashboard.profileCount": "Configurés : {n}",
+      "dashboard.limitsSummary": "{chars} caractères · {rate} messages/min",
+      "dashboard.openBotProfile": "Ouvrir le profil du bot",
+      "dashboard.profilePreviewFailed": "Aperçu du profil indisponible. Ouvrez-le pour réessayer.",
+      "dashboard.settingsSections": "Sections des paramètres",
+      "dashboard.settingsIntro": "Choisissez une section. Enregistrez quand vous êtes prêt.",
+      "dashboard.settingsHint_reading": "Choisissez ce que Vozen lit et comment il rejoint vos appels.",
+      "dashboard.settingsHint_community": "Gérez les annonces de séries, les sons et les rappels à la communauté.",
+      "dashboard.settingsHint_profiles": "Remplacez les réglages du serveur pour un salon textuel. Les profils s’enregistrent séparément.",
+      "dashboard.settingsHint_limits": "Définissez les limites de lecture, la langue et l’accès par rôle.",
+      "dashboard.channelOverrides": "Réglages par salon",
+      "dashboard.profilesHint": "Laissez un champ sur Hériter pour utiliser le réglage du serveur."
+    },
+    "es": {
+      "dashboard.botProfile": "Perfil del bot",
+      "dashboard.botProfileServer": "Perfil del servidor",
+      "dashboard.botProfileIntro": "Edita cómo aparece Vozen TTS en este servidor. Los cambios llegan a Discord cuando los aplicas.",
+      "dashboard.botProfileName": "Nombre visible",
+      "dashboard.botProfileCount": "{n}/32 caracteres · Déjalo vacío para usar el nombre predeterminado.",
+      "dashboard.botProfilePreview": "Perfil del servidor · Vista previa",
+      "dashboard.botProfileImages": "Selecciona el banner o el avatar para cambiarlo. PNG, JPEG o WebP estáticos, hasta 2 MB por imagen.",
+      "dashboard.botProfileAvatar": "Editar avatar",
+      "dashboard.botProfileBanner": "Editar banner",
+      "dashboard.botProfileUndoBanner": "Deshacer la selección del banner",
+      "dashboard.botProfileUndoAvatar": "Deshacer la selección del avatar",
+      "dashboard.botProfileApply": "Aplicar perfil",
+      "dashboard.botProfileReset": "Restaurar perfil de Vozen",
+      "dashboard.botProfilePremium": "Cambiar el avatar o el banner requiere Vozen Premium en este servidor.",
+      "dashboard.botProfileResetName": "Restaurar nombre predeterminado",
+      "dashboard.botProfileConfirmName": "¿Restaurar el nombre predeterminado de Vozen en este servidor?",
+      "dashboard.botProfileConfirm": "¿Restaurar el nombre, el avatar y el banner predeterminados de Vozen en este servidor?",
+      "dashboard.botProfileLoading": "Cargando el perfil del servidor…",
+      "dashboard.botProfileSaved": "Discord ha aplicado el perfil a este servidor.",
+      "dashboard.botProfileFailed": "No se pudo cargar o aplicar el perfil. Inténtalo de nuevo.",
+      "dashboard.botProfileInvalidName": "Elige un nombre válido de hasta 32 caracteres.",
+      "dashboard.botProfileInvalidImage": "Elige una imagen estática PNG, JPEG o WebP válida, de hasta 2 MB y 4096 píxeles por lado.",
+      "dashboard.botProfilePermission": "Comprueba que puedes gestionar este servidor y que Vozen puede cambiar su apodo.",
+      "dashboard.botProfileRate": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+      "dashboard.serverLeaderboard": "Clasificación del servidor",
+      "dashboard.streakLeaderboard": "Clasificación de rachas",
+      "dashboard.streaks": "Rachas",
+      "dashboard.messageLeaderboard": "Clasificación de mensajes",
+      "dashboard.streakLeaderboardHint": "Las rachas actuales más largas de este servidor.",
+      "dashboard.messageLeaderboardHint": "Más mensajes enviados a la lectura TTS en este servidor.",
+      "dashboard.streakLeaderboardScope": "Este servidor · Rachas actuales · Top 5",
+      "dashboard.days": "Días",
+      "dashboard.leaderboardScope": "Este servidor · Desde el principio · Top 5",
+      "dashboard.leaderboardEmpty": "Aún no hay actividad. Empieza una conversación en tu chat TTS.",
+      "dashboard.leaderboardUnavailable": "La clasificación del servidor aún no está disponible.",
+      "dashboard.rank": "Puesto",
+      "dashboard.member": "Miembro",
+      "dashboard.messages": "Mensajes",
+      "dashboard.streak": "Racha",
+      "dashboard.sounds": "Sonidos",
+      "dashboard.previewData": "Datos de demostración",
+      "dashboard.yourChoices": "Tus opciones",
+      "dashboard.edit": "Editar",
+      "dashboard.editSection": "Editar {section}",
+      "dashboard.profileCount": "Configurados: {n}",
+      "dashboard.limitsSummary": "{chars} caracteres · {rate} mensajes/min",
+      "dashboard.openBotProfile": "Abrir el perfil del bot",
+      "dashboard.profilePreviewFailed": "Vista previa del perfil no disponible. Ábrelo para volver a intentarlo.",
+      "dashboard.settingsSections": "Secciones de los ajustes",
+      "dashboard.settingsIntro": "Elige una sección. Guarda cuando hayas terminado.",
+      "dashboard.settingsHint_reading": "Elige qué lee Vozen y cómo se une a tus llamadas.",
+      "dashboard.settingsHint_community": "Controla los avisos de rachas, los sonidos y los recordatorios de la comunidad.",
+      "dashboard.settingsHint_profiles": "Cambia los valores del servidor para un canal de texto. Los perfiles se guardan por separado.",
+      "dashboard.settingsHint_limits": "Define los límites de lectura, el idioma y el acceso por rol.",
+      "dashboard.channelOverrides": "Ajustes por canal",
+      "dashboard.profilesHint": "Deja un campo en Heredar para usar el valor del servidor."
+    },
+    "de": {
+      "dashboard.botProfile": "Bot-Profil",
+      "dashboard.botProfileServer": "Serverprofil",
+      "dashboard.botProfileIntro": "Lege fest, wie Vozen TTS auf diesem Server aussieht. Änderungen werden beim Anwenden an Discord übertragen.",
+      "dashboard.botProfileName": "Anzeigename",
+      "dashboard.botProfileCount": "{n}/32 Zeichen · Leer lassen, um den Standardnamen zu verwenden.",
+      "dashboard.botProfilePreview": "Serverprofil · Vorschau",
+      "dashboard.botProfileImages": "Wähle Banner oder Avatar, um das Bild zu ändern. Statisches PNG, JPEG oder WebP, bis zu 2 MB pro Bild.",
+      "dashboard.botProfileAvatar": "Avatar bearbeiten",
+      "dashboard.botProfileBanner": "Banner bearbeiten",
+      "dashboard.botProfileUndoBanner": "Banner-Auswahl rückgängig machen",
+      "dashboard.botProfileUndoAvatar": "Avatar-Auswahl rückgängig machen",
+      "dashboard.botProfileApply": "Profil anwenden",
+      "dashboard.botProfileReset": "Vozen-Profil wiederherstellen",
+      "dashboard.botProfilePremium": "Zum Ändern von Avatar oder Banner ist Vozen Premium auf diesem Server nötig.",
+      "dashboard.botProfileResetName": "Standardnamen wiederherstellen",
+      "dashboard.botProfileConfirmName": "Den Standardnamen von Vozen auf diesem Server wiederherstellen?",
+      "dashboard.botProfileConfirm": "Standardnamen, Standardavatar und Standardbanner von Vozen auf diesem Server wiederherstellen?",
+      "dashboard.botProfileLoading": "Serverprofil wird geladen…",
+      "dashboard.botProfileSaved": "Discord hat das Profil auf diesem Server angewendet.",
+      "dashboard.botProfileFailed": "Das Profil konnte nicht geladen oder angewendet werden. Versuche es erneut.",
+      "dashboard.botProfileInvalidName": "Wähle einen gültigen Anzeigenamen mit bis zu 32 Zeichen.",
+      "dashboard.botProfileInvalidImage": "Wähle ein gültiges statisches PNG-, JPEG- oder WebP-Bild mit bis zu 2 MB und 4096 Pixeln pro Seite.",
+      "dashboard.botProfilePermission": "Prüfe, ob du diesen Server verwalten kannst und ob Vozen seinen Spitznamen ändern darf.",
+      "dashboard.botProfileRate": "Zu viele Anfragen. Warte kurz und versuche es erneut.",
+      "dashboard.serverLeaderboard": "Server-Rangliste",
+      "dashboard.streakLeaderboard": "Serien-Rangliste",
+      "dashboard.streaks": "Serien",
+      "dashboard.messageLeaderboard": "Nachrichten-Rangliste",
+      "dashboard.streakLeaderboardHint": "Die längsten laufenden Serien auf diesem Server.",
+      "dashboard.messageLeaderboardHint": "Die meisten Nachrichten zum Vorlesen auf diesem Server.",
+      "dashboard.streakLeaderboardScope": "Dieser Server · Laufende Serien · Top 5",
+      "dashboard.days": "Tage",
+      "dashboard.leaderboardScope": "Dieser Server · Gesamte Zeit · Top 5",
+      "dashboard.leaderboardEmpty": "Noch keine Aktivität. Starte eine Unterhaltung in deinem TTS-Chat.",
+      "dashboard.leaderboardUnavailable": "Die Server-Rangliste ist noch nicht verfügbar.",
+      "dashboard.rank": "Rang",
+      "dashboard.member": "Mitglied",
+      "dashboard.messages": "Nachrichten",
+      "dashboard.streak": "Serie",
+      "dashboard.sounds": "Sounds",
+      "dashboard.previewData": "Beispieldaten",
+      "dashboard.yourChoices": "Deine Einstellungen",
+      "dashboard.edit": "Bearbeiten",
+      "dashboard.editSection": "{section} bearbeiten",
+      "dashboard.profileCount": "Eingerichtet: {n}",
+      "dashboard.limitsSummary": "{chars} Zeichen · {rate} Nachrichten/Min.",
+      "dashboard.openBotProfile": "Bot-Profil öffnen",
+      "dashboard.profilePreviewFailed": "Profilvorschau nicht verfügbar. Zum erneuten Versuch öffnen.",
+      "dashboard.settingsSections": "Einstellungsbereiche",
+      "dashboard.settingsIntro": "Wähle einen Bereich. Speichere, wenn du fertig bist.",
+      "dashboard.settingsHint_reading": "Lege fest, was Vozen vorliest und wie es deinen Anrufen beitritt.",
+      "dashboard.settingsHint_community": "Steuere Serien-Hinweise, Sounds und Community-Erinnerungen.",
+      "dashboard.settingsHint_profiles": "Überschreibe die Servereinstellungen für einen Textkanal. Profile werden separat gespeichert.",
+      "dashboard.settingsHint_limits": "Lege Leselimits, Sprache und Rollenzugriff fest.",
+      "dashboard.channelOverrides": "Einstellungen pro Kanal",
+      "dashboard.profilesHint": "Lass ein Feld auf „Übernehmen“, um die Servereinstellung zu verwenden."
+    },
+    "tr": {
+      "dashboard.botProfile": "Bot profili",
+      "dashboard.botProfileServer": "Sunucu profili",
+      "dashboard.botProfileIntro": "Vozen TTS’in bu sunucuda nasıl göründüğünü düzenle. Değişiklikler uyguladığında Discord’a gönderilir.",
+      "dashboard.botProfileName": "Görünen ad",
+      "dashboard.botProfileCount": "{n}/32 karakter · Varsayılan ad için boş bırak.",
+      "dashboard.botProfilePreview": "Sunucu profili · Önizleme",
+      "dashboard.botProfileImages": "Değiştirmek için başlığı veya avatarı seç. Sabit PNG, JPEG veya WebP, görsel başına en fazla 2 MB.",
+      "dashboard.botProfileAvatar": "Avatarı düzenle",
+      "dashboard.botProfileBanner": "Başlığı düzenle",
+      "dashboard.botProfileUndoBanner": "Başlık seçimini geri al",
+      "dashboard.botProfileUndoAvatar": "Avatar seçimini geri al",
+      "dashboard.botProfileApply": "Profili uygula",
+      "dashboard.botProfileReset": "Vozen profilini geri yükle",
+      "dashboard.botProfilePremium": "Avatarı veya başlığı değiştirmek için bu sunucuda Vozen Premium gerekir.",
+      "dashboard.botProfileResetName": "Varsayılan adı geri yükle",
+      "dashboard.botProfileConfirmName": "Bu sunucuda Vozen’in varsayılan adı geri yüklensin mi?",
+      "dashboard.botProfileConfirm": "Bu sunucuda Vozen’in varsayılan adı, avatarı ve başlığı geri yüklensin mi?",
+      "dashboard.botProfileLoading": "Sunucu profili yükleniyor…",
+      "dashboard.botProfileSaved": "Discord profili bu sunucuya uyguladı.",
+      "dashboard.botProfileFailed": "Profil yüklenemedi veya uygulanamadı. Tekrar dene.",
+      "dashboard.botProfileInvalidName": "En fazla 32 karakterlik geçerli bir ad seç.",
+      "dashboard.botProfileInvalidImage": "En fazla 2 MB ve kenar başına 4096 piksel boyutunda geçerli, sabit bir PNG, JPEG veya WebP seç.",
+      "dashboard.botProfilePermission": "Bu sunucuyu yönetebildiğini ve Vozen’in kendi takma adını değiştirebildiğini kontrol et.",
+      "dashboard.botProfileRate": "Çok fazla istek. Biraz bekleyip tekrar dene.",
+      "dashboard.serverLeaderboard": "Sunucu sıralaması",
+      "dashboard.streakLeaderboard": "Seri sıralaması",
+      "dashboard.streaks": "Seriler",
+      "dashboard.messageLeaderboard": "Mesaj sıralaması",
+      "dashboard.streakLeaderboardHint": "Bu sunucudaki en uzun güncel seriler.",
+      "dashboard.messageLeaderboardHint": "Bu sunucuda TTS ile okunmak üzere en çok mesaj gönderenler.",
+      "dashboard.streakLeaderboardScope": "Bu sunucu · Güncel seriler · İlk 5",
+      "dashboard.days": "Gün",
+      "dashboard.leaderboardScope": "Bu sunucu · Tüm zamanlar · İlk 5",
+      "dashboard.leaderboardEmpty": "Henüz etkinlik yok. TTS sohbetinde bir konuşma başlat.",
+      "dashboard.leaderboardUnavailable": "Sunucu sıralaması henüz kullanılamıyor.",
+      "dashboard.rank": "Sıra",
+      "dashboard.member": "Üye",
+      "dashboard.messages": "Mesajlar",
+      "dashboard.streak": "Seri",
+      "dashboard.sounds": "Sesler",
+      "dashboard.previewData": "Örnek veriler",
+      "dashboard.yourChoices": "Seçimlerin",
+      "dashboard.edit": "Düzenle",
+      "dashboard.editSection": "Düzenle: {section}",
+      "dashboard.profileCount": "Ayarlanan: {n}",
+      "dashboard.limitsSummary": "{chars} karakter · dakikada {rate} mesaj",
+      "dashboard.openBotProfile": "Bot profilini aç",
+      "dashboard.profilePreviewFailed": "Profil önizlemesi kullanılamıyor. Tekrar denemek için aç.",
+      "dashboard.settingsSections": "Ayar bölümleri",
+      "dashboard.settingsIntro": "Bir bölüm seç. Hazır olduğunda kaydet.",
+      "dashboard.settingsHint_reading": "Vozen’in neyi okuyacağını ve aramalarına nasıl katılacağını seç.",
+      "dashboard.settingsHint_community": "Seri duyurularını, sesleri ve topluluk hatırlatmalarını yönet.",
+      "dashboard.settingsHint_profiles": "Bir metin kanalı için sunucu ayarlarını değiştir. Profiller ayrı kaydedilir.",
+      "dashboard.settingsHint_limits": "Okuma sınırlarını, dili ve rol erişimini ayarla.",
+      "dashboard.channelOverrides": "Kanala özel ayarlar",
+      "dashboard.profilesHint": "Sunucu ayarını kullanmak için alanı Devral olarak bırak."
+    },
+    "ar": {
+      "dashboard.botProfile": "ملف البوت",
+      "dashboard.botProfileServer": "الملف في الخادم",
+      "dashboard.botProfileIntro": "عدّل شكل ظهور Vozen TTS في هذا الخادم. تُرسل التغييرات إلى Discord عند تطبيقها.",
+      "dashboard.botProfileName": "اسم العرض",
+      "dashboard.botProfileCount": "{n}/32 حرفًا · اتركه فارغًا لاستخدام الاسم الافتراضي.",
+      "dashboard.botProfilePreview": "ملف الخادم · معاينة",
+      "dashboard.botProfileImages": "اختر الغلاف أو الصورة الرمزية لتغييرها. صور PNG أو JPEG أو WebP ثابتة، حتى 2 ميغابايت للصورة.",
+      "dashboard.botProfileAvatar": "تعديل الصورة الرمزية",
+      "dashboard.botProfileBanner": "تعديل الغلاف",
+      "dashboard.botProfileUndoBanner": "التراجع عن اختيار الغلاف",
+      "dashboard.botProfileUndoAvatar": "التراجع عن اختيار الصورة الرمزية",
+      "dashboard.botProfileApply": "تطبيق الملف",
+      "dashboard.botProfileReset": "استعادة ملف Vozen",
+      "dashboard.botProfilePremium": "يتطلب تغيير الصورة الرمزية أو الغلاف Vozen Premium على هذا الخادم.",
+      "dashboard.botProfileResetName": "استعادة الاسم الافتراضي",
+      "dashboard.botProfileConfirmName": "هل تريد استعادة اسم Vozen الافتراضي في هذا الخادم؟",
+      "dashboard.botProfileConfirm": "هل تريد استعادة اسم Vozen وصورته الرمزية وغلافه الافتراضية في هذا الخادم؟",
+      "dashboard.botProfileLoading": "جارٍ تحميل ملف الخادم…",
+      "dashboard.botProfileSaved": "طبّق Discord الملف على هذا الخادم.",
+      "dashboard.botProfileFailed": "تعذّر تحميل الملف أو تطبيقه. أعد المحاولة.",
+      "dashboard.botProfileInvalidName": "اختر اسم عرض صالحًا لا يتجاوز 32 حرفًا.",
+      "dashboard.botProfileInvalidImage": "اختر صورة ثابتة صالحة بصيغة PNG أو JPEG أو WebP حتى 2 ميغابايت و4096 بكسل لكل ضلع.",
+      "dashboard.botProfilePermission": "تأكّد من أنك تستطيع إدارة هذا الخادم ومن أن Vozen يستطيع تغيير لقبه.",
+      "dashboard.botProfileRate": "طلبات كثيرة جدًا. انتظر قليلًا ثم أعد المحاولة.",
+      "dashboard.serverLeaderboard": "لوحة صدارة الخادم",
+      "dashboard.streakLeaderboard": "صدارة السلاسل",
+      "dashboard.streaks": "السلاسل",
+      "dashboard.messageLeaderboard": "صدارة الرسائل",
+      "dashboard.streakLeaderboardHint": "أطول السلاسل الحالية في هذا الخادم.",
+      "dashboard.messageLeaderboardHint": "أكثر الرسائل المرسلة للقراءة عبر TTS في هذا الخادم.",
+      "dashboard.streakLeaderboardScope": "هذا الخادم · السلاسل الحالية · أفضل 5",
+      "dashboard.days": "الأيام",
+      "dashboard.leaderboardScope": "هذا الخادم · كل الأوقات · أفضل 5",
+      "dashboard.leaderboardEmpty": "لا يوجد نشاط بعد. ابدأ محادثة في دردشة TTS.",
+      "dashboard.leaderboardUnavailable": "لوحة صدارة الخادم غير متاحة بعد.",
+      "dashboard.rank": "الترتيب",
+      "dashboard.member": "العضو",
+      "dashboard.messages": "الرسائل",
+      "dashboard.streak": "السلسلة",
+      "dashboard.sounds": "الأصوات",
+      "dashboard.previewData": "بيانات تجريبية",
+      "dashboard.yourChoices": "اختياراتك",
+      "dashboard.edit": "تعديل",
+      "dashboard.editSection": "تعديل {section}",
+      "dashboard.profileCount": "المُعدّة: {n}",
+      "dashboard.limitsSummary": "{chars} حرف · {rate} رسالة/دقيقة",
+      "dashboard.openBotProfile": "فتح ملف البوت",
+      "dashboard.profilePreviewFailed": "معاينة الملف غير متاحة. افتحه للمحاولة مرة أخرى.",
+      "dashboard.settingsSections": "أقسام الإعدادات",
+      "dashboard.settingsIntro": "اختر قسمًا. احفظ عندما تكون جاهزًا.",
+      "dashboard.settingsHint_reading": "اختر ما يقرؤه Vozen وكيف ينضم إلى مكالماتك.",
+      "dashboard.settingsHint_community": "تحكّم في إعلانات السلاسل والأصوات وتذكيرات المجتمع.",
+      "dashboard.settingsHint_profiles": "خصّص إعدادات الخادم لقناة نصية. تُحفظ الملفات بشكل منفصل.",
+      "dashboard.settingsHint_limits": "حدّد حدود القراءة واللغة ووصول الأدوار.",
+      "dashboard.channelOverrides": "إعدادات القنوات",
+      "dashboard.profilesHint": "اترك الحقل على «وراثة» لاستخدام إعداد الخادم."
+    },
+    "zh": {
+      "dashboard.botProfile": "機器人個人檔案",
+      "dashboard.botProfileServer": "伺服器個人檔案",
+      "dashboard.botProfileIntro": "編輯 Vozen TTS 在這個伺服器中的外觀。套用後，變更才會送到 Discord。",
+      "dashboard.botProfileName": "顯示名稱",
+      "dashboard.botProfileCount": "{n}/32 個字元 · 留空使用預設名稱。",
+      "dashboard.botProfilePreview": "伺服器個人檔案 · 預覽",
+      "dashboard.botProfileImages": "選擇橫幅或頭像即可更換。支援靜態 PNG、JPEG 或 WebP，每張最多 2 MB。",
+      "dashboard.botProfileAvatar": "編輯頭像",
+      "dashboard.botProfileBanner": "編輯橫幅",
+      "dashboard.botProfileUndoBanner": "復原橫幅選擇",
+      "dashboard.botProfileUndoAvatar": "復原頭像選擇",
+      "dashboard.botProfileApply": "套用個人檔案",
+      "dashboard.botProfileReset": "還原 Vozen 個人檔案",
+      "dashboard.botProfilePremium": "更換頭像或橫幅需要此伺服器啟用 Vozen Premium。",
+      "dashboard.botProfileResetName": "還原預設名稱",
+      "dashboard.botProfileConfirmName": "要在這個伺服器還原 Vozen 的預設名稱嗎？",
+      "dashboard.botProfileConfirm": "要在這個伺服器還原 Vozen 的預設名稱、頭像和橫幅嗎？",
+      "dashboard.botProfileLoading": "正在載入伺服器個人檔案…",
+      "dashboard.botProfileSaved": "Discord 已將個人檔案套用到這個伺服器。",
+      "dashboard.botProfileFailed": "無法載入或套用個人檔案。請再試一次。",
+      "dashboard.botProfileInvalidName": "請選擇不超過 32 個字元的有效顯示名稱。",
+      "dashboard.botProfileInvalidImage": "請選擇有效的靜態 PNG、JPEG 或 WebP 圖片，最多 2 MB、每邊最多 4096 像素。",
+      "dashboard.botProfilePermission": "請確認你可以管理這個伺服器，且 Vozen 可以變更自己的暱稱。",
+      "dashboard.botProfileRate": "請求過多。請稍候再試。",
+      "dashboard.serverLeaderboard": "伺服器排行榜",
+      "dashboard.streakLeaderboard": "連續紀錄排行榜",
+      "dashboard.streaks": "連續紀錄",
+      "dashboard.messageLeaderboard": "訊息排行榜",
+      "dashboard.streakLeaderboardHint": "這個伺服器目前最長的連續紀錄。",
+      "dashboard.messageLeaderboardHint": "這個伺服器中送交 TTS 朗讀最多的訊息數。",
+      "dashboard.streakLeaderboardScope": "此伺服器 · 目前的連續紀錄 · 前 5 名",
+      "dashboard.days": "天數",
+      "dashboard.leaderboardScope": "此伺服器 · 所有時間 · 前 5 名",
+      "dashboard.leaderboardEmpty": "尚無活動。在你的 TTS 聊天頻道開始對話吧。",
+      "dashboard.leaderboardUnavailable": "伺服器排行榜尚未開放。",
+      "dashboard.rank": "名次",
+      "dashboard.member": "成員",
+      "dashboard.messages": "訊息",
+      "dashboard.streak": "連續紀錄",
+      "dashboard.sounds": "音效",
+      "dashboard.previewData": "示範資料",
+      "dashboard.yourChoices": "你的選擇",
+      "dashboard.edit": "編輯",
+      "dashboard.editSection": "編輯{section}",
+      "dashboard.profileCount": "已設定：{n}",
+      "dashboard.limitsSummary": "{chars} 個字元 · 每分鐘 {rate} 則訊息",
+      "dashboard.openBotProfile": "開啟機器人個人檔案",
+      "dashboard.profilePreviewFailed": "無法預覽個人檔案。請開啟後再試一次。",
+      "dashboard.settingsSections": "設定分區",
+      "dashboard.settingsIntro": "選擇一個分區。準備好後再儲存。",
+      "dashboard.settingsHint_reading": "選擇 Vozen 要朗讀的內容，以及它如何加入你的通話。",
+      "dashboard.settingsHint_community": "管理連續紀錄公告、音效和社群提醒。",
+      "dashboard.settingsHint_profiles": "為某個文字頻道覆寫伺服器預設值。設定檔會分開儲存。",
+      "dashboard.settingsHint_limits": "設定朗讀限制、語言和身分組存取權。",
+      "dashboard.channelOverrides": "頻道專屬設定",
+      "dashboard.profilesHint": "將欄位保留為「沿用」即可使用伺服器預設值。"
+    },
+    "ru": {
+      "dashboard.botProfile": "Профиль бота",
+      "dashboard.botProfileServer": "Профиль сервера",
+      "dashboard.botProfileIntro": "Измените, как Vozen TTS выглядит на этом сервере. Настройки отправляются в Discord после применения.",
+      "dashboard.botProfileName": "Отображаемое имя",
+      "dashboard.botProfileCount": "{n}/32 символа · Оставьте поле пустым для имени по умолчанию.",
+      "dashboard.botProfilePreview": "Профиль сервера · Предпросмотр",
+      "dashboard.botProfileImages": "Выберите баннер или аватар, чтобы изменить его. Статичный PNG, JPEG или WebP, до 2 МБ на изображение.",
+      "dashboard.botProfileAvatar": "Изменить аватар",
+      "dashboard.botProfileBanner": "Изменить баннер",
+      "dashboard.botProfileUndoBanner": "Отменить выбор баннера",
+      "dashboard.botProfileUndoAvatar": "Отменить выбор аватара",
+      "dashboard.botProfileApply": "Применить профиль",
+      "dashboard.botProfileReset": "Восстановить профиль Vozen",
+      "dashboard.botProfilePremium": "Чтобы изменить аватар или баннер, на этом сервере нужен Vozen Premium.",
+      "dashboard.botProfileResetName": "Восстановить имя по умолчанию",
+      "dashboard.botProfileConfirmName": "Восстановить имя Vozen по умолчанию на этом сервере?",
+      "dashboard.botProfileConfirm": "Восстановить имя, аватар и баннер Vozen по умолчанию на этом сервере?",
+      "dashboard.botProfileLoading": "Загрузка профиля сервера…",
+      "dashboard.botProfileSaved": "Discord применил профиль на этом сервере.",
+      "dashboard.botProfileFailed": "Не удалось загрузить или применить профиль. Попробуйте ещё раз.",
+      "dashboard.botProfileInvalidName": "Выберите допустимое имя длиной до 32 символов.",
+      "dashboard.botProfileInvalidImage": "Выберите подходящее статичное изображение PNG, JPEG или WebP до 2 МБ и до 4096 пикселей с каждой стороны.",
+      "dashboard.botProfilePermission": "Проверьте, что вы можете управлять этим сервером и что Vozen может менять свой никнейм.",
+      "dashboard.botProfileRate": "Слишком много запросов. Подождите и повторите попытку.",
+      "dashboard.serverLeaderboard": "Таблица лидеров сервера",
+      "dashboard.streakLeaderboard": "Лидеры по сериям",
+      "dashboard.streaks": "Серии",
+      "dashboard.messageLeaderboard": "Лидеры по сообщениям",
+      "dashboard.streakLeaderboardHint": "Самые длинные текущие серии на этом сервере.",
+      "dashboard.messageLeaderboardHint": "Больше всего сообщений, отправленных на озвучивание TTS на этом сервере.",
+      "dashboard.streakLeaderboardScope": "Этот сервер · Текущие серии · Топ-5",
+      "dashboard.days": "Дни",
+      "dashboard.leaderboardScope": "Этот сервер · За всё время · Топ-5",
+      "dashboard.leaderboardEmpty": "Пока нет активности. Начните разговор в чате TTS.",
+      "dashboard.leaderboardUnavailable": "Таблица лидеров сервера пока недоступна.",
+      "dashboard.rank": "Место",
+      "dashboard.member": "Участник",
+      "dashboard.messages": "Сообщения",
+      "dashboard.streak": "Серия",
+      "dashboard.sounds": "Звуки",
+      "dashboard.previewData": "Пример данных",
+      "dashboard.yourChoices": "Ваши настройки",
+      "dashboard.edit": "Изменить",
+      "dashboard.editSection": "Изменить: {section}",
+      "dashboard.profileCount": "Настроено: {n}",
+      "dashboard.limitsSummary": "{chars} символов · {rate} сообщ./мин",
+      "dashboard.openBotProfile": "Открыть профиль бота",
+      "dashboard.profilePreviewFailed": "Предпросмотр профиля недоступен. Откройте его, чтобы повторить попытку.",
+      "dashboard.settingsSections": "Разделы настроек",
+      "dashboard.settingsIntro": "Выберите раздел. Сохраните, когда будете готовы.",
+      "dashboard.settingsHint_reading": "Выберите, что читает Vozen и как он подключается к вашим звонкам.",
+      "dashboard.settingsHint_community": "Управляйте уведомлениями о сериях, звуками и напоминаниями сообществу.",
+      "dashboard.settingsHint_profiles": "Измените настройки сервера для отдельного текстового канала. Профили сохраняются отдельно.",
+      "dashboard.settingsHint_limits": "Задайте ограничения чтения, язык и доступ по ролям.",
+      "dashboard.channelOverrides": "Настройки для каналов",
+      "dashboard.profilesHint": "Оставьте в поле «Наследовать», чтобы использовать настройку сервера."
+    },
+    "ko": {
+      "dashboard.botProfile": "봇 프로필",
+      "dashboard.botProfileServer": "서버 프로필",
+      "dashboard.botProfileIntro": "이 서버에서 Vozen TTS가 표시되는 모습을 편집하세요. 적용하면 변경 사항이 Discord에 전달됩니다.",
+      "dashboard.botProfileName": "표시 이름",
+      "dashboard.botProfileCount": "{n}/32자 · 기본 이름을 사용하려면 비워 두세요.",
+      "dashboard.botProfilePreview": "서버 프로필 · 미리 보기",
+      "dashboard.botProfileImages": "변경할 배너 또는 아바타를 선택하세요. 정지 이미지 PNG, JPEG, WebP를 지원하며 이미지당 최대 2MB입니다.",
+      "dashboard.botProfileAvatar": "아바타 편집",
+      "dashboard.botProfileBanner": "배너 편집",
+      "dashboard.botProfileUndoBanner": "배너 선택 취소",
+      "dashboard.botProfileUndoAvatar": "아바타 선택 취소",
+      "dashboard.botProfileApply": "프로필 적용",
+      "dashboard.botProfileReset": "Vozen 프로필 복원",
+      "dashboard.botProfilePremium": "아바타나 배너를 변경하려면 이 서버에 Vozen Premium이 필요합니다.",
+      "dashboard.botProfileResetName": "기본 이름 복원",
+      "dashboard.botProfileConfirmName": "이 서버에서 Vozen의 기본 이름을 복원할까요?",
+      "dashboard.botProfileConfirm": "이 서버에서 Vozen의 기본 이름, 아바타, 배너를 복원할까요?",
+      "dashboard.botProfileLoading": "서버 프로필을 불러오는 중…",
+      "dashboard.botProfileSaved": "Discord가 이 서버에 프로필을 적용했습니다.",
+      "dashboard.botProfileFailed": "프로필을 불러오거나 적용하지 못했습니다. 다시 시도하세요.",
+      "dashboard.botProfileInvalidName": "32자 이내의 올바른 표시 이름을 선택하세요.",
+      "dashboard.botProfileInvalidImage": "2MB 이하이며 각 변이 4096픽셀 이하인 올바른 정지 이미지 PNG, JPEG 또는 WebP를 선택하세요.",
+      "dashboard.botProfilePermission": "이 서버를 관리할 수 있는지, Vozen이 자신의 닉네임을 변경할 수 있는지 확인하세요.",
+      "dashboard.botProfileRate": "요청이 너무 많습니다. 잠시 기다렸다가 다시 시도하세요.",
+      "dashboard.serverLeaderboard": "서버 순위표",
+      "dashboard.streakLeaderboard": "연속 기록 순위표",
+      "dashboard.streaks": "연속 기록",
+      "dashboard.messageLeaderboard": "메시지 순위표",
+      "dashboard.streakLeaderboardHint": "이 서버에서 현재 가장 긴 연속 기록입니다.",
+      "dashboard.messageLeaderboardHint": "이 서버에서 TTS로 읽도록 보낸 메시지가 가장 많은 순서입니다.",
+      "dashboard.streakLeaderboardScope": "이 서버 · 현재 연속 기록 · 상위 5명",
+      "dashboard.days": "일수",
+      "dashboard.leaderboardScope": "이 서버 · 전체 기간 · 상위 5명",
+      "dashboard.leaderboardEmpty": "아직 활동이 없습니다. TTS 채팅에서 대화를 시작하세요.",
+      "dashboard.leaderboardUnavailable": "서버 순위표를 아직 사용할 수 없습니다.",
+      "dashboard.rank": "순위",
+      "dashboard.member": "멤버",
+      "dashboard.messages": "메시지",
+      "dashboard.streak": "연속 기록",
+      "dashboard.sounds": "사운드",
+      "dashboard.previewData": "예시 데이터",
+      "dashboard.yourChoices": "내 설정",
+      "dashboard.edit": "편집",
+      "dashboard.editSection": "{section} 편집",
+      "dashboard.profileCount": "설정됨: {n}",
+      "dashboard.limitsSummary": "{chars}자 · 분당 메시지 {rate}개",
+      "dashboard.openBotProfile": "봇 프로필 열기",
+      "dashboard.profilePreviewFailed": "프로필 미리 보기를 사용할 수 없습니다. 열어서 다시 시도하세요.",
+      "dashboard.settingsSections": "설정 섹션",
+      "dashboard.settingsIntro": "섹션을 선택하세요. 준비되면 저장하세요.",
+      "dashboard.settingsHint_reading": "Vozen이 읽을 내용과 통화에 참여하는 방식을 선택하세요.",
+      "dashboard.settingsHint_community": "연속 기록 알림, 사운드, 커뮤니티 알림을 관리하세요.",
+      "dashboard.settingsHint_profiles": "특정 텍스트 채널에 서버 기본값 대신 다른 값을 적용합니다. 프로필은 따로 저장됩니다.",
+      "dashboard.settingsHint_limits": "읽기 제한, 언어, 역할별 접근 권한을 설정하세요.",
+      "dashboard.channelOverrides": "채널별 설정",
+      "dashboard.profilesHint": "서버 기본값을 사용하려면 필드를 '상속'으로 두세요."
+    }
+  };
+  Object.keys(dashboardPages).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], dashboardPages[locale]);
+  });
+  var dashboardSaveErrors = {
+    "en": {
+      "dashboard.rolesMustDiffer": "The priority queue role and the blocked TTS role must be different. Choose another role for one of them.",
+      "dashboard.profileLimit": "This server already has 25 channel overrides, the maximum. Delete one to add another."
+    },
+    "pt": {
+      "dashboard.rolesMustDiffer": "O cargo com prioridade na fila e o cargo bloqueado no TTS têm de ser diferentes. Escolhe outro cargo para um deles.",
+      "dashboard.profileLimit": "Este servidor já tem 25 definições por canal, o máximo. Apaga uma para adicionares outra."
+    },
+    "fr": {
+      "dashboard.rolesMustDiffer": "Le rôle prioritaire dans la file et le rôle bloqué pour le TTS doivent être différents. Choisissez un autre rôle pour l’un des deux.",
+      "dashboard.profileLimit": "Ce serveur a déjà 25 réglages par salon, le maximum. Supprimez-en un pour en ajouter un autre."
+    },
+    "es": {
+      "dashboard.rolesMustDiffer": "El rol con prioridad en la cola y el rol bloqueado en el TTS deben ser distintos. Elige otro rol para uno de los dos.",
+      "dashboard.profileLimit": "Este servidor ya tiene 25 ajustes por canal, el máximo. Elimina uno para añadir otro."
+    },
+    "de": {
+      "dashboard.rolesMustDiffer": "Die Rolle mit Vorrang und die für TTS gesperrte Rolle müssen verschieden sein. Wähle für eine davon eine andere Rolle.",
+      "dashboard.profileLimit": "Dieser Server hat bereits 25 Kanaleinstellungen, mehr sind nicht möglich. Lösche eine, um eine neue hinzuzufügen."
+    },
+    "tr": {
+      "dashboard.rolesMustDiffer": "Sırada öncelikli rol ile TTS için engellenen rol farklı olmalı. Birinden biri için başka bir rol seç.",
+      "dashboard.profileLimit": "Bu sunucuda zaten 25 kanala özel ayar var, bu en yüksek sayı. Yenisini eklemek için birini sil."
+    },
+    "ar": {
+      "dashboard.rolesMustDiffer": "يجب أن يختلف الدور ذو الأولوية في قائمة الانتظار عن الدور المحظور من TTS. اختر دورًا آخر لأحدهما.",
+      "dashboard.profileLimit": "يحتوي هذا الخادم بالفعل على 25 إعدادًا للقنوات، وهو الحد الأقصى. احذف واحدًا لإضافة آخر."
+    },
+    "zh": {
+      "dashboard.rolesMustDiffer": "佇列優先身分組和禁止使用 TTS 的身分組不能相同。請為其中一個選擇其他身分組。",
+      "dashboard.profileLimit": "這個伺服器已有 25 個頻道專屬設定，達到上限。請先刪除一個再新增。"
+    },
+    "ru": {
+      "dashboard.rolesMustDiffer": "Роль с приоритетом в очереди и роль с запретом TTS должны отличаться. Выберите для одной из них другую роль.",
+      "dashboard.profileLimit": "На этом сервере уже 25 настроек для каналов, это максимум. Удалите одну, чтобы добавить новую."
+    },
+    "ko": {
+      "dashboard.rolesMustDiffer": "대기열 우선 역할과 TTS 차단 역할은 서로 달라야 합니다. 둘 중 하나를 다른 역할로 선택하세요.",
+      "dashboard.profileLimit": "이 서버에는 이미 최대 개수인 25개의 채널별 설정이 있습니다. 새로 추가하려면 하나를 삭제하세요."
+    }
+  };
+  Object.keys(dashboardSaveErrors).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], dashboardSaveErrors[locale]);
+  });
+  var profilePremium = {
+    "en": "Options marked (paid) need Vozen Premium on this server. Choose another option to save.",
+    "pt": "As opções marcadas com (pago) precisam do Vozen Premium neste servidor. Escolhe outra opção para guardar.",
+    "fr": "Les options marquées (payant) nécessitent Vozen Premium sur ce serveur. Choisissez une autre option pour enregistrer.",
+    "es": "Las opciones marcadas con (de pago) requieren Vozen Premium en este servidor. Elige otra opción para guardar.",
+    "de": "Für Optionen mit dem Zusatz (kostenpflichtig) ist Vozen Premium auf diesem Server nötig. Wähle zum Speichern eine andere Option.",
+    "tr": "(ücretli) işaretli seçenekler için bu sunucuda Vozen Premium gerekir. Kaydetmek için başka bir seçenek seç.",
+    "ar": "الخيارات التي تحمل علامة (مدفوع) تتطلب Vozen Premium على هذا الخادم. اختر خيارًا آخر للحفظ.",
+    "zh": "標示（付費）的選項需要此伺服器啟用 Vozen Premium。請選擇其他選項後再儲存。",
+    "ru": "Для вариантов с пометкой (платно) на этом сервере нужен Vozen Premium. Чтобы сохранить, выберите другой вариант.",
+    "ko": "(유료) 표시가 있는 옵션은 이 서버에 Vozen Premium이 있어야 사용할 수 있습니다. 저장하려면 다른 옵션을 선택하세요."
+  };
+  Object.keys(profilePremium).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], {"dashboard.profilePremium": profilePremium[locale]});
+  });
+  // Shown for a saved role that the list leaves out: Server Booster, an integration or a deleted role.
+  var unavailableRole = {
+    "en": "{name} (role not available here)",
+    "pt": "{name} (cargo não disponível aqui)",
+    "fr": "{name} (rôle non disponible ici)",
+    "es": "{name} (rol no disponible aquí)",
+    "de": "{name} (Rolle hier nicht verfügbar)",
+    "tr": "{name} (rol burada kullanılamıyor)",
+    "ar": "{name} (الدور غير متاح هنا)",
+    "zh": "{name}（此處無法選擇的身分組）",
+    "ru": "{name} (роль здесь недоступна)",
+    "ko": "{name} (여기서 선택할 수 없는 역할)"
+  };
+  Object.keys(unavailableRole).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], {"dashboard.unavailableRole": unavailableRole[locale]});
+  });
   var settingsNames = {fr:"Paramètres",es:"Ajustes",de:"Einstellungen",tr:"Ayarlar",ar:"الإعدادات",zh:"設定",ru:"Настройки",ko:"설정"};
   Object.keys(settingsNames).forEach(function (locale) {
     extra[locale] = Object.assign({}, extra[locale], {"dashboard.settings": settingsNames[locale]});
@@ -1824,6 +2366,52 @@
   var pickerTitles = {en:'Your servers',pt:'Os teus servidores',fr:'Vos serveurs',es:'Tus servidores',de:'Deine Server',tr:'Sunucuların',ar:'خوادمك',zh:'你的伺服器',ru:'Ваши серверы',ko:'내 서버'};
   Object.keys(pickerTitles).forEach(function (locale) {
     extra[locale] = Object.assign({}, extra[locale], {'dashboard.yourServers':pickerTitles[locale]});
+  });
+  // The account has no server with Helper: shown on the account page and in the panel's server list.
+  var helperNoServers = {
+    "en": {
+      "helper.noServers": "Helper is not in any server you manage yet",
+      "helper.noServersHint": "Add Helper to a server, then open its settings here."
+    },
+    "pt": {
+      "helper.noServers": "O Helper ainda não está em nenhum servidor que geres",
+      "helper.noServersHint": "Adiciona o Helper a um servidor e depois abre aqui as definições."
+    },
+    "fr": {
+      "helper.noServers": "Helper n’est encore sur aucun serveur que vous gérez",
+      "helper.noServersHint": "Ajoutez Helper à un serveur, puis ouvrez ses paramètres ici."
+    },
+    "es": {
+      "helper.noServers": "Helper todavía no está en ningún servidor que administres",
+      "helper.noServersHint": "Añade Helper a un servidor y luego abre aquí sus ajustes."
+    },
+    "de": {
+      "helper.noServers": "Helper ist noch auf keinem Server, den du verwaltest",
+      "helper.noServersHint": "Füge Helper zu einem Server hinzu und öffne dann hier die Einstellungen."
+    },
+    "tr": {
+      "helper.noServers": "Helper henüz yönettiğin hiçbir sunucuda yok",
+      "helper.noServersHint": "Helper’ı bir sunucuya ekle, ardından ayarlarını burada aç."
+    },
+    "ar": {
+      "helper.noServers": "لم تتم إضافة Helper بعد إلى أي خادم تديره",
+      "helper.noServersHint": "أضف Helper إلى خادم، ثم افتح إعداداته هنا."
+    },
+    "zh": {
+      "helper.noServers": "Helper 尚未加入任何你管理的伺服器",
+      "helper.noServersHint": "先將 Helper 新增至伺服器，再回到這裡開啟設定。"
+    },
+    "ru": {
+      "helper.noServers": "Helper пока не добавлен ни на один сервер, которым вы управляете",
+      "helper.noServersHint": "Добавьте Helper на сервер, затем откройте его настройки здесь."
+    },
+    "ko": {
+      "helper.noServers": "관리 중인 서버에 아직 Helper가 없습니다",
+      "helper.noServersHint": "서버에 Helper를 추가한 다음 여기에서 설정을 여세요."
+    }
+  };
+  Object.keys(helperNoServers).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], helperNoServers[locale]);
   });
   // Account page redesign (2026-11-29): section titles, plan scopes and billing messages.
   var accountPage = {
@@ -1850,6 +2438,15 @@
       "account.premiumGuildUnavailable": "This server already has Premium or is unavailable to your account.",
       "account.premiumSeatError": "Could not update your Premium servers. Try again.",
       "account.changePlan": "Change plan",
+      "billing.alreadySubscribed": "You already have a {plan} subscription. To change the number of servers or the billing period, use Change plan in your account.",
+      "billing.tooManyAttempts": "Too many attempts. Wait at least 10 minutes. If it still fails, try again tomorrow.",
+      "billing.yourPlan": "Your plan",
+      "billing.paymentReceived": "Payment received. {plan} is being activated.",
+      "billing.pending": "Your payment is being processed. {plan} will appear on your account page shortly.",
+      "billing.renewal": "Renews automatically. Cancel any time in your account.",
+      "billing.startConsent": "Start my plan now. I understand that once I use it I lose the 14-day right to cancel and get my money back.",
+      "billing.startConsentMissing": "Tick the box above to continue to checkout.",
+      "panel.renewing": "Renewal in progress. Paid until",
       "account.billingUnavailable": "Billing management is temporarily unavailable. Try again in a few minutes.",
       "account.savedLinks": "Saved links (no active license)"
     },
@@ -1876,6 +2473,15 @@
       "account.premiumGuildUnavailable": "Este servidor já tem Premium ou não está disponível para a tua conta.",
       "account.premiumSeatError": "Não foi possível atualizar os servidores Premium. Tenta novamente.",
       "account.changePlan": "Trocar de plano",
+      "billing.alreadySubscribed": "Já tens uma subscrição {plan}. Para mudar o número de servidores ou a periodicidade, usa Trocar de plano na tua conta.",
+      "billing.tooManyAttempts": "Demasiadas tentativas. Espera pelo menos 10 minutos. Se continuar a falhar, tenta amanhã.",
+      "billing.yourPlan": "O teu plano",
+      "billing.paymentReceived": "Pagamento recebido. {plan} está a ser ativado.",
+      "billing.pending": "O pagamento está a ser processado. {plan} aparecerá em breve na página da tua conta.",
+      "billing.renewal": "Renova automaticamente. Podes cancelar em qualquer altura na tua conta.",
+      "billing.startConsent": "Quero que o meu plano comece já. Compreendo que, assim que o usar, perco o direito de cancelar no prazo de 14 dias e receber o dinheiro de volta.",
+      "billing.startConsentMissing": "Assinala a caixa acima para continuares para o pagamento.",
+      "panel.renewing": "Renovação em curso. Pago até",
       "account.billingUnavailable": "A gestão da faturação está temporariamente indisponível. Tenta outra vez daqui a alguns minutos.",
       "account.savedLinks": "Ligações guardadas (sem licença ativa)"
     },
@@ -1904,6 +2510,15 @@
       "helper.premiumActivateAction": "Activer Premium",
       "helper.premiumAlreadyActiveAction": "Actualiser les accès",
       "account.changePlan": "Changer d’offre",
+      "billing.alreadySubscribed": "Vous avez déjà un abonnement {plan}. Pour modifier le nombre de serveurs ou la période de facturation, utilisez Changer d’offre dans votre compte.",
+      "billing.tooManyAttempts": "Trop de tentatives. Attendez au moins 10 minutes. Si cela échoue encore, réessayez demain.",
+      "billing.yourPlan": "Votre offre",
+      "billing.paymentReceived": "Paiement reçu. {plan} est en cours d’activation.",
+      "billing.pending": "Votre paiement est en cours de traitement. {plan} apparaîtra bientôt sur la page de votre compte.",
+      "billing.renewal": "Renouvellement automatique. Vous pouvez résilier à tout moment depuis votre compte.",
+      "billing.startConsent": "Je veux que mon offre commence maintenant. Je comprends que, dès que je l’utilise, je perds mon droit d’annuler sous 14 jours et de récupérer mon argent.",
+      "billing.startConsentMissing": "Cochez la case ci-dessus pour passer au paiement.",
+      "panel.renewing": "Renouvellement en cours. Payé jusqu’au",
       "account.billingUnavailable": "La gestion de la facturation est temporairement indisponible. Réessayez dans quelques minutes.",
       "account.savedLinks": "Liens enregistrés (sans licence active)"
     },
@@ -1932,6 +2547,15 @@
       "helper.premiumActivateAction": "Activar Premium",
       "helper.premiumAlreadyActiveAction": "Actualizar acceso",
       "account.changePlan": "Cambiar de plan",
+      "billing.alreadySubscribed": "Ya tienes una suscripción {plan}. Para cambiar el número de servidores o el periodo de facturación, usa Cambiar de plan en tu cuenta.",
+      "billing.tooManyAttempts": "Demasiados intentos. Espera al menos 10 minutos. Si sigue fallando, vuelve a intentarlo mañana.",
+      "billing.yourPlan": "Tu plan",
+      "billing.paymentReceived": "Pago recibido. {plan} se está activando.",
+      "billing.pending": "Tu pago se está procesando. {plan} aparecerá en breve en la página de tu cuenta.",
+      "billing.renewal": "Se renueva automáticamente. Puedes cancelar cuando quieras desde tu cuenta.",
+      "billing.startConsent": "Quiero que mi plan empiece ahora. Entiendo que, en cuanto lo use, pierdo el derecho a cancelar en un plazo de 14 días y recuperar mi dinero.",
+      "billing.startConsentMissing": "Marca la casilla de arriba para continuar al pago.",
+      "panel.renewing": "Renovación en curso. Pagado hasta",
       "account.billingUnavailable": "La gestión de la facturación no está disponible temporalmente. Inténtalo de nuevo en unos minutos.",
       "account.savedLinks": "Enlaces guardados (sin licencia activa)"
     },
@@ -1960,6 +2584,15 @@
       "helper.premiumActivateAction": "Premium aktivieren",
       "helper.premiumAlreadyActiveAction": "Zugriff aktualisieren",
       "account.changePlan": "Plan ändern",
+      "billing.alreadySubscribed": "Du hast bereits ein {plan}-Abo. Um die Anzahl der Server oder den Abrechnungszeitraum zu ändern, nutze „Plan ändern“ in deinem Konto.",
+      "billing.tooManyAttempts": "Zu viele Versuche. Warte mindestens 10 Minuten. Wenn es dann noch nicht klappt, versuche es morgen erneut.",
+      "billing.yourPlan": "Dein Plan",
+      "billing.paymentReceived": "Zahlung eingegangen. {plan} wird aktiviert.",
+      "billing.pending": "Deine Zahlung wird verarbeitet. {plan} erscheint in Kürze auf deiner Kontoseite.",
+      "billing.renewal": "Verlängert sich automatisch. Jederzeit in deinem Konto kündbar.",
+      "billing.startConsent": "Mein Plan soll jetzt beginnen. Mir ist bekannt, dass ich mein 14-tägiges Recht auf Widerruf und Rückzahlung verliere, sobald ich ihn nutze.",
+      "billing.startConsentMissing": "Setze oben das Häkchen, um weiter zur Kasse zu gehen.",
+      "panel.renewing": "Verlängerung läuft. Bezahlt bis",
       "account.billingUnavailable": "Die Abrechnungsverwaltung ist vorübergehend nicht verfügbar. Versuche es in ein paar Minuten erneut.",
       "account.savedLinks": "Gespeicherte Verknüpfungen (ohne aktive Lizenz)"
     },
@@ -1988,6 +2621,15 @@
       "helper.premiumActivateAction": "Premium’u etkinleştir",
       "helper.premiumAlreadyActiveAction": "Erişimi yenile",
       "account.changePlan": "Planı değiştir",
+      "billing.alreadySubscribed": "Zaten bir {plan} aboneliğin var. Sunucu sayısını veya faturalama dönemini değiştirmek için hesabındaki Planı değiştir seçeneğini kullan.",
+      "billing.tooManyAttempts": "Çok fazla deneme yapıldı. En az 10 dakika bekle. Yine olmazsa yarın tekrar dene.",
+      "billing.yourPlan": "Planın",
+      "billing.paymentReceived": "Ödeme alındı. {plan} etkinleştiriliyor.",
+      "billing.pending": "Ödemen işleniyor. {plan} kısa süre içinde hesap sayfanda görünecek.",
+      "billing.renewal": "Otomatik olarak yenilenir. İstediğin zaman hesabından iptal edebilirsin.",
+      "billing.startConsent": "Planım şimdi başlasın. Kullanmaya başladığım anda 14 gün içinde iptal edip paramı geri alma hakkımı kaybedeceğimi anlıyorum.",
+      "billing.startConsentMissing": "Ödemeye devam etmek için yukarıdaki kutuyu işaretle.",
+      "panel.renewing": "Yenileme sürüyor. Ödenen dönemin sonu:",
       "account.billingUnavailable": "Fatura yönetimi geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar dene.",
       "account.savedLinks": "Kayıtlı bağlantılar (aktif lisans yok)"
     },
@@ -2016,6 +2658,15 @@
       "helper.premiumActivateAction": "تفعيل Premium",
       "helper.premiumAlreadyActiveAction": "تحديث الوصول",
       "account.changePlan": "تغيير الخطة",
+      "billing.alreadySubscribed": "لديك اشتراك {plan} بالفعل. لتغيير عدد الخوادم أو فترة الفوترة، استخدم «تغيير الخطة» في حسابك.",
+      "billing.tooManyAttempts": "محاولات كثيرة جدًا. انتظر 10 دقائق على الأقل. إذا استمرت المشكلة، فحاول مرة أخرى غدًا.",
+      "billing.yourPlan": "اشتراكك",
+      "billing.paymentReceived": "تم استلام الدفعة. جارٍ تفعيل {plan}.",
+      "billing.pending": "تتم معالجة دفعتك. سيظهر {plan} في صفحة حسابك قريبًا.",
+      "billing.renewal": "يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من حسابك.",
+      "billing.startConsent": "أريد أن يبدأ اشتراكي الآن. أفهم أنني بمجرد استخدامه أفقد حقي في الإلغاء خلال 14 يومًا واسترداد أموالي.",
+      "billing.startConsentMissing": "ضع علامة في المربع أعلاه للمتابعة إلى الدفع.",
+      "panel.renewing": "التجديد قيد المعالجة. مدفوع حتى",
       "account.billingUnavailable": "إدارة الفوترة غير متاحة مؤقتًا. حاول مرة أخرى بعد بضع دقائق.",
       "account.savedLinks": "روابط محفوظة (بدون ترخيص نشط)"
     },
@@ -2044,6 +2695,15 @@
       "helper.premiumActivateAction": "啟用 Premium",
       "helper.premiumAlreadyActiveAction": "重新整理存取權",
       "account.changePlan": "變更方案",
+      "billing.alreadySubscribed": "你已經有 {plan} 訂閱。若要變更伺服器數量或計費週期，請在帳戶中使用「變更方案」。",
+      "billing.tooManyAttempts": "嘗試次數過多。請至少等待 10 分鐘。如果仍然失敗，請明天再試。",
+      "billing.yourPlan": "你的方案",
+      "billing.paymentReceived": "已收到付款，正在啟用{plan}。",
+      "billing.pending": "付款處理中。{plan}很快就會顯示在你的帳戶頁面。",
+      "billing.renewal": "自動續訂，可隨時在你的帳戶中取消。",
+      "billing.startConsent": "立即開始我的方案。我了解，一旦使用方案，我就會失去 14 天內取消並退款的權利。",
+      "billing.startConsentMissing": "請先勾選上方的方塊，再前往結帳。",
+      "panel.renewing": "續訂處理中。已付款至",
       "account.billingUnavailable": "帳單管理暫時無法使用，請幾分鐘後再試。",
       "account.savedLinks": "已儲存的連結（無有效授權）"
     },
@@ -2072,6 +2732,15 @@
       "helper.premiumActivateAction": "Активировать Premium",
       "helper.premiumAlreadyActiveAction": "Обновить доступ",
       "account.changePlan": "Сменить тариф",
+      "billing.alreadySubscribed": "У вас уже есть подписка {plan}. Чтобы изменить число серверов или период оплаты, используйте «Сменить тариф» в своём аккаунте.",
+      "billing.tooManyAttempts": "Слишком много попыток. Подождите не менее 10 минут. Если не поможет, попробуйте завтра.",
+      "billing.yourPlan": "Ваш тариф",
+      "billing.paymentReceived": "Платёж получен. {plan} активируется.",
+      "billing.pending": "Платёж обрабатывается. {plan} скоро появится на странице вашего аккаунта.",
+      "billing.renewal": "Продлевается автоматически. Отменить подписку можно в любой момент в аккаунте.",
+      "billing.startConsent": "Начать мой тариф сейчас. Я понимаю, что после начала использования теряю право в течение 14 дней отказаться от покупки и вернуть деньги.",
+      "billing.startConsentMissing": "Чтобы перейти к оплате, поставьте галочку выше.",
+      "panel.renewing": "Идёт продление. Оплачено до",
       "account.billingUnavailable": "Управление оплатой временно недоступно. Попробуйте снова через несколько минут.",
       "account.savedLinks": "Сохранённые привязки (без активной лицензии)"
     },
@@ -2100,6 +2769,15 @@
       "helper.premiumActivateAction": "Premium 활성화",
       "helper.premiumAlreadyActiveAction": "접근 권한 새로고침",
       "account.changePlan": "요금제 변경",
+      "billing.alreadySubscribed": "이미 {plan} 구독이 있습니다. 서버 수나 결제 주기를 변경하려면 계정에서 ‘요금제 변경’을 사용하세요.",
+      "billing.tooManyAttempts": "시도 횟수가 너무 많습니다. 10분 이상 기다려 주세요. 그래도 안 되면 내일 다시 시도하세요.",
+      "billing.yourPlan": "요금제",
+      "billing.paymentReceived": "결제가 완료되었습니다. {plan} 활성화 중입니다.",
+      "billing.pending": "결제를 처리하고 있습니다. 곧 계정 페이지에서 {plan} 상태를 확인할 수 있습니다.",
+      "billing.renewal": "자동으로 갱신됩니다. 계정에서 언제든지 해지할 수 있습니다.",
+      "billing.startConsent": "지금 바로 요금제를 시작합니다. 요금제를 사용하면 14일 이내에 취소하고 환불받을 권리를 잃는다는 점을 이해합니다.",
+      "billing.startConsentMissing": "결제를 계속하려면 위의 확인란을 선택하세요.",
+      "panel.renewing": "갱신 처리 중. 결제된 기간 종료일:",
       "account.billingUnavailable": "결제 관리를 일시적으로 사용할 수 없습니다. 몇 분 후 다시 시도하세요.",
       "account.savedLinks": "저장된 연결 (활성 라이선스 없음)"
     }
@@ -2107,8 +2785,689 @@
   Object.keys(accountPage).forEach(function (locale) {
     extra[locale] = Object.assign({}, accountPage[locale], extra[locale]);
   });
+  // Billing texts of the account page: the subscription button and the Change plan window.
+  var planChange = {
+    "en": {
+      "account.noPaidSubscription": "You have no paid subscription yet.",
+      "account.plan.subtitle": "Preview an upgrade or schedule a downgrade",
+      "account.plan.policy": "Upgrades require payment. Downgrades and yearly-to-monthly changes start when your current paid period ends.",
+      "account.plan.subscription": "Subscription",
+      "account.plan.plan": "New plan",
+      "account.plan.interval": "Billing interval",
+      "account.plan.monthly": "Monthly",
+      "account.plan.yearly": "Yearly",
+      "account.plan.preview": "Preview change",
+      "account.plan.close": "Close",
+      "account.plan.loading": "Loading your subscriptions…",
+      "account.plan.empty": "You have no paid subscription to change.",
+      "account.plan.error": "The change could not be confirmed. Open billing management and check for a pending payment before trying again.",
+      "account.plan.expired": "This quote expired. Preview the change again.",
+      "account.plan.wait": "Too many attempts. Wait a few minutes and try again.",
+      "account.plan.unavailable": "Plan changes are temporarily unavailable. Nothing was charged. Try again in a few minutes.",
+      "account.plan.reopen": "This window is out of date. Close it and open Change plan again.",
+      "account.plan.choose": "Choose a different plan or billing interval.",
+      "account.plan.pay": "Confirm and pay",
+      "account.plan.schedule": "Schedule change",
+      "account.plan.next": "New recurring price",
+      "account.plan.due": "Due now",
+      "account.plan.effective": "Starts on",
+      "account.plan.pending": "Stripe is confirming your payment. Access updates after payment succeeds.",
+      "account.plan.scheduled": "Change scheduled. Your current paid access remains until",
+      "account.plan.seats": "On a smaller server plan, the oldest linked servers keep access up to the new limit. Other server links stay saved.",
+      "account.plan.personal": "Plus covers your account, not server licenses. Stripe server access ends on that date; independent benefits remain.",
+      "account.plan.pendingChange": "A change is already scheduled. Remove it to choose another plan or cancel renewal through billing management. Your current subscription stays active.",
+      "account.plan.cancelling": "The renewal of this subscription is cancelled. To change the plan, resume it first in Manage subscription.",
+      "account.plan.discount": "This subscription has a discount, so its plan cannot be changed here. Ask on our support server or open Manage subscription.",
+      "account.plan.other": "This subscription cannot be changed right now. Open Manage subscription to check for a pending payment, or ask on our support server.",
+      "account.plan.remove": "Remove scheduled change",
+      "account.plan.removed": "Scheduled change removed. Your current subscription is unchanged. Open billing management if you want to cancel renewal."
+    },
+    "pt": {
+      "account.noPaidSubscription": "Ainda não tens nenhuma subscrição paga.",
+      "account.plan.subtitle": "Pré-visualiza um upgrade ou agenda um downgrade",
+      "account.plan.policy": "Os upgrades exigem pagamento. Os downgrades e as trocas de anual para mensal começam no fim do período já pago.",
+      "account.plan.subscription": "Subscrição",
+      "account.plan.plan": "Novo plano",
+      "account.plan.interval": "Periodicidade",
+      "account.plan.monthly": "Mensal",
+      "account.plan.yearly": "Anual",
+      "account.plan.preview": "Pré-visualizar troca",
+      "account.plan.close": "Fechar",
+      "account.plan.loading": "A carregar as tuas subscrições…",
+      "account.plan.empty": "Não tens nenhuma subscrição paga para alterar.",
+      "account.plan.error": "Não foi possível confirmar a troca. Abre a gestão de faturação e verifica se existe um pagamento pendente antes de tentar novamente.",
+      "account.plan.expired": "Esta pré-visualização expirou. Pré-visualiza a troca outra vez.",
+      "account.plan.wait": "Demasiadas tentativas. Espera alguns minutos e tenta novamente.",
+      "account.plan.unavailable": "De momento não é possível trocar de plano. Não foi cobrado nada. Tenta outra vez daqui a alguns minutos.",
+      "account.plan.reopen": "Esta janela está desatualizada. Fecha-a e abre Trocar de plano outra vez.",
+      "account.plan.choose": "Escolhe outro plano ou outra periodicidade.",
+      "account.plan.pay": "Confirmar e pagar",
+      "account.plan.schedule": "Agendar troca",
+      "account.plan.next": "Novo preço recorrente",
+      "account.plan.due": "A pagar agora",
+      "account.plan.effective": "Começa em",
+      "account.plan.pending": "A Stripe está a confirmar o pagamento. O acesso muda após o pagamento ter sucesso.",
+      "account.plan.scheduled": "Troca agendada. Manténs o acesso já pago até",
+      "account.plan.seats": "Num plano com menos servidores, os servidores associados há mais tempo mantêm o acesso até ao novo limite. As restantes associações ficam guardadas.",
+      "account.plan.personal": "O Plus cobre a tua conta, não licenças de servidor. O acesso Stripe dos servidores termina nessa data; os benefícios independentes mantêm-se.",
+      "account.plan.pendingChange": "Já existe uma troca agendada. Remove-a para escolher outro plano ou cancelar a renovação na gestão de faturação. A tua subscrição atual mantém-se ativa.",
+      "account.plan.cancelling": "A renovação desta subscrição está cancelada. Para trocar de plano, retoma-a primeiro em Gerir subscrição.",
+      "account.plan.discount": "Esta subscrição tem um desconto, por isso não é possível trocar o plano aqui. Pergunta no nosso servidor de suporte ou abre Gerir subscrição.",
+      "account.plan.other": "De momento não é possível alterar esta subscrição. Abre Gerir subscrição para ver se há um pagamento pendente ou pergunta no nosso servidor de suporte.",
+      "account.plan.remove": "Remover troca agendada",
+      "account.plan.removed": "Troca agendada removida. A tua subscrição atual não mudou. Abre a gestão de faturação se quiseres cancelar a renovação."
+    },
+    "fr": {
+      "account.noPaidSubscription": "Vous n’avez pas encore d’abonnement payant.",
+      "account.plan.subtitle": "Prévisualisez une offre supérieure ou programmez une offre inférieure",
+      "account.plan.policy": "Passer à une offre supérieure nécessite un paiement. Le passage à une offre inférieure ou de l’annuel au mensuel prend effet à la fin de la période déjà payée.",
+      "account.plan.subscription": "Abonnement",
+      "account.plan.plan": "Nouvelle offre",
+      "account.plan.interval": "Période de facturation",
+      "account.plan.monthly": "Mensuel",
+      "account.plan.yearly": "Annuel",
+      "account.plan.preview": "Prévisualiser le changement",
+      "account.plan.close": "Fermer",
+      "account.plan.loading": "Chargement de vos abonnements…",
+      "account.plan.empty": "Vous n’avez aucun abonnement payant à modifier.",
+      "account.plan.error": "Le changement n’a pas pu être confirmé. Ouvrez la gestion de l’abonnement et vérifiez s’il y a un paiement en attente avant de réessayer.",
+      "account.plan.expired": "Cet aperçu a expiré. Prévisualisez à nouveau le changement.",
+      "account.plan.wait": "Trop de tentatives. Attendez quelques minutes avant de réessayer.",
+      "account.plan.unavailable": "Le changement d’offre est temporairement indisponible. Rien n’a été facturé. Réessayez dans quelques minutes.",
+      "account.plan.reopen": "Cette fenêtre n’est plus à jour. Fermez-la et ouvrez à nouveau Changer d’offre.",
+      "account.plan.choose": "Choisissez une autre offre ou une autre période de facturation.",
+      "account.plan.pay": "Confirmer et payer",
+      "account.plan.schedule": "Programmer le changement",
+      "account.plan.next": "Nouveau prix récurrent",
+      "account.plan.due": "À payer maintenant",
+      "account.plan.effective": "Prend effet le",
+      "account.plan.pending": "Stripe confirme votre paiement. L’accès est mis à jour une fois le paiement réussi.",
+      "account.plan.scheduled": "Changement programmé. Vous conservez l’accès déjà payé jusqu’au",
+      "account.plan.seats": "Avec une offre pour moins de serveurs, les serveurs associés depuis le plus longtemps gardent l’accès jusqu’à la nouvelle limite. Les autres associations restent enregistrées.",
+      "account.plan.personal": "Plus couvre votre compte, pas des licences de serveur. L’accès des serveurs payé via Stripe se termine à cette date ; les avantages indépendants sont conservés.",
+      "account.plan.pendingChange": "Un changement est déjà programmé. Supprimez-le pour choisir une autre offre ou arrêter le renouvellement depuis la gestion de l’abonnement. Votre abonnement actuel reste actif.",
+      "account.plan.cancelling": "Le renouvellement de cet abonnement est annulé. Pour changer d’offre, réactivez-le d’abord dans Gérer l’abonnement.",
+      "account.plan.discount": "Cet abonnement bénéficie d’une réduction : son offre ne peut pas être modifiée ici. Demandez sur notre serveur d’assistance ou ouvrez Gérer l’abonnement.",
+      "account.plan.other": "Cet abonnement ne peut pas être modifié pour le moment. Ouvrez Gérer l’abonnement pour vérifier s’il y a un paiement en attente, ou demandez sur notre serveur d’assistance.",
+      "account.plan.remove": "Supprimer le changement programmé",
+      "account.plan.removed": "Changement programmé supprimé. Votre abonnement actuel n’a pas changé. Ouvrez la gestion de l’abonnement si vous souhaitez arrêter le renouvellement."
+    },
+    "es": {
+      "account.noPaidSubscription": "Todavía no tienes ninguna suscripción de pago.",
+      "account.plan.subtitle": "Previsualiza una mejora o programa un cambio a un plan inferior",
+      "account.plan.policy": "Pasar a un plan superior requiere un pago. Los cambios a un plan inferior o de anual a mensual empiezan cuando termina el periodo ya pagado.",
+      "account.plan.subscription": "Suscripción",
+      "account.plan.plan": "Nuevo plan",
+      "account.plan.interval": "Periodo de facturación",
+      "account.plan.monthly": "Mensual",
+      "account.plan.yearly": "Anual",
+      "account.plan.preview": "Previsualizar cambio",
+      "account.plan.close": "Cerrar",
+      "account.plan.loading": "Cargando tus suscripciones…",
+      "account.plan.empty": "No tienes ninguna suscripción de pago que cambiar.",
+      "account.plan.error": "No se pudo confirmar el cambio. Abre la gestión de la suscripción y comprueba si hay un pago pendiente antes de volver a intentarlo.",
+      "account.plan.expired": "Esta vista previa ha caducado. Previsualiza el cambio de nuevo.",
+      "account.plan.wait": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "account.plan.unavailable": "El cambio de plan no está disponible temporalmente. No se ha cobrado nada. Inténtalo de nuevo en unos minutos.",
+      "account.plan.reopen": "Esta ventana está desactualizada. Ciérrala y vuelve a abrir Cambiar de plan.",
+      "account.plan.choose": "Elige otro plan u otro periodo de facturación.",
+      "account.plan.pay": "Confirmar y pagar",
+      "account.plan.schedule": "Programar cambio",
+      "account.plan.next": "Nuevo precio recurrente",
+      "account.plan.due": "A pagar ahora",
+      "account.plan.effective": "Empieza el",
+      "account.plan.pending": "Stripe está confirmando tu pago. El acceso se actualiza cuando el pago se completa.",
+      "account.plan.scheduled": "Cambio programado. Conservas el acceso ya pagado hasta el",
+      "account.plan.seats": "En un plan con menos servidores, los servidores vinculados hace más tiempo conservan el acceso hasta el nuevo límite. Los demás vínculos quedan guardados.",
+      "account.plan.personal": "Plus cubre tu cuenta, no licencias de servidor. El acceso de los servidores pagado con Stripe termina en esa fecha; las ventajas independientes se mantienen.",
+      "account.plan.pendingChange": "Ya hay un cambio programado. Quítalo para elegir otro plan o cancelar la renovación en la gestión de la suscripción. Tu suscripción actual sigue activa.",
+      "account.plan.cancelling": "La renovación de esta suscripción está cancelada. Para cambiar de plan, reactívala primero en Gestionar suscripción.",
+      "account.plan.discount": "Esta suscripción tiene un descuento, por lo que no se puede cambiar el plan aquí. Pregunta en nuestro servidor de soporte o abre Gestionar suscripción.",
+      "account.plan.other": "Esta suscripción no se puede cambiar ahora mismo. Abre Gestionar suscripción para ver si hay un pago pendiente o pregunta en nuestro servidor de soporte.",
+      "account.plan.remove": "Quitar cambio programado",
+      "account.plan.removed": "Cambio programado eliminado. Tu suscripción actual no ha cambiado. Abre la gestión de la suscripción si quieres cancelar la renovación."
+    },
+    "de": {
+      "account.noPaidSubscription": "Du hast noch kein kostenpflichtiges Abonnement.",
+      "account.plan.subtitle": "Upgrade ansehen oder Downgrade planen",
+      "account.plan.policy": "Upgrades erfordern eine Zahlung. Downgrades und der Wechsel von jährlich zu monatlich beginnen am Ende des bereits bezahlten Zeitraums.",
+      "account.plan.subscription": "Abonnement",
+      "account.plan.plan": "Neuer Plan",
+      "account.plan.interval": "Abrechnungszeitraum",
+      "account.plan.monthly": "Monatlich",
+      "account.plan.yearly": "Jährlich",
+      "account.plan.preview": "Änderung ansehen",
+      "account.plan.close": "Schließen",
+      "account.plan.loading": "Deine Abonnements werden geladen…",
+      "account.plan.empty": "Du hast kein kostenpflichtiges Abonnement, das du ändern kannst.",
+      "account.plan.error": "Die Änderung konnte nicht bestätigt werden. Öffne die Abonnementverwaltung und prüfe, ob eine Zahlung aussteht, bevor du es erneut versuchst.",
+      "account.plan.expired": "Diese Vorschau ist abgelaufen. Sieh dir die Änderung erneut an.",
+      "account.plan.wait": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+      "account.plan.unavailable": "Planänderungen sind vorübergehend nicht verfügbar. Es wurde nichts berechnet. Versuche es in ein paar Minuten erneut.",
+      "account.plan.reopen": "Dieses Fenster ist nicht mehr aktuell. Schließe es und öffne Plan ändern erneut.",
+      "account.plan.choose": "Wähle einen anderen Plan oder Abrechnungszeitraum.",
+      "account.plan.pay": "Bestätigen und bezahlen",
+      "account.plan.schedule": "Änderung planen",
+      "account.plan.next": "Neuer wiederkehrender Preis",
+      "account.plan.due": "Jetzt fällig",
+      "account.plan.effective": "Beginnt am",
+      "account.plan.pending": "Stripe bestätigt deine Zahlung. Der Zugriff wird nach erfolgreicher Zahlung aktualisiert.",
+      "account.plan.scheduled": "Änderung geplant. Dein bereits bezahlter Zugriff gilt bis zum",
+      "account.plan.seats": "Bei einem Plan mit weniger Servern behalten die am längsten verknüpften Server den Zugriff bis zum neuen Limit. Die übrigen Verknüpfungen bleiben gespeichert.",
+      "account.plan.personal": "Plus gilt für dein Konto, nicht für Serverlizenzen. Der über Stripe bezahlte Serverzugriff endet an diesem Datum; unabhängige Vorteile bleiben bestehen.",
+      "account.plan.pendingChange": "Es ist bereits eine Änderung geplant. Entferne sie, um einen anderen Plan zu wählen oder die Verlängerung in der Abonnementverwaltung zu kündigen. Dein aktuelles Abonnement bleibt aktiv.",
+      "account.plan.cancelling": "Die Verlängerung dieses Abonnements ist gekündigt. Setze es zuerst unter Abonnement verwalten fort, um den Plan zu ändern.",
+      "account.plan.discount": "Für dieses Abonnement gilt ein Rabatt, daher kann der Plan hier nicht geändert werden. Frage auf unserem Support-Server nach oder öffne Abonnement verwalten.",
+      "account.plan.other": "Dieses Abonnement kann gerade nicht geändert werden. Prüfe unter Abonnement verwalten, ob eine Zahlung aussteht, oder frage auf unserem Support-Server nach.",
+      "account.plan.remove": "Geplante Änderung entfernen",
+      "account.plan.removed": "Geplante Änderung entfernt. Dein aktuelles Abonnement ist unverändert. Öffne die Abonnementverwaltung, wenn du die Verlängerung kündigen möchtest."
+    },
+    "tr": {
+      "account.noPaidSubscription": "Henüz ücretli bir aboneliğin yok.",
+      "account.plan.subtitle": "Yükseltmeyi önizle veya daha düşük bir plana geçişi planla",
+      "account.plan.policy": "Daha yüksek bir plana geçmek ödeme gerektirir. Daha düşük bir plana veya yıllıktan aylığa geçiş, ödenmiş dönem bitince başlar.",
+      "account.plan.subscription": "Abonelik",
+      "account.plan.plan": "Yeni plan",
+      "account.plan.interval": "Faturalandırma dönemi",
+      "account.plan.monthly": "Aylık",
+      "account.plan.yearly": "Yıllık",
+      "account.plan.preview": "Değişikliği önizle",
+      "account.plan.close": "Kapat",
+      "account.plan.loading": "Aboneliklerin yükleniyor…",
+      "account.plan.empty": "Değiştirebileceğin ücretli bir aboneliğin yok.",
+      "account.plan.error": "Değişiklik onaylanamadı. Tekrar denemeden önce abonelik yönetimini aç ve bekleyen bir ödeme olup olmadığını kontrol et.",
+      "account.plan.expired": "Bu önizlemenin süresi doldu. Değişikliği yeniden önizle.",
+      "account.plan.wait": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
+      "account.plan.unavailable": "Plan değişikliği geçici olarak kullanılamıyor. Hiçbir ücret alınmadı. Birkaç dakika sonra tekrar dene.",
+      "account.plan.reopen": "Bu pencere güncel değil. Kapatıp Planı değiştir’i yeniden aç.",
+      "account.plan.choose": "Farklı bir plan veya faturalandırma dönemi seç.",
+      "account.plan.pay": "Onayla ve öde",
+      "account.plan.schedule": "Değişikliği planla",
+      "account.plan.next": "Yeni yinelenen fiyat",
+      "account.plan.due": "Şimdi ödenecek",
+      "account.plan.effective": "Başlangıç tarihi:",
+      "account.plan.pending": "Stripe ödemeni onaylıyor. Erişim, ödeme başarılı olduktan sonra güncellenir.",
+      "account.plan.scheduled": "Değişiklik planlandı. Ödenmiş erişiminin bitiş tarihi:",
+      "account.plan.seats": "Daha az sunuculu bir planda, en uzun süredir bağlı olan sunucular yeni sınıra kadar erişimini korur. Diğer sunucu bağlantıları kayıtlı kalır.",
+      "account.plan.personal": "Plus, sunucu lisanslarını değil hesabını kapsar. Stripe ile ödenen sunucu erişimi o tarihte sona erer; bağımsız avantajlar kalır.",
+      "account.plan.pendingChange": "Zaten planlanmış bir değişiklik var. Başka bir plan seçmek veya abonelik yönetiminden yenilemeyi iptal etmek için onu kaldır. Mevcut aboneliğin etkin kalır.",
+      "account.plan.cancelling": "Bu aboneliğin yenilenmesi iptal edildi. Planı değiştirmek için önce Aboneliği yönet bölümünde aboneliği sürdür.",
+      "account.plan.discount": "Bu abonelikte indirim olduğu için planı buradan değiştirilemez. Destek sunucumuzda sor veya Aboneliği yönet’i aç.",
+      "account.plan.other": "Bu abonelik şu anda değiştirilemiyor. Bekleyen bir ödeme olup olmadığını görmek için Aboneliği yönet’i aç veya destek sunucumuzda sor.",
+      "account.plan.remove": "Planlanan değişikliği kaldır",
+      "account.plan.removed": "Planlanan değişiklik kaldırıldı. Mevcut aboneliğin değişmedi. Yenilemeyi iptal etmek istersen abonelik yönetimini aç."
+    },
+    "ar": {
+      "account.noPaidSubscription": "ليس لديك اشتراك مدفوع بعد.",
+      "account.plan.subtitle": "عاين الترقية أو جدول الانتقال إلى خطة أقل",
+      "account.plan.policy": "تتطلب الترقية الدفع. يبدأ الانتقال إلى خطة أقل أو من السنوي إلى الشهري عند انتهاء الفترة المدفوعة الحالية.",
+      "account.plan.subscription": "الاشتراك",
+      "account.plan.plan": "الخطة الجديدة",
+      "account.plan.interval": "فترة الفوترة",
+      "account.plan.monthly": "شهري",
+      "account.plan.yearly": "سنوي",
+      "account.plan.preview": "معاينة التغيير",
+      "account.plan.close": "إغلاق",
+      "account.plan.loading": "جارٍ تحميل اشتراكاتك…",
+      "account.plan.empty": "ليس لديك اشتراك مدفوع لتغييره.",
+      "account.plan.error": "تعذّر تأكيد التغيير. افتح إدارة الاشتراك وتحقق من وجود دفعة معلّقة قبل المحاولة مرة أخرى.",
+      "account.plan.expired": "انتهت صلاحية هذه المعاينة. عاين التغيير مرة أخرى.",
+      "account.plan.wait": "محاولات كثيرة جدًا. انتظر بضع دقائق ثم حاول مرة أخرى.",
+      "account.plan.unavailable": "تغيير الخطة غير متاح مؤقتًا. لم يُخصم أي مبلغ. حاول مرة أخرى بعد بضع دقائق.",
+      "account.plan.reopen": "هذه النافذة لم تعد محدّثة. أغلقها وافتح «تغيير الخطة» مرة أخرى.",
+      "account.plan.choose": "اختر خطة أو فترة فوترة مختلفة.",
+      "account.plan.pay": "تأكيد ودفع",
+      "account.plan.schedule": "جدولة التغيير",
+      "account.plan.next": "السعر المتكرر الجديد",
+      "account.plan.due": "المستحق الآن",
+      "account.plan.effective": "يبدأ في",
+      "account.plan.pending": "تؤكد Stripe عملية الدفع. يُحدَّث الوصول بعد نجاح الدفع.",
+      "account.plan.scheduled": "تمت جدولة التغيير. يستمر وصولك المدفوع حتى",
+      "account.plan.seats": "في خطة بعدد خوادم أقل، تحتفظ الخوادم المرتبطة منذ أطول مدة بالوصول حتى الحد الجديد. وتبقى روابط الخوادم الأخرى محفوظة.",
+      "account.plan.personal": "يغطي Plus حسابك وليس تراخيص الخوادم. ينتهي وصول الخوادم المدفوع عبر Stripe في ذلك التاريخ، وتبقى المزايا المستقلة.",
+      "account.plan.pendingChange": "يوجد تغيير مجدول بالفعل. أزله لاختيار خطة أخرى أو لإلغاء التجديد من إدارة الاشتراك. يبقى اشتراكك الحالي نشطًا.",
+      "account.plan.cancelling": "تم إلغاء تجديد هذا الاشتراك. لتغيير الخطة، استأنفه أولًا من «إدارة الاشتراك».",
+      "account.plan.discount": "يتضمن هذا الاشتراك خصمًا، لذلك لا يمكن تغيير خطته هنا. اسأل في خادم الدعم أو افتح «إدارة الاشتراك».",
+      "account.plan.other": "لا يمكن تغيير هذا الاشتراك الآن. افتح «إدارة الاشتراك» للتحقق من وجود دفعة معلّقة، أو اسأل في خادم الدعم.",
+      "account.plan.remove": "إزالة التغيير المجدول",
+      "account.plan.removed": "أُزيل التغيير المجدول. لم يتغير اشتراكك الحالي. افتح إدارة الاشتراك إذا أردت إلغاء التجديد."
+    },
+    "zh": {
+      "account.noPaidSubscription": "你還沒有付費訂閱。",
+      "claim.loginAgain": "請再次使用 Discord 登入以繼續。",
+      "account.plan.subtitle": "預覽升級或安排降級",
+      "account.plan.policy": "升級需要付款。降級以及從年繳改為月繳，會在目前已付款的期間結束時開始。",
+      "account.plan.subscription": "訂閱",
+      "account.plan.plan": "新方案",
+      "account.plan.interval": "計費週期",
+      "account.plan.monthly": "每月",
+      "account.plan.yearly": "每年",
+      "account.plan.preview": "預覽變更",
+      "account.plan.close": "關閉",
+      "account.plan.loading": "正在載入你的訂閱…",
+      "account.plan.empty": "你沒有可變更的付費訂閱。",
+      "account.plan.error": "無法確認這項變更。請先開啟「管理訂閱」，檢查是否有待處理的付款，再重試。",
+      "account.plan.expired": "這次預覽已過期。請重新預覽變更。",
+      "account.plan.wait": "嘗試次數過多。請等待幾分鐘後再試。",
+      "account.plan.unavailable": "暫時無法變更方案。沒有收取任何費用。請幾分鐘後再試。",
+      "account.plan.reopen": "此視窗的內容已過時。請關閉後重新開啟「變更方案」。",
+      "account.plan.choose": "請選擇其他方案或計費週期。",
+      "account.plan.pay": "確認並付款",
+      "account.plan.schedule": "安排變更",
+      "account.plan.next": "新的定期價格",
+      "account.plan.due": "現在應付",
+      "account.plan.effective": "生效日期：",
+      "account.plan.pending": "Stripe 正在確認你的付款。付款成功後，使用權限就會更新。",
+      "account.plan.scheduled": "已安排變更。已付款的使用權限保留至",
+      "account.plan.seats": "改用伺服器數較少的方案時，最早連結的伺服器會在新的上限內保留使用權限。其他伺服器的連結仍會保存。",
+      "account.plan.personal": "Plus 適用於你的帳號，不包含伺服器授權。透過 Stripe 付款的伺服器使用權限會在該日結束；其他來源的福利不受影響。",
+      "account.plan.pendingChange": "已有一項排定的變更。請先移除，才能選擇其他方案或在「管理訂閱」中取消續訂。你目前的訂閱仍然有效。",
+      "account.plan.cancelling": "此訂閱已取消續訂。如要變更方案，請先在「管理訂閱」中恢復訂閱。",
+      "account.plan.discount": "此訂閱含有折扣，因此無法在這裡變更方案。請到我們的支援伺服器詢問，或開啟「管理訂閱」。",
+      "account.plan.other": "目前無法變更此訂閱。請開啟「管理訂閱」檢查是否有待處理的付款，或到我們的支援伺服器詢問。",
+      "account.plan.remove": "移除排定的變更",
+      "account.plan.removed": "已移除排定的變更。你目前的訂閱沒有改變。如要取消續訂，請開啟「管理訂閱」。"
+    },
+    "ru": {
+      "account.noPaidSubscription": "У вас пока нет платной подписки.",
+      "account.plan.subtitle": "Оцените повышение тарифа или запланируйте понижение",
+      "account.plan.policy": "Повышение тарифа требует оплаты. Понижение тарифа и переход с годовой оплаты на месячную начинаются после окончания оплаченного периода.",
+      "account.plan.subscription": "Подписка",
+      "account.plan.plan": "Новый тариф",
+      "account.plan.interval": "Период оплаты",
+      "account.plan.monthly": "Ежемесячно",
+      "account.plan.yearly": "Ежегодно",
+      "account.plan.preview": "Посмотреть изменение",
+      "account.plan.close": "Закрыть",
+      "account.plan.loading": "Загружаем ваши подписки…",
+      "account.plan.empty": "У вас нет платной подписки, которую можно изменить.",
+      "account.plan.error": "Не удалось подтвердить изменение. Откройте управление подпиской и проверьте, нет ли ожидающего платежа, прежде чем пробовать снова.",
+      "account.plan.expired": "Этот расчёт устарел. Посмотрите изменение ещё раз.",
+      "account.plan.wait": "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
+      "account.plan.unavailable": "Смена тарифа временно недоступна. Деньги не списаны. Попробуйте снова через несколько минут.",
+      "account.plan.reopen": "Данные в этом окне устарели. Закройте его и снова откройте «Сменить тариф».",
+      "account.plan.choose": "Выберите другой тариф или период оплаты.",
+      "account.plan.pay": "Подтвердить и оплатить",
+      "account.plan.schedule": "Запланировать изменение",
+      "account.plan.next": "Новая регулярная цена",
+      "account.plan.due": "К оплате сейчас",
+      "account.plan.effective": "Дата начала:",
+      "account.plan.pending": "Stripe подтверждает ваш платёж. Доступ обновится после успешной оплаты.",
+      "account.plan.scheduled": "Изменение запланировано. Оплаченный доступ сохраняется до",
+      "account.plan.seats": "На тарифе с меньшим числом серверов доступ в пределах нового лимита сохраняют серверы, привязанные раньше других. Остальные привязки не удаляются.",
+      "account.plan.personal": "Plus действует для вашей учётной записи, а не для серверных лицензий. Доступ серверов, оплаченный через Stripe, закончится в этот день; независимые преимущества сохранятся.",
+      "account.plan.pendingChange": "Изменение уже запланировано. Удалите его, чтобы выбрать другой тариф или отменить продление в управлении подпиской. Текущая подписка остаётся активной.",
+      "account.plan.cancelling": "Продление этой подписки отменено. Чтобы сменить тариф, сначала возобновите её в разделе «Управление подпиской».",
+      "account.plan.discount": "На эту подписку действует скидка, поэтому сменить тариф здесь нельзя. Спросите на нашем сервере поддержки или откройте «Управление подпиской».",
+      "account.plan.other": "Сейчас эту подписку нельзя изменить. Откройте «Управление подпиской» и проверьте, нет ли ожидающего платежа, или спросите на нашем сервере поддержки.",
+      "account.plan.remove": "Удалить запланированное изменение",
+      "account.plan.removed": "Запланированное изменение удалено. Текущая подписка не изменилась. Чтобы отменить продление, откройте управление подпиской."
+    },
+    "ko": {
+      "account.noPaidSubscription": "아직 유료 구독이 없습니다.",
+      "account.plan.subtitle": "업그레이드를 미리 확인하거나 다운그레이드를 예약하세요",
+      "account.plan.policy": "업그레이드하려면 결제가 필요합니다. 다운그레이드와 연간에서 월간으로의 변경은 이미 결제한 기간이 끝나면 시작됩니다.",
+      "account.plan.subscription": "구독",
+      "account.plan.plan": "새 요금제",
+      "account.plan.interval": "결제 주기",
+      "account.plan.monthly": "월간",
+      "account.plan.yearly": "연간",
+      "account.plan.preview": "변경 내용 미리 보기",
+      "account.plan.close": "닫기",
+      "account.plan.loading": "구독을 불러오는 중…",
+      "account.plan.empty": "변경할 유료 구독이 없습니다.",
+      "account.plan.error": "변경을 확인하지 못했습니다. 다시 시도하기 전에 구독 관리를 열어 대기 중인 결제가 있는지 확인하세요.",
+      "account.plan.expired": "이 미리 보기가 만료되었습니다. 변경 내용을 다시 미리 확인하세요.",
+      "account.plan.wait": "시도 횟수가 너무 많습니다. 몇 분 후 다시 시도하세요.",
+      "account.plan.unavailable": "요금제 변경을 일시적으로 사용할 수 없습니다. 청구된 금액은 없습니다. 몇 분 후 다시 시도하세요.",
+      "account.plan.reopen": "이 창의 정보가 오래되었습니다. 창을 닫고 ‘요금제 변경’을 다시 여세요.",
+      "account.plan.choose": "다른 요금제나 결제 주기를 선택하세요.",
+      "account.plan.pay": "확인 및 결제",
+      "account.plan.schedule": "변경 예약",
+      "account.plan.next": "새 정기 결제 금액",
+      "account.plan.due": "지금 결제할 금액",
+      "account.plan.effective": "시작일:",
+      "account.plan.pending": "Stripe에서 결제를 확인하고 있습니다. 결제가 완료되면 이용 권한이 업데이트됩니다.",
+      "account.plan.scheduled": "변경이 예약되었습니다. 이미 결제한 이용 권한의 종료일:",
+      "account.plan.seats": "서버 수가 더 적은 요금제에서는 먼저 연결한 서버부터 새 한도까지 이용 권한이 유지됩니다. 나머지 서버 연결은 저장된 상태로 남습니다.",
+      "account.plan.personal": "Plus는 서버 라이선스가 아니라 내 계정에 적용됩니다. Stripe로 결제한 서버 이용 권한은 해당 날짜에 종료되며, 별도로 받은 혜택은 유지됩니다.",
+      "account.plan.pendingChange": "이미 예약된 변경이 있습니다. 다른 요금제를 선택하거나 구독 관리에서 갱신을 취소하려면 예약을 제거하세요. 현재 구독은 계속 활성 상태입니다.",
+      "account.plan.cancelling": "이 구독의 갱신이 취소되었습니다. 요금제를 변경하려면 먼저 ‘구독 관리’에서 구독을 재개하세요.",
+      "account.plan.discount": "할인이 적용된 구독이라 여기에서 요금제를 변경할 수 없습니다. 지원 서버에 문의하거나 ‘구독 관리’를 여세요.",
+      "account.plan.other": "지금은 이 구독을 변경할 수 없습니다. ‘구독 관리’를 열어 대기 중인 결제가 있는지 확인하거나 지원 서버에 문의하세요.",
+      "account.plan.remove": "예약된 변경 제거",
+      "account.plan.removed": "예약된 변경을 제거했습니다. 현재 구독은 그대로입니다. 갱신을 취소하려면 구독 관리를 여세요."
+    }
+  };
+  Object.keys(planChange).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], planChange[locale]);
+  });
+  // Server settings added after the first translation of the TTS dashboard.
+  var newServerSettings = {
+    "en": {
+      "dashboard.f_priorityRoleId": "Priority queue role",
+      "dashboard.d_priorityRoleId": "Members with this role use the accessibility queue lane.",
+      "dashboard.f_blockedRoleId": "Blocked TTS role",
+      "dashboard.d_blockedRoleId": "This restriction always wins over priority and subscriptions.",
+      "dashboard.f_translationEnabled": "Automatic translation",
+      "dashboard.d_translationEnabled": "Allow only the channel mappings explicitly configured for this server.",
+      "dashboard.f_votePromos": "Community reminders",
+      "dashboard.d_votePromos": "Show the opt-in Top.gg and support rotation.",
+      "dashboard.f_stayInCall": "Stay in call",
+      "dashboard.d_stayInCall": "Keep the bot connected when an active Premium server is empty."
+    },
+    "pt": {
+      "dashboard.f_priorityRoleId": "Cargo com prioridade na fila",
+      "dashboard.d_priorityRoleId": "Os membros com este cargo usam a via de acessibilidade da fila.",
+      "dashboard.f_blockedRoleId": "Cargo bloqueado no TTS",
+      "dashboard.d_blockedRoleId": "Esta restrição prevalece sempre sobre a prioridade e as subscrições.",
+      "dashboard.f_translationEnabled": "Tradução automática",
+      "dashboard.d_translationEnabled": "Permite apenas as ligações entre canais configuradas explicitamente neste servidor.",
+      "dashboard.f_votePromos": "Lembretes da comunidade",
+      "dashboard.d_votePromos": "Mostra os lembretes opcionais para votar no Top.gg e o link do servidor de suporte.",
+      "dashboard.f_stayInCall": "Ficar na chamada",
+      "dashboard.d_stayInCall": "Mantém o bot ligado quando a chamada fica vazia, em servidores com Premium ativo."
+    },
+    "fr": {
+      "dashboard.f_priorityRoleId": "Rôle prioritaire dans la file",
+      "dashboard.d_priorityRoleId": "Les membres ayant ce rôle utilisent la voie d’accessibilité de la file.",
+      "dashboard.f_blockedRoleId": "Rôle bloqué pour le TTS",
+      "dashboard.d_blockedRoleId": "Cette restriction l’emporte toujours sur la priorité et les abonnements.",
+      "dashboard.f_translationEnabled": "Traduction automatique",
+      "dashboard.d_translationEnabled": "Autorise uniquement les associations de salons configurées explicitement pour ce serveur.",
+      "dashboard.f_votePromos": "Rappels à la communauté",
+      "dashboard.d_votePromos": "Affiche les rappels facultatifs pour voter sur Top.gg et le lien du serveur d’assistance.",
+      "dashboard.f_stayInCall": "Rester en vocal",
+      "dashboard.d_stayInCall": "Garde le bot connecté lorsque le salon vocal est vide, sur les serveurs avec Premium actif."
+    },
+    "es": {
+      "dashboard.f_priorityRoleId": "Rol con prioridad en la cola",
+      "dashboard.d_priorityRoleId": "Los miembros con este rol usan el carril de accesibilidad de la cola.",
+      "dashboard.f_blockedRoleId": "Rol bloqueado en el TTS",
+      "dashboard.d_blockedRoleId": "Esta restricción siempre prevalece sobre la prioridad y las suscripciones.",
+      "dashboard.f_translationEnabled": "Traducción automática",
+      "dashboard.d_translationEnabled": "Permite solo las asociaciones de canales configuradas explícitamente en este servidor.",
+      "dashboard.f_votePromos": "Recordatorios de la comunidad",
+      "dashboard.d_votePromos": "Muestra los recordatorios opcionales para votar en Top.gg y el enlace del servidor de soporte.",
+      "dashboard.f_stayInCall": "Permanecer en la llamada",
+      "dashboard.d_stayInCall": "Mantiene el bot conectado cuando la llamada queda vacía, en servidores con Premium activo."
+    },
+    "de": {
+      "dashboard.f_priorityRoleId": "Rolle mit Vorrang in der Warteschlange",
+      "dashboard.d_priorityRoleId": "Mitglieder mit dieser Rolle nutzen die Barrierefreiheitsspur der Warteschlange.",
+      "dashboard.f_blockedRoleId": "Für TTS gesperrte Rolle",
+      "dashboard.d_blockedRoleId": "Diese Sperre hat immer Vorrang vor Priorität und Abonnements.",
+      "dashboard.f_translationEnabled": "Automatische Übersetzung",
+      "dashboard.d_translationEnabled": "Erlaubt nur die Kanalzuordnungen, die für diesen Server ausdrücklich eingerichtet wurden.",
+      "dashboard.f_votePromos": "Community-Erinnerungen",
+      "dashboard.d_votePromos": "Zeigt die optionalen Hinweise zum Abstimmen auf Top.gg und den Link zum Support-Server.",
+      "dashboard.f_stayInCall": "Im Call bleiben",
+      "dashboard.d_stayInCall": "Der Bot bleibt verbunden, wenn der Sprachkanal leer ist, auf Servern mit aktivem Premium."
+    },
+    "tr": {
+      "dashboard.f_priorityRoleId": "Sırada öncelikli rol",
+      "dashboard.d_priorityRoleId": "Bu role sahip üyeler sıranın erişilebilirlik şeridini kullanır.",
+      "dashboard.f_blockedRoleId": "TTS için engellenen rol",
+      "dashboard.d_blockedRoleId": "Bu kısıtlama her zaman öncelik ve aboneliklerden üstündür.",
+      "dashboard.f_translationEnabled": "Otomatik çeviri",
+      "dashboard.d_translationEnabled": "Yalnızca bu sunucu için açıkça yapılandırılmış kanal eşleştirmelerine izin verir.",
+      "dashboard.f_votePromos": "Topluluk hatırlatmaları",
+      "dashboard.d_votePromos": "Top.gg’de oy verme hatırlatmasını ve destek sunucusunun bağlantısını isteğe bağlı olarak gösterir.",
+      "dashboard.f_stayInCall": "Aramada kal",
+      "dashboard.d_stayInCall": "Premium’un etkin olduğu sunucularda ses kanalı boşaldığında botu bağlı tutar."
+    },
+    "ar": {
+      "dashboard.f_priorityRoleId": "دور له أولوية في قائمة الانتظار",
+      "dashboard.d_priorityRoleId": "يستخدم الأعضاء الذين لديهم هذا الدور مسار إمكانية الوصول في قائمة الانتظار.",
+      "dashboard.f_blockedRoleId": "دور محظور من TTS",
+      "dashboard.d_blockedRoleId": "يسري هذا الحظر دائمًا قبل الأولوية والاشتراكات.",
+      "dashboard.f_translationEnabled": "الترجمة التلقائية",
+      "dashboard.d_translationEnabled": "يسمح فقط بروابط القنوات المضبوطة صراحةً لهذا الخادم.",
+      "dashboard.f_votePromos": "تذكيرات المجتمع",
+      "dashboard.d_votePromos": "يعرض التذكيرات الاختيارية للتصويت على Top.gg ورابط خادم الدعم.",
+      "dashboard.f_stayInCall": "البقاء في المكالمة",
+      "dashboard.d_stayInCall": "يُبقي البوت متصلًا عندما تصبح المكالمة فارغة في الخوادم التي لديها Premium نشط."
+    },
+    "zh": {
+      "dashboard.f_priorityRoleId": "佇列優先身分組",
+      "dashboard.d_priorityRoleId": "擁有此身分組的成員會使用佇列的無障礙通道。",
+      "dashboard.f_blockedRoleId": "禁止使用 TTS 的身分組",
+      "dashboard.d_blockedRoleId": "這項限制一律優先於佇列優先權和訂閱。",
+      "dashboard.f_translationEnabled": "自動翻譯",
+      "dashboard.d_translationEnabled": "只允許為此伺服器明確設定的頻道對應。",
+      "dashboard.f_votePromos": "社群提醒",
+      "dashboard.d_votePromos": "顯示可選擇啟用的 Top.gg 投票提醒與支援伺服器連結。",
+      "dashboard.f_stayInCall": "留在通話中",
+      "dashboard.d_stayInCall": "在 Premium 有效的伺服器中，語音頻道無人時機器人仍保持連線。"
+    },
+    "ru": {
+      "dashboard.f_priorityRoleId": "Роль с приоритетом в очереди",
+      "dashboard.d_priorityRoleId": "Участники с этой ролью используют линию доступности в очереди.",
+      "dashboard.f_blockedRoleId": "Роль с запретом TTS",
+      "dashboard.d_blockedRoleId": "Этот запрет всегда важнее приоритета и подписок.",
+      "dashboard.f_translationEnabled": "Автоматический перевод",
+      "dashboard.d_translationEnabled": "Разрешает только те связи каналов, которые явно настроены для этого сервера.",
+      "dashboard.f_votePromos": "Напоминания сообществу",
+      "dashboard.d_votePromos": "Показывает необязательные напоминания о голосовании на Top.gg и ссылку на сервер поддержки.",
+      "dashboard.f_stayInCall": "Оставаться в звонке",
+      "dashboard.d_stayInCall": "Бот остаётся подключённым, когда голосовой канал пустеет, на серверах с активным Premium."
+    },
+    "ko": {
+      "dashboard.f_priorityRoleId": "대기열 우선 역할",
+      "dashboard.d_priorityRoleId": "이 역할이 있는 멤버는 접근성 대기열을 사용합니다.",
+      "dashboard.f_blockedRoleId": "TTS 차단 역할",
+      "dashboard.d_blockedRoleId": "이 제한은 항상 우선순위와 구독보다 먼저 적용됩니다.",
+      "dashboard.f_translationEnabled": "자동 번역",
+      "dashboard.d_translationEnabled": "이 서버에 명시적으로 설정한 채널 연결만 허용합니다.",
+      "dashboard.f_votePromos": "커뮤니티 알림",
+      "dashboard.d_votePromos": "Top.gg 투표와 지원 서버 링크를 안내하는 선택형 알림을 표시합니다.",
+      "dashboard.f_stayInCall": "통화에 계속 머무르기",
+      "dashboard.d_stayInCall": "Premium이 활성화된 서버에서 통화방이 비어도 봇의 연결을 유지합니다."
+    }
+  };
+  Object.keys(newServerSettings).forEach(function (locale) {
+    extra[locale] = Object.assign({}, extra[locale], newServerSettings[locale]);
+  });
   Object.keys(extra).forEach(function (locale) {
     dictionary[locale] = Object.assign({}, dictionary[locale] || {}, extra[locale]);
+  });
+  // Payment window, plus the menu and footer links that the older catalogue does not have.
+  var premiumPageAdditions = {
+    en: {
+      "ecosystem.status": "Status",
+      "foot.report": "Report content"
+    },
+    pt: {
+      "ecosystem.status": "Status",
+      "foot.report": "Denunciar conteúdo"
+    },
+    fr: {
+      "ecosystem.status": "État",
+      "foot.report": "Signaler un contenu",
+      "billing.eyebrow": "Offre et paiement",
+      "billing.secure": "Paiement sécurisé géré par Stripe",
+      "billing.progress": "Étapes du paiement",
+      "billing.stepPayment": "Offre et paiement",
+      "billing.stepDone": "Terminé",
+      "billing.loading": "Préparation du paiement sécurisé…",
+      "billing.doneTitle": "État du paiement",
+      "billing.processing": "Confirmation de votre paiement…",
+      "billing.email": "Adresse e-mail",
+      "billing.or": "ou payez par carte",
+      "billing.promo": "Code promotionnel",
+      "billing.promoPlaceholder": "Saisissez le code",
+      "billing.apply": "Appliquer",
+      "billing.promoApplied": "Code promotionnel appliqué",
+      "billing.pay": "Payer et s’abonner",
+      "billing.confirmError": "Votre paiement n’a pas pu être confirmé. Vérifiez les informations et réessayez.",
+      "billing.elementsUnavailable": "Le paiement sécurisé sur ce site n’est pas disponible pour le moment. Vous pouvez continuer sur Stripe.",
+      "billing.hostedFallback": "Ouvrir le paiement sécurisé Stripe",
+      "billing.hostedUnavailable": "Le paiement Stripe est temporairement indisponible. Réessayez dans un instant."
+    },
+    es: {
+      "ecosystem.status": "Estado",
+      "foot.report": "Denunciar contenido",
+      "billing.eyebrow": "Plan y pago",
+      "billing.secure": "Pago seguro gestionado por Stripe",
+      "billing.progress": "Progreso del pago",
+      "billing.stepPayment": "Plan y pago",
+      "billing.stepDone": "Listo",
+      "billing.loading": "Preparando el pago seguro…",
+      "billing.doneTitle": "Estado del pago",
+      "billing.processing": "Confirmando tu pago…",
+      "billing.email": "Correo electrónico",
+      "billing.or": "o paga con tarjeta",
+      "billing.promo": "Código promocional",
+      "billing.promoPlaceholder": "Escribe el código",
+      "billing.apply": "Aplicar",
+      "billing.promoApplied": "Código promocional aplicado",
+      "billing.pay": "Pagar y suscribirse",
+      "billing.confirmError": "No se ha podido confirmar tu pago. Revisa los datos e inténtalo de nuevo.",
+      "billing.elementsUnavailable": "El pago seguro en este sitio no está disponible en este momento. Puedes continuar en Stripe.",
+      "billing.hostedFallback": "Abrir el pago seguro de Stripe",
+      "billing.hostedUnavailable": "El pago de Stripe no está disponible temporalmente. Inténtalo de nuevo en unos minutos."
+    },
+    de: {
+      "ecosystem.status": "Status",
+      "foot.report": "Inhalt melden",
+      "billing.eyebrow": "Plan und Zahlung",
+      "billing.secure": "Sichere Zahlung über Stripe",
+      "billing.progress": "Fortschritt der Zahlung",
+      "billing.stepPayment": "Plan und Zahlung",
+      "billing.stepDone": "Fertig",
+      "billing.loading": "Sichere Zahlung wird vorbereitet…",
+      "billing.doneTitle": "Stand der Zahlung",
+      "billing.processing": "Deine Zahlung wird bestätigt…",
+      "billing.email": "E-Mail-Adresse",
+      "billing.or": "oder mit Karte zahlen",
+      "billing.promo": "Aktionscode",
+      "billing.promoPlaceholder": "Code eingeben",
+      "billing.apply": "Einlösen",
+      "billing.promoApplied": "Aktionscode eingelöst",
+      "billing.pay": "Bezahlen und abonnieren",
+      "billing.confirmError": "Deine Zahlung konnte nicht bestätigt werden. Prüfe die Angaben und versuche es erneut.",
+      "billing.elementsUnavailable": "Die sichere Zahlung auf dieser Seite ist gerade nicht verfügbar. Du kannst stattdessen bei Stripe fortfahren.",
+      "billing.hostedFallback": "Sichere Stripe-Zahlung öffnen",
+      "billing.hostedUnavailable": "Die Stripe-Zahlung ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal."
+    },
+    tr: {
+      "ecosystem.status": "Durum",
+      "foot.report": "İçerik bildir",
+      "billing.eyebrow": "Plan ve ödeme",
+      "billing.secure": "Güvenli ödeme Stripe tarafından işlenir",
+      "billing.progress": "Ödeme adımları",
+      "billing.stepPayment": "Plan ve ödeme",
+      "billing.stepDone": "Bitti",
+      "billing.loading": "Güvenli ödeme hazırlanıyor…",
+      "billing.doneTitle": "Ödeme durumu",
+      "billing.processing": "Ödemen onaylanıyor…",
+      "billing.email": "E-posta",
+      "billing.or": "veya kartla öde",
+      "billing.promo": "Promosyon kodu",
+      "billing.promoPlaceholder": "Kodu gir",
+      "billing.apply": "Uygula",
+      "billing.promoApplied": "Promosyon kodu uygulandı",
+      "billing.pay": "Öde ve abone ol",
+      "billing.confirmError": "Ödemen onaylanamadı. Bilgileri kontrol edip tekrar dene.",
+      "billing.elementsUnavailable": "Bu sitedeki güvenli ödeme şu anda kullanılamıyor. Bunun yerine Stripe üzerinden devam edebilirsin.",
+      "billing.hostedFallback": "Güvenli Stripe ödemesini aç",
+      "billing.hostedUnavailable": "Stripe ödemesi geçici olarak kullanılamıyor. Lütfen birazdan tekrar dene."
+    },
+    ar: {
+      "ecosystem.status": "الحالة",
+      "foot.report": "الإبلاغ عن محتوى",
+      "billing.eyebrow": "الخطة والدفع",
+      "billing.secure": "دفع آمن تتولاه Stripe",
+      "billing.progress": "مراحل الدفع",
+      "billing.stepPayment": "الخطة والدفع",
+      "billing.stepDone": "تم",
+      "billing.loading": "جارٍ تجهيز الدفع الآمن…",
+      "billing.doneTitle": "حالة الدفع",
+      "billing.processing": "جارٍ تأكيد دفعتك…",
+      "billing.email": "البريد الإلكتروني",
+      "billing.or": "أو ادفع بالبطاقة",
+      "billing.promo": "رمز ترويجي",
+      "billing.promoPlaceholder": "أدخل الرمز",
+      "billing.apply": "تطبيق",
+      "billing.promoApplied": "تم تطبيق الرمز الترويجي",
+      "billing.pay": "ادفع واشترك",
+      "billing.confirmError": "تعذّر تأكيد دفعتك. تحقق من البيانات وحاول مرة أخرى.",
+      "billing.elementsUnavailable": "الدفع الآمن داخل الموقع غير متاح الآن. يمكنك المتابعة على Stripe بدلًا من ذلك.",
+      "billing.hostedFallback": "فتح صفحة الدفع الآمنة في Stripe",
+      "billing.hostedUnavailable": "الدفع عبر Stripe غير متاح مؤقتًا. حاول مرة أخرى بعد قليل."
+    },
+    zh: {
+      "ecosystem.status": "服務狀態",
+      "foot.report": "檢舉內容",
+      "billing.eyebrow": "方案與付款",
+      "billing.secure": "由 Stripe 處理的安全付款",
+      "billing.progress": "結帳進度",
+      "billing.stepPayment": "方案與付款",
+      "billing.stepDone": "完成",
+      "billing.loading": "正在準備安全結帳…",
+      "billing.doneTitle": "付款狀態",
+      "billing.processing": "正在確認你的付款…",
+      "billing.email": "電子郵件",
+      "billing.or": "或使用信用卡付款",
+      "billing.promo": "優惠代碼",
+      "billing.promoPlaceholder": "輸入代碼",
+      "billing.apply": "套用",
+      "billing.promoApplied": "已套用優惠代碼",
+      "billing.pay": "付款並訂閱",
+      "billing.confirmError": "無法確認你的付款。請檢查資料後再試一次。",
+      "billing.elementsUnavailable": "目前無法在本站安全結帳。你可以改到 Stripe 繼續。",
+      "billing.hostedFallback": "開啟 Stripe 安全結帳",
+      "billing.hostedUnavailable": "Stripe 結帳暫時無法使用，請稍後再試。"
+    },
+    ru: {
+      "ecosystem.status": "Статус",
+      "foot.report": "Пожаловаться на контент",
+      "billing.eyebrow": "Тариф и оплата",
+      "billing.secure": "Безопасная оплата через Stripe",
+      "billing.progress": "Этапы оплаты",
+      "billing.stepPayment": "Тариф и оплата",
+      "billing.stepDone": "Готово",
+      "billing.loading": "Подготавливаем безопасную оплату…",
+      "billing.doneTitle": "Состояние оплаты",
+      "billing.processing": "Подтверждаем ваш платёж…",
+      "billing.email": "Эл. почта",
+      "billing.or": "или оплатите картой",
+      "billing.promo": "Промокод",
+      "billing.promoPlaceholder": "Введите код",
+      "billing.apply": "Применить",
+      "billing.promoApplied": "Промокод применён",
+      "billing.pay": "Оплатить и подписаться",
+      "billing.confirmError": "Не удалось подтвердить платёж. Проверьте данные и попробуйте ещё раз.",
+      "billing.elementsUnavailable": "Безопасная оплата на сайте сейчас недоступна. Можно продолжить на странице Stripe.",
+      "billing.hostedFallback": "Открыть безопасную оплату Stripe",
+      "billing.hostedUnavailable": "Оплата через Stripe временно недоступна. Попробуйте ещё раз чуть позже."
+    },
+    ko: {
+      "ecosystem.status": "상태",
+      "foot.report": "콘텐츠 신고",
+      "billing.eyebrow": "플랜 및 결제",
+      "billing.secure": "Stripe에서 처리하는 안전한 결제",
+      "billing.progress": "결제 진행 단계",
+      "billing.stepPayment": "플랜 및 결제",
+      "billing.stepDone": "완료",
+      "billing.loading": "안전한 결제를 준비하고 있습니다…",
+      "billing.doneTitle": "결제 상태",
+      "billing.processing": "결제를 확인하고 있습니다…",
+      "billing.email": "이메일",
+      "billing.or": "또는 카드로 결제",
+      "billing.promo": "프로모션 코드",
+      "billing.promoPlaceholder": "코드 입력",
+      "billing.apply": "적용",
+      "billing.promoApplied": "프로모션 코드가 적용되었습니다",
+      "billing.pay": "결제하고 구독하기",
+      "billing.confirmError": "결제를 확인하지 못했습니다. 정보를 확인한 뒤 다시 시도해 주세요.",
+      "billing.elementsUnavailable": "지금은 사이트 내 안전 결제를 사용할 수 없습니다. 대신 Stripe에서 계속할 수 있습니다.",
+      "billing.hostedFallback": "Stripe 안전 결제 열기",
+      "billing.hostedUnavailable": "Stripe 결제를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+    }
+  };
+  Object.keys(premiumPageAdditions).forEach(function (locale) {
+    dictionary[locale] = Object.assign({}, dictionary[locale], premiumPageAdditions[locale]);
   });
   window.VOZEN_I18N = dictionary;
   window.VOZEN_I18N_EXTRA = extra;

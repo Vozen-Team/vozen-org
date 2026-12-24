@@ -11,6 +11,10 @@
     "de": "Konto",
     "tr": "Hesap"
   },
+  "Account or channel not found. Check the name or ID.": {
+    "de": "Konto oder Kanal nicht gefunden. Prüfe den Namen oder die ID.",
+    "tr": "Hesap veya kanal bulunamadı. Adı veya kimliği kontrol edin."
+  },
   "Actions before containment": {
     "de": "Aktionen vor der Eindämmung",
     "tr": "Sınırlama öncesi işlem sayısı"
@@ -26,6 +30,10 @@
   "Alerts you when a new podcast episode is published.": {
     "de": "Benachrichtigt dich, wenn eine neue Podcast-Folge erscheint.",
     "tr": "Yeni bir podcast bölümü yayımlandığında sizi bilgilendirir."
+  },
+  "All features": {
+    "de": "Alle Funktionen",
+    "tr": "Tüm özellikler"
   },
   "All settings for this server.": {
     "de": "Alle Einstellungen für diesen Server.",
@@ -46,6 +54,14 @@
   "Announcement timezone": {
     "de": "Zeitzone für Ankündigungen",
     "tr": "Duyuru saat dilimi"
+  },
+  "Announcements, Events, News": {
+    "de": "Ankündigungen, Events, Neuigkeiten",
+    "tr": "Duyurular, Etkinlikler, Haberler"
+  },
+  "Anti-spam was saved, but anti-raid was not.": {
+    "de": "Anti-Spam wurde gespeichert, Anti-Raid aber nicht.",
+    "tr": "Anti-spam kaydedildi ancak anti-raid kaydedilemedi."
   },
   "Append the dashboard URL for server managers.": {
     "de": "Dashboard-URL für die Serververwaltung anhängen.",
@@ -231,9 +247,33 @@
     "de": "Prüfe deine Verbindung und versuche es erneut.",
     "tr": "Bağlantınızı kontrol edip tekrar deneyin."
   },
+  "Choose a channel that still exists in this server.": {
+    "de": "Wähle einen Kanal, den es auf diesem Server noch gibt.",
+    "tr": "Bu sunucuda hâlâ var olan bir kanal seçin."
+  },
+  "Choose a role below your highest role and below Helper’s highest role.": {
+    "de": "Wähle eine Rolle unter deiner höchsten Rolle und unter der höchsten Rolle von Helper.",
+    "tr": "Kendi en yüksek rolünüzün ve Helper’ın en yüksek rolünün altında bir rol seçin."
+  },
+  "Choose a role other than @everyone.": {
+    "de": "Wähle eine andere Rolle als @everyone.",
+    "tr": "@everyone dışında bir rol seçin."
+  },
+  "Choose a role that still exists in this server.": {
+    "de": "Wähle eine Rolle, die es auf diesem Server noch gibt.",
+    "tr": "Bu sunucuda hâlâ var olan bir rol seçin."
+  },
+  "Choose a value between {min} and {max}.": {
+    "de": "Wähle einen Wert zwischen {min} und {max}.",
+    "tr": "{min} ile {max} arasında bir değer seçin."
+  },
   "Choose an existing channel or create one below.": {
     "de": "Wähle einen vorhandenen Kanal oder erstelle unten einen neuen.",
     "tr": "Mevcut bir kanal seçin veya aşağıdan yeni bir kanal oluşturun."
+  },
+  "Choose between one and five roles.": {
+    "de": "Wähle eine bis fünf Rollen.",
+    "tr": "Bir ile beş arasında rol seçin."
   },
   "Choose curated backgrounds and colours for the XP card rendered by /rank.": {
     "de": "Wähle kuratierte Hintergründe und Farben für die XP-Karte von /rank.",
@@ -383,6 +423,10 @@
     "de": "Verknüpfe ohne Code einen begrenzten Auslöser mit einer genehmigten Antwort.",
     "tr": "Kod yazmadan sınırlı bir tetikleyiciyi onaylı bir yanıta bağlayın."
   },
+  "Connect the TikTok account again.": {
+    "de": "Verbinde das TikTok-Konto erneut.",
+    "tr": "TikTok hesabını yeniden bağlayın."
+  },
   "Connect the account that publishes the videos": {
     "de": "Konto verbinden, das die Videos veröffentlicht",
     "tr": "Videoları yayımlayan hesabı bağlayın"
@@ -402,6 +446,10 @@
   "Control how many members appear in the XP leaderboard.": {
     "de": "Lege fest, wie viele Mitglieder in der XP-Rangliste erscheinen.",
     "tr": "XP sıralamasında kaç üyenin görüneceğini belirleyin."
+  },
+  "Control how members view and erase their own data.": {
+    "de": "Lege fest, wie Mitglieder ihre eigenen Daten einsehen und löschen.",
+    "tr": "Üyelerin kendi verilerini nasıl görüntüleyip sileceğini belirleyin."
   },
   "Control submission frequency and give staff a private notification channel.": {
     "de": "Begrenze die Häufigkeit von Einsendungen und gib dem Team einen privaten Benachrichtigungskanal.",
@@ -443,6 +491,26 @@
     "de": "Die TikTok-Verbindung konnte nicht geprüft werden.",
     "tr": "TikTok bağlantısı kontrol edilemedi."
   },
+  "Could not check the plan of this server. Try again in a moment.": {
+    "de": "Der Tarif dieses Servers konnte nicht geprüft werden. Versuche es gleich noch einmal.",
+    "tr": "Bu sunucunun planı kontrol edilemedi. Birazdan tekrar deneyin."
+  },
+  "Could not load the current settings. Nothing was changed.": {
+    "de": "Die aktuellen Einstellungen konnten nicht geladen werden. Es wurde nichts geändert.",
+    "tr": "Mevcut ayarlar yüklenemedi. Hiçbir şey değiştirilmedi."
+  },
+  "Could not load the guided setup": {
+    "de": "Die geführte Einrichtung konnte nicht geladen werden",
+    "tr": "Rehberli kurulum yüklenemedi"
+  },
+  "Could not load the level card. Reload the page before changing the card.": {
+    "de": "Die Levelkarte konnte nicht geladen werden. Lade die Seite neu, bevor du die Karte änderst.",
+    "tr": "Seviye kartı yüklenemedi. Kartı değiştirmeden önce sayfayı yenileyin."
+  },
+  "Could not read this feed. Check the address and try again.": {
+    "de": "Dieser Feed konnte nicht gelesen werden. Prüfe die Adresse und versuche es erneut.",
+    "tr": "Bu akış okunamadı. Adresi kontrol edip tekrar deneyin."
+  },
   "Could not remove the TikTok connection.": {
     "de": "Die TikTok-Verbindung konnte nicht entfernt werden.",
     "tr": "TikTok bağlantısı kaldırılamadı."
@@ -451,9 +519,17 @@
     "de": "Speichern fehlgeschlagen. Deine Änderungen stehen weiterhin in diesem Formular.",
     "tr": "Kaydedilemedi. Değişiklikleriniz hâlâ bu formda duruyor."
   },
+  "Could not send the YouTube test. Check the channel ID and the server credentials.": {
+    "de": "Der YouTube-Test konnte nicht gesendet werden. Prüfe die Kanal-ID und die Server-Zugangsdaten.",
+    "tr": "YouTube testi gönderilemedi. Kanal kimliğini ve sunucu kimlik bilgilerini kontrol edin."
+  },
   "Could not start TikTok authorization.": {
     "de": "Die TikTok-Autorisierung konnte nicht gestartet werden.",
     "tr": "TikTok yetkilendirmesi başlatılamadı."
+  },
+  "Could not turn this feature off. Try again.": {
+    "de": "Die Funktion konnte nicht ausgeschaltet werden. Versuche es erneut.",
+    "tr": "Bu özellik kapatılamadı. Tekrar deneyin."
   },
   "Create bounded messages with a Discord-like preview.": {
     "de": "Erstelle begrenzte Nachrichten mit einer Vorschau im Discord-Stil.",
@@ -530,6 +606,10 @@
   "Current plan": {
     "de": "Aktueller Tarif",
     "tr": "Mevcut plan"
+  },
+  "Custom XP cards": {
+    "de": "Eigene XP-Karten",
+    "tr": "Özel XP kartları"
   },
   "Custom command behaviour": {
     "de": "Verhalten eigener Befehle",
@@ -627,6 +707,10 @@
     "de": "Direktnachricht",
     "tr": "Özel mesaj"
   },
+  "Discard my changes": {
+    "de": "Meine Änderungen verwerfen",
+    "tr": "Değişikliklerimi at"
+  },
   "Disconnect TikTok": {
     "de": "TikTok trennen",
     "tr": "TikTok bağlantısını kes"
@@ -642,6 +726,14 @@
   "Discord channel ID": {
     "de": "Discord-Kanal-ID",
     "tr": "Discord kanal kimliği"
+  },
+  "Discord is not responding. Try again in a moment.": {
+    "de": "Discord antwortet nicht. Versuche es gleich noch einmal.",
+    "tr": "Discord yanıt vermiyor. Birazdan tekrar deneyin."
+  },
+  "Discord refused this action. Check the channel and Helper’s permissions.": {
+    "de": "Discord hat diese Aktion abgelehnt. Prüfe den Kanal und die Berechtigungen von Helper.",
+    "tr": "Discord bu işlemi reddetti. Kanalı ve Helper izinlerini kontrol edin."
   },
   "ERC-1155": {
     "de": "ERC-1155",
@@ -674,6 +766,14 @@
   "Enchanted Forest": {
     "de": "Zauberwald",
     "tr": "Büyülü Orman"
+  },
+  "Enter a full address that starts with http:// or https://.": {
+    "de": "Gib eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
+    "tr": "http:// veya https:// ile başlayan tam bir adres girin."
+  },
+  "Enter a whole number.": {
+    "de": "Gib eine ganze Zahl ein.",
+    "tr": "Bir tam sayı girin."
   },
   "Enter the Twitch channel name and validate it through the official API before publishing.": {
     "de": "Gib den Twitch-Kanalnamen ein und prüfe ihn vor der Veröffentlichung über die offizielle API.",
@@ -715,6 +815,10 @@
     "de": "Kanäle erkunden",
     "tr": "Kanalları keşfet"
   },
+  "Fill in this field.": {
+    "de": "Fülle dieses Feld aus.",
+    "tr": "Bu alanı doldurun."
+  },
   "Filter new accounts before granting full access.": {
     "de": "Prüfe neue Konten, bevor du vollen Zugriff gewährst.",
     "tr": "Tam erişim vermeden önce yeni hesapları filtreleyin."
@@ -746,6 +850,10 @@
   "Frost Citadel": {
     "de": "Frostzitadelle",
     "tr": "Buz Hisarı"
+  },
+  "Gaming, Music, Art, Movies": {
+    "de": "Gaming, Musik, Kunst, Filme",
+    "tr": "Oyun, Müzik, Sanat, Film"
   },
   "Give new members a safer, explainable entry path.": {
     "de": "Biete neuen Mitgliedern einen sichereren, verständlichen Einstieg.",
@@ -811,9 +919,17 @@
     "de": "Helper-Identität",
     "tr": "Helper kimliği"
   },
+  "Helper needs this Discord permission: {permission}.": {
+    "de": "Helper braucht diese Discord-Berechtigung: {permission}.",
+    "tr": "Helper’ın şu Discord iznine ihtiyacı var: {permission}."
+  },
   "Helper posts the reason and decision mode here.": {
     "de": "Helper veröffentlicht hier die Begründung und den Entscheidungsmodus.",
     "tr": "Helper, gerekçeyi ve karar modunu burada paylaşır."
+  },
+  "Helper was added to {server}.": {
+    "de": "Helper wurde zu {server} hinzugefügt.",
+    "tr": "Helper şu sunucuya eklendi: {server}."
   },
   "Helps members avoid missing the start.": {
     "de": "Hilft Mitgliedern, den Start nicht zu verpassen.",
@@ -1055,6 +1171,10 @@
     "de": "Live-Zählerkanal (optional)",
     "tr": "Canlı sayaç kanalı (isteğe bağlı)"
   },
+  "Loading the current settings…": {
+    "de": "Aktuelle Einstellungen werden geladen…",
+    "tr": "Mevcut ayarlar yükleniyor…"
+  },
   "Longer generated replies are rejected before they can be sent.": {
     "de": "Längere generierte Antworten werden vor dem Senden abgelehnt.",
     "tr": "Daha uzun üretilmiş yanıtlar gönderilmeden önce reddedilir."
@@ -1070,6 +1190,10 @@
   "Manage an auditable points economy with bounded rewards.": {
     "de": "Verwalte eine nachvollziehbare Punktewirtschaft mit begrenzten Belohnungen.",
     "tr": "Sınırlı ödüllerle denetlenebilir bir puan ekonomisi yönetin."
+  },
+  "Maximum XP cannot be lower than minimum XP.": {
+    "de": "Die maximalen XP dürfen nicht niedriger sein als die minimalen XP.",
+    "tr": "En yüksek XP, en düşük XP’den az olamaz."
   },
   "Maximum XP per message": {
     "de": "Maximale XP pro Nachricht",
@@ -1191,6 +1315,10 @@
     "de": "Keine automatische Rolle",
     "tr": "Otomatik rol yok"
   },
+  "Nobody will be held during a raid yet. In “Join protection”, choose a Quarantine role below Helper’s highest role and set the action to Quarantine. Until then, Helper only sends alerts.": {
+    "de": "Derzeit wird bei einem Raid niemand festgehalten. Wähle unter „Beitrittsschutz“ eine Quarantänerolle unterhalb der höchsten Helper-Rolle und die Aktion Quarantäne. Bis dahin sendet Helper nur Warnungen.",
+    "tr": "Şu anda bir baskın sırasında kimse tutulmaz. “Katılım koruması” bölümünde Helper’ın en yüksek rolünün altında bir Karantina rolü ve Karantina eylemini seçin. O zamana kadar Helper yalnızca uyarı gönderir."
+  },
   "Notified when a ticket opens and can manage requests. Make the role mentionable or allow Helper to mention roles. Discord notification preferences still apply.": {
     "de": "Wird beim Öffnen eines Tickets benachrichtigt und kann Anfragen verwalten. Mache die Rolle erwähnbar oder erlaube Helper, Rollen zu erwähnen. Die Discord-Benachrichtigungseinstellungen gelten weiterhin.",
     "tr": "Bir talep açıldığında bildirim alır ve talepleri yönetebilir. Rolü etiketlenebilir yapın veya Helper'ın rolleri etiketlemesine izin verin. Discord bildirim tercihleri geçerliliğini korur."
@@ -1291,9 +1419,9 @@
     "de": "Optional: Weise eine Rolle zu, passe den Zeitpunkt an oder nutze eine gespeicherte Vorlage.",
     "tr": "İsteğe bağlı: Rol atayın, zamanlamayı ayarlayın veya kayıtlı bir şablon kullanın."
   },
-  "Optional: choose a template created in Templates and import.": {
-    "de": "Optional: Wähle eine unter „Vorlagen“ erstellte Vorlage und importiere sie.",
-    "tr": "İsteğe bağlı: Şablonlar bölümünde oluşturulmuş bir şablon seçip içe aktarın."
+  "Optional: choose a template created in Message templates.": {
+    "de": "Optional: Wähle eine unter „Nachrichtenvorlagen“ erstellte Vorlage.",
+    "tr": "İsteğe bağlı: Mesaj şablonları bölümünde oluşturulmuş bir şablon seçin."
   },
   "Organizes and improves custom emoji usage.": {
     "de": "Organisiert und verbessert die Nutzung eigener Emojis.",
@@ -1398,10 +1526,6 @@
   "Poppins": {
     "de": "Poppins",
     "tr": "Poppins"
-  },
-  "Portable templates": {
-    "de": "Übertragbare Vorlagen",
-    "tr": "Taşınabilir şablonlar"
   },
   "Post one reminder before each new event in the announcement channel.": {
     "de": "Sende vor jeder neuen Veranstaltung eine Erinnerung im Ankündigungskanal.",
@@ -1571,6 +1695,14 @@
     "de": "Lehne destruktive Aktionen ohne sinnvolle Begründung ab.",
     "tr": "Anlamlı bir gerekçesi olmayan yıkıcı işlemleri reddedin."
   },
+  "Reload latest settings": {
+    "de": "Neueste Einstellungen laden",
+    "tr": "En son ayarları yeniden yükle"
+  },
+  "Reload page": {
+    "de": "Seite neu laden",
+    "tr": "Sayfayı yenile"
+  },
   "Reminder limits": {
     "de": "Erinnerungslimits",
     "tr": "Hatırlatma sınırları"
@@ -1603,6 +1735,14 @@
     "de": "Längere Antworten werden vor dem Senden abgelehnt.",
     "tr": "Bu sınırdan uzun yanıtlar gönderilmeden önce reddedilir."
   },
+  "Restore default settings for this feature?": {
+    "de": "Standardeinstellungen dieser Funktion wiederherstellen?",
+    "tr": "Bu özelliğin varsayılan ayarları geri yüklensin mi?"
+  },
+  "Restore defaults": {
+    "de": "Standardwerte wiederherstellen",
+    "tr": "Varsayılanları geri yükle"
+  },
   "Results per search": {
     "de": "Ergebnisse pro Suche",
     "tr": "Arama başına sonuç sayısı"
@@ -1626,10 +1766,6 @@
   "Review and manage server emojis within Discord limits.": {
     "de": "Prüfe und verwalte Server-Emojis innerhalb der Discord-Grenzen.",
     "tr": "Sunucu emojilerini Discord sınırları içinde inceleyin ve yönetin."
-  },
-  "Review, export and remove server data safely.": {
-    "de": "Prüfe, exportiere und entferne Serverdaten sicher.",
-    "tr": "Sunucu verilerini güvenle inceleyin, dışa aktarın ve kaldırın."
   },
   "Reward healthy participation with a progression system you can tune.": {
     "de": "Belohne gesunde Beteiligung mit einem anpassbaren Fortschrittssystem.",
@@ -1699,13 +1835,9 @@
     "de": "Im selben Kanal wie die Nachricht",
     "tr": "Mesajla aynı kanal"
   },
-  "Save and transfer validated server configuration without copying secrets.": {
-    "de": "Speichere und übertrage geprüfte Serverkonfigurationen, ohne Geheimnisse zu kopieren.",
-    "tr": "Gizli bilgileri kopyalamadan doğrulanmış sunucu yapılandırmasını kaydedin ve aktarın."
-  },
-  "Save the configuration and reuse it on another server.": {
-    "de": "Speichere die Konfiguration und nutze sie auf einem anderen Server.",
-    "tr": "Yapılandırmayı kaydedin ve başka bir sunucuda yeniden kullanın."
+  "Save messages and reuse them in Welcome on this server.": {
+    "de": "Speichere Nachrichten und verwende sie in den Willkommensnachrichten dieses Servers wieder.",
+    "tr": "Mesajları kaydedin ve bu sunucunun hoş geldin mesajlarında yeniden kullanın."
   },
   "Saved automatically": {
     "de": "Automatisch gespeichert",
@@ -1811,6 +1943,18 @@
     "de": "Einstellungen gespeichert, aber der Discord-Beitrag konnte nicht aktualisiert werden. Prüfe Kanal und Helper-Berechtigungen, bevor du den Beitrag reparierst.",
     "tr": "Ayarlar kaydedildi ancak Discord paylaşımı güncellenemedi. Paylaşımı onarmadan önce kanalı ve Helper izinlerini kontrol edin."
   },
+  "Settings saved, but the new ticket panel was not published: this server already has as many ticket panels as its plan allows. Delete an old panel in Discord, then change any setting here to publish again.": {
+    "de": "Einstellungen gespeichert, aber das neue Ticket-Panel wurde nicht veröffentlicht: Dieser Server hat bereits so viele Ticket-Panels, wie sein Tarif erlaubt. Lösche ein altes Panel in Discord und ändere danach hier eine beliebige Einstellung, um erneut zu veröffentlichen.",
+    "tr": "Ayarlar kaydedildi ancak yeni destek talebi paneli yayımlanmadı: bu sunucuda planının izin verdiği kadar destek talebi paneli zaten var. Discord'da eski bir paneli silin, ardından yeniden yayımlamak için buradaki herhangi bir ayarı değiştirin."
+  },
+  "Settings saved. No role panel was changed in Discord because it is not clear which one this form is for. In the Published tab, choose Edit on the panel you want to change.": {
+    "de": "Einstellungen gespeichert. In Discord wurde kein Rollenpanel geändert, weil nicht klar ist, zu welchem dieses Formular gehört. Wähle im Tab „Veröffentlicht“ bei dem Panel, das du ändern möchtest, „Bearbeiten“.",
+    "tr": "Ayarlar kaydedildi. Bu formun hangi rol paneline ait olduğu belli olmadığı için Discord'da hiçbir panel değiştirilmedi. Yayımlananlar sekmesinde, değiştirmek istediğiniz panelde Düzenle'yi seçin."
+  },
+  "Setup skipped.": {
+    "de": "Einrichtung übersprungen.",
+    "tr": "Kurulum atlandı."
+  },
   "Shortcuts": {
     "de": "Verknüpfungen",
     "tr": "Kısayollar"
@@ -1843,6 +1987,10 @@
     "de": "Zeigt der Community aktuelle Netzwerkgebühren.",
     "tr": "Topluluğa güncel ağ ücretlerini gösterir."
   },
+  "Sign in again": {
+    "de": "Erneut anmelden",
+    "tr": "Yeniden giriş yap"
+  },
   "Signed Stripe webhooks": {
     "de": "Signierte Stripe-Webhooks",
     "tr": "İmzalı Stripe webhook'ları"
@@ -1850,6 +1998,18 @@
   "Sky Islands": {
     "de": "Himmelsinseln",
     "tr": "Gökyüzü Adaları"
+  },
+  "Some information about this server could not be loaded.": {
+    "de": "Einige Informationen zu diesem Server konnten nicht geladen werden.",
+    "tr": "Bu sunucuyla ilgili bazı bilgiler yüklenemedi."
+  },
+  "Some settings are not valid. Check them and try again.": {
+    "de": "Einige Einstellungen sind ungültig. Prüfe sie und versuche es erneut.",
+    "tr": "Bazı ayarlar geçerli değil. Kontrol edip tekrar deneyin."
+  },
+  "Something went wrong. Try again in a few minutes.": {
+    "de": "Etwas ist schiefgelaufen. Versuche es in ein paar Minuten erneut.",
+    "tr": "Bir şeyler ters gitti. Birkaç dakika sonra tekrar deneyin."
   },
   "Space Grotesk": {
     "de": "Space Grotesk",
@@ -1890,6 +2050,10 @@
   "Statistics message": {
     "de": "Statistiknachricht",
     "tr": "İstatistik mesajı"
+  },
+  "Still running": {
+    "de": "Läuft noch",
+    "tr": "Hâlâ çalışıyor"
   },
   "Stop repeated messages and disruptive bursts with a clear, reviewable policy.": {
     "de": "Stoppe Nachrichtenwiederholungen und störende Fluten mit einer klaren, überprüfbaren Richtlinie.",
@@ -1979,10 +2143,6 @@
     "de": "TWITCH_EVENTSUB_SECRET",
     "tr": "TWITCH_EVENTSUB_SECRET"
   },
-  "Templates and import": {
-    "de": "Vorlagen und Import",
-    "tr": "Şablonlar ve içe aktarma"
-  },
   "Temporarily give this role to the member when their birthday is announced.": {
     "de": "Weise dem Mitglied diese Rolle vorübergehend zu, wenn sein Geburtstag angekündigt wird.",
     "tr": "Doğum günü duyurulduğunda üyeye geçici olarak bu rolü verin."
@@ -2027,6 +2187,10 @@
     "de": "Der Creator muss die Vozen-Anwendung autorisieren.",
     "tr": "İçerik üreticisi Vozen uygulamasını yetkilendirmelidir."
   },
+  "The external service is not responding. Try again in a few minutes.": {
+    "de": "Der externe Dienst antwortet nicht. Versuche es in ein paar Minuten erneut.",
+    "tr": "Harici hizmet yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
+  },
   "The first message should clearly explain the next step.": {
     "de": "Die erste Nachricht sollte den nächsten Schritt klar erklären.",
     "tr": "İlk mesaj sonraki adımı açıkça anlatmalıdır."
@@ -2051,6 +2215,10 @@
     "de": "Die maximale Anzahl gespeicherter Antworten dieses Servers.",
     "tr": "Bu sunucunun saklayabileceği kayıtlı yanıtların en fazla sayısı."
   },
+  "The new ticket panel is published, but the old one could not be deleted. Delete the old panel directly in Discord.": {
+    "de": "Das neue Ticket-Panel ist veröffentlicht, aber das alte konnte nicht gelöscht werden. Lösche das alte Panel direkt in Discord.",
+    "tr": "Yeni destek talebi paneli yayımlandı ancak eskisi silinemedi. Eski paneli doğrudan Discord'da silin."
+  },
   "The public channel with the Open ticket button.": {
     "de": "Der öffentliche Kanal mit der Schaltfläche „Ticket öffnen“.",
     "tr": "Talep aç düğmesinin bulunduğu herkese açık kanal."
@@ -2058,6 +2226,14 @@
   "The role panel command applies these values to newly published panels.": {
     "de": "Der Rollenpanel-Befehl verwendet diese Werte für neu veröffentlichte Panels.",
     "tr": "Rol paneli komutu bu değerleri yeni yayımlanan panellere uygular."
+  },
+  "The step was saved, but the alert channel could not be set. Choose it in each protection feature.": {
+    "de": "Der Schritt wurde gespeichert, aber der Benachrichtigungskanal konnte nicht gesetzt werden. Wähle ihn in jeder Schutzfunktion.",
+    "tr": "Adım kaydedildi ancak uyarı kanalı ayarlanamadı. Her koruma özelliğinde kanalı seçin."
+  },
+  "The verified role and the quarantine role must be different.": {
+    "de": "Die Rolle für Verifizierte und die Quarantäne-Rolle müssen unterschiedlich sein.",
+    "tr": "Doğrulanmış rol ile karantina rolü farklı olmalıdır."
   },
   "These options are applied to every new suggestion.": {
     "de": "Diese Optionen gelten für jeden neuen Vorschlag.",
@@ -2067,9 +2243,57 @@
     "de": "Diese Werte gelten für neue Veranstaltungen, die mit Helper erstellt werden.",
     "tr": "Bu değerler Helper ile oluşturulan yeni etkinliklere uygulanır."
   },
+  "This address does not open an RSS or Atom feed. Copy the address of the feed, not of the page.": {
+    "de": "Diese Adresse öffnet keinen RSS- oder Atom-Feed. Kopiere die Adresse des Feeds, nicht die der Seite.",
+    "tr": "Bu adres bir RSS veya Atom akışı açmıyor. Sayfanın değil, akışın adresini kopyalayın."
+  },
+  "This address redirects to another one. Open it in your browser, then copy the final address and paste it here.": {
+    "de": "Diese Adresse leitet auf eine andere weiter. Öffne sie im Browser, kopiere die endgültige Adresse und füge sie hier ein.",
+    "tr": "Bu adres başka bir adrese yönlendiriyor. Tarayıcınızda açın, son adresi kopyalayıp buraya yapıştırın."
+  },
+  "This command already exists. Edit it instead.": {
+    "de": "Diesen Befehl gibt es bereits. Bearbeite ihn stattdessen.",
+    "tr": "Bu komut zaten var. Yenisini oluşturmak yerine onu düzenleyin."
+  },
+  "This feature keeps working here without Premium. You can turn it off and its settings stay saved, but turning it on again needs Premium.": {
+    "de": "Diese Funktion läuft hier ohne Premium weiter. Du kannst sie ausschalten und ihre Einstellungen bleiben gespeichert, aber zum erneuten Einschalten brauchst du Premium.",
+    "tr": "Bu özellik burada Premium olmadan çalışmaya devam ediyor. Kapatabilirsiniz, ayarları kayıtlı kalır; ancak yeniden açmak için Premium gerekir."
+  },
+  "This feed is too large for Helper to read. Choose a feed with shorter posts.": {
+    "de": "Dieser Feed ist zu groß für Helper. Wähle einen Feed mit kürzeren Beiträgen.",
+    "tr": "Bu akış Helper’ın okuyamayacağı kadar büyük. Daha kısa gönderiler içeren bir akış seçin."
+  },
+  "This is not available yet.": {
+    "de": "Das ist noch nicht verfügbar.",
+    "tr": "Bu henüz kullanılamıyor."
+  },
+  "This item no longer exists. Reload the page.": {
+    "de": "Dieses Element gibt es nicht mehr. Lade die Seite neu.",
+    "tr": "Bu öğe artık yok. Sayfayı yenileyin."
+  },
+  "This page was opened for another server. Reload it to continue.": {
+    "de": "Diese Seite wurde für einen anderen Server geöffnet. Lade sie neu, um fortzufahren.",
+    "tr": "Bu sayfa başka bir sunucu için açılmış. Devam etmek için yenileyin."
+  },
   "This role can claim, close and reopen tickets.": {
     "de": "Diese Rolle kann Tickets übernehmen, schließen und wieder öffnen.",
     "tr": "Bu rol talepleri üstlenebilir, kapatabilir ve yeniden açabilir."
+  },
+  "This server already has an alert for this source.": {
+    "de": "Dieser Server hat bereits eine Benachrichtigung für diese Quelle.",
+    "tr": "Bu sunucuda bu kaynak için zaten bir uyarı var."
+  },
+  "This source has no posts yet. Check the address or choose another one.": {
+    "de": "Diese Quelle hat noch keine Beiträge. Prüfe die Adresse oder wähle eine andere.",
+    "tr": "Bu kaynakta henüz gönderi yok. Adresi kontrol edin veya başka bir kaynak seçin."
+  },
+  "This text is empty or too long.": {
+    "de": "Dieser Text ist leer oder zu lang.",
+    "tr": "Bu metin boş veya çok uzun."
+  },
+  "This value is not valid. Check it and try again.": {
+    "de": "Dieser Wert ist ungültig. Prüfe ihn und versuche es erneut.",
+    "tr": "Bu değer geçerli değil. Kontrol edip tekrar deneyin."
   },
   "Three to ten lowercase letters, for example usd or eur.": {
     "de": "Drei bis zehn Kleinbuchstaben, zum Beispiel usd oder eur.",
@@ -2115,6 +2339,10 @@
     "de": "Tokenstandard",
     "tr": "Token standardı"
   },
+  "Too many requests. Wait a moment and try again.": {
+    "de": "Zu viele Anfragen. Warte einen Moment und versuche es erneut.",
+    "tr": "Çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin."
+  },
   "Track posts from a professional account authorised by Meta.": {
     "de": "Verfolge Beiträge eines von Meta autorisierten professionellen Kontos.",
     "tr": "Meta tarafından yetkilendirilmiş profesyonel bir hesabın gönderilerini takip edin."
@@ -2155,6 +2383,10 @@
     "de": "Tropische Lagune",
     "tr": "Tropik Lagün"
   },
+  "Try again to finish.": {
+    "de": "Versuche es erneut, um den Schritt abzuschließen.",
+    "tr": "Tamamlamak için tekrar deneyin."
+  },
   "Tune message XP and level-up announcements.": {
     "de": "Passe Nachrichten-XP und Ankündigungen bei Levelaufstiegen an.",
     "tr": "Mesaj XP'sini ve seviye atlama duyurularını ayarlayın."
@@ -2167,9 +2399,25 @@
     "de": "Mache Mitgliederanfragen zu privaten, nachverfolgbaren Supportgesprächen.",
     "tr": "Üye taleplerini özel ve izlenebilir destek görüşmelerine dönüştürün."
   },
+  "Turn off": {
+    "de": "Ausschalten",
+    "tr": "Kapat"
+  },
   "Turn off to post a quiet reminder without a mention.": {
     "de": "Ausschalten, um eine unaufdringliche Erinnerung ohne Erwähnung zu senden.",
     "tr": "Etiketleme olmadan sessiz bir hatırlatma göndermek için kapatın."
+  },
+  "Turn on “{feature}” first. This feature depends on it.": {
+    "de": "Aktiviere zuerst „{feature}“. Diese Funktion hängt davon ab.",
+    "tr": "Önce “{feature}” özelliğini açın. Bu özellik ona bağlıdır."
+  },
+  "Turn this feature on first.": {
+    "de": "Aktiviere zuerst diese Funktion.",
+    "tr": "Önce bu özelliği açın."
+  },
+  "Turn this feature on to add commands.": {
+    "de": "Aktiviere diese Funktion, um Befehle hinzuzufügen.",
+    "tr": "Komut eklemek için bu özelliği açın."
   },
   "Turns any RSS feed into an automatic update.": {
     "de": "Macht jeden RSS-Feed zur automatischen Aktualisierung.",
@@ -2191,17 +2439,145 @@
     "de": "UTC+02:00",
     "tr": "UTC+02:00"
   },
+  "UTC+03:00": {
+    "de": "UTC+03:00",
+    "tr": "UTC+03:00"
+  },
+  "UTC+03:30": {
+    "de": "UTC+03:30",
+    "tr": "UTC+03:30"
+  },
+  "UTC+04:00": {
+    "de": "UTC+04:00",
+    "tr": "UTC+04:00"
+  },
+  "UTC+04:30": {
+    "de": "UTC+04:30",
+    "tr": "UTC+04:30"
+  },
+  "UTC+05:00": {
+    "de": "UTC+05:00",
+    "tr": "UTC+05:00"
+  },
   "UTC+05:30": {
     "de": "UTC+05:30",
     "tr": "UTC+05:30"
+  },
+  "UTC+05:45": {
+    "de": "UTC+05:45",
+    "tr": "UTC+05:45"
+  },
+  "UTC+06:00": {
+    "de": "UTC+06:00",
+    "tr": "UTC+06:00"
+  },
+  "UTC+06:30": {
+    "de": "UTC+06:30",
+    "tr": "UTC+06:30"
+  },
+  "UTC+07:00": {
+    "de": "UTC+07:00",
+    "tr": "UTC+07:00"
   },
   "UTC+08:00": {
     "de": "UTC+08:00",
     "tr": "UTC+08:00"
   },
+  "UTC+08:45": {
+    "de": "UTC+08:45",
+    "tr": "UTC+08:45"
+  },
+  "UTC+09:00": {
+    "de": "UTC+09:00",
+    "tr": "UTC+09:00"
+  },
+  "UTC+09:30": {
+    "de": "UTC+09:30",
+    "tr": "UTC+09:30"
+  },
+  "UTC+10:00": {
+    "de": "UTC+10:00",
+    "tr": "UTC+10:00"
+  },
+  "UTC+10:30": {
+    "de": "UTC+10:30",
+    "tr": "UTC+10:30"
+  },
+  "UTC+11:00": {
+    "de": "UTC+11:00",
+    "tr": "UTC+11:00"
+  },
+  "UTC+12:00": {
+    "de": "UTC+12:00",
+    "tr": "UTC+12:00"
+  },
+  "UTC+12:45": {
+    "de": "UTC+12:45",
+    "tr": "UTC+12:45"
+  },
+  "UTC+13:00": {
+    "de": "UTC+13:00",
+    "tr": "UTC+13:00"
+  },
+  "UTC+14:00": {
+    "de": "UTC+14:00",
+    "tr": "UTC+14:00"
+  },
+  "UTC-01:00": {
+    "de": "UTC-01:00",
+    "tr": "UTC-01:00"
+  },
+  "UTC-02:00": {
+    "de": "UTC-02:00",
+    "tr": "UTC-02:00"
+  },
+  "UTC-03:00": {
+    "de": "UTC-03:00",
+    "tr": "UTC-03:00"
+  },
+  "UTC-03:30": {
+    "de": "UTC-03:30",
+    "tr": "UTC-03:30"
+  },
+  "UTC-04:00": {
+    "de": "UTC-04:00",
+    "tr": "UTC-04:00"
+  },
   "UTC-05:00": {
     "de": "UTC-05:00",
     "tr": "UTC-05:00"
+  },
+  "UTC-06:00": {
+    "de": "UTC-06:00",
+    "tr": "UTC-06:00"
+  },
+  "UTC-07:00": {
+    "de": "UTC-07:00",
+    "tr": "UTC-07:00"
+  },
+  "UTC-08:00": {
+    "de": "UTC-08:00",
+    "tr": "UTC-08:00"
+  },
+  "UTC-09:00": {
+    "de": "UTC-09:00",
+    "tr": "UTC-09:00"
+  },
+  "UTC-09:30": {
+    "de": "UTC-09:30",
+    "tr": "UTC-09:30"
+  },
+  "UTC-10:00": {
+    "de": "UTC-10:00",
+    "tr": "UTC-10:00"
+  },
+  "UTC-11:00": {
+    "de": "UTC-11:00",
+    "tr": "UTC-11:00"
+  },
+  "UTC-12:00": {
+    "de": "UTC-12:00",
+    "tr": "UTC-12:00"
   },
   "Unable to load your servers": {
     "de": "Deine Server konnten nicht geladen werden",
@@ -2214,6 +2590,14 @@
   "Understand which invite campaigns bring members to your server.": {
     "de": "Erkenne, welche Einladungskampagnen Mitglieder auf deinen Server bringen.",
     "tr": "Hangi davet kampanyalarının sunucunuza üye getirdiğini anlayın."
+  },
+  "Up to 10 ticket panels.": {
+    "de": "Bis zu 10 Ticket-Panels.",
+    "tr": "10 adede kadar ticket paneli."
+  },
+  "Up to 25 automations.": {
+    "de": "Bis zu 25 Automatisierungen.",
+    "tr": "25 adede kadar otomasyon."
   },
   "Up to 32 characters. Leave empty to remove the custom name.": {
     "de": "Bis zu 32 Zeichen. Leer lassen, um den eigenen Namen zu entfernen.",
@@ -2231,6 +2615,10 @@
     "de": "Mit 0 wird der Vorfall nur protokolliert.",
     "tr": "Yalnızca olayı kaydetmek için 0 kullanın."
   },
+  "Use 1 to 32 characters in the command name: letters from a to z, numbers, hyphens or underscores.": {
+    "de": "Verwende 1 bis 32 Zeichen im Befehlsnamen: Buchstaben von a bis z, Zahlen, Bindestriche oder Unterstriche.",
+    "tr": "Komut adında 1 ila 32 karakter kullanın: a’dan z’ye harfler, rakamlar, kısa çizgi veya alt çizgi."
+  },
   "Use Application Commands": {
     "de": "Anwendungsbefehle verwenden",
     "tr": "Uygulama Komutlarını Kullan"
@@ -2238,6 +2626,10 @@
   "Use an HTTPS URL for the public feed.": {
     "de": "Verwende eine HTTPS-URL für den öffentlichen Feed.",
     "tr": "Herkese açık akış için HTTPS URL'si kullanın."
+  },
+  "Use one emoji, such as ⭐. For an emoji of your server, write \\ before it in Discord, send the message, and paste here the code that appears.": {
+    "de": "Verwende ein einzelnes Emoji, zum Beispiel ⭐. Für ein Emoji deines Servers schreibst du in Discord \\ davor, sendest die Nachricht und fügst den angezeigten Code hier ein.",
+    "tr": "⭐ gibi tek bir emoji kullanın. Sunucunuzun emojisi için Discord’da önüne \\ yazın, mesajı gönderin ve görünen kodu buraya yapıştırın."
   },
   "Use server system channel": {
     "de": "Systemkanal des Servers verwenden",
@@ -2326,10 +2718,6 @@
   "Very high": {
     "de": "Sehr hoch",
     "tr": "Çok yüksek"
-  },
-  "View, export, and safely delete your server data.": {
-    "de": "Zeige deine Serverdaten an, exportiere und lösche sie sicher.",
-    "tr": "Sunucu verilerinizi görüntüleyin, dışa aktarın ve güvenle silin."
   },
   "Voice XP per minute": {
     "de": "Sprach-XP pro Minute",
@@ -2434,6 +2822,26 @@
   "YOUTUBE_API_KEY": {
     "de": "YOUTUBE_API_KEY",
     "tr": "YOUTUBE_API_KEY"
+  },
+  "You can configure each area from here.": {
+    "de": "Von hier aus kannst du jeden Bereich einrichten.",
+    "tr": "Her alanı buradan ayarlayabilirsiniz."
+  },
+  "You have reached the limit of your plan. Delete one or upgrade to add more.": {
+    "de": "Du hast das Limit deines Tarifs erreicht. Lösche einen Eintrag oder wechsle den Tarif, um mehr hinzuzufügen.",
+    "tr": "Planınızın sınırına ulaştınız. Daha fazla eklemek için birini silin veya planınızı yükseltin."
+  },
+  "You need the Manage Channels permission to create a channel here. Choose an existing channel instead.": {
+    "de": "Du brauchst die Berechtigung „Kanäle verwalten“, um hier einen Kanal zu erstellen. Wähle stattdessen einen vorhandenen Kanal.",
+    "tr": "Burada kanal oluşturmak için Kanalları yönet izni gerekir. Bunun yerine mevcut bir kanal seçin."
+  },
+  "You no longer have permission to manage this server.": {
+    "de": "Du darfst diesen Server nicht mehr verwalten.",
+    "tr": "Bu sunucuyu yönetme izniniz artık yok."
+  },
+  "Your Discord account needs this permission: {permission}.": {
+    "de": "Dein Discord-Konto braucht diese Berechtigung: {permission}.",
+    "tr": "Discord hesabınızın şu izne ihtiyacı var: {permission}."
   },
   "Your session expired. Sign in again.": {
     "de": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
@@ -2682,5 +3090,9 @@
   "{count} more members in /leaderboard.": {
     "de": "{count} weitere Mitglieder in /leaderboard.",
     "tr": "/leaderboard içinde {count} üye daha."
+  },
+  "{feature} was turned off.": {
+    "de": "Ausgeschaltet: {feature}.",
+    "tr": "Kapatıldı: {feature}."
   }
 }

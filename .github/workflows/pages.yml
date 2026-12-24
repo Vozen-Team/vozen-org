@@ -50,9 +50,14 @@ jobs:
           fi
           printf 'Acquire::Retries "2"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-vozen-ci-network >/dev/null
           npx playwright install --with-deps chromium
-      - name: Build and validate public site
+      - name: Build public site
+        run: npm run build
+      # Remove continue-on-error once two runs in a row show no difference.
+      - name: Compare the committed pages with the build
+        continue-on-error: true
+        run: git diff --exit-code -- site
+      - name: Validate public site
         run: |
-          npm run build
           npm run site:check
           npm run helper-tracker:check
           npm run helper-panel:redirect-check
@@ -71,6 +76,16 @@ jobs:
           node tools/release-artifact-check.mjs
           node tools/prerender-check.mjs
           npm run test:ui
+      - name: Upload browser test results (source pages)
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: browser-tests-source-${{ github.run_attempt }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Check Helper session and server recovery
         run: |
           node tools/serve-site.mjs 5179 &
@@ -107,12 +122,25 @@ jobs:
           node tools/helper-ticket-channel-regression.mjs
           node tools/helper-ticket-category-regression.mjs
           node tools/helper-temp-category-regression.mjs
+          node tools/helper-role-panel-regression.mjs
+          node tools/helper-antispam-settings-regression.mjs
       - name: Minify and test the publication artifact
+        id: artifact-tests
         run: |
           npm run test:artifact
           npm run build:artifact
           SITE_ROOT=.pages-artifact npm run test:ui
           SITE_ROOT=.pages-artifact npm run test:lighthouse
+      - name: Upload browser test results (publication artifact)
+        if: always() && steps.artifact-tests.outcome != 'skipped'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: browser-tests-artifact-${{ github.run_attempt }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
@@ -124,7 +152,7 @@ jobs:
           name: vozen-static-${{ github.sha }}
           path: ./.pages-artifact
           include-hidden-files: true
-          retention-days: 3
+          retention-days: 30
           if-no-files-found: error
 
   deploy:
@@ -168,4 +196,7 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           cp deploy/cloudflare/_headers .pages-artifact/_headers
+          cp deploy/cloudflare/_redirects .pages-artifact/_redirects
           deploy/cloudflare/node_modules/.bin/wrangler deploy --config deploy/cloudflare/wrangler.jsonc
+      - name: Check the live site
+        run: node tools/live-site-check.mjs

@@ -14,8 +14,9 @@ const ttsContracts = [
 ];
 const helperEventCommands = ['edit', 'register', 'unregister', 'checkin', 'attendees', 'cancel'];
 const helperContracts = [
-  ['/privacy', 'data · erase', 'data · erase'],
-  ['/softban <user>', 'No message deletion', 'Sem apagar mensagens'],
+  ['/privacy', 'data · erase · welcome-dms · delete-tag · delete-suggestion', 'data · erase · welcome-dms · delete-tag · delete-suggestion'],
+  ['/leaderboard-privacy <show>'],
+  ['/softban <user>', 'Deletes the member\'s messages from the last 24 hours', 'Apaga as mensagens do membro das últimas 24 horas'],
   ...helperEventCommands.map(name => [
     `/event-${name} <event_id>`,
     'Copy the full event_id from /event-list',
@@ -69,11 +70,34 @@ test.describe('corrected command contracts', () => {
       await expectContractRows(page.locator('#catalogue-tts'), ttsContracts, 'en');
       await expectContractRows(page.locator('#catalogue-helper'), helperContracts, 'en');
       const softban = page.locator('#catalogue-helper .command-row').filter({ has: page.getByText('/softban <user>', { exact: true }) });
-      await expect(softban.locator('p')).toHaveText('Ban a member, then attempt to lift that ban');
+      await expect(softban.locator('p')).toHaveText('Ban and immediately unban a member to clear recent messages');
     } finally {
       await context.close();
     }
   });
+});
+
+test('commands keep their own description in Portuguese and the legend follows a second language change', async ({ page }) => {
+  await page.goto('/commands/');
+  const choose = async (code) => {
+    await page.locator('#langBtn').click();
+    await page.locator(`#langPanel [data-lang="${code}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('data-vozen-locale', code);
+  };
+  await choose('pt');
+  await page.locator('[data-command-product="helper"]').click();
+  for (const [name, description] of [['/ban <user>', 'Ban a member'], ['/purge <count>', 'Delete recent messages']]) {
+    const text = page.locator('.command-row').filter({ has: page.getByText(name, { exact: true }) }).locator('.command-row__copy > p');
+    await expect(text).toHaveText(description);
+    await expect(text).toHaveAttribute('lang', 'en');
+    await expect(text).toHaveAttribute('dir', 'ltr');
+  }
+  await page.locator('#commandSearch').fill('recent messages');
+  await expect(page.locator('.command-row code').filter({ hasText: '/purge' })).toHaveCount(1);
+  const legend = page.locator('.commands-legend .command-tag');
+  await expect(legend.first()).toHaveText('Gratuito');
+  await choose('fr');
+  await expect(legend.first()).toHaveText('Gratuit');
 });
 
 test('searching a full slash path opens its registered syntax in Portuguese on mobile', async ({ page }) => {
@@ -114,7 +138,9 @@ test('native syntax disclosure works without JavaScript', async ({ browser }) =>
     await expect(example).toBeVisible();
     await expect(details.getByText('/config priority-role [role]', {exact: true})).toBeVisible();
     const helperPrivacy = page.locator('#catalogue-helper .command-row__syntax').filter({ hasText: '/privacy data' });
-    await expect(helperPrivacy.locator('samp')).toHaveText(['/privacy data', '/privacy erase']);
+    await expect(helperPrivacy.locator('samp')).toHaveText([
+      '/privacy data', '/privacy erase', '/privacy welcome-dms <receive>', '/privacy delete-tag <name>', '/privacy delete-suggestion <id>',
+    ]);
     const music = page.locator('#catalogue-music .command-row__syntax');
     await expect(music).toHaveCount(8);
     await expect(music.filter({hasText:'/privacy'}).locator('samp')).toHaveText('/privacy [enabled] [visible] [erase]');

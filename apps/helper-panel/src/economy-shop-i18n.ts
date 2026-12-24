@@ -1,5 +1,5 @@
 import {helperLocale} from './i18n';
-const keys = ["shop", "products", "orders", "name", "price", "delivery", "manual", "role", "add", "save", "cancel", "edit", "remove", "pending", "delivered", "refunded", "complete", "refund", "empty", "refresh", "more", "error", "roleError", "changed", "manualHelp", "refundConfirm", "loadError", "removeConfirm", "noticeChannel", "off", "noticeHelp", "noticeFailed", "channelError", "channelName", "createChannel", "createHelp", "createError"] as const;
+const keys = ["shop", "products", "orders", "name", "price", "delivery", "manual", "role", "add", "save", "cancel", "edit", "remove", "pending", "delivered", "refunded", "complete", "refund", "empty", "refresh", "more", "error", "roleError", "changed", "manualHelp", "refundConfirm", "loadError", "removeConfirm", "noticeChannel", "off", "noticeHelp", "noticeFailed", "channelError", "channelName", "createChannel", "createHelp", "createError", "reloadError"] as const;
 const copy: Record<string,string[]> = {
   "en": [
     "Shop",
@@ -38,7 +38,8 @@ const copy: Record<string,string[]> = {
     "New channel name",
     "Create staff channel",
     "Private for moderators and administrators. Selected automatically.",
-    "Could not confirm creation. Check Discord before trying again; Helper needs Manage Channels and Manage Roles."
+    "Could not confirm creation. Check Discord before trying again; Helper needs Manage Channels and Manage Roles.",
+    "Saved, but the shop could not be updated on this page. Wait a moment and select Refresh."
   ],
   "pt": [
     "Loja",
@@ -77,7 +78,8 @@ const copy: Record<string,string[]> = {
     "Nome do novo canal",
     "Criar canal da staff",
     "Privado para moderadores e administradores. Selecionado automaticamente.",
-    "Não foi possível confirmar a criação. Verifica o Discord antes de repetir; o Helper precisa de Gerir canais e Gerir cargos."
+    "Não foi possível confirmar a criação. Verifica o Discord antes de repetir; o Helper precisa de Gerir canais e Gerir cargos.",
+    "Guardado, mas não foi possível atualizar a loja nesta página. Espera um momento e escolhe Atualizar."
   ],
   "fr": [
     "Boutique",
@@ -116,7 +118,8 @@ const copy: Record<string,string[]> = {
     "Nom du nouveau salon",
     "Créer le salon de l’équipe",
     "Privé pour les modérateurs et administrateurs. Sélection automatique.",
-    "Création non confirmée. Vérifiez Discord avant de réessayer ; Helper doit pouvoir gérer les salons et les rôles."
+    "Création non confirmée. Vérifiez Discord avant de réessayer ; Helper doit pouvoir gérer les salons et les rôles.",
+    "Enregistré, mais la boutique n’a pas pu être actualisée sur cette page. Patientez un instant, puis choisissez Actualiser."
   ],
   "es": [
     "Tienda",
@@ -155,7 +158,8 @@ const copy: Record<string,string[]> = {
     "Nombre del nuevo canal",
     "Crear canal del equipo",
     "Privado para moderadores y administradores. Se selecciona automáticamente.",
-    "No se pudo confirmar la creación. Revisa Discord antes de reintentar; Helper necesita gestionar canales y roles."
+    "No se pudo confirmar la creación. Revisa Discord antes de reintentar; Helper necesita gestionar canales y roles.",
+    "Guardado, pero no se pudo actualizar la tienda en esta página. Espera un momento y elige Actualizar."
   ],
   "de": [
     "Shop",
@@ -194,7 +198,8 @@ const copy: Record<string,string[]> = {
     "Name des neuen Kanals",
     "Teamkanal erstellen",
     "Privat für Moderatoren und Administratoren. Wird automatisch ausgewählt.",
-    "Erstellung nicht bestätigt. Prüfe Discord vor einem erneuten Versuch; Helper muss Kanäle und Rollen verwalten dürfen."
+    "Erstellung nicht bestätigt. Prüfe Discord vor einem erneuten Versuch; Helper muss Kanäle und Rollen verwalten dürfen.",
+    "Gespeichert, aber der Shop konnte auf dieser Seite nicht aktualisiert werden. Warte einen Moment und wähle Aktualisieren."
   ],
   "tr": [
     "Mağaza",
@@ -233,7 +238,8 @@ const copy: Record<string,string[]> = {
     "Yeni kanal adı",
     "Ekip kanalı oluştur",
     "Moderatörler ve yöneticiler için özeldir. Otomatik seçilir.",
-    "Oluşturma doğrulanamadı. Tekrar denemeden önce Discord’u kontrol edin; Helper için Kanalları Yönet ve Rolleri Yönet izinleri gerekir."
+    "Oluşturma doğrulanamadı. Tekrar denemeden önce Discord’u kontrol edin; Helper için Kanalları Yönet ve Rolleri Yönet izinleri gerekir.",
+    "Kaydedildi ancak bu sayfadaki mağaza güncellenemedi. Biraz bekleyip Yenile’yi seçin."
   ],
   "ar": [
     "المتجر",
@@ -272,7 +278,8 @@ const copy: Record<string,string[]> = {
     "اسم القناة الجديدة",
     "إنشاء قناة للفريق",
     "خاصة بالمشرفين والإداريين. يتم اختيارها تلقائياً.",
-    "تعذر تأكيد الإنشاء. تحقق من Discord قبل المحاولة مجدداً؛ يحتاج Helper إلى إدارة القنوات والأدوار."
+    "تعذر تأكيد الإنشاء. تحقق من Discord قبل المحاولة مجدداً؛ يحتاج Helper إلى إدارة القنوات والأدوار.",
+    "تم الحفظ، لكن تعذر تحديث المتجر في هذه الصفحة. انتظر قليلًا ثم اختر «تحديث»."
   ],
   "zh": [
     "商店",
@@ -308,10 +315,11 @@ const copy: Record<string,string[]> = {
     "新的人工交付購買將在此通知。請選擇工作人員頻道。",
     "部分訂單通知尚未確認，請檢查頻道及訂單。",
     "請選擇 Helper 可查看、發送訊息及嵌入連結的文字頻道。",
-    "新频道名称",
-    "创建管理团队频道",
-    "仅版主和管理员可见。自动选中。",
-    "无法确认创建结果。重试前请检查 Discord；Helper 需要管理频道和管理身份组权限。"
+    "新頻道名稱",
+    "建立工作人員頻道",
+    "僅限版主與管理員查看。會自動選取。",
+    "無法確認是否已建立。重試前請先檢查 Discord；Helper 需要「管理頻道」與「管理身分組」權限。",
+    "已儲存，但無法更新此頁面上的商店。請稍候，再選擇「重新整理」。"
   ],
   "ru": [
     "Магазин",
@@ -350,7 +358,8 @@ const copy: Record<string,string[]> = {
     "Название нового канала",
     "Создать канал команды",
     "Только для модераторов и администраторов. Выбирается автоматически.",
-    "Не удалось подтвердить создание. Перед повтором проверьте Discord; Helper нужны права управления каналами и ролями."
+    "Не удалось подтвердить создание. Перед повтором проверьте Discord; Helper нужны права управления каналами и ролями.",
+    "Сохранено, но обновить магазин на этой странице не удалось. Подождите немного и нажмите «Обновить»."
   ],
   "ko": [
     "상점",
@@ -389,7 +398,8 @@ const copy: Record<string,string[]> = {
     "새 채널 이름",
     "운영진 채널 만들기",
     "관리자와 중재자만 볼 수 있습니다. 자동으로 선택됩니다.",
-    "생성을 확인하지 못했습니다. 다시 시도하기 전에 Discord를 확인하세요. Helper에 채널 및 역할 관리 권한이 필요합니다."
+    "생성을 확인하지 못했습니다. 다시 시도하기 전에 Discord를 확인하세요. Helper에 채널 및 역할 관리 권한이 필요합니다.",
+    "저장했지만 이 페이지의 상점을 업데이트하지 못했습니다. 잠시 후 새로고침을 선택하세요."
   ]
 };
 export function shopText(key:typeof keys[number],locale=helperLocale()):string {return (copy[locale]??copy.en)[keys.indexOf(key)];}

@@ -11,7 +11,7 @@
     try {
       const routeLocale = document.documentElement.dataset.vozenLocale;
       if (supported.includes(routeLocale)) return routeLocale;
-      const value = localStorage.getItem("vozen.lang") || "en";
+      const value = sessionStorage.getItem("vozen.visitLang") || "en";
       return supported.includes(value) && window.VOZEN_I18N?.[value] ? value : "en";
     } catch (_) { return "en"; }
   };
@@ -73,12 +73,28 @@
   ];
   const setupCopy = [
     ["helper.landing.chooseModules", "helper.landing.chooseModulesText"],
-    ["helper.landing.confirmPermissions", "helper.landing.confirmPermissionsText"],
-    ["helper.landing.configureMonitor", "helper.landing.configureMonitorText"],
+    ["helper.landing.reviewPermissions", "helper.landing.confirmPermissionsText"],
+    ["helper.landing.makeYours", "helper.landing.configureMonitorText"],
   ];
 
   let appliedLocale;
   let appliedCatalogue;
+
+  // An install that was cancelled or not confirmed returns here with its outcome. Other values are ignored.
+  const installNotices = {
+    cancelled: ["helper.landing.installCancelled", "Installation cancelled. Nothing was changed. You can add Vozen Helper whenever you are ready."],
+    failed: ["helper.landing.installFailed", "We could not confirm the installation. Check whether Vozen Helper is already in your server, or try again."],
+  };
+  const installOutcome = new URLSearchParams(location.search).get("install");
+  const installNotice = Object.hasOwn(installNotices, installOutcome) && installNotices[installOutcome];
+  if (installNotice) {
+    const notice = document.createElement("p");
+    notice.className = "helper-install-notice";
+    notice.setAttribute("role", "status");
+    notice.textContent = installNotice[1];
+    document.querySelector(".helper-hero__actions")?.before(notice);
+  }
+
   function apply() {
     const locale = currentLocale();
     const catalogue = window.VOZEN_I18N?.[locale];
@@ -93,6 +109,7 @@
     setText("#helper-title span:nth-child(1)", "helper.landing.heroTitle1");
     setText("#helper-title span:nth-child(2)", "helper.landing.heroTitle2");
     setText(".helper-hero__lede", "helper.landing.heroLede");
+    if (installNotice) setText(".helper-install-notice", ...installNotice);
     setText(".helper-hero__actions .js-support", "cta.support");
     setText(".helper-hero__proof", "helper.landing.proof");
 
@@ -111,6 +128,7 @@
     setText(".helper-console__preview", "helper.landing.preview");
     setText(".helper-console__heading span", "helper.landing.serverPulse");
     setText(".helper-console__heading strong", "helper.landing.everythingView");
+    setText(".helper-console__heading .scene-example", "helper.landing.sceneExample", "Example");
     setTextPreservingChildren(".helper-console__live", "helper.landing.live");
     const consoleEvents = [
       ["security", "helper.landing.securityCheck", "helper.landing.protected", "helper.landing.active"],
@@ -186,9 +204,9 @@
     setText(".helper-access > div p", "helper.landing.accessText");
     setTextPreservingChildren(".helper-access__badge", "helper.landing.available");
 
-    setText("#helper-plans-title", "premium.title");
+    setText("#helper-plans-title", "helper.landing.plansTitle");
     setText(".helper-pricing__heading .eyebrow", "premium.pricing");
-    setText(".helper-pricing__heading p", "premium.subtitle");
+    setText(".helper-pricing__heading p", "helper.landing.plansText");
     setTextPreservingChildren(".helper-pricing .payments-paused", "helper.landing.paymentsPaused");
     setText(".helper-pricing .price-card--free h3", "price.free.name");
     setText(".helper-pricing .price-card--free .price-card__pitch", "helper.landing.freePitch");
@@ -198,7 +216,7 @@
     setText(".helper-pricing .price-card--pro .price-card__scope-note", "helper.landing.scopeNote");
     setText(".helper-pricing .price-card--pro .price-card__note", "price.digital");
     setAll(".helper-pricing .price-card__buy--disabled", (button) => { button.textContent = text("price.checkout", "Payments temporarily disabled"); });
-    setAll(".helper-pricing .price-card__highlights", (list) => list.setAttribute("aria-label", text("helper.landing.freeHighlights", "Free plan highlights")));
+    setAll(".helper-pricing .price-card--free .price-card__highlights", (list) => list.setAttribute("aria-label", text("helper.landing.freeHighlights", "Free plan highlights")));
     setText(".helper-plan-comparison__header .helper-kicker", "helper.landing.planComparison");
     setText("#helper-plan-comparison-title", "helper.landing.comparisonTitle");
     setText(".helper-plan-comparison__header > div p", "helper.landing.comparisonText");

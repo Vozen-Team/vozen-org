@@ -138,7 +138,7 @@ describe('Helper interface text', () => {
     for (const feature of [
       'community.levels', 'community.starboard', 'support.tickets', 'support.welcome',
       'management.moderation', 'community.achievements', 'utility.temp_channels',
-      'community.birthdays', 'community.economy',
+      'community.birthdays', 'community.economy', 'management.templates',
     ]) {
       const key = `helper.feature.${feature}.label`;
       const dictionary = browser.VOZEN_I18N!;

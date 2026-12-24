@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import paths from './panel-paths.json';
-import { navigatePanel, panelPath, panelRoute } from './panel-route';
+import { navigatePanel, panelPath, panelRoute, rememberPanelReturn } from './panel-route';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('clean Helper routes', () => {
@@ -37,6 +37,22 @@ describe('clean Helper routes', () => {
     vi.stubGlobal('window', {location:{pathname:'/panel/features/',search:'?category=community&q=star&token=private',hash:''},history:{pushState},dispatchEvent:vi.fn()});
     expect(navigatePanel('#/config/community.starboard')).toBe(true);
     expect(pushState).toHaveBeenCalledWith(null,'','/panel/starboard/?category=community&q=star');
+  });
+  it('leaves the page to come back to after signing in, without its query', () => {
+    const values = new Map<string,string>();
+    vi.stubGlobal('sessionStorage',{setItem:(key:string,value:string)=>values.set(key,value)});
+    for (const path of ['/panel/', ...Object.values(paths).map(slug=>`/panel/${slug}/`)]) {
+      rememberPanelReturn(path);
+      // The account page finds out by itself whether a login expired.
+      expect([...values]).toEqual([['vozen.returnTo', path]]);
+      // The account page only follows addresses of this form.
+      expect(path).toMatch(/^\/[A-Za-z0-9_-][A-Za-z0-9/_-]*$/);
+    }
+    values.clear();
+    for (const path of ['/account/','/panelx/','//evil.test','/panel/../account','/panel/a.b','/panel/%2f/']) rememberPanelReturn(path);
+    expect(values.size).toBe(0);
+    vi.stubGlobal('sessionStorage',{setItem:()=>{throw new Error('blocked');}});
+    expect(()=>rememberPanelReturn('/panel/')).not.toThrow();
   });
   it('uses history with a navigation event, never a page reload', () => {
     const pushState=vi.fn(),replaceState=vi.fn(),dispatchEvent=vi.fn();

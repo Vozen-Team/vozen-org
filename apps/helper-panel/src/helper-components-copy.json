@@ -417,6 +417,17 @@
     "zh": "3。使用/balance檢查您的餘額，並使用/economy-top檢查頂部10。",
     "ko": "3. /balance로 잔액을 확인하고 /economy-top로 상위 10를 확인하세요."
   },
+  "3. Members appear only after they use /leaderboard-privacy show: True. With show: False they are hidden again and keep their XP.": {
+    "pt": "3. Os membros só aparecem depois de usarem /leaderboard-privacy show: True. Com show: False voltam a ficar ocultos, o que não apaga o XP.",
+    "de": "3. Mitglieder erscheinen erst, nachdem sie /leaderboard-privacy show: True verwendet haben. Mit show: False werden sie wieder ausgeblendet und behalten ihre XP.",
+    "tr": "3. Üyeler yalnızca /leaderboard-privacy show: True kullandıktan sonra görünür. show: False ile yeniden gizlenirler ve XP’leri korunur.",
+    "fr": "3. Les membres n’apparaissent qu’après avoir utilisé /leaderboard-privacy show: True. Avec show: False, ils sont de nouveau masqués et gardent leur XP.",
+    "es": "3. Los miembros solo aparecen después de usar /leaderboard-privacy show: True. Con show: False vuelven a ocultarse y conservan su XP.",
+    "ar": "3. لا يظهر الأعضاء إلا بعد استخدام /leaderboard-privacy show: True. ومع show: False يُخفون مجددًا ويحتفظون بنقاط XP.",
+    "ru": "3. Участники появляются только после команды /leaderboard-privacy show: True. С show: False они снова скрыты и сохраняют свой XP.",
+    "zh": "3。成員使用 /leaderboard-privacy show: True 後才會出現。使用 show: False 會再次隱藏，XP 仍會保留。",
+    "ko": "3. 멤버는 /leaderboard-privacy show: True를 사용한 뒤에만 표시됩니다. show: False를 사용하면 다시 숨겨지며 XP는 유지됩니다."
+  },
   "3. Members can use /birthday-remove to delete their saved birthday. The channel, message and time zone are set in the dashboard.": {
     "pt": "3. Os membros podem usar /birthday-remove para apagar o aniversário guardado. O canal, a mensagem e o fuso horário são definidos no dashboard.",
     "de": "3. Mitglieder können ihren gespeicherten Geburtstag mit /birthday-remove löschen. Kanal, Nachricht und Zeitzone werden im Dashboard eingestellt.",
@@ -471,17 +482,6 @@
     "ru": "3. Используйте /achievements для своей карты и личного прогресса или откройте коллекцию серверов на сайте.",
     "zh": "3。使用/achievements取得您的卡片和個人進度，或在網站上開啟伺服器集合。",
     "ko": "3. 카드 및 개인 진행 상황에 /achievements를 사용하거나 사이트에서 서버 컬렉션을 열어보세요."
-  },
-  "3. Use /leaderboard-privacy opt_out: true to hide your entry, or false to show it again. Hiding an entry does not delete XP.": {
-    "pt": "3. Usa /leaderboard-privacy opt_out: true para ocultar a tua entrada, ou false para voltar a aparecer. Ocultar a entrada não apaga o XP.",
-    "de": "3. Nutze /leaderboard-privacy opt_out: true zum Ausblenden oder false zum erneuten Anzeigen deines Eintrags. Ausblenden löscht keine XP.",
-    "tr": "3. Kaydını gizlemek için /leaderboard-privacy opt_out: true, tekrar göstermek için false kullan. Kaydı gizlemek XP’yi silmez.",
-    "fr": "3. Utilise /leaderboard-privacy opt_out: true pour masquer ton entrée, ou false pour la réafficher. Masquer une entrée ne supprime pas l’XP.",
-    "es": "3. Usa /leaderboard-privacy opt_out: true para ocultar tu entrada, o false para mostrarla de nuevo. Ocultarla no elimina la XP.",
-    "ar": "3. استخدم /leaderboard-privacy opt_out: true لإخفاء إدخالك، أو false لإظهاره مرة أخرى. إخفاء الإدخال لا يؤدي إلى حذف XP.",
-    "ru": "3. Используйте /leaderboard-privacy opt_out: true, чтобы скрыть свою запись, или false, чтобы показать ее снова. Скрытие записи не удаляет XP.",
-    "zh": "3。使用 /leaderboard-privacy opt_out: true 隱藏您的條目，或使用 false 再次顯示它。隱藏條目不會刪除 XP。",
-    "ko": "3. 항목을 숨기려면 /leaderboard-privacy opt_out: true를 사용하고, 다시 표시하려면 false를 사용하세요. 항목을 숨겨도 XP는 삭제되지 않습니다."
   },
   "3. Use /rank to view your XP card, level and server position. Voice XP is optional and only applies when enabled.": {
     "pt": "3. Usa /rank para ver o cartão de XP, o nível e a posição no servidor. O XP por voz é opcional e só é atribuído quando está ativo.",

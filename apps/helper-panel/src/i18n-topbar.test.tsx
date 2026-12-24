@@ -46,6 +46,26 @@ it('rerenders the selected label and navigation for all ten menu choices', async
   }
 });
 
+it('carries a language chosen in the menu to the public pages of the same tab', async () => {
+  sessionStorage.setItem('vozen.visitLang', 'en');
+  const option = Array.from(container.querySelectorAll<HTMLButtonElement>('.lang__opt'))
+    .find(button => button.textContent?.includes('Português'))!;
+  await act(async () => { option.click(); });
+  expect([sessionStorage.getItem('vozen.visitLang'), localStorage.getItem('vozen.lang')]).toEqual(['pt', 'pt']);
+});
+
+it('starts the language of the visit from the saved one only when the tab has none', async () => {
+  for (const [visit, expected] of [[null, 'pt'], ['fr', 'fr']]) {
+    await act(async () => { root.unmount(); });
+    sessionStorage.removeItem('vozen.visitLang');
+    if (visit) sessionStorage.setItem('vozen.visitLang', visit);
+    localStorage.setItem('vozen.lang', 'pt');
+    root = createRoot(container);
+    await act(async () => { root.render(<EcosystemTopbar />); });
+    expect([sessionStorage.getItem('vozen.visitLang'), localStorage.getItem('vozen.lang')]).toEqual([expected, 'pt']);
+  }
+});
+
 it('rerenders the topbar when another tab changes or removes the locale', async () => {
   for (const { code, name } of LOCALE_OPTIONS) {
     await act(async () => {

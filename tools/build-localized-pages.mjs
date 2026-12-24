@@ -168,6 +168,36 @@ export function comparableLocalizedHtml(html) {
   return normalized(parse5.serialize(document));
 }
 
+// A game title and the English voice sample are the same in every language.
+const sameInEveryLanguage = new Set([
+  'Guess the Language',
+  "Hey! Welcome to the server. Type anything and I'll read it out loud",
+]);
+const productNames = /\b(?:Vozen|TTS|Music|Helper|Kokoro|Plus|Premium)\b/gi;
+
+function visibleSentences(html) {
+  const sentences = new Set();
+  const add = (value) => {
+    const text = value.trim().replace(/\s+/g, ' ');
+    if ((text.match(/[\p{L}\p{N}'’/-]+/gu) || []).length >= 3 && /\p{L}/u.test(text.replace(productNames, ''))) sentences.add(text);
+  };
+  const walk = (node) => {
+    if (['script', 'style', 'noscript', 'svg'].includes(node.tagName)) return;
+    if (attr(node, 'hidden') != null || attr(node, 'data-prerender-fragment') != null) return;
+    if (node.nodeName === '#text') add(node.value);
+    for (const name of ['aria-label', 'placeholder', 'title', 'alt']) add(attr(node, name) || '');
+    for (const child of node.childNodes || []) walk(child);
+  };
+  walk(parse5.parse(html));
+  return sentences;
+}
+
+// Sentences of three words or more that a translated page still shows in English.
+export function untranslatedSentences(sourceHtml, localizedHtml) {
+  const english = visibleSentences(sourceHtml);
+  return [...visibleSentences(localizedHtml)].filter((text) => english.has(text) && !sameInEveryLanguage.has(text));
+}
+
 function applyHelperTranslations(document, messages) {
   const message = (key) => messages[key];
   const set = (node, key) => { if (message(key) != null) setText(node, message(key)); };
@@ -199,6 +229,7 @@ function applyHelperTranslations(document, messages) {
   const consoleHeading = byClass(document, 'helper-console__heading');
   set(first(consoleHeading, (node) => isElement(node, 'span')), 'helper.landing.serverPulse');
   set(first(consoleHeading, (node) => isElement(node, 'strong')), 'helper.landing.everythingView');
+  set(byClass(consoleHeading, 'scene-example'), 'helper.landing.sceneExample');
   setOwn(byClass(document, 'helper-console__live'), 'helper.landing.live');
   const consoleEvents = [
     ['security', 'helper.landing.securityCheck', 'helper.landing.protected', 'helper.landing.active'],
@@ -306,6 +337,7 @@ export function localize(sourceHtml, locale, page, catalogue) {
     if (isElement(node, 'a')) {
       const href = attr(node, 'href');
       if (href?.startsWith('#')) setAttr(node, 'href', `${canonical}${href}`);
+      else if (/^\/(?:tts|helper)\/#/.test(href)) setAttr(node, 'href', `/${locale.code}${href}`);
       else if (href === 'tts/' || href === 'helper/') setAttr(node, 'href', `${locale.code}/${href}`);
       else if (href === './') setAttr(node, 'href', canonical);
     }

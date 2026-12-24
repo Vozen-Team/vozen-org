@@ -183,12 +183,14 @@ body.music-page .music-actions .btn { line-height: 1.65; border-radius: 10px; }
 .music-start li { padding: 20px; color: var(--music-muted); }
 .music-start li + li { border-inline-start: 1px solid var(--music-line); }
 .music-start li strong { color: var(--music-ink); font-size: 19px; }
-.music-start li strong span { margin-inline-end: 5px; color: var(--music-mint); }
+.music-page code { direction: ltr; unicode-bidi: isolate; }
+.music-start li strong span:first-child { margin-inline-end: 5px; color: var(--music-mint); }
 .music-step-art { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; margin-bottom: 12px; color: var(--music-mint); }
 .music-step-art img { border-radius: 7px; }
 .music-step-art code, .music-step-channel { padding: 6px 10px; border-radius: 7px; background: #253352; color: #d3daff; font-weight: 700; }
 .music-plans { scroll-margin-top: calc(var(--docs-ecosystem-nav-height) + 14px); }
 .music-plans .head p { margin-block: 10px 0; color: var(--music-muted); }
+.music-plans .head p a { color: var(--music-mint); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) {
   .music-wrap { width: calc(100% - 44px); }
 }

@@ -15,6 +15,18 @@ test('the shared wordmark has a small dedicated font subset', async ({ page }) =
   expect((await response.body()).length).toBeLessThan(5000);
 });
 
+for (const [route, target] of [['/tts/', '#hero'], ['/pt/tts/', '#hero'], ['/helper/', '#helper'], ['/account/', '#account']]) {
+  test(`the skip link stays on ${route} and moves the focus to the content`, async ({ page }) => {
+    await page.goto(route);
+    const skip = page.locator('.skip-link, .eco-skip').first();
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator(target)).toBeFocused();
+    expect(new URL(page.url()).pathname).toBe(route);
+  });
+}
+
 const entryPages = ['/', '/tts/', '/helper/'];
 const widths = [320, 375, 768, 1024, 1440];
 
@@ -233,6 +245,9 @@ test('the TTS install result explains the first-value path without analytics', a
   await expect(page.getByRole('heading', { name: 'Vozen TTS is in your server' })).toBeVisible();
   await expect(page.locator('[data-install-outcome="installed"] li')).toHaveCount(3);
   await expect(page.getByText('/setup', { exact: true })).toBeVisible();
+  await expect(page.getByText('/join', { exact: true })).toBeVisible();
+  await expect(page.getByText(/select the server/)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Change settings later in the dashboard' })).toHaveAttribute('href', '/dashboard');
   await expect(page.locator('script[src*="cloudflareinsights"]')).toHaveCount(0);
   await expect(page.locator('[data-cf-beacon]')).toHaveCount(0);
   const overflow = await page.evaluate(() => ({
@@ -242,14 +257,54 @@ test('the TTS install result explains the first-value path without analytics', a
   expect(overflow.content, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewport + 1);
 });
 
+for (const [outcome, title] of [['check_server', 'Check your server'], ['busy', 'Too many attempts']]) {
+  test(`the TTS install result explains the ${outcome} outcome`, async ({ page }) => {
+    await page.goto(`/dashboard/?installed=0&install=${outcome}`, { waitUntil: 'networkidle' });
+
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Try again' })).toHaveAttribute('href', /\/api\/install\/tts\/start\?source=retry$/);
+  });
+}
+
 test('the TTS install result exposes a useful cancellation state', async ({ page }) => {
   await page.goto('/dashboard/?installed=0&install=cancelled', { waitUntil: 'networkidle' });
 
   await expect(page.getByRole('heading', { name: 'Installation cancelled' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Try again' })).toHaveAttribute(
     'href',
-    'https://api.vozen.org/api/install/tts/start?source=home',
+    'https://api.vozen.org/api/install/tts/start?source=retry',
   );
+});
+
+test('the TTS install result follows the language of the visit', async ({ page }) => {
+  await page.goto('/dashboard/?installed=1&install=installed', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#install-title')).toHaveText('Vozen TTS is in your server');
+
+  await page.goto('/pt/tts/');
+  await page.goto('/dashboard/?installed=1&install=installed', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT');
+  await expect(page.locator('#install-title')).toHaveText('O Vozen TTS está no teu servidor');
+  await expect(page).toHaveTitle('O Vozen TTS está no teu servidor — Vozen');
+  await expect(page.getByText('/setup', { exact: true })).toBeVisible();
+
+  await page.goto('/dashboard/?installed=0&install=cancelled', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('link', { name: 'Voltar ao Vozen TTS' })).toHaveAttribute('href', '/pt/tts/');
+});
+
+test('the Arabic TTS install result reads right to left without overflowing at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.goto('/ar/tts/');
+  for (const query of ['installed=1&install=installed', 'installed=0&install=oauth_failed']) {
+    await page.goto(`/dashboard/?${query}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    const overflow = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(overflow.content, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewport + 1);
+  }
 });
 
 for (const path of entryPages) {
@@ -397,6 +452,15 @@ test('the language selector translates the current product page without navigati
   await expect(page).toHaveURL(/\/tts\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('h1')).toContainText('Votre chat.');
+});
+
+test('the language selector also translates the Helper questions and plans', async ({ page }) => {
+  await page.goto('/helper/', { waitUntil: 'networkidle' });
+  await page.locator('#langBtn').click();
+  await page.locator('[data-lang="pt"]').click();
+  await expect(page).toHaveURL(/\/helper\/$/);
+  await expect(page.locator('#helper-faq summary').first()).toHaveText('Como configuro tickets privados?');
+  await expect(page.locator('#helper-plans-title')).toHaveText('Mais espaço para a tua comunidade.');
 });
 
 test('mobile navigation opens without obscuring the page or losing keyboard focus', async ({ page }) => {

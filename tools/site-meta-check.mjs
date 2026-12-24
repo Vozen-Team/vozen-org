@@ -3,6 +3,7 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import {
   absoluteCanonical,
+  baseFragmentLinks,
   isIndexable,
   linkHref,
   metaContent,
@@ -37,6 +38,9 @@ for (const slug of bilingualGuides) {
 for (const file of walkHtml(root)) {
   const relative = path.relative(root, file).replaceAll('\\', '/');
   const html = fs.readFileSync(file, 'utf8');
+  for (const href of baseFragmentLinks(html)) {
+    errors.push(`${relative}: ${href} leaves the page because of its base tag; write the page path before it`);
+  }
   if (!isIndexable(relative, html)) continue;
   const title = titleContent(html);
   const description = metaContent(html, 'description');

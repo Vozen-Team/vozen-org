@@ -64,6 +64,26 @@ test('an explicit language choice persists between the standard product URLs', a
   }
 });
 
+test('choosing French on /pt/tts/ opens /fr/tts/ and survives a reload', async ({ page }) => {
+  await page.goto('/pt/tts/');
+  await page.locator('#langBtn').click();
+  await page.locator('.lang__opt[data-lang="fr"]').click();
+  await expect(page).toHaveURL(/\/fr\/tts\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('#langBtnName')).toHaveText('Français');
+});
+
+test('choosing English on /pt/tts/ opens /tts/ in English', async ({ page }) => {
+  await page.goto('/pt/tts/');
+  await page.locator('#langBtn').press('Enter');
+  await page.locator('.lang__opt[data-lang="en"]').press('Enter');
+  await expect(page).toHaveURL(/^[^/]+\/\/[^/]+\/tts\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#langBtnName')).toHaveText('English');
+});
+
 test('the Portuguese homepage headline stays compact at narrow and wide widths', async ({ page }) => {
   for (const width of [320, 375, 638, 1440]) {
     await page.setViewportSize({ width, height: 900 });

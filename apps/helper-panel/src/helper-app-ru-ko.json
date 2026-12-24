@@ -11,6 +11,10 @@
     "ru": "Аккаунт",
     "ko": "계정"
   },
+  "Account or channel not found. Check the name or ID.": {
+    "ru": "Аккаунт или канал не найден. Проверьте имя или ID.",
+    "ko": "계정이나 채널을 찾을 수 없습니다. 이름이나 ID를 확인하세요."
+  },
   "Actions before containment": {
     "ru": "Действий до сдерживания",
     "ko": "제한 조치 전 작업 수"
@@ -26,6 +30,10 @@
   "Alerts you when a new podcast episode is published.": {
     "ru": "Оповещает о выходе нового эпизода подкаста.",
     "ko": "새 팟캐스트 에피소드가 게시되면 알려 줍니다."
+  },
+  "All features": {
+    "ru": "Все функции",
+    "ko": "모든 기능"
   },
   "All settings for this server.": {
     "ru": "Все настройки для этого сервера.",
@@ -46,6 +54,14 @@
   "Announcement timezone": {
     "ru": "Часовой пояс объявлений",
     "ko": "공지 시간대"
+  },
+  "Announcements, Events, News": {
+    "ru": "Объявления, События, Новости",
+    "ko": "공지, 이벤트, 뉴스"
+  },
+  "Anti-spam was saved, but anti-raid was not.": {
+    "ru": "Антиспам сохранён, а анти-рейд — нет.",
+    "ko": "스팸 방지는 저장했지만 레이드 방지는 저장하지 못했습니다."
   },
   "Append the dashboard URL for server managers.": {
     "ru": "Добавлять ссылку на панель для управляющих сервером.",
@@ -231,9 +247,33 @@
     "ru": "Проверьте подключение и повторите попытку.",
     "ko": "연결을 확인한 후 다시 시도하세요."
   },
+  "Choose a channel that still exists in this server.": {
+    "ru": "Выберите канал, который ещё существует на этом сервере.",
+    "ko": "이 서버에 아직 있는 채널을 선택하세요."
+  },
+  "Choose a role below your highest role and below Helper’s highest role.": {
+    "ru": "Выберите роль ниже вашей самой высокой роли и ниже самой высокой роли Helper.",
+    "ko": "내 가장 높은 역할과 Helper의 가장 높은 역할보다 아래에 있는 역할을 선택하세요."
+  },
+  "Choose a role other than @everyone.": {
+    "ru": "Выберите роль, отличную от @everyone.",
+    "ko": "@everyone이 아닌 역할을 선택하세요."
+  },
+  "Choose a role that still exists in this server.": {
+    "ru": "Выберите роль, которая ещё существует на этом сервере.",
+    "ko": "이 서버에 아직 있는 역할을 선택하세요."
+  },
+  "Choose a value between {min} and {max}.": {
+    "ru": "Укажите значение от {min} до {max}.",
+    "ko": "{min}에서 {max} 사이의 값을 선택하세요."
+  },
   "Choose an existing channel or create one below.": {
     "ru": "Выберите существующий канал или создайте новый ниже.",
     "ko": "기존 채널을 선택하거나 아래에서 새 채널을 만드세요."
+  },
+  "Choose between one and five roles.": {
+    "ru": "Выберите от одной до пяти ролей.",
+    "ko": "역할을 1개에서 5개까지 선택하세요."
   },
   "Choose curated backgrounds and colours for the XP card rendered by /rank.": {
     "ru": "Выберите готовые фоны и цвета для карточки XP, создаваемой командой /rank.",
@@ -383,6 +423,10 @@
     "ru": "Свяжите ограниченный триггер с одобренным ответом без кода.",
     "ko": "코드 없이 제한된 트리거를 승인된 응답에 연결합니다."
   },
+  "Connect the TikTok account again.": {
+    "ru": "Подключите аккаунт TikTok ещё раз.",
+    "ko": "TikTok 계정을 다시 연결하세요."
+  },
   "Connect the account that publishes the videos": {
     "ru": "Подключите аккаунт, публикующий видео",
     "ko": "동영상을 게시하는 계정 연결"
@@ -402,6 +446,10 @@
   "Control how many members appear in the XP leaderboard.": {
     "ru": "Управляйте числом участников в таблице XP.",
     "ko": "XP 순위표에 표시할 멤버 수를 설정합니다."
+  },
+  "Control how members view and erase their own data.": {
+    "ru": "Настройте, как участники просматривают и удаляют свои данные.",
+    "ko": "멤버가 자신의 데이터를 확인하고 삭제하는 방법을 설정합니다."
   },
   "Control submission frequency and give staff a private notification channel.": {
     "ru": "Управляйте частотой предложений и настройте приватный канал уведомлений для команды.",
@@ -443,6 +491,26 @@
     "ru": "Не удалось проверить подключение TikTok.",
     "ko": "TikTok 연결을 확인할 수 없습니다."
   },
+  "Could not check the plan of this server. Try again in a moment.": {
+    "ru": "Не удалось проверить тариф этого сервера. Повторите попытку чуть позже.",
+    "ko": "이 서버의 요금제를 확인하지 못했습니다. 잠시 후 다시 시도하세요."
+  },
+  "Could not load the current settings. Nothing was changed.": {
+    "ru": "Не удалось загрузить текущие настройки. Ничего не изменено.",
+    "ko": "현재 설정을 불러오지 못했습니다. 변경된 내용은 없습니다."
+  },
+  "Could not load the guided setup": {
+    "ru": "Не удалось загрузить пошаговую настройку",
+    "ko": "안내 설정을 불러오지 못했습니다"
+  },
+  "Could not load the level card. Reload the page before changing the card.": {
+    "ru": "Не удалось загрузить карточку уровня. Обновите страницу, прежде чем менять карточку.",
+    "ko": "레벨 카드를 불러오지 못했습니다. 카드를 변경하기 전에 페이지를 새로고침하세요."
+  },
+  "Could not read this feed. Check the address and try again.": {
+    "ru": "Не удалось прочитать эту ленту. Проверьте адрес и повторите попытку.",
+    "ko": "이 피드를 읽을 수 없습니다. 주소를 확인하고 다시 시도하세요."
+  },
   "Could not remove the TikTok connection.": {
     "ru": "Не удалось удалить подключение TikTok.",
     "ko": "TikTok 연결을 해제할 수 없습니다."
@@ -451,9 +519,17 @@
     "ru": "Не удалось сохранить. Изменения остались в этой форме.",
     "ko": "저장할 수 없습니다. 변경 사항은 이 양식에 그대로 남아 있습니다."
   },
+  "Could not send the YouTube test. Check the channel ID and the server credentials.": {
+    "ru": "Не удалось отправить тест YouTube. Проверьте ID канала и учётные данные сервера.",
+    "ko": "YouTube 테스트를 보내지 못했습니다. 채널 ID와 서버 자격 증명을 확인하세요."
+  },
   "Could not start TikTok authorization.": {
     "ru": "Не удалось начать авторизацию TikTok.",
     "ko": "TikTok 인증을 시작할 수 없습니다."
+  },
+  "Could not turn this feature off. Try again.": {
+    "ru": "Не удалось выключить эту функцию. Повторите попытку.",
+    "ko": "이 기능을 끄지 못했습니다. 다시 시도하세요."
   },
   "Create bounded messages with a Discord-like preview.": {
     "ru": "Создавайте сообщения с ограничениями и предпросмотром в стиле Discord.",
@@ -530,6 +606,10 @@
   "Current plan": {
     "ru": "Текущий тариф",
     "ko": "현재 요금제"
+  },
+  "Custom XP cards": {
+    "ru": "Настраиваемые XP-карты",
+    "ko": "맞춤 XP 카드"
   },
   "Custom command behaviour": {
     "ru": "Поведение пользовательских команд",
@@ -627,6 +707,10 @@
     "ru": "Личное сообщение",
     "ko": "다이렉트 메시지"
   },
+  "Discard my changes": {
+    "ru": "Отменить мои изменения",
+    "ko": "내 변경 사항 취소"
+  },
   "Disconnect TikTok": {
     "ru": "Отключить TikTok",
     "ko": "TikTok 연결 해제"
@@ -642,6 +726,14 @@
   "Discord channel ID": {
     "ru": "ID канала Discord",
     "ko": "Discord 채널 ID"
+  },
+  "Discord is not responding. Try again in a moment.": {
+    "ru": "Discord не отвечает. Повторите попытку чуть позже.",
+    "ko": "Discord가 응답하지 않습니다. 잠시 후 다시 시도하세요."
+  },
+  "Discord refused this action. Check the channel and Helper’s permissions.": {
+    "ru": "Discord отклонил это действие. Проверьте канал и разрешения Helper.",
+    "ko": "Discord가 이 작업을 거부했습니다. 채널과 Helper 권한을 확인하세요."
   },
   "ERC-1155": {
     "ru": "ERC-1155",
@@ -674,6 +766,14 @@
   "Enchanted Forest": {
     "ru": "Зачарованный лес",
     "ko": "마법의 숲"
+  },
+  "Enter a full address that starts with http:// or https://.": {
+    "ru": "Введите полный адрес, который начинается с http:// или https://.",
+    "ko": "http:// 또는 https://로 시작하는 전체 주소를 입력하세요."
+  },
+  "Enter a whole number.": {
+    "ru": "Введите целое число.",
+    "ko": "정수를 입력하세요."
   },
   "Enter the Twitch channel name and validate it through the official API before publishing.": {
     "ru": "Введите имя канала Twitch и проверьте его через официальный API перед публикацией.",
@@ -715,6 +815,10 @@
     "ru": "Просмотр каналов",
     "ko": "채널 둘러보기"
   },
+  "Fill in this field.": {
+    "ru": "Заполните это поле.",
+    "ko": "이 항목을 입력하세요."
+  },
   "Filter new accounts before granting full access.": {
     "ru": "Проверяйте новые аккаунты перед предоставлением полного доступа.",
     "ko": "전체 접근 권한을 부여하기 전에 새 계정을 검사합니다."
@@ -746,6 +850,10 @@
   "Frost Citadel": {
     "ru": "Ледяная цитадель",
     "ko": "서리 성채"
+  },
+  "Gaming, Music, Art, Movies": {
+    "ru": "Игры, Музыка, Искусство, Кино",
+    "ko": "게임, 음악, 미술, 영화"
   },
   "Give new members a safer, explainable entry path.": {
     "ru": "Предложите новым участникам более безопасный и понятный путь входа.",
@@ -811,9 +919,17 @@
     "ru": "Оформление Helper",
     "ko": "Helper 표시 설정"
   },
+  "Helper needs this Discord permission: {permission}.": {
+    "ru": "Helper нужно это разрешение Discord: {permission}.",
+    "ko": "Helper에 다음 Discord 권한이 필요합니다: {permission}."
+  },
   "Helper posts the reason and decision mode here.": {
     "ru": "Helper публикует здесь причину и режим решения.",
     "ko": "Helper가 이곳에 사유와 결정 모드를 게시합니다."
+  },
+  "Helper was added to {server}.": {
+    "ru": "Helper добавлен на сервер {server}.",
+    "ko": "Helper가 {server}에 추가되었습니다."
   },
   "Helps members avoid missing the start.": {
     "ru": "Помогает участникам не пропустить начало.",
@@ -1055,6 +1171,10 @@
     "ru": "Канал счётчика (необязательно)",
     "ko": "실시간 카운터 채널(선택 사항)"
   },
+  "Loading the current settings…": {
+    "ru": "Загружаем текущие настройки…",
+    "ko": "현재 설정을 불러오는 중…"
+  },
   "Longer generated replies are rejected before they can be sent.": {
     "ru": "Слишком длинные сгенерированные ответы отклоняются до отправки.",
     "ko": "너무 긴 생성 응답은 전송 전에 거부됩니다."
@@ -1070,6 +1190,10 @@
   "Manage an auditable points economy with bounded rewards.": {
     "ru": "Управляйте проверяемой экономикой баллов с ограниченными наградами.",
     "ko": "제한된 보상과 검토 가능한 포인트 경제를 관리합니다."
+  },
+  "Maximum XP cannot be lower than minimum XP.": {
+    "ru": "Максимум XP не может быть меньше минимума XP.",
+    "ko": "최대 XP는 최소 XP보다 낮을 수 없습니다."
   },
   "Maximum XP per message": {
     "ru": "Максимум XP за сообщение",
@@ -1191,6 +1315,10 @@
     "ru": "Без автоматической роли",
     "ko": "자동 역할 없음"
   },
+  "Nobody will be held during a raid yet. In “Join protection”, choose a Quarantine role below Helper’s highest role and set the action to Quarantine. Until then, Helper only sends alerts.": {
+    "ru": "Пока во время рейда никто не будет задержан. В разделе «Защита входа» выберите роль карантина ниже самой высокой роли Helper и действие «Карантин». До этого Helper только отправляет оповещения.",
+    "ko": "지금은 레이드가 발생해도 아무도 격리되지 않습니다. ‘가입 보호’에서 Helper의 가장 높은 역할보다 낮은 격리 역할을 선택하고 조치를 ‘격리’로 설정하세요. 그때까지 Helper는 알림만 보냅니다."
+  },
   "Notified when a ticket opens and can manage requests. Make the role mentionable or allow Helper to mention roles. Discord notification preferences still apply.": {
     "ru": "Получает уведомление при открытии обращения и может управлять запросами. Разрешите упоминание роли или дайте Helper право упоминать роли. Настройки уведомлений Discord продолжают действовать.",
     "ko": "티켓이 열리면 알림을 받고 요청을 관리할 수 있습니다. 역할을 멘션 가능하게 설정하거나 Helper에 역할 멘션 권한을 부여하세요. Discord 알림 설정은 계속 적용됩니다."
@@ -1291,9 +1419,9 @@
     "ru": "Необязательно: назначьте роль, измените время или используйте сохранённый шаблон.",
     "ko": "선택 사항: 역할을 부여하거나 시간을 조정하거나 저장된 템플릿을 사용합니다."
   },
-  "Optional: choose a template created in Templates and import.": {
-    "ru": "Необязательно: выберите шаблон, созданный в разделе шаблонов и импорта.",
-    "ko": "선택 사항: 템플릿 및 가져오기 영역에서 만든 템플릿을 선택합니다."
+  "Optional: choose a template created in Message templates.": {
+    "ru": "Необязательно: выберите шаблон, созданный в разделе «Шаблоны сообщений».",
+    "ko": "선택 사항: 메시지 템플릿에서 만든 템플릿을 선택하세요."
   },
   "Organizes and improves custom emoji usage.": {
     "ru": "Упорядочивает и улучшает использование пользовательских эмодзи.",
@@ -1398,10 +1526,6 @@
   "Poppins": {
     "ru": "Poppins",
     "ko": "Poppins"
-  },
-  "Portable templates": {
-    "ru": "Переносимые шаблоны",
-    "ko": "이동 가능한 템플릿"
   },
   "Post one reminder before each new event in the announcement channel.": {
     "ru": "Публиковать одно напоминание перед каждым новым событием в канале объявлений.",
@@ -1571,6 +1695,14 @@
     "ru": "Отклоняйте разрушительные действия без содержательной причины.",
     "ko": "유효한 사유가 없는 파괴적 작업을 거부합니다."
   },
+  "Reload latest settings": {
+    "ru": "Загрузить последние настройки",
+    "ko": "최신 설정 다시 불러오기"
+  },
+  "Reload page": {
+    "ru": "Обновить страницу",
+    "ko": "페이지 새로고침"
+  },
   "Reminder limits": {
     "ru": "Ограничения напоминаний",
     "ko": "알림 제한"
@@ -1603,6 +1735,14 @@
     "ru": "Слишком длинные ответы отклоняются до отправки.",
     "ko": "이 길이를 초과하는 응답은 전송 전에 거부됩니다."
   },
+  "Restore default settings for this feature?": {
+    "ru": "Восстановить настройки этой функции по умолчанию?",
+    "ko": "이 기능의 기본 설정을 복원할까요?"
+  },
+  "Restore defaults": {
+    "ru": "Восстановить по умолчанию",
+    "ko": "기본값 복원"
+  },
   "Results per search": {
     "ru": "Результатов на поиск",
     "ko": "검색당 결과 수"
@@ -1626,10 +1766,6 @@
   "Review and manage server emojis within Discord limits.": {
     "ru": "Просматривайте и управляйте эмодзи сервера в пределах ограничений Discord.",
     "ko": "Discord 제한 내에서 서버 이모지를 검토하고 관리합니다."
-  },
-  "Review, export and remove server data safely.": {
-    "ru": "Безопасно просматривайте, экспортируйте и удаляйте данные сервера.",
-    "ko": "서버 데이터를 안전하게 검토하고 내보내거나 제거합니다."
   },
   "Reward healthy participation with a progression system you can tune.": {
     "ru": "Вознаграждайте полезное участие настраиваемой системой развития.",
@@ -1699,13 +1835,9 @@
     "ru": "Тот же канал, что и у сообщения",
     "ko": "메시지와 같은 채널"
   },
-  "Save and transfer validated server configuration without copying secrets.": {
-    "ru": "Сохраняйте и переносите проверенные настройки сервера без копирования секретов.",
-    "ko": "시크릿을 복사하지 않고 검증된 서버 설정을 저장하고 이전합니다."
-  },
-  "Save the configuration and reuse it on another server.": {
-    "ru": "Сохраните настройки и используйте их на другом сервере.",
-    "ko": "설정을 저장하고 다른 서버에서 재사용합니다."
+  "Save messages and reuse them in Welcome on this server.": {
+    "ru": "Сохраняйте сообщения и используйте их в приветственных сообщениях этого сервера.",
+    "ko": "메시지를 저장하고 이 서버의 환영 메시지에서 다시 사용하세요."
   },
   "Saved automatically": {
     "ru": "Сохранено автоматически",
@@ -1811,6 +1943,18 @@
     "ru": "Настройки сохранены, но публикацию в Discord обновить не удалось. Проверьте канал и разрешения Helper перед восстановлением публикации.",
     "ko": "설정은 저장되었지만 Discord 게시물을 업데이트할 수 없습니다. 게시물을 복구하기 전에 채널과 Helper 권한을 확인하세요."
   },
+  "Settings saved, but the new ticket panel was not published: this server already has as many ticket panels as its plan allows. Delete an old panel in Discord, then change any setting here to publish again.": {
+    "ru": "Настройки сохранены, но новая панель обращений не опубликована: на этом сервере уже максимальное для его тарифа число панелей обращений. Удалите старую панель в Discord, затем измените здесь любую настройку, чтобы опубликовать снова.",
+    "ko": "설정은 저장되었지만 새 문의 패널은 게시되지 않았습니다. 이 서버에는 이미 요금제에서 허용하는 최대 개수의 문의 패널이 있습니다. Discord에서 이전 패널을 삭제한 다음 여기에서 아무 설정이나 변경해 다시 게시하세요."
+  },
+  "Settings saved. No role panel was changed in Discord because it is not clear which one this form is for. In the Published tab, choose Edit on the panel you want to change.": {
+    "ru": "Настройки сохранены. Ни одна панель ролей в Discord не изменена, потому что неясно, к какой из них относится эта форма. На вкладке «Опубликованные» нажмите «Изменить» у панели, которую хотите изменить.",
+    "ko": "설정을 저장했습니다. 이 양식이 어떤 역할 패널의 것인지 알 수 없어 Discord에서 아무것도 변경하지 않았습니다. 게시된 패널 탭에서 변경할 패널의 수정을 선택하세요."
+  },
+  "Setup skipped.": {
+    "ru": "Настройка пропущена.",
+    "ko": "설정을 건너뛰었습니다."
+  },
   "Shortcuts": {
     "ru": "Быстрые действия",
     "ko": "바로가기"
@@ -1843,6 +1987,10 @@
     "ru": "Показывает сообществу текущие комиссии сети.",
     "ko": "커뮤니티에 현재 네트워크 수수료를 표시합니다."
   },
+  "Sign in again": {
+    "ru": "Войти снова",
+    "ko": "다시 로그인"
+  },
   "Signed Stripe webhooks": {
     "ru": "Подписанные вебхуки Stripe",
     "ko": "서명된 Stripe 웹훅"
@@ -1850,6 +1998,18 @@
   "Sky Islands": {
     "ru": "Небесные острова",
     "ko": "하늘 섬"
+  },
+  "Some information about this server could not be loaded.": {
+    "ru": "Не удалось загрузить часть данных этого сервера.",
+    "ko": "이 서버의 일부 정보를 불러오지 못했습니다."
+  },
+  "Some settings are not valid. Check them and try again.": {
+    "ru": "Некоторые настройки недопустимы. Проверьте их и повторите попытку.",
+    "ko": "일부 설정이 올바르지 않습니다. 확인하고 다시 시도하세요."
+  },
+  "Something went wrong. Try again in a few minutes.": {
+    "ru": "Что-то пошло не так. Повторите попытку через несколько минут.",
+    "ko": "문제가 발생했습니다. 몇 분 후 다시 시도하세요."
   },
   "Space Grotesk": {
     "ru": "Space Grotesk",
@@ -1890,6 +2050,10 @@
   "Statistics message": {
     "ru": "Сообщение статистики",
     "ko": "통계 메시지"
+  },
+  "Still running": {
+    "ru": "Всё ещё работает",
+    "ko": "아직 작동 중"
   },
   "Stop repeated messages and disruptive bursts with a clear, reviewable policy.": {
     "ru": "Останавливайте повторы сообщений и мешающие всплески активности с понятными, проверяемыми правилами.",
@@ -1979,10 +2143,6 @@
     "ru": "TWITCH_EVENTSUB_SECRET",
     "ko": "TWITCH_EVENTSUB_SECRET"
   },
-  "Templates and import": {
-    "ru": "Шаблоны и импорт",
-    "ko": "템플릿 및 가져오기"
-  },
   "Temporarily give this role to the member when their birthday is announced.": {
     "ru": "Временно назначать эту роль участнику при объявлении его дня рождения.",
     "ko": "멤버의 생일을 알릴 때 이 역할을 임시로 부여합니다."
@@ -2027,6 +2187,10 @@
     "ru": "Автор должен разрешить доступ приложению Vozen.",
     "ko": "크리에이터가 Vozen 애플리케이션에 접근을 허용해야 합니다."
   },
+  "The external service is not responding. Try again in a few minutes.": {
+    "ru": "Внешний сервис не отвечает. Повторите попытку через несколько минут.",
+    "ko": "외부 서비스가 응답하지 않습니다. 몇 분 후 다시 시도하세요."
+  },
   "The first message should clearly explain the next step.": {
     "ru": "Первое сообщение должно ясно объяснять следующий шаг.",
     "ko": "첫 메시지에는 다음 단계를 명확히 안내해야 합니다."
@@ -2051,6 +2215,10 @@
     "ru": "Максимальное число сохранённых ответов на этом сервере.",
     "ko": "이 서버에 보관할 수 있는 저장된 응답의 최대 개수입니다."
   },
+  "The new ticket panel is published, but the old one could not be deleted. Delete the old panel directly in Discord.": {
+    "ru": "Новая панель обращений опубликована, но старую удалить не удалось. Удалите старую панель прямо в Discord.",
+    "ko": "새 문의 패널이 게시되었지만 이전 패널을 삭제할 수 없습니다. Discord에서 이전 패널을 직접 삭제하세요."
+  },
   "The public channel with the Open ticket button.": {
     "ru": "Общедоступный канал с кнопкой открытия обращения.",
     "ko": "티켓 열기 버튼이 있는 공개 채널입니다."
@@ -2058,6 +2226,14 @@
   "The role panel command applies these values to newly published panels.": {
     "ru": "Команда панели ролей применяет эти значения к новым опубликованным панелям.",
     "ko": "역할 패널 명령어가 새로 게시하는 패널에 이 값을 적용합니다."
+  },
+  "The step was saved, but the alert channel could not be set. Choose it in each protection feature.": {
+    "ru": "Шаг сохранён, но канал оповещений задать не удалось. Выберите его в каждой функции защиты.",
+    "ko": "단계는 저장했지만 알림 채널을 설정하지 못했습니다. 각 보호 기능에서 채널을 선택하세요."
+  },
+  "The verified role and the quarantine role must be different.": {
+    "ru": "Роль подтверждённого участника и роль карантина должны отличаться.",
+    "ko": "인증 역할과 격리 역할은 서로 달라야 합니다."
   },
   "These options are applied to every new suggestion.": {
     "ru": "Эти параметры применяются к каждому новому предложению.",
@@ -2067,9 +2243,57 @@
     "ru": "Эти значения применяются к новым событиям, созданным с помощью Helper.",
     "ko": "이 값은 Helper로 만든 새 이벤트에 적용됩니다."
   },
+  "This address does not open an RSS or Atom feed. Copy the address of the feed, not of the page.": {
+    "ru": "По этому адресу нет ленты RSS или Atom. Скопируйте адрес ленты, а не страницы.",
+    "ko": "이 주소는 RSS 또는 Atom 피드가 아닙니다. 페이지 주소가 아닌 피드 주소를 복사하세요."
+  },
+  "This address redirects to another one. Open it in your browser, then copy the final address and paste it here.": {
+    "ru": "Этот адрес перенаправляет на другой. Откройте его в браузере, скопируйте конечный адрес и вставьте сюда.",
+    "ko": "이 주소는 다른 주소로 리디렉션됩니다. 브라우저에서 연 다음 최종 주소를 복사해 여기에 붙여 넣으세요."
+  },
+  "This command already exists. Edit it instead.": {
+    "ru": "Такая команда уже есть. Измените её, а не создавайте новую.",
+    "ko": "이미 있는 명령입니다. 새로 만들지 말고 수정하세요."
+  },
+  "This feature keeps working here without Premium. You can turn it off and its settings stay saved, but turning it on again needs Premium.": {
+    "ru": "Эта функция продолжает работать здесь без Premium. Её можно выключить, и настройки сохранятся, но для повторного включения нужен Premium.",
+    "ko": "이 기능은 Premium 없이도 여기에서 계속 작동합니다. 끄더라도 설정은 저장되어 있지만 다시 켜려면 Premium이 필요합니다."
+  },
+  "This feed is too large for Helper to read. Choose a feed with shorter posts.": {
+    "ru": "Эта лента слишком большая, Helper не может её прочитать. Выберите ленту с более короткими публикациями.",
+    "ko": "이 피드는 너무 커서 Helper가 읽을 수 없습니다. 게시물이 더 짧은 피드를 선택하세요."
+  },
+  "This is not available yet.": {
+    "ru": "Это пока недоступно.",
+    "ko": "아직 사용할 수 없습니다."
+  },
+  "This item no longer exists. Reload the page.": {
+    "ru": "Этого элемента больше нет. Обновите страницу.",
+    "ko": "이 항목은 더 이상 없습니다. 페이지를 새로고침하세요."
+  },
+  "This page was opened for another server. Reload it to continue.": {
+    "ru": "Эта страница открыта для другого сервера. Обновите её, чтобы продолжить.",
+    "ko": "이 페이지는 다른 서버용으로 열렸습니다. 계속하려면 새로고침하세요."
+  },
   "This role can claim, close and reopen tickets.": {
     "ru": "Эта роль может принимать, закрывать и повторно открывать обращения.",
     "ko": "이 역할은 티켓을 담당하고 종료하거나 다시 열 수 있습니다."
+  },
+  "This server already has an alert for this source.": {
+    "ru": "На этом сервере уже есть оповещение для этого источника.",
+    "ko": "이 서버에는 이미 이 소스의 알림이 있습니다."
+  },
+  "This source has no posts yet. Check the address or choose another one.": {
+    "ru": "В этом источнике пока нет публикаций. Проверьте адрес или выберите другой.",
+    "ko": "이 소스에는 아직 게시물이 없습니다. 주소를 확인하거나 다른 소스를 선택하세요."
+  },
+  "This text is empty or too long.": {
+    "ru": "Этот текст пуст или слишком длинный.",
+    "ko": "텍스트가 비어 있거나 너무 깁니다."
+  },
+  "This value is not valid. Check it and try again.": {
+    "ru": "Это значение недопустимо. Проверьте его и повторите попытку.",
+    "ko": "이 값은 올바르지 않습니다. 확인하고 다시 시도하세요."
   },
   "Three to ten lowercase letters, for example usd or eur.": {
     "ru": "От трёх до десяти строчных букв, например usd или eur.",
@@ -2115,6 +2339,10 @@
     "ru": "Стандарт токена",
     "ko": "토큰 표준"
   },
+  "Too many requests. Wait a moment and try again.": {
+    "ru": "Слишком много запросов. Подождите немного и повторите попытку.",
+    "ko": "요청이 너무 많습니다. 잠시 기다린 후 다시 시도하세요."
+  },
   "Track posts from a professional account authorised by Meta.": {
     "ru": "Отслеживайте публикации профессионального аккаунта, авторизованного Meta.",
     "ko": "Meta에서 승인한 프로페셔널 계정의 게시물을 추적합니다."
@@ -2155,6 +2383,10 @@
     "ru": "Тропическая лагуна",
     "ko": "열대 석호"
   },
+  "Try again to finish.": {
+    "ru": "Повторите попытку, чтобы завершить.",
+    "ko": "완료하려면 다시 시도하세요."
+  },
   "Tune message XP and level-up announcements.": {
     "ru": "Настройте XP за сообщения и объявления о повышении уровня.",
     "ko": "메시지 XP와 레벨 상승 공지를 설정합니다."
@@ -2167,9 +2399,25 @@
     "ru": "Превращайте запросы участников в приватные, отслеживаемые обращения в поддержку.",
     "ko": "멤버의 요청을 추적 가능한 비공개 지원 대화로 전환합니다."
   },
+  "Turn off": {
+    "ru": "Выключить",
+    "ko": "끄기"
+  },
   "Turn off to post a quiet reminder without a mention.": {
     "ru": "Выключите, чтобы отправлять тихое напоминание без упоминания.",
     "ko": "멘션 없는 조용한 알림을 보내려면 끄세요."
+  },
+  "Turn on “{feature}” first. This feature depends on it.": {
+    "ru": "Сначала включите «{feature}». Эта функция зависит от неё.",
+    "ko": "먼저 “{feature}” 기능을 켜세요. 이 기능에 필요합니다."
+  },
+  "Turn this feature on first.": {
+    "ru": "Сначала включите эту функцию.",
+    "ko": "먼저 이 기능을 켜세요."
+  },
+  "Turn this feature on to add commands.": {
+    "ru": "Включите эту функцию, чтобы добавлять команды.",
+    "ko": "명령을 추가하려면 이 기능을 켜세요."
   },
   "Turns any RSS feed into an automatic update.": {
     "ru": "Превращает любую RSS-ленту в автоматические обновления.",
@@ -2191,17 +2439,145 @@
     "ru": "UTC+02:00",
     "ko": "UTC+02:00"
   },
+  "UTC+03:00": {
+    "ru": "UTC+03:00",
+    "ko": "UTC+03:00"
+  },
+  "UTC+03:30": {
+    "ru": "UTC+03:30",
+    "ko": "UTC+03:30"
+  },
+  "UTC+04:00": {
+    "ru": "UTC+04:00",
+    "ko": "UTC+04:00"
+  },
+  "UTC+04:30": {
+    "ru": "UTC+04:30",
+    "ko": "UTC+04:30"
+  },
+  "UTC+05:00": {
+    "ru": "UTC+05:00",
+    "ko": "UTC+05:00"
+  },
   "UTC+05:30": {
     "ru": "UTC+05:30",
     "ko": "UTC+05:30"
+  },
+  "UTC+05:45": {
+    "ru": "UTC+05:45",
+    "ko": "UTC+05:45"
+  },
+  "UTC+06:00": {
+    "ru": "UTC+06:00",
+    "ko": "UTC+06:00"
+  },
+  "UTC+06:30": {
+    "ru": "UTC+06:30",
+    "ko": "UTC+06:30"
+  },
+  "UTC+07:00": {
+    "ru": "UTC+07:00",
+    "ko": "UTC+07:00"
   },
   "UTC+08:00": {
     "ru": "UTC+08:00",
     "ko": "UTC+08:00"
   },
+  "UTC+08:45": {
+    "ru": "UTC+08:45",
+    "ko": "UTC+08:45"
+  },
+  "UTC+09:00": {
+    "ru": "UTC+09:00",
+    "ko": "UTC+09:00"
+  },
+  "UTC+09:30": {
+    "ru": "UTC+09:30",
+    "ko": "UTC+09:30"
+  },
+  "UTC+10:00": {
+    "ru": "UTC+10:00",
+    "ko": "UTC+10:00"
+  },
+  "UTC+10:30": {
+    "ru": "UTC+10:30",
+    "ko": "UTC+10:30"
+  },
+  "UTC+11:00": {
+    "ru": "UTC+11:00",
+    "ko": "UTC+11:00"
+  },
+  "UTC+12:00": {
+    "ru": "UTC+12:00",
+    "ko": "UTC+12:00"
+  },
+  "UTC+12:45": {
+    "ru": "UTC+12:45",
+    "ko": "UTC+12:45"
+  },
+  "UTC+13:00": {
+    "ru": "UTC+13:00",
+    "ko": "UTC+13:00"
+  },
+  "UTC+14:00": {
+    "ru": "UTC+14:00",
+    "ko": "UTC+14:00"
+  },
+  "UTC-01:00": {
+    "ru": "UTC-01:00",
+    "ko": "UTC-01:00"
+  },
+  "UTC-02:00": {
+    "ru": "UTC-02:00",
+    "ko": "UTC-02:00"
+  },
+  "UTC-03:00": {
+    "ru": "UTC-03:00",
+    "ko": "UTC-03:00"
+  },
+  "UTC-03:30": {
+    "ru": "UTC-03:30",
+    "ko": "UTC-03:30"
+  },
+  "UTC-04:00": {
+    "ru": "UTC-04:00",
+    "ko": "UTC-04:00"
+  },
   "UTC-05:00": {
     "ru": "UTC-05:00",
     "ko": "UTC-05:00"
+  },
+  "UTC-06:00": {
+    "ru": "UTC-06:00",
+    "ko": "UTC-06:00"
+  },
+  "UTC-07:00": {
+    "ru": "UTC-07:00",
+    "ko": "UTC-07:00"
+  },
+  "UTC-08:00": {
+    "ru": "UTC-08:00",
+    "ko": "UTC-08:00"
+  },
+  "UTC-09:00": {
+    "ru": "UTC-09:00",
+    "ko": "UTC-09:00"
+  },
+  "UTC-09:30": {
+    "ru": "UTC-09:30",
+    "ko": "UTC-09:30"
+  },
+  "UTC-10:00": {
+    "ru": "UTC-10:00",
+    "ko": "UTC-10:00"
+  },
+  "UTC-11:00": {
+    "ru": "UTC-11:00",
+    "ko": "UTC-11:00"
+  },
+  "UTC-12:00": {
+    "ru": "UTC-12:00",
+    "ko": "UTC-12:00"
   },
   "Unable to load your servers": {
     "ru": "Не удалось загрузить ваши серверы",
@@ -2214,6 +2590,14 @@
   "Understand which invite campaigns bring members to your server.": {
     "ru": "Узнайте, какие кампании приглашений приводят участников на сервер.",
     "ko": "어떤 초대 캠페인으로 멤버가 서버에 참여하는지 확인합니다."
+  },
+  "Up to 10 ticket panels.": {
+    "ru": "До 10 панелей тикетов.",
+    "ko": "티켓 패널 최대 10개."
+  },
+  "Up to 25 automations.": {
+    "ru": "До 25 автоматизаций.",
+    "ko": "자동화 최대 25개."
   },
   "Up to 32 characters. Leave empty to remove the custom name.": {
     "ru": "До 32 символов. Оставьте пустым, чтобы удалить заданное имя.",
@@ -2231,6 +2615,10 @@
     "ru": "Используйте 0, чтобы только записывать инцидент.",
     "ko": "사고를 기록만 하려면 0을 사용하세요."
   },
+  "Use 1 to 32 characters in the command name: letters from a to z, numbers, hyphens or underscores.": {
+    "ru": "В имени команды используйте от 1 до 32 символов: буквы от a до z, цифры, дефисы или подчёркивания.",
+    "ko": "명령어 이름은 1~32자로 입력하세요. a~z 영문자, 숫자, 하이픈, 밑줄만 사용할 수 있습니다."
+  },
   "Use Application Commands": {
     "ru": "Использование команд приложения",
     "ko": "애플리케이션 명령어 사용"
@@ -2238,6 +2626,10 @@
   "Use an HTTPS URL for the public feed.": {
     "ru": "Используйте HTTPS-адрес открытой ленты.",
     "ko": "공개 피드의 HTTPS URL을 사용하세요."
+  },
+  "Use one emoji, such as ⭐. For an emoji of your server, write \\ before it in Discord, send the message, and paste here the code that appears.": {
+    "ru": "Используйте один эмодзи, например ⭐. Чтобы указать эмодзи своего сервера, поставьте перед ним \\ в Discord, отправьте сообщение и вставьте сюда появившийся код.",
+    "ko": "⭐처럼 이모지 하나만 사용하세요. 서버 이모지를 쓰려면 Discord에서 앞에 \\를 입력해 메시지를 보낸 다음, 표시되는 코드를 여기에 붙여 넣으세요."
   },
   "Use server system channel": {
     "ru": "Использовать системный канал сервера",
@@ -2326,10 +2718,6 @@
   "Very high": {
     "ru": "Очень высокий",
     "ko": "매우 높음"
-  },
-  "View, export, and safely delete your server data.": {
-    "ru": "Просматривайте, экспортируйте и безопасно удаляйте данные сервера.",
-    "ko": "서버 데이터를 확인하고 내보내거나 안전하게 삭제합니다."
   },
   "Voice XP per minute": {
     "ru": "XP за минуту в голосовом канале",
@@ -2434,6 +2822,26 @@
   "YOUTUBE_API_KEY": {
     "ru": "YOUTUBE_API_KEY",
     "ko": "YOUTUBE_API_KEY"
+  },
+  "You can configure each area from here.": {
+    "ru": "Каждый раздел можно настроить отсюда.",
+    "ko": "여기에서 각 항목을 설정할 수 있습니다."
+  },
+  "You have reached the limit of your plan. Delete one or upgrade to add more.": {
+    "ru": "Вы достигли лимита своего тарифа. Удалите один элемент или перейдите на другой тариф, чтобы добавить ещё.",
+    "ko": "요금제 한도에 도달했습니다. 더 추가하려면 하나를 삭제하거나 업그레이드하세요."
+  },
+  "You need the Manage Channels permission to create a channel here. Choose an existing channel instead.": {
+    "ru": "Чтобы создать здесь канал, нужно право «Управлять каналами». Выберите существующий канал.",
+    "ko": "여기에서 채널을 만들려면 채널 관리 권한이 필요합니다. 대신 기존 채널을 선택하세요."
+  },
+  "You no longer have permission to manage this server.": {
+    "ru": "У вас больше нет прав на управление этим сервером.",
+    "ko": "이 서버를 관리할 권한이 더 이상 없습니다."
+  },
+  "Your Discord account needs this permission: {permission}.": {
+    "ru": "Вашему аккаунту Discord нужно это разрешение: {permission}.",
+    "ko": "내 Discord 계정에 다음 권한이 필요합니다: {permission}."
   },
   "Your session expired. Sign in again.": {
     "ru": "Ваша сессия истекла. Войдите снова.",
@@ -2682,5 +3090,9 @@
   "{count} more members in /leaderboard.": {
     "ru": "Ещё {count} участников в /leaderboard.",
     "ko": "/leaderboard에 멤버 {count}명 더 있음."
+  },
+  "{feature} was turned off.": {
+    "ru": "Выключено: {feature}.",
+    "ko": "껐습니다: {feature}."
   }
 }

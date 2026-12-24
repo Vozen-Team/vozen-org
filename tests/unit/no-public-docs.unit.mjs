@@ -8,7 +8,7 @@ const walk = directory => fs.readdirSync(directory, { withFileTypes: true }).fla
 
 test('public documentation and links are removed without removing product entry points', () => {
   assert.equal(fs.existsSync('site/docs'), false);
-  for (const route of ['index.html', 'tts/index.html', 'music/index.html', 'helper/index.html', 'commands/index.html', 'account/index.html', 'dashboard/index.html', 'panel/helper-tracker/index.html', 'panel/collection/index.html', 'premium.html']) assert.ok(fs.existsSync(`site/${route}`), route);
+  for (const route of ['index.html', 'tts/index.html', 'music/index.html', 'helper/index.html', 'commands/index.html', 'account/index.html', 'dashboard/index.html', 'premium.html']) assert.ok(fs.existsSync(`site/${route}`), route);
   for (const file of walk('site').filter(file => /\.(html|js|xml)$/.test(file))) {
     const source = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(source, /(?:https:\/\/vozen\.org)?\/docs\//i, file);

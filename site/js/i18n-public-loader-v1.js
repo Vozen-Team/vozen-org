@@ -8,7 +8,7 @@
   var script = document.currentScript;
   var baseUrl = new URL("i18n-public/", script && script.src ? script.src : document.baseURI);
   var pending = {};
-  var bundleVersions = {"en":"431549b4e225","pt":"3db1e7fe1217","fr":"4c67accd80cb","es":"33d332177e08","de":"d41c3c7c4084","tr":"9f22f86bea62","ar":"fcc2618b25ef","zh":"f85eea8231bf","ru":"0177c69c15c9","ko":"0cfc732f16c5"};
+  var bundleVersions = {"en":"d98ca0e8ef21","pt":"97d11af9c80c","fr":"30a680ad5f94","es":"d3d6e4f5dae1","de":"92de404e713b","tr":"5b8e49521a9e","ar":"ae7dbab96652","zh":"a26017ce04fe","ru":"501a081621f2","ko":"9b1e848fd713"};
   window.VOZEN_I18N = window.VOZEN_I18N || {};
 
   function safeLocale(value) {
@@ -37,17 +37,13 @@
   var pathLocale = location.pathname.split('/')[1];
   var routeLocale = supported.indexOf(pathLocale) >= 0 ? pathLocale : null;
   var selected = routeLocale ? safeLocale(routeLocale) : "en";
-  // Every new visit starts in English; a language picked during the visit is kept for that tab
-  // only. global-nav-v1.js runs the same check when it loads first.
-  try {
-    if (!sessionStorage.getItem("vozen.langVisit")) {
-      sessionStorage.setItem("vozen.langVisit", "1");
-      if (!routeLocale) localStorage.setItem("vozen.lang", "en");
-    }
-  } catch (_) {}
+  // Every new visit starts in English; the language of the visit is kept for that tab only.
+  // localStorage "vozen.lang" is the saved choice of the Helper panel and the dashboards, so
+  // opening a public page neither follows nor replaces it.
   if (!routeLocale) {
-    try { selected = safeLocale(localStorage.getItem("vozen.lang") || "en"); } catch (_) {}
+    try { selected = safeLocale(sessionStorage.getItem("vozen.visitLang")); } catch (_) {}
   }
+  try { sessionStorage.setItem("vozen.visitLang", selected); } catch (_) {}
   window.vozenLocalizedUrl = localizedRoute ? function (locale) {
     locale = safeLocale(locale);
     var suffix = localizedRoute === "home" ? "" : localizedRoute + "/";

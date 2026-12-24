@@ -1,4 +1,6 @@
 import { navigatePanel, panelRoute } from './panel-route';
+import { ApiError, apiErrorFrom, isSessionExpired, parseResponseBody } from './api-errors';
+export { ApiError } from './api-errors';
 
 export type ShopProductInput = {name:string;price:number;delivery:'manual'|'role';roleId:string|null};
 export type ShopProduct = ShopProductInput & {id:number;version:number};
@@ -36,6 +38,8 @@ export type Feature = {
   configurable?: boolean;
   premium_required?: boolean;
   premium_unlocked?: boolean;
+  /** Locked, but switched on before Premium ended: the bot still runs it. */
+  running_without_premium?: boolean;
   config_schema_version?: number;
   configSchemaVersion?: number;
   issues?: Array<{ path: string; code: string; message: string; severity: string }>;
@@ -45,6 +49,8 @@ export type Feature = {
     adapter?: string | null;
     dependencies?: string[];
   };
+  /** Last publication in Discord from this page. The feature list never sends it. */
+  discordApply?: FeatureDetail['discordApply'];
 };
 export type FeatureConfig = Record<string, unknown>;
 export type StudioTemplate = {
@@ -100,6 +106,7 @@ export type RolePanelRecord = {
   channel_id?: string;
   message_id: string;
   title?: string;
+  description?: string;
   role_ids?: string[];
   selection_mode?: string;
   remove_on_unselect?: boolean;
@@ -120,6 +127,8 @@ export type YouTubeSubscription = {
 };
 export type RssSubscription = {
   id: number;
+  /** Feature that owns this feed: social.rss or social.podcasts. */
+  featureKey?: string;
   feedUrl: string;
   targetChannelId: string;
   messageTemplate: string;
@@ -236,7 +245,7 @@ export type FeatureSchema = {
   }>;
 };
 export type FeatureDetail = {
-  discordApply?: { applied: boolean; channelId?: string; messageId?: string; code?: string } | null;
+  discordApply?: { applied: boolean; channelId?: string; messageId?: string; code?: string; warning?: string } | null;
   guildId: string;
   key: string;
   enabled: boolean;
@@ -248,6 +257,7 @@ export type FeatureDetail = {
   configurable?: boolean;
   premiumRequired?: boolean;
   premiumUnlocked?: boolean;
+  runningWithoutPremium?: boolean;
   health?: {
     status?: 'ready' | 'degraded' | 'misconfigured' | 'dependency_down' | 'disabled' | 'premium_required';
     operational: boolean;
@@ -359,16 +369,11 @@ const OAUTH_RETURN_HASH_KEY = 'vh_oauth_return_hash';
 const OAUTH_PENDING_KEY = 'vh_oauth_pending';
 const OAUTH_PENDING_MAX_AGE_MS = 10 * 60_000;
 const VOZEN_ACCOUNT_TOKEN_KEY = 'vozen.ecosystem.dtoken';
+const VOZEN_ACCOUNT_PROFILE_KEY = 'vozen.navuser';
 const AUTH_CHANNEL_NAME = 'vozen.ecosystem.auth.v1';
+const AUTH_STORE_KEY = 'vozen.ecosystem.auth.v2';
+const VOZEN_ACCOUNT_TOKEN = /^[A-Za-z0-9._~-]{20,4096}$/;
 const SESSION_BRIDGE_TIMEOUT_MS = 6_000;
-let vozenAccountBootstrapAttempted = false;
-
-export class ApiError extends Error {
-  constructor(message: string, readonly status: number) {
-    super(message);
-    this.name = 'ApiError';
-  }
-}
 
 function isSafePanelHash(value: string): boolean {
   return (
@@ -460,11 +465,52 @@ export function apiUrl(path: string): string {
 function vozenAccountToken(): string | null {
   try {
     const value = sessionStorage.getItem(VOZEN_ACCOUNT_TOKEN_KEY);
-    return value && /^[A-Za-z0-9._~-]{20,4096}$/.test(value) ? value : null;
+    return value && VOZEN_ACCOUNT_TOKEN.test(value) ? value : null;
   } catch {
     return null;
   }
 }
+
+// The account page keeps the current sign-in here for every tab and deletes it on sign-out.
+// Returns undefined when the browser blocks this storage.
+function savedVozenAccount(): { token: string; profile: string | null } | null | undefined {
+  let saved: string | null;
+  try {
+    saved = localStorage.getItem(AUTH_STORE_KEY);
+  } catch {
+    return undefined;
+  }
+  try {
+    const auth = JSON.parse(saved ?? 'null') as { version?: unknown; token?: unknown; expiresAt?: unknown; nav?: unknown } | null;
+    return auth?.version === 2 &&
+      typeof auth.token === 'string' && VOZEN_ACCOUNT_TOKEN.test(auth.token) &&
+      typeof auth.expiresAt === 'number' && auth.expiresAt > Date.now()
+      ? { token: auth.token, profile: typeof auth.nav === 'string' ? auth.nav : null }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+// Drops the copy that this tab has of an account that is no longer the one signed in.
+function forgetOtherAccountOfThisTab(saved: { token: string; profile: string | null } | null): void {
+  if (saved && vozenAccountToken() === saved.token) return;
+  try {
+    // Without the saved copy the account page can no longer tell that this login ran out.
+    const endsAt = Number(sessionStorage.getItem('vozen.ecosystem.authexp'));
+    if (!saved && endsAt > 0 && endsAt <= Date.now()) sessionStorage.setItem('vozen.authReason', 'account.sessionExpired');
+    for (const key of [VOZEN_ACCOUNT_TOKEN_KEY, 'vozen.ecosystem.authexp', VOZEN_ACCOUNT_PROFILE_KEY]) sessionStorage.removeItem(key);
+    if (saved?.profile) sessionStorage.setItem(VOZEN_ACCOUNT_PROFILE_KEY, saved.profile);
+  } catch {
+    /* sessionStorage may be unavailable */
+  }
+  window.dispatchEvent(new Event('vozen:authsync'));
+}
+
+// A sign-out in another tab also reaches a panel that is not asking for anything.
+window.addEventListener?.('storage', (event) => {
+  if (event.key === AUTH_STORE_KEY && !event.newValue) forgetOtherAccountOfThisTab(null);
+});
 
 async function requestSharedVozenAccountToken(): Promise<string | null> {
   const current = vozenAccountToken();
@@ -491,7 +537,7 @@ async function requestSharedVozenAccountToken(): Promise<string | null> {
         if (
           message?.type !== 'session' ||
           typeof message.token !== 'string' ||
-          !/^[A-Za-z0-9._~-]{20,4096}$/.test(message.token)
+          !VOZEN_ACCOUNT_TOKEN.test(message.token)
         ) {
           return;
         }
@@ -522,13 +568,23 @@ function throwIfAborted(signal?: AbortSignal): void {
   }
 }
 
-export async function bootstrapVozenAccountSession(signal?: AbortSignal): Promise<boolean> {
+/** The account is signed in, but Helper is in none of the servers it manages. */
+export class NoHelperServersError extends Error {
+  constructor() {
+    super('guild_not_managed');
+    this.name = 'NoHelperServersError';
+  }
+}
+
+export async function bootstrapVozenAccountSession(signal?: AbortSignal): Promise<{ ok: boolean; code?: string }> {
   throwIfAborted(signal);
-  if (vozenAccountBootstrapAttempted) return false;
-  vozenAccountBootstrapAttempted = true;
-  const token = await requestSharedVozenAccountToken();
+  const token = (await requestSharedVozenAccountToken()) ?? savedVozenAccount()?.token ?? null;
   throwIfAborted(signal);
-  if (!token) return false;
+  return exchangeVozenAccountToken(token, signal);
+}
+
+async function exchangeVozenAccountToken(token: string | null, signal?: AbortSignal): Promise<{ ok: boolean; code?: string }> {
+  if (!token) return { ok: false };
   // A fresh first-party account exchange must win over any stale legacy
   // Helper bearer left in this tab from an earlier OAuth flow.
   persistSessionBearer(null);
@@ -550,17 +606,30 @@ export async function bootstrapVozenAccountSession(signal?: AbortSignal): Promis
       body: JSON.stringify({ token }),
       ...(controller ? { signal: controller.signal } : {}),
     });
-    return response.ok;
+    if (response.ok) return { ok: true };
+    const payload = (await response.json().catch(() => ({}))) as { code?: string };
+    return { ok: false, code: payload.code };
   } catch (cause) {
     if (signal?.aborted) throw cause;
-    return false;
+    return { ok: false };
   } finally {
     if (timer) window.clearTimeout(timer);
     signal?.removeEventListener('abort', abortParent);
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+// The session cookie is shared by every tab, so each write names the server
+// this tab displays and the API refuses it once the session moved elsewhere.
+let expectedGuildId: string | null = null;
+export function setExpectedGuild(guildId: string | null): void { expectedGuildId = guildId; }
+let guildChangedText = 'The configuration changed in another session. Reload before editing again; your draft is still here.';
+export function setGuildChangedText(text: string): void { guildChangedText = text; }
+
+async function send<T>(path: string, init?: RequestInit, options?: { anyGuild?: boolean }): Promise<T> {
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const guildHeader: Record<string, string> = method !== 'GET' && method !== 'HEAD' && expectedGuildId && !options?.anyGuild
+    ? { 'X-Vozen-Guild': expectedGuildId }
+    : {};
   const response = await fetch(apiUrl(path), {
     ...init,
     // Feature maturity and guild health are live state.  Never let the
@@ -572,6 +641,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers: {
       Accept: 'application/json',
       ...(sessionBearer ? { Authorization: `Bearer ${sessionBearer}` } : {}),
+      ...guildHeader,
       ...(init?.headers ?? {}),
     },
   });
@@ -581,22 +651,122 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       code?: string;
     };
     if (response.status === 401) persistSessionBearer(null);
-    throw new ApiError(payload.message ?? payload.code ?? `API ${response.status}`, response.status);
+    if (payload.code === 'guild_changed') throw new ApiError(guildChangedText, response.status, 'guild_changed');
+    throw apiErrorFrom(response.status, payload);
   }
-  return (await response.json()) as T;
+  return parseResponseBody<T>(await response.text());
+}
+
+async function moveSession(guildId: string): Promise<{ ok: boolean; guildId: string }> {
+  const result = await send<{ ok: boolean; guildId: string }>('/api/session/switch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ guild_id: guildId }),
+  }, { anyGuild: true });
+  // The endpoint rotates the HttpOnly cookie and revokes the old session.
+  // A legacy bearer must not override that new cookie after reload.
+  persistSessionBearer(null);
+  if (!result.ok || result.guildId !== guildId) throw new Error('guild_switch_mismatch');
+  placed = true;
+  return result;
+}
+
+// Requests that expired together share one renewal and its result.
+let renewal: Promise<boolean> | null = null;
+let renewals = 0;
+let lastRenewed = false;
+// False after a renewal that failed: the session may be alive and point at another server.
+let placed = true;
+// True when the last renewal found an account whose servers do not have Helper.
+let accountHasNoHelperServers = false;
+
+// A new session starts on the first server of the account, which may not be the one on screen.
+async function placeSession(guildId: string): Promise<void> {
+  if ((await send<Me>('/api/me')).guildId !== guildId) await moveSession(guildId);
+}
+
+function recoverSession(guildId: string | null): Promise<boolean> {
+  renewal ??= (async () => {
+    accountHasNoHelperServers = false;
+    if (!placed && guildId) {
+      // While the session is alive it only has to come back; the account is not exchanged again.
+      try { await placeSession(guildId); return true; }
+      catch (cause) { if (!isSessionExpired(cause)) return false; }
+    }
+    // Only the account that is signed in now counts, never the copy that a sign-out or another sign-in in
+    // another tab left behind here. The account page would trust that copy too, so it goes away.
+    const saved = savedVozenAccount();
+    if (saved !== undefined) forgetOtherAccountOfThisTab(saved);
+    const restored = saved === undefined ? await bootstrapVozenAccountSession() : await exchangeVozenAccountToken(saved?.token ?? null);
+    accountHasNoHelperServers = restored.code === 'guild_not_managed';
+    if (!restored.ok) return false;
+    if (guildId) await placeSession(guildId);
+    return true;
+  })().catch(() => false).then((renewed) => {
+    renewal = null;
+    renewals++;
+    lastRenewed = placed = renewed;
+    // The session is back, so there is nothing left to explain on the account page.
+    if (renewed) try { sessionStorage.removeItem('vozen.authReason'); } catch { /* optional */ }
+    return renewed;
+  });
+  return renewal;
+}
+
+async function withSession<T>(run: () => Promise<T>, signal?: AbortSignal | null, anyGuild = false): Promise<T> {
+  // Until a renewal ends, the session can point at another server. After one that failed nothing is asked
+  // of that server either, except to move to the one that the person chooses.
+  if (renewal) await renewal;
+  else if (!placed && expectedGuildId && !anyGuild) await recoverSession(expectedGuildId);
+  if (!placed && expectedGuildId && !anyGuild) {
+    throwIfAborted(signal ?? undefined);
+    throw apiErrorFrom(401, { code: 'unauthenticated' });
+  }
+  const before = renewals;
+  try {
+    return await run();
+  } catch (cause) {
+    if (!isSessionExpired(cause)) throw cause;
+    // The API refuses an expired session before doing any work, so sending the request again is safe.
+    const renewed = renewals === before ? await recoverSession(expectedGuildId) : lastRenewed;
+    throwIfAborted(signal ?? undefined);
+    if (!renewed) throw cause;
+    return run();
+  }
+}
+
+function request<T>(path: string, init?: RequestInit): Promise<T> {
+  return withSession(() => send<T>(path, init), init?.signal);
+}
+
+// The session may belong to an account that signed in later in another tab: this tab then drops its old copy.
+function followAccountOfSession(me: Me): Me {
+  const saved = savedVozenAccount();
+  if (!saved) return me;
+  try {
+    const idIn = (profile: string | null) => (JSON.parse(profile ?? 'null') as { user?: { id?: unknown } } | null)?.user?.id;
+    const shown = idIn(sessionStorage.getItem(VOZEN_ACCOUNT_PROFILE_KEY));
+    // A sign-in without a profile yet cannot say whose session this is: then only the name of somebody else goes away.
+    if (saved.profile ? idIn(saved.profile) === me.id : shown !== undefined && shown !== me.id) forgetOtherAccountOfThisTab(saved);
+  } catch {
+    /* a profile that cannot be read says nothing about the account */
+  }
+  return me;
 }
 
 async function meOrBootstrap(options?: ReadOptions): Promise<Me> {
   try {
-    return await request<Me>('/api/me', options);
+    return followAccountOfSession(await request<Me>('/api/me', options));
   } catch (cause) {
-    if (options?.signal?.aborted || (cause instanceof Error && cause.name === 'AbortError')) {
-      throw cause;
-    }
-    if (!(cause instanceof ApiError) || cause.status !== 401) throw cause;
-    const restored = await bootstrapVozenAccountSession(options?.signal);
-    if (!restored) throw cause;
-    return request<Me>('/api/me', options);
+    if (isSessionExpired(cause) && accountHasNoHelperServers) throw new NoHelperServersError();
+    if (!(cause instanceof ApiError) || cause.code !== 'guild_not_managed') throw cause;
+    // The server of this session lost Helper or the permission: a new session opens one that still works.
+    if (await recoverSession(null)) return request<Me>('/api/me', options);
+    throwIfAborted(options?.signal);
+    if (accountHasNoHelperServers) throw new NoHelperServersError();
+    // Without an account there is nothing to exchange, so the person has to sign in again.
+    if (savedVozenAccount() === null) throw apiErrorFrom(401, { code: 'unauthenticated' });
+    throw cause;
   }
 }
 
@@ -608,6 +778,8 @@ export type BotProfileState = {
   customAvatar: boolean;
   customBanner: boolean;
   canEditImages: boolean;
+  /** The plan could not be read, so canEditImages is false without meaning that Premium is missing. */
+  premiumUnavailable?: boolean;
 };
 
 export type BotProfileChanges = Partial<Record<'nick' | 'avatar' | 'banner', string | null>>;
@@ -676,18 +848,8 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     }),
-  switchGuild: async (guildId: string) => {
-    const result = await request<{ ok: boolean; guildId: string }>('/api/session/switch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ guild_id: guildId }),
-    });
-    // The endpoint rotates the HttpOnly cookie and revokes the old session.
-    // A legacy bearer must not override that new cookie after reload.
-    persistSessionBearer(null);
-    if (!result.ok || result.guildId !== guildId) throw new Error('guild_switch_mismatch');
-    return result;
-  },
+  switchGuild: (guildId: string) => withSession(() => moveSession(guildId), null, true),
+  renewSession: () => recoverSession(expectedGuildId),
   stats: (options?: ReadOptions) => request<{ totalCases: number; guildId: string }>('/api/stats', options),
   leaderboard: (options?: ReadOptions) =>
     request<{
@@ -778,7 +940,7 @@ export const api = {
     selectionMode: 'multiple' | 'unique';
     removeOnUnselect: boolean;
   }) =>
-    request<{ messageId: string; config: FeatureConfig }>('/api/role-panels', {
+    request<{ messageId: string; config: FeatureConfig; revision?: number }>('/api/role-panels', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -791,7 +953,7 @@ export const api = {
     selectionMode: 'multiple' | 'unique';
     removeOnUnselect: boolean;
   }) =>
-    request<{ ok: boolean; messageId: string; config: FeatureConfig }>(
+    request<{ ok: boolean; messageId: string; config: FeatureConfig; revision?: number }>(
       `/api/role-panels/${encodeURIComponent(messageId)}`,
       {
         method: 'PUT',
@@ -810,7 +972,7 @@ export const api = {
     ),
   features: (options?: ReadOptions) => request<{ guildId: string; features: Feature[] }>('/api/config/features', options),
   updateFeature: (key: string, enabled: boolean) =>
-    request<{ ok: boolean; enabled: boolean }>('/api/config/features', {
+    request<{ ok: boolean; guildId: string; enabled: boolean }>('/api/config/features', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key, enabled }),

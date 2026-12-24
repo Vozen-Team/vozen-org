@@ -21,6 +21,32 @@ Serve the `site/` directory with any static HTTP server, for example:
 python -m http.server 4173 --directory site
 ```
 
+## Local checks
+
+Use Node 22, the version CI builds with. The build prerenders pages in Chromium,
+which `npm ci` does not download. The public pages and their unit tests do not
+need the Helper panel:
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run build
+npm run test:unit
+```
+
+The panel routes under `site/panel/` are generated and ignored by Git. To test
+the complete site in the same order as CI, build and install the panel before
+running the unit tests again:
+
+```powershell
+npm ci --prefix apps/helper-panel
+npm run build --prefix apps/helper-panel
+node tools/install-helper-panel.mjs
+npm run test:unit
+node tools/helper-clean-routes-check.mjs
+node tools/release-artifact-check.mjs
+```
+
 ## Deployment
 
 Every push to `main` builds `site/`, then deploys the minified `.pages-artifact/`
