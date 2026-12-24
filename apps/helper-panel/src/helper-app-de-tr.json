@@ -2283,6 +2283,10 @@
     "de": "Dieser Server hat bereits eine Benachrichtigung für diese Quelle.",
     "tr": "Bu sunucuda bu kaynak için zaten bir uyarı var."
   },
+  "This server has its own limit of {limit}. To add more, change \"{field}\" on this page. Your plan allows up to {plan}.": {
+    "de": "Dieser Server hat ein eigenes Limit von {limit}. Ändere „{field}“ auf dieser Seite, um mehr hinzuzufügen. Dein Tarif erlaubt bis zu {plan}.",
+    "tr": "Bu sunucunun kendi sınırı {limit}. Daha fazla eklemek için bu sayfadaki \"{field}\" ayarını değiştirin. Planınız en fazla {plan} taneye izin veriyor."
+  },
   "This source has no posts yet. Check the address or choose another one.": {
     "de": "Diese Quelle hat noch keine Beiträge. Prüfe die Adresse oder wähle eine andere.",
     "tr": "Bu kaynakta henüz gönderi yok. Adresi kontrol edin veya başka bir kaynak seçin."

@@ -433,6 +433,41 @@ it('lets a server over the Free limit switch and delete its automations, and onl
   expect(container.textContent).toContain('3/3 automations used');
 });
 
+it('starts the automations with the largest plan limit instead of the 10 the API answers', async () => {
+  const feature = { ...(catalogue.features as Json[]).find(item => item.key === 'management.workflows')!, available: true };
+  let enabled = false;
+  await open('management.workflows', {}, (method, path, body) => {
+    if (path === '/api/config/features') return { guildId: '10', features: [{ ...feature, enabled }] };
+    if (path === '/api/workflows') return { workflows: [], enabled, planLimit: 25, maxWorkflows: 25, maxReplyLength: 1000 };
+    if (path !== '/api/config/features/management.workflows') return undefined;
+    if (method === 'PUT') enabled = body!.enabled;
+    return { ...feature, enabled, guildId: '10', revision: enabled ? 2 : 1, config: {}, defaults: { maxWorkflows: 10, maxReplyLength: 1000, allowMentions: false } };
+  });
+  await press(container.querySelector<HTMLInputElement>('.spam-activation input')!);
+  await wait(20);
+  const sent = calls.find(call => call.method === 'PUT' && call.path === '/api/config/features/management.workflows')!;
+  expect(sent.body!.config).toEqual({ maxWorkflows: 25, maxReplyLength: 1000, allowMentions: false });
+});
+
+it('keeps the automation limit a server already saved, and says where to change it when it is the one reached', async () => {
+  const feature = { ...(catalogue.features as Json[]).find(item => item.key === 'management.workflows')!, available: true, enabled: true };
+  const saved = { maxWorkflows: 1, maxReplyLength: 1000, allowMentions: false };
+  const workflows = [{ id: 1, name: 'Rule 1', trigger: 'message', condition: 'hi', action: 'reply', payload: 'Hello', enabled: true }];
+  await open('management.workflows', saved, (method, path) => {
+    if (path === '/api/config/features') return { guildId: '10', features: [feature] };
+    if (path === '/api/config/features/management.workflows') return { ...feature, guildId: '10', revision: 1, config: saved, defaults: { ...saved, maxWorkflows: 10 } };
+    if (path === '/api/workflows') return method === 'GET'
+      ? { workflows, enabled: true, planLimit: 25, maxWorkflows: 1, maxReplyLength: 1000 }
+      : Response.json({ code: 'workflow_quota_exceeded' }, { status: 429 });
+  });
+  expect(field('Maximum workflows').value).toBe('1');
+  await type(field('Name'), 'Rule 2');
+  await type(field('Response'), 'Hello');
+  await press(button('Add automation'));
+  expect(container.textContent).toContain('This server has its own limit of 1. To add more, change "Maximum workflows" on this page. Your plan allows up to 25.');
+  expect(container.textContent).not.toContain('upgrade to add more');
+});
+
 const newsFeed = { id: 4, featureKey: 'social.rss', feedUrl: 'https://example.com/news', targetChannelId: '20', messageTemplate: 'News', mention: '', enabled: true, intervalSeconds: 900, nextPollAt: 0, failureCount: 0 };
 const podcastFeed = { ...newsFeed, id: 5, featureKey: 'social.podcasts', feedUrl: 'https://example.com/podcast', targetChannelId: '21', messageTemplate: 'Episode' };
 /** The RSS alerts are on; `rows` are the stored feeds and Podcasts has no settings of its own. */

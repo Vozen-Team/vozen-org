@@ -2854,6 +2854,11 @@
     "fr": "Ce serveur a déjà une alerte pour cette source.",
     "es": "Este servidor ya tiene una alerta para esta fuente."
   },
+  "This server has its own limit of {limit}. To add more, change \"{field}\" on this page. Your plan allows up to {plan}.": {
+    "pt": "Este servidor tem um limite próprio de {limit}. Para adicionares mais, altera \"{field}\" nesta página. O teu plano permite até {plan}.",
+    "fr": "Ce serveur a sa propre limite de {limit}. Pour en ajouter, modifiez « {field} » sur cette page. Votre offre en permet jusqu’à {plan}.",
+    "es": "Este servidor tiene un límite propio de {limit}. Para añadir más, cambia \"{field}\" en esta página. Tu plan permite hasta {plan}."
+  },
   "This source has no posts yet. Check the address or choose another one.": {
     "pt": "Esta fonte ainda não tem publicações. Confirma o endereço ou escolhe outra.",
     "fr": "Cette source n’a encore aucune publication. Vérifiez l’adresse ou choisissez-en une autre.",

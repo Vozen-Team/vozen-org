@@ -185,6 +185,14 @@ function configForSchema(
   );
 }
 
+// The API still answers 10 for this setting. Saving the page would store it as the server's own
+// limit and hold a Premium server under the automations of its plan.
+const PREMIUM_WORKFLOWS = 25;
+function featureDefaults(key: string, answered: FeatureConfig | undefined): FeatureConfig | undefined {
+  if (key !== 'management.workflows' || typeof answered?.maxWorkflows !== 'number') return answered;
+  return { ...answered, maxWorkflows: Math.max(answered.maxWorkflows, PREMIUM_WORKFLOWS) };
+}
+
 const pages = [
   { id: 'overview', label: 'Dashboard', icon: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z' },
   { id: 'quick-setup', label: 'Quick Setup', icon: 'M3 7h6m4 0h8M9 4v6M3 17h12m4 0h2m-6-3v6' },
@@ -813,7 +821,7 @@ const defaults: Record<string, FeatureConfig> = {
   },
   'management.nickname': { nickname: '' },
   'management.workflows': {
-    maxWorkflows: 10,
+    maxWorkflows: PREMIUM_WORKFLOWS,
     maxReplyLength: 1000,
     allowMentions: false,
   },
@@ -2346,8 +2354,9 @@ function App() {
         const resolvedSchema = result.schema ?? recoverySchema;
         if (!resolvedSchema) throw new Error('feature_contract_unavailable');
         setDetailSchema(resolvedSchema);
-        const apiDefaults = result.defaults ?? {};
-        setDetailDefaults(result.defaults ?? null);
+        const answeredDefaults = featureDefaults(featureKey, result.defaults);
+        const apiDefaults = answeredDefaults ?? {};
+        setDetailDefaults(answeredDefaults ?? null);
         // Prefer the live adapter contract. The bundled contract is limited to
         // Anti-raid and mirrors the adapter version; it never replaces the API
         // for reads, writes or entitlement checks.
@@ -5630,6 +5639,7 @@ function WorkflowManager({
 }) {
   const [workflows, setWorkflows] = useState<WorkflowRecord[]>([]);
   const [limit, setLimit] = useState(10);
+  const [planLimit, setPlanLimit] = useState(0);
   const [maxReplyLength, setMaxReplyLength] = useState(1000);
   const [name, setName] = useState('');
   const [condition, setCondition] = useState('');
@@ -5648,6 +5658,7 @@ function WorkflowManager({
         if (cancelled) return;
         setWorkflows(result.workflows);
         setLimit(result.maxWorkflows);
+        setPlanLimit(result.planLimit);
         setMaxReplyLength(result.maxReplyLength);
       })
       .catch((cause) => {
@@ -5698,7 +5709,10 @@ function WorkflowManager({
       setCondition('');
       setPayload('');
     } catch (cause) {
-      setError(() => () => (errorText(cause, helperText('Could not create the workflow.'))));
+      const ownLimitReached = cause instanceof ApiError && cause.code === 'workflow_quota_exceeded' && limit < planLimit;
+      setError(() => () => (ownLimitReached
+        ? helperText('This server has its own limit of {limit}. To add more, change "{field}" on this page. Your plan allows up to {plan}.', { limit, field: helperText('Maximum workflows'), plan: planLimit })
+        : errorText(cause, helperText('Could not create the workflow.'))));
     } finally {
       setBusy(false);
     }

@@ -562,6 +562,7 @@
   "This page was opened for another server. Reload it to continue.",
   "This role can claim, close and reopen tickets.",
   "This server already has an alert for this source.",
+  "This server has its own limit of {limit}. To add more, change \"{field}\" on this page. Your plan allows up to {plan}.",
   "This source has no posts yet. Check the address or choose another one.",
   "This text is empty or too long.",
   "This value is not valid. Check it and try again.",

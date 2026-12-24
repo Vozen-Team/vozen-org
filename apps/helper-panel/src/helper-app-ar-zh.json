@@ -2283,6 +2283,10 @@
     "ar": "لدى هذا الخادم تنبيه لهذا المصدر بالفعل.",
     "zh": "此伺服器已為這個來源設定通知。"
   },
+  "This server has its own limit of {limit}. To add more, change \"{field}\" on this page. Your plan allows up to {plan}.": {
+    "ar": "لهذا الخادم حد خاص به قدره {limit}. لإضافة المزيد، غيّر \"{field}\" في هذه الصفحة. تسمح خطتك بما يصل إلى {plan}.",
+    "zh": "此伺服器自訂的上限為 {limit}。若要新增更多，請變更此頁面的「{field}」。你的方案最多允許 {plan} 個。"
+  },
   "This source has no posts yet. Check the address or choose another one.": {
     "ar": "لا توجد منشورات في هذا المصدر بعد. تحقق من العنوان أو اختر مصدرًا آخر.",
     "zh": "此來源尚無貼文。請檢查網址或選擇其他來源。"
