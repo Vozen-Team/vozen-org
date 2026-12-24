@@ -415,7 +415,7 @@
   /* Estrutura do formulário: campos agrupados por tema. A whitelist de escrita é no
      backend (DASHBOARD_FIELDS em src/premium/dashboardApi.ts) — isto é só a vista. */
   var SECTIONS = [
-    { id: "reading", fields: ["autoread", "readBots", "textInVoice", "antispam", "translationEnabled"] },
+    { id: "reading", fields: ["autoread", "readBots", "textInVoice", "antispam"] },
     { id: "voice", fields: ["xsaid", "autojoin", "greetOnJoin", "stayInCall"] },
     { id: "community", fields: ["streakAnnounce", "soundboard", "votePromos"] },
     { id: "limits", fields: ["maxChars", "ratePerMin", "locale", "priorityRoleId", "blockedRoleId"] },
@@ -437,7 +437,6 @@
     defaultVoice: { type: "voice" },
     priorityRoleId: { type: "role" },
     blockedRoleId: { type: "role" },
-    translationEnabled: { type: "toggle" },
     votePromos: { type: "toggle" },
     stayInCall: { type: "toggle" },
   };
@@ -1070,9 +1069,6 @@
       profileOptionHtml(channels, "", t("dashboard.chooseChannelFirst")) +
       "</select></label>" +
       '<label class="dash-profile-field">' + esc(t("dashboard.f_autoread")) + triStateHtml("autoRead") + "</label>" +
-      '<label class="dash-profile-field">' +
-      esc(fieldCopy("translationEnabled", false)) + triStateHtml("translationEnabled") +
-      "</label>" +
       '<label class="dash-profile-field">' + esc(t("dashboard.f_readBots")) + triStateHtml("readBots") + "</label>" +
       '<label class="dash-profile-field">' + esc(t("dashboard.f_defaultVoice")) + '<select class="dash-sel" data-p="defaultVoice">' +
       profileOptionHtml(voices, "", t("dashboard.inheritVoice")) +
@@ -1137,7 +1133,7 @@
     }
     function loadSelected() {
       var profile = selectedProfile();
-      ["autoRead", "translationEnabled", "readBots", "defaultVoice", "engine", "locale", "effect", "voiceChannelId", "speed", "maxChars"].forEach(function (key) {
+      ["autoRead", "readBots", "defaultVoice", "engine", "locale", "effect", "voiceChannelId", "speed", "maxChars"].forEach(function (key) {
         setProfileValue(key, savedProfileValue(profile, key));
       });
       syncProfileActions(pending);
@@ -1150,7 +1146,7 @@
     }
     function profileBody() {
       var out = {};
-      ["autoRead", "translationEnabled", "readBots"].forEach(function (key) {
+      ["autoRead", "readBots"].forEach(function (key) {
         var value = root.querySelector('[data-p="' + key + '"]').value;
         out[key] = value === "" ? null : value === "true";
       });

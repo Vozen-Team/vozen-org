@@ -127,6 +127,20 @@ test('Google HD cannot be chosen for a channel, and a channel that has it shows 
   assert.equal(override.status.textContent, 'dashboard.saved');
 });
 
+// Production has no translation provider. A value saved earlier stays: the API keeps a field that is not sent.
+test('the dashboard does not offer automatic translation and leaves a saved value alone', async () => {
+  const saved = { capabilities: { channelProfiles: true }, options: {}, channelProfiles: [{ channelId: '123', translationEnabled: true, maxChars: 300 }] };
+  const override = openChannelOverride({ translationEnabled: true, maxChars: 200 }, [200, saved]);
+  assert.equal(override.field('translationEnabled'), null);
+  assert.equal(override.hasEdits(), false);
+  override.field('maxChars').value = '300';
+  await override.save();
+  assert.equal('translationEnabled' in override.requests[0].body, false);
+  assert.equal(override.requests[0].body.maxChars, 300);
+  assert.doesNotMatch(source, /translationEnabled/);
+  assert.doesNotMatch(fs.readFileSync('site/js/i18n-v42.js', 'utf8'), /dashboard\.[fd]_translationEnabled/);
+});
+
 test('the engine of a channel stays as it was saved', () => {
   for (const engine of ['google', 'piper', 'kokoro']) {
     assert.equal(openChannelOverride({ engine }).field('engine').value, engine);
