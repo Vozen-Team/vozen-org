@@ -230,12 +230,7 @@
     "price.liveTranscription60": "60 мин",
     "price.liveTranscription30": "30 мин",
     "price.liveTranscriptionRequirements": "Для запуска нужно право «Управлять сервером». Расшифровывается речь только тех участников, которым доступна функция и которые дали согласие. Если действуют оба плана, применяется личный лимит в 60 минут.",
-    "price.translationPerson": "Символы перевода на человека на каждом сервере за последние 30 дней",
-    "price.translationServer": "Символы перевода на весь сервер за последние 30 дней",
     "price.voiceMessage": "Расшифровка голосовых сообщений, на одно сообщение",
-    "price.characters10k": "10 000",
-    "price.characters100k": "100 000",
-    "price.characters500k": "500 000",
     "price.voiceMessage60": "До 60 с",
     "price.voiceMessage120": "До 120 с",
     "price.musicAutoJoin": "Автоматический вход в голосовой канал",
@@ -373,7 +368,7 @@
     "ecosystem.premiumUnavailable": "Premium временно недоступен",
     "helper.modulesInCatalog": "модулей в каталоге",
     "feat.10.t": "Приватные инструменты везде",
-    "feat.10.d": "Используйте /tts-file и /translate text или нажмите правой кнопкой по сообщению, чтобы приватно перевести или расшифровать поддерживаемое аудио Discord без входа в звонок",
+    "feat.10.d": "Используйте /tts-file или нажмите правой кнопкой по сообщению, чтобы приватно расшифровать поддерживаемое аудио Discord без входа в звонок",
     "feat.11.t": "Профили каналов",
     "feat.11.d": "Настройте для каждого канала свой голос, движок, язык, скорость, лимиты и связь с голосовым каналом в защищённой панели",
     "feat.12.t": "Избранные голоса",
@@ -772,10 +767,6 @@
       [
         "/tts-file",
         "Create a private audio file without joining a call"
-      ],
-      [
-        "/translate text",
-        "Translate text privately, including as a User App"
       ],
       [
         "/skip",

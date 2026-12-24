@@ -230,12 +230,7 @@
     "price.liveTranscription60": "60 دقيقة",
     "price.liveTranscription30": "30 دقيقة",
     "price.liveTranscriptionRequirements": "يتطلب البدء صلاحية إدارة الخادم. لا يُفرَّغ إلا كلام الأشخاص المؤهلين الذين يوافقون. إذا انطبقت الخطتان معًا، يُعمل بالحد الشخصي البالغ 60 دقيقة.",
-    "price.translationPerson": "أحرف الترجمة لكل شخص في كل خادم، خلال آخر 30 يومًا",
-    "price.translationServer": "أحرف الترجمة للخادم بأكمله، خلال آخر 30 يومًا",
     "price.voiceMessage": "تفريغ الرسائل الصوتية، لكل رسالة",
-    "price.characters10k": "10,000",
-    "price.characters100k": "100,000",
-    "price.characters500k": "500,000",
     "price.voiceMessage60": "حتى 60 ثانية",
     "price.voiceMessage120": "حتى 120 ثانية",
     "price.musicAutoJoin": "الانضمام التلقائي إلى قناة صوتية",
@@ -373,7 +368,7 @@
     "ecosystem.premiumUnavailable": "Premium غير متاح مؤقتًا",
     "helper.modulesInCatalog": "وحدات في الكتالوج",
     "feat.10.t": "أدوات خاصة في كل مكان",
-    "feat.10.d": "استخدم /tts-file و /translate text، أو انقر بزر الفأرة الأيمن على رسالة لترجمة أو نسخ صوت Discord المدعوم بشكل خاص دون الانضمام إلى مكالمة",
+    "feat.10.d": "استخدم /tts-file، أو انقر بزر الفأرة الأيمن على رسالة لنسخ صوت Discord المدعوم بشكل خاص دون الانضمام إلى مكالمة",
     "feat.11.t": "ملفات تعريف القنوات",
     "feat.11.d": "امنح كل قناة صوتًا ومحركًا ولغة وسرعة وحدودًا وربطًا بقناة صوتية من لوحة الخادم الآمنة",
     "feat.12.t": "الأصوات المفضلة",
@@ -772,10 +767,6 @@
       [
         "/tts-file",
         "Create a private audio file without joining a call"
-      ],
-      [
-        "/translate text",
-        "Translate text privately, including as a User App"
       ],
       [
         "/skip",

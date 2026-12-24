@@ -230,12 +230,7 @@
     "price.liveTranscription60": "60 dk",
     "price.liveTranscription30": "30 dk",
     "price.liveTranscriptionRequirements": "Başlatmak için Sunucuyu Yönet izni gerekir. Yalnızca onay veren uygun kişilerin konuşması yazıya dökülür. İki plan da geçerliyse 60 dakikalık kişisel sınır uygulanır.",
-    "price.translationPerson": "Her sunucuda kişi başına çeviri karakteri, son 30 gün",
-    "price.translationServer": "Tüm sunucu için çeviri karakteri, son 30 gün",
     "price.voiceMessage": "Sesli mesaj transkripsiyonu, mesaj başına",
-    "price.characters10k": "10.000",
-    "price.characters100k": "100.000",
-    "price.characters500k": "500.000",
     "price.voiceMessage60": "En fazla 60 sn",
     "price.voiceMessage120": "En fazla 120 sn",
     "price.musicAutoJoin": "Ses kanalına otomatik katılma",
@@ -373,7 +368,7 @@
     "ecosystem.premiumUnavailable": "Premium geçici olarak kullanılamıyor",
     "helper.modulesInCatalog": "katalogdaki modül",
     "feat.10.t": "Her yerde özel araçlar",
-    "feat.10.d": "/tts-file ve /translate text kullanın veya desteklenen Discord sesini bir aramaya katılmadan özel olarak çevirmek ya da yazıya dökmek için mesaja sağ tıklayın",
+    "feat.10.d": "/tts-file kullanın veya desteklenen Discord sesini bir aramaya katılmadan özel olarak yazıya dökmek için mesaja sağ tıklayın",
     "feat.11.t": "Kanal profilleri",
     "feat.11.d": "Güvenli sunucu panosundan her kanala kendi sesini, motorunu, dilini, hızını, limitlerini ve ses kanalı bağlantısını verin",
     "feat.12.t": "Favori sesler",
@@ -772,10 +767,6 @@
       [
         "/tts-file",
         "Create a private audio file without joining a call"
-      ],
-      [
-        "/translate text",
-        "Translate text privately, including as a User App"
       ],
       [
         "/skip",

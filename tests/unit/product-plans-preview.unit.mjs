@@ -115,8 +115,8 @@ function premiumMessages(){
   return {html,messages:VOZEN_I18N};
 }
 
-test('pricing table lists translation and voice-message limits in every language',()=>{
-  const limits=[['TranslationPerson',[10000,100000,100000]],['TranslationServer',[100000,100000,500000]],['VoiceMessage',[60,120,120]]];
+test('pricing table lists voice-message limits in every language',()=>{
+  const limits=[['VoiceMessage',[60,120,120]]];
   const numbers=(messages,keys)=>keys.map(key=>Number(messages[key].replace(/\D/g,'')));
   const premium=premiumMessages();
   for(const [name,expected] of limits){
@@ -127,11 +127,22 @@ test('pricing table lists translation and voice-message limits in every language
       assert.deepEqual(numbers(premium.messages[locale],rowKeys(premium.html,premiumLabel)),expected,`premium ${locale}`);
       for(const value of [messages[label],premium.messages[locale][premiumLabel]]){
         assert.ok(value,`${locale} ${name}`);
-        if(name!=='VoiceMessage')assert.match(value,/30/,`${locale} ${name}`);
         assert.doesNotMatch(value,/daily|per day|por dia/i);
       }
       if(locale!=='en')assert.notEqual(premium.messages[locale][premiumLabel],premium.messages.en[premiumLabel],`${locale} ${name}`);
     }
+  }
+});
+
+// Production has no translation provider, so /translate answers that it is unavailable.
+test('plans and the TTS page do not offer translation',()=>{
+  for(const page of ['site/premium.html','site/tts/index.html','site/tts.html',...locales.filter(code=>code!=='en').map(code=>`site/${code}/tts/index.html`)]){
+    assert.doesNotMatch(readFileSync(page,'utf8'),/translation(?:Person|Server)|\/translate\b/i,page);
+  }
+  for(const locale of locales){
+    const messages=catalogue(locale);
+    assert.deepEqual(Object.keys(messages).filter(key=>/translation(?:Person|Server)/i.test(key)),[],locale);
+    assert.doesNotMatch(JSON.stringify(messages),/\/translate\b/,locale);
   }
 });
 

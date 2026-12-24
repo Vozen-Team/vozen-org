@@ -230,12 +230,7 @@
     "price.liveTranscription60": "60 分鐘",
     "price.liveTranscription30": "30 分鐘",
     "price.liveTranscriptionRequirements": "啟動需要「管理伺服器」權限。只有符合資格並同意的發言者會被轉錄。若兩種方案同時適用，以 60 分鐘的個人上限為準。",
-    "price.translationPerson": "每人在每個伺服器的翻譯字元數（最近 30 天）",
-    "price.translationServer": "整個伺服器的翻譯字元數（最近 30 天）",
     "price.voiceMessage": "語音訊息轉錄，每則訊息",
-    "price.characters10k": "10,000",
-    "price.characters100k": "100,000",
-    "price.characters500k": "500,000",
     "price.voiceMessage60": "最長 60 秒",
     "price.voiceMessage120": "最長 120 秒",
     "price.musicAutoJoin": "自動加入語音頻道",
@@ -373,7 +368,7 @@
     "ecosystem.premiumUnavailable": "Premium 暫時無法使用",
     "helper.modulesInCatalog": "個目錄模組",
     "feat.10.t": "隨處可用的私人工具",
-    "feat.10.d": "使用 /tts-file 和 /translate text，或右鍵點擊訊息，私下翻譯或轉錄支援的 Discord 音訊，不必加入通話",
+    "feat.10.d": "使用 /tts-file，或右鍵點擊訊息，私下轉錄支援的 Discord 音訊，不必加入通話",
     "feat.11.t": "頻道設定檔",
     "feat.11.d": "從安全的伺服器控制面板為每個頻道設定自己的語音、引擎、語言、速度、限制與語音頻道繫結",
     "feat.12.t": "最愛語音",
@@ -772,10 +767,6 @@
       [
         "/tts-file",
         "Create a private audio file without joining a call"
-      ],
-      [
-        "/translate text",
-        "Translate text privately, including as a User App"
       ],
       [
         "/skip",

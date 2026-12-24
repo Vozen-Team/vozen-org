@@ -230,12 +230,7 @@
     "price.liveTranscription60": "60 Min.",
     "price.liveTranscription30": "30 Min.",
     "price.liveTranscriptionRequirements": "Zum Starten ist die Berechtigung „Server verwalten“ nötig. Transkribiert werden nur berechtigte Personen, die zustimmen. Gelten beide Pläne, hat das persönliche Limit von 60 Minuten Vorrang.",
-    "price.translationPerson": "Übersetzte Zeichen pro Person und Server, in den letzten 30 Tagen",
-    "price.translationServer": "Übersetzte Zeichen für den ganzen Server, in den letzten 30 Tagen",
     "price.voiceMessage": "Transkription von Sprachnachrichten, pro Nachricht",
-    "price.characters10k": "10.000",
-    "price.characters100k": "100.000",
-    "price.characters500k": "500.000",
     "price.voiceMessage60": "Bis 60 s",
     "price.voiceMessage120": "Bis 120 s",
     "price.musicAutoJoin": "Automatischer Beitritt zu einem Sprachkanal",
@@ -373,7 +368,7 @@
     "ecosystem.premiumUnavailable": "Premium ist vorübergehend nicht verfügbar",
     "helper.modulesInCatalog": "Module im Katalog",
     "feat.10.t": "Private Werkzeuge überall",
-    "feat.10.d": "Nutze /tts-file und /translate text oder übersetze bzw. transkribiere unterstütztes Discord-Audio per Rechtsklick — privat und ohne einem Anruf beizutreten",
+    "feat.10.d": "Nutze /tts-file oder transkribiere unterstütztes Discord-Audio per Rechtsklick — privat und ohne einem Anruf beizutreten",
     "feat.11.t": "Kanalprofile",
     "feat.11.d": "Gib jedem Kanal eigene Stimme, Engine, Sprache, Geschwindigkeit, Limits und Sprachkanalbindung im sicheren Server-Dashboard",
     "feat.12.t": "Lieblingsstimmen",
@@ -772,10 +767,6 @@
       [
         "/tts-file",
         "Create a private audio file without joining a call"
-      ],
-      [
-        "/translate text",
-        "Translate text privately, including as a User App"
       ],
       [
         "/skip",
